@@ -1,4 +1,133 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тренажёр английского: Глаголы, Фразовые, Идиомы</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .blur-cell {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+      transition: filter 0.2s ease;
+    }
+    .blur-cell.revealed, .blur-cell:hover {
+      filter: blur(0);
+      user-select: auto;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake { animation: shake 0.35s ease; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- ===== ШАПКА И ГЕЙМИФИКАЦИЯ ===== -->
+    <header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-5 mb-5 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Логотип -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-indigo-500/25 shrink-0">
+            V3
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">Тренажёр английского</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Глаголы • фразовые • идиомы • озвучка • облако</p>
+          </div>
+        </div>
+
+        <!-- Правые бейджи и кнопки -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Статус синхронизации / Вход Google -->
+          <button id="auth-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center gap-2">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="auth-label">Войти через Google</span>
+          </button>
+
+          <!-- Серия дней -->
+          <div class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 flex items-center gap-1" title="Серия дней подряд">
+            <span>🔥</span> <span id="streak-count">0</span>
+          </div>
+
+          <!-- Ачивки -->
+          <button id="achievements-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition flex items-center gap-1" title="Достижения">
+            <span>🏆</span> <span id="achievements-count">0/10</span>
+          </button>
+
+          <!-- Акцент -->
+          <div class="inline-flex rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 text-xs font-bold">
+            <button id="accent-us" type="button" class="px-2.5 py-1.5 transition">US</button>
+            <button id="accent-uk" type="button" class="px-2.5 py-1.5 transition">UK</button>
+          </div>
+
+          <!-- Звук -->
+          <button id="sfx-btn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-center text-sm" title="Звуковые эффекты">
+            🔊
+          </button>
+
+          <!-- Тема -->
+          <button id="theme-btn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-center text-sm" title="Сменить тему">
+            ☀️
+          </button>
+
+          <!-- Экспорт / Импорт / Сброс -->
+          <button id="data-btn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-center text-sm" title="Экспорт / Импорт JSON">
+            💾
+          </button>
+        </div>
+      </div>
+
+      <!-- Полоса XP и цели дня -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 items-center">
+        <!-- Уровень -->
+        <div class="md:col-span-2">
+          <span id="level-badge" class="inline-block px-3 py-1 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm">Ур. 1 • Новичок</span>
+        </div>
+
+        <!-- XP бар -->
+        <div class="md:col-span-4">
+          <div class="flex justify-between text-[11px] font-semibold mb-1">
+            <span id="xp-text">0 XP</span>
+            <span id="xp-next" class="text-slate-500 dark:text-slate-400">До ур. 2: 100 XP</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div id="xp-bar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Цель дня -->
+        <div class="md:col-span-4">
+          <div class="flex justify-between text-[11px] font-semibold mb-1">
+            <span>🎯 Цель дня: <strong id="daily-text">0 / 10</strong></span>
+            <span id="daily-status" class="text-emerald-600 dark:text-emerald-400"></span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div id="daily-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
         <!-- Выбор цели -->
         <div class="md:col-span-2 flex md:justify-end">
           <select id="daily-goal-select" class="w-full md:w-auto px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -28,15 +157,18 @@
 
     <!-- ===== ПЕРЕКЛЮЧАТЕЛЬ РЕЖИМОВ И СВОДКА ===== -->
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
-      <!-- Табы режимов -->
       <nav class="inline-flex flex-wrap gap-1 p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full lg:w-auto">
-<!-- ... existing code ... -->
-      <!-- Мини-статистика -->
+        <button data-mode="table" type="button" class="mode-tab">📋 Таблица</button>
+        <button data-mode="guess" type="button" class="mode-tab">👁 Угадывание</button>
+        <button data-mode="quiz" type="button" class="mode-tab">✏️ Квиз</button>
+        <button data-mode="sprint" type="button" class="mode-tab">⚡ Спринт 60с</button>
+      </nav>
+
       <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
         <div class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           Освоено: <span id="mastered-count" class="text-emerald-600 dark:text-emerald-400">0</span> / <span id="mastered-total">80</span>
         </div>
-        <div id="pattern-legend" class="flex items-center gap-2">
+        <div id="pattern-legend" class="flex items-center gap-1.5">
           <span class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">AAA</span>
           <span class="px-2 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300">ABB</span>
           <span class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300">ABA</span>
@@ -44,40 +176,95 @@
         </div>
       </div>
     </div>
-<!-- ... existing code ... -->
-      <!-- Паттерны и счётчик -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-        <div id="pattern-filter-row" class="flex flex-wrap items-center gap-1.5">
-          <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Паттерн:</span>
-          <button data-pattern="all" type="button" class="pattern-btn px-3 py-1 rounded-lg text-xs font-semibold transition">Все</button>
-          <button data-pattern="AAA" type="button" class="pattern-btn px-3 py-1 rounded-lg text-xs font-semibold transition">AAA</button>
-          <button data-pattern="ABB" type="button" class="pattern-btn px-3 py-1 rounded-lg text-xs font-semibold transition">ABB</button>
-          <button data-pattern="ABA" type="button" class="pattern-btn px-3 py-1 rounded-lg text-xs font-semibold transition">ABA</button>
-          <button data-pattern="ABC" type="button" class="pattern-btn px-3 py-1 rounded-lg text-xs font-semibold transition">ABC</button>
+
+    <!-- ===== РЕЖИМЫ ТАБЛИЦА И УГАДЫВАНИЕ ===== -->
+    <section id="view-table" class="space-y-4">
+      <!-- Фильтры -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-6 relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+            <input id="search-input" type="text" placeholder="Поиск по EN или RU..." class="w-full pl-9 pr-4 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="md:col-span-3">
+            <select id="level-filter" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">Уровень: Все</option>
+              <option value="A1">A1 (Beginner)</option>
+              <option value="A2">A2 (Elementary)</option>
+              <option value="B1">B1 (Intermediate)</option>
+              <option value="B2">B2 (Upper-Int)</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select id="status-filter" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">Статус: Все</option>
+              <option value="new">Новые (0★)</option>
+              <option value="learning">Учу / ошибки</option>
+              <option value="mastered">Освоенные (3★)</option>
+            </select>
+          </div>
         </div>
-        <div id="shown-count" class="text-xs font-medium text-slate-500 dark:text-slate-400">Показано: 80 из 80</div>
+
+        <!-- Настройки скрытия для режима Угадывание -->
+        <div id="guess-controls" class="hidden flex-wrap items-center gap-4 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold">
+          <span class="text-slate-500 dark:text-slate-400">Скрыть колонки:</span>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="hide-v1" type="checkbox" class="rounded accent-indigo-600"> Слово / V1</label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="hide-v2" type="checkbox" checked class="rounded accent-indigo-600"> V2 / предлог</label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="hide-v3" type="checkbox" checked class="rounded accent-indigo-600"> V3 / смысл</label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="hide-ru" type="checkbox" class="rounded accent-indigo-600"> Перевод</label>
+        </div>
+
+        <!-- Паттерны и счётчик -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+          <div id="pattern-filter-row" class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Паттерн:</span>
+            <button data-pattern="all" type="button" class="pattern-btn">Все</button>
+            <button data-pattern="AAA" type="button" class="pattern-btn">AAA</button>
+            <button data-pattern="ABB" type="button" class="pattern-btn">ABB</button>
+            <button data-pattern="ABA" type="button" class="pattern-btn">ABA</button>
+            <button data-pattern="ABC" type="button" class="pattern-btn">ABC</button>
+          </div>
+          <div id="shown-count" class="text-xs font-medium text-slate-500 dark:text-slate-400">Показано: 80 из 80</div>
+        </div>
       </div>
-<!-- ... existing code ... -->
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[780px]">
-          <thead>
-            <tr id="verbs-thead-row" class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-100/80 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800">
-              <th class="py-3 px-4 w-10 text-center">★</th>
-              <th class="py-3 px-4">V1 (Base)</th>
-              <th class="py-3 px-4">V2 (Past)</th>
-              <th class="py-3 px-4">V3 (Participle)</th>
-              <th class="py-3 px-4">Перевод</th>
-              <th class="py-3 px-3 text-center">Паттерн</th>
-              <th class="py-3 px-3 text-center">Уровень</th>
-              <th class="py-3 px-3 text-center">Освоение</th>
-              <th class="py-3 px-4 text-right">Действия</th>
-            </tr>
-          </thead>
-          <tbody id="verbs-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/70 text-sm"></tbody>
-        </table>
+
+      <!-- Таблица -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr id="verbs-thead-row" class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-100/80 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800"></tr>
+            </thead>
+            <tbody id="verbs-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/70 text-sm"></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="hidden py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+          Ничего не найдено. Попробуйте сбросить фильтры.
+        </div>
       </div>
-<!-- ... existing code ... -->
-        <!-- Поля ввода -->
+    </section>
+
+    <!-- ===== РЕЖИМ КВИЗ ===== -->
+    <section id="view-quiz" class="hidden max-w-2xl mx-auto">
+      <div id="quiz-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-2">
+            <span id="quiz-level-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">A1</span>
+            <span id="quiz-stars" class="text-sm text-amber-400">☆☆☆</span>
+          </div>
+          <div id="quiz-streak-badge" class="px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Серия: 0 • x1
+          </div>
+        </div>
+
+        <div class="text-center mb-6">
+          <div class="flex items-center justify-center gap-3">
+            <h2 id="quiz-v1" class="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight">go</h2>
+            <button id="quiz-speak-btn" type="button" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-500/20 transition flex items-center justify-center text-lg" title="Озвучить">🔊</button>
+          </div>
+          <p id="quiz-ru" class="text-slate-500 dark:text-slate-400 mt-1.5 text-base">идти, ехать</p>
+        </div>
+
         <form id="quiz-form" class="space-y-4">
           <div id="quiz-inputs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div id="quiz-v2-wrap">
@@ -89,18 +276,285 @@
               <input id="quiz-input-v3" type="text" autocomplete="off" spellcheck="false" placeholder="Введите V3..." class="w-full px-4 py-3 rounded-xl font-mono text-base bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
           </div>
-          <!-- Варианты для квиза идиом -->
-          <div id="quiz-choice-box" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
-          <!-- Обратная связь -->
+          <div id="quiz-choice-box" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
           <div id="quiz-feedback" class="hidden rounded-xl p-3.5 text-sm font-medium"></div>
-<!-- ... existing code ... -->
-      { v1: 'write', v2: 'wrote', v3: 'written', ru: 'писать', p: 'ABC', lvl: 'A1', ex: 'He wrote a short email.', exRu: 'Он написал короткое письмо.' }
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button id="quiz-submit-btn" type="submit" class="flex-1 py-3 px-5 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/20 transition">Проверить</button>
+            <button id="quiz-hint-btn" type="button" class="py-3 px-4 rounded-xl font-semibold text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">💡 Подсказка</button>
+            <button id="quiz-next-btn" type="button" class="hidden flex-1 py-3 px-5 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/20 transition">Следующее →</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== РЕЖИМ СПРИНТ 60с ===== -->
+    <section id="view-sprint" class="hidden max-w-2xl mx-auto">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm text-center">
+        <!-- Интро -->
+        <div id="sprint-intro" class="space-y-4">
+          <div class="text-5xl">⚡</div>
+          <h2 class="text-2xl font-extrabold">Спринт 60 секунд</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+            Усложнённый режим без подсказок паттерна и с правдоподобными ловушками. Ответь правильно на максимум вопросов за минуту!
+          </p>
+          <p class="text-xs font-semibold text-amber-600 dark:text-amber-400">Лучший результат: <span id="sprint-best-score">0</span></p>
+          <button id="sprint-start-btn" type="button" class="mt-2 py-3.5 px-8 rounded-2xl font-bold text-base bg-gradient-to-r from-indigo-600 to-violet-600 hover:opacity-95 text-white shadow-lg shadow-indigo-500/25 transition">
+            Начать спринт
+          </button>
+        </div>
+
+        <!-- Игра -->
+        <div id="sprint-game" class="hidden space-y-6">
+          <div class="flex items-center justify-between text-sm font-bold">
+            <span class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400">⏱ <span id="sprint-time">60</span>с</span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">✓ <span id="sprint-score">0</span></span>
+          </div>
+          <div>
+            <h3 id="sprint-v1" class="text-3xl sm:text-4xl font-extrabold font-mono">be</h3>
+            <p id="sprint-ru" class="text-slate-500 dark:text-slate-400 mt-1">быть, являться</p>
+          </div>
+          <div id="sprint-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Результат -->
+        <div id="sprint-result" class="hidden space-y-4">
+          <div class="text-5xl">🏁</div>
+          <h3 class="text-2xl font-extrabold">Время вышло!</h3>
+          <div class="flex justify-center gap-6 text-sm font-bold">
+            <div class="text-emerald-600 dark:text-emerald-400">Верно: <span id="sprint-res-ok">0</span></div>
+            <div class="text-rose-600 dark:text-rose-400">Ошибок: <span id="sprint-res-err">0</span></div>
+          </div>
+          <button id="sprint-retry-btn" type="button" class="mt-2 py-3 px-7 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white transition">Ещё раз</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-8 text-center text-[11px] text-slate-400 dark:text-slate-500">
+      Прогресс, XP, ачивки и серия дней синхронизируются в облаке (Firebase) и кэшируются локально • Озвучка: Web Speech API
+    </footer>
+  </div>
+
+  <!-- ===== МОДАЛКА ДОСТИЖЕНИЙ ===== -->
+  <div id="achievements-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 max-h-[85vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold">🏆 Достижения</h3>
+        <button id="close-ach-btn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <div id="achievements-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ===== МОДАЛКА ЭКСПОРТ / ИМПОРТ ===== -->
+  <div id="data-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">💾 Резервная копия</h3>
+        <button id="close-data-btn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400">Экспортируйте весь прогресс в JSON-файл или загрузите его обратно.</p>
+      <div class="flex flex-col gap-2">
+        <button id="export-btn" type="button" class="w-full py-2.5 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white transition">Скачать резервную копию (.json)</button>
+        <label class="w-full py-2.5 rounded-xl font-bold text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-center cursor-pointer transition">
+          Загрузить из JSON
+          <input id="import-input" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="reset-btn" type="button" class="w-full py-2.5 rounded-xl font-semibold text-sm text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition">Сбросить весь прогресс</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ТОСТЫ ===== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===== FIREBASE ===== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB4W5IONx0Or283TZggdrfQ7V2GiNcxwRM",
+      authDomain: "irregular-verb-english.firebaseapp.com",
+      projectId: "irregular-verb-english",
+      storageBucket: "irregular-verb-english.firebasestorage.app",
+      messagingSenderId: "203383087570",
+      appId: "1:203383087570:web:8237731244ea1b30bd680b",
+      measurementId: "G-3ZPDH7PXLY"
+    };
+
+    const appId = 'irregular-verb-english';
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let unsubSnapshot = null;
+    let syncTimeoutId = null;
+
+    function setSyncStatus(mode, text) {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('auth-label');
+      if (!dot || !label) return;
+      const colors = {
+        ok: 'bg-emerald-500',
+        sync: 'bg-amber-400 animate-pulse',
+        err: 'bg-rose-500',
+        off: 'bg-slate-400'
+      };
+      dot.className = `w-2 h-2 rounded-full ${colors[mode] || colors.off}`;
+      label.textContent = text;
+    }
+
+    function attachSnapshot(user) {
+      if (unsubSnapshot) unsubSnapshot();
+      setSyncStatus('sync', 'Синхронизация...');
+      if (syncTimeoutId) clearTimeout(syncTimeoutId);
+      syncTimeoutId = setTimeout(() => {
+        if (currentUser) setSyncStatus('ok', currentUser.displayName?.split(' ')[0] || 'В сети');
+      }, 5000);
+
+      const ref = doc(db, 'artifacts', appId, 'users', user.uid, 'data', 'progress');
+      unsubSnapshot = onSnapshot(ref, (snap) => {
+        if (syncTimeoutId) clearTimeout(syncTimeoutId);
+        if (snap.exists() && window.__onCloudData) {
+          window.__onCloudData(snap.data());
+        }
+        setSyncStatus('ok', user.displayName?.split(' ')[0] || 'В сети');
+      }, () => {
+        if (syncTimeoutId) clearTimeout(syncTimeoutId);
+        setSyncStatus('err', 'Оффлайн-кэш');
+      });
+    }
+
+    window.__cloudPush = async function(data) {
+      if (!currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'data', 'progress');
+        await setDoc(ref, data, { merge: true });
+      } catch (e) {
+        console.warn('Cloud push failed:', e);
+      }
+    };
+
+    window.__toggleAuth = async function() {
+      if (currentUser) {
+        await signOut(auth);
+        if (window.__toast) window.__toast('Вы вышли из аккаунта', '👋', 'info');
+        return;
+      }
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        if (e.code === 'auth/unauthorized-domain' || e.code === 'auth/operation-not-allowed') {
+          if (window.__toast) window.__toast('Вход через Google отключён для этого домена. Используйте Экспорт/Импорт JSON', '⚠️', 'err');
+        } else if (e.code !== 'auth/popup-closed-by-user') {
+          if (window.__toast) window.__toast('Не удалось войти: ' + (e.message || e.code), '⚠️', 'err');
+        }
+      }
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        attachSnapshot(user);
+      } else {
+        if (unsubSnapshot) unsubSnapshot();
+        setSyncStatus('off', 'Войти через Google');
+      }
+    });
+  </script>
+
+  <!-- ===== ОСНОВНОЙ СКРИПТ ===== -->
+  <script>
+    // 1. БАЗА НЕПРАВИЛЬНЫХ ГЛАГОЛОВ (80)
+    const VERBS = [
+      { v1: 'be', v2: 'was/were', v3: 'been', ru: 'быть, являться', p: 'ABC', lvl: 'A1', ex: 'She has been here all day.', exRu: 'Она была здесь весь день.' },
+      { v1: 'become', v2: 'became', v3: 'become', ru: 'становиться', p: 'ABA', lvl: 'A2', ex: 'He became a doctor last year.', exRu: 'Он стал врачом в прошлом году.' },
+      { v1: 'begin', v2: 'began', v3: 'begun', ru: 'начинать', p: 'ABC', lvl: 'A1', ex: 'The lesson began at nine.', exRu: 'Урок начался в девять.' },
+      { v1: 'break', v2: 'broke', v3: 'broken', ru: 'ломать', p: 'ABC', lvl: 'A2', ex: 'Who broke the window?', exRu: 'Кто разбил окно?' },
+      { v1: 'bring', v2: 'brought', v3: 'brought', ru: 'приносить', p: 'ABB', lvl: 'A1', ex: 'She brought some coffee.', exRu: 'Она принесла кофе.' },
+      { v1: 'build', v2: 'built', v3: 'built', ru: 'строить', p: 'ABB', lvl: 'A2', ex: 'They built a new bridge.', exRu: 'Они построили новый мост.' },
+      { v1: 'buy', v2: 'bought', v3: 'bought', ru: 'покупать', p: 'ABB', lvl: 'A1', ex: 'I bought a new laptop.', exRu: 'Я купил новый ноутбук.' },
+      { v1: 'catch', v2: 'caught', v3: 'caught', ru: 'ловить', p: 'ABB', lvl: 'A2', ex: 'He caught the ball easily.', exRu: 'Он легко поймал мяч.' },
+      { v1: 'choose', v2: 'chose', v3: 'chosen', ru: 'выбирать', p: 'ABC', lvl: 'A2', ex: 'We chose the blue one.', exRu: 'Мы выбрали синий.' },
+      { v1: 'come', v2: 'came', v3: 'come', ru: 'приходить', p: 'ABA', lvl: 'A1', ex: 'They came home late.', exRu: 'Они пришли домой поздно.' },
+      { v1: 'cost', v2: 'cost', v3: 'cost', ru: 'стоить', p: 'AAA', lvl: 'A2', ex: 'It cost twenty dollars.', exRu: 'Это стоило двадцать долларов.' },
+      { v1: 'cut', v2: 'cut', v3: 'cut', ru: 'резать', p: 'AAA', lvl: 'A1', ex: 'He cut the paper in half.', exRu: 'Он разрезал бумагу пополам.' },
+      { v1: 'do', v2: 'did', v3: 'done', ru: 'делать', p: 'ABC', lvl: 'A1', ex: 'I have done my homework.', exRu: 'Я сделал домашнее задание.' },
+      { v1: 'draw', v2: 'drew', v3: 'drawn', ru: 'рисовать', p: 'ABC', lvl: 'A2', ex: 'She drew a nice map.', exRu: 'Она нарисовала хорошую карту.' },
+      { v1: 'drink', v2: 'drank', v3: 'drunk', ru: 'пить', p: 'ABC', lvl: 'A1', ex: 'He drank all the water.', exRu: 'Он выпил всю воду.' },
+      { v1: 'drive', v2: 'drove', v3: 'driven', ru: 'водить машину', p: 'ABC', lvl: 'A1', ex: 'We drove to the sea.', exRu: 'Мы поехали к морю на машине.' },
+      { v1: 'eat', v2: 'ate', v3: 'eaten', ru: 'есть, кушать', p: 'ABC', lvl: 'A1', ex: 'They ate pizza together.', exRu: 'Они вместе поели пиццу.' },
+      { v1: 'fall', v2: 'fell', v3: 'fallen', ru: 'падать', p: 'ABC', lvl: 'A2', ex: 'Leaves have fallen everywhere.', exRu: 'Листья опали повсюду.' },
+      { v1: 'feel', v2: 'felt', v3: 'felt', ru: 'чувствовать', p: 'ABB', lvl: 'A1', ex: 'I felt much better today.', exRu: 'Сегодня я почувствовал себя лучше.' },
+      { v1: 'fight', v2: 'fought', v3: 'fought', ru: 'бороться, драться', p: 'ABB', lvl: 'B1', ex: 'They fought for justice.', exRu: 'Они боролись за справедливость.' },
+      { v1: 'find', v2: 'found', v3: 'found', ru: 'находить', p: 'ABB', lvl: 'A1', ex: 'I found your phone.', exRu: 'Я нашёл твой телефон.' },
+      { v1: 'fly', v2: 'flew', v3: 'flown', ru: 'летать', p: 'ABC', lvl: 'A2', ex: 'We flew to Rome.', exRu: 'Мы полетели в Рим.' },
+      { v1: 'forget', v2: 'forgot', v3: 'forgotten', ru: 'забывать', p: 'ABC', lvl: 'A1', ex: 'I forgot his name.', exRu: 'Я забыл его имя.' },
+      { v1: 'forgive', v2: 'forgave', v3: 'forgiven', ru: 'прощать', p: 'ABC', lvl: 'B1', ex: 'She forgave me quickly.', exRu: 'Она быстро простила меня.' },
+      { v1: 'get', v2: 'got', v3: 'got/gotten', ru: 'получать', p: 'ABB', lvl: 'A1', ex: 'He got a great job.', exRu: 'Он получил отличную работу.' },
+      { v1: 'give', v2: 'gave', v3: 'given', ru: 'давать', p: 'ABC', lvl: 'A1', ex: 'She gave me good advice.', exRu: 'Она дала мне хороший совет.' },
+      { v1: 'go', v2: 'went', v3: 'gone', ru: 'идти, ехать', p: 'ABC', lvl: 'A1', ex: 'We went to the park.', exRu: 'Мы пошли в парк.' },
+      { v1: 'grow', v2: 'grew', v3: 'grown', ru: 'расти, выращивать', p: 'ABC', lvl: 'A2', ex: 'The tree grew very fast.', exRu: 'Дерево выросло очень быстро.' },
+      { v1: 'have', v2: 'had', v3: 'had', ru: 'иметь', p: 'ABB', lvl: 'A1', ex: 'We had a great time.', exRu: 'Мы отлично провели время.' },
+      { v1: 'hear', v2: 'heard', v3: 'heard', ru: 'слышать', p: 'ABB', lvl: 'A1', ex: 'I heard a strange noise.', exRu: 'Я услышал странный шум.' },
+      { v1: 'hide', v2: 'hid', v3: 'hidden', ru: 'прятать', p: 'ABC', lvl: 'B1', ex: 'He hid the letter.', exRu: 'Он спрятал письмо.' },
+      { v1: 'hit', v2: 'hit', v3: 'hit', ru: 'ударять', p: 'AAA', lvl: 'A2', ex: 'The ball hit the wall.', exRu: 'Мяч ударился о стену.' },
+      { v1: 'hold', v2: 'held', v3: 'held', ru: 'держать', p: 'ABB', lvl: 'A2', ex: 'She held my hand.', exRu: 'Она держала меня за руку.' },
+      { v1: 'hurt', v2: 'hurt', v3: 'hurt', ru: 'причинять боль', p: 'AAA', lvl: 'A2', ex: 'My back hurt yesterday.', exRu: 'Вчера у меня болела спина.' },
+      { v1: 'keep', v2: 'kept', v3: 'kept', ru: 'хранить, держать', p: 'ABB', lvl: 'A2', ex: 'He kept his promise.', exRu: 'Он сдержал обещание.' },
+      { v1: 'know', v2: 'knew', v3: 'known', ru: 'знать', p: 'ABC', lvl: 'A1', ex: 'I knew the answer.', exRu: 'Я знал ответ.' },
+      { v1: 'lead', v2: 'led', v3: 'led', ru: 'вести', p: 'ABB', lvl: 'B1', ex: 'She led the team.', exRu: 'Она вела команду.' },
+      { v1: 'leave', v2: 'left', v3: 'left', ru: 'уходить, оставлять', p: 'ABB', lvl: 'A1', ex: 'They left early.', exRu: 'Они ушли рано.' },
+      { v1: 'lend', v2: 'lent', v3: 'lent', ru: 'одалживать', p: 'ABB', lvl: 'B1', ex: 'He lent me a pen.', exRu: 'Он одолжил мне ручку.' },
+      { v1: 'let', v2: 'let', v3: 'let', ru: 'позволять', p: 'AAA', lvl: 'A2', ex: 'She let us stay.', exRu: 'Она позволила нам остаться.' },
+      { v1: 'lie', v2: 'lay', v3: 'lain', ru: 'лежать', p: 'ABC', lvl: 'B1', ex: 'He lay on the sofa.', exRu: 'Он лежал на диване.' },
+      { v1: 'lose', v2: 'lost', v3: 'lost', ru: 'терять', p: 'ABB', lvl: 'A2', ex: 'I lost my keys.', exRu: 'Я потерял ключи.' },
+      { v1: 'make', v2: 'made', v3: 'made', ru: 'делать, создавать', p: 'ABB', lvl: 'A1', ex: 'She made a cake.', exRu: 'Она испекла торт.' },
+      { v1: 'mean', v2: 'meant', v3: 'meant', ru: 'означать', p: 'ABB', lvl: 'A2', ex: 'I meant to call you.', exRu: 'Я хотел тебе позвонить.' },
+      { v1: 'meet', v2: 'met', v3: 'met', ru: 'встречать', p: 'ABB', lvl: 'A1', ex: 'We met in London.', exRu: 'Мы встретились в Лондоне.' },
+      { v1: 'pay', v2: 'paid', v3: 'paid', ru: 'платить', p: 'ABB', lvl: 'A1', ex: 'He paid for dinner.', exRu: 'Он заплатил за ужин.' },
+      { v1: 'put', v2: 'put', v3: 'put', ru: 'класть', p: 'AAA', lvl: 'A1', ex: 'Put it on the table.', exRu: 'Положи это на стол.' },
+      { v1: 'read', v2: 'read', v3: 'read', ru: 'читать', p: 'AAA', lvl: 'A1', ex: 'I read that book.', exRu: 'Я прочитал ту книгу.' },
+      { v1: 'ride', v2: 'rode', v3: 'ridden', ru: 'ездить верхом/на велосипеде', p: 'ABC', lvl: 'A2', ex: 'She rode her bike.', exRu: 'Она каталась на велосипеде.' },
+      { v1: 'ring', v2: 'rang', v3: 'rung', ru: 'звонить', p: 'ABC', lvl: 'A2', ex: 'The phone rang twice.', exRu: 'Телефон прозвонил дважды.' },
+      { v1: 'rise', v2: 'rose', v3: 'risen', ru: 'подниматься', p: 'ABC', lvl: 'B1', ex: 'The sun rose at six.', exRu: 'Солнце взошло в шесть.' },
+      { v1: 'run', v2: 'ran', v3: 'run', ru: 'бежать', p: 'ABA', lvl: 'A1', ex: 'He ran five kilometers.', exRu: 'Он пробежал пять километров.' },
+      { v1: 'say', v2: 'said', v3: 'said', ru: 'говорить, сказать', p: 'ABB', lvl: 'A1', ex: 'She said hello.', exRu: 'Она поздоровалась.' },
+      { v1: 'see', v2: 'saw', v3: 'seen', ru: 'видеть', p: 'ABC', lvl: 'A1', ex: 'I saw him yesterday.', exRu: 'Я видел его вчера.' },
+      { v1: 'sell', v2: 'sold', v3: 'sold', ru: 'продавать', p: 'ABB', lvl: 'A2', ex: 'They sold their car.', exRu: 'Они продали машину.' },
+      { v1: 'send', v2: 'sent', v3: 'sent', ru: 'отправлять', p: 'ABB', lvl: 'A1', ex: 'I sent you a file.', exRu: 'Я отправил тебе файл.' },
+      { v1: 'set', v2: 'set', v3: 'set', ru: 'устанавливать', p: 'AAA', lvl: 'B1', ex: 'He set the alarm.', exRu: 'Он поставил будильник.' },
+      { v1: 'shake', v2: 'shook', v3: 'shaken', ru: 'трясти', p: 'ABC', lvl: 'B1', ex: 'They shook hands.', exRu: 'Они пожали руки.' },
+      { v1: 'shine', v2: 'shone', v3: 'shone', ru: 'светить', p: 'ABB', lvl: 'B1', ex: 'The sun shone brightly.', exRu: 'Солнце ярко светило.' },
+      { v1: 'show', v2: 'showed', v3: 'shown', ru: 'показывать', p: 'ABC', lvl: 'A1', ex: 'She showed us the way.', exRu: 'Она показала нам дорогу.' },
+      { v1: 'shut', v2: 'shut', v3: 'shut', ru: 'закрывать', p: 'AAA', lvl: 'A2', ex: 'He shut the door.', exRu: 'Он закрыл дверь.' },
+      { v1: 'sing', v2: 'sang', v3: 'sung', ru: 'петь', p: 'ABC', lvl: 'A1', ex: 'We sang a song.', exRu: 'Мы спели песню.' },
+      { v1: 'sit', v2: 'sat', v3: 'sat', ru: 'сидеть', p: 'ABB', lvl: 'A1', ex: 'I sat near the window.', exRu: 'Я сидел у окна.' },
+      { v1: 'sleep', v2: 'slept', v3: 'slept', ru: 'спать', p: 'ABB', lvl: 'A1', ex: 'She slept for eight hours.', exRu: 'Она спала восемь часов.' },
+      { v1: 'speak', v2: 'spoke', v3: 'spoken', ru: 'говорить', p: 'ABC', lvl: 'A1', ex: 'He spoke very clearly.', exRu: 'Он говорил очень чётко.' },
+      { v1: 'spend', v2: 'spent', v3: 'spent', ru: 'тратить, проводить', p: 'ABB', lvl: 'A2', ex: 'We spent a week there.', exRu: 'Мы провели там неделю.' },
+      { v1: 'stand', v2: 'stood', v3: 'stood', ru: 'стоять', p: 'ABB', lvl: 'A1', ex: 'He stood by the door.', exRu: 'Он стоял у двери.' },
+      { v1: 'steal', v2: 'stole', v3: 'stolen', ru: 'красть', p: 'ABC', lvl: 'B1', ex: 'Someone stole my bike.', exRu: 'Кто-то украл мой велосипед.' },
+      { v1: 'swim', v2: 'swam', v3: 'swum', ru: 'плавать', p: 'ABC', lvl: 'A1', ex: 'We swam in the lake.', exRu: 'Мы плавали в озере.' },
+      { v1: 'take', v2: 'took', v3: 'taken', ru: 'брать', p: 'ABC', lvl: 'A1', ex: 'She took a photo.', exRu: 'Она сделала фото.' },
+      { v1: 'teach', v2: 'taught', v3: 'taught', ru: 'учить, обучать', p: 'ABB', lvl: 'A2', ex: 'He taught us English.', exRu: 'Он учил нас английскому.' },
+      { v1: 'tell', v2: 'told', v3: 'told', ru: 'рассказывать', p: 'ABB', lvl: 'A1', ex: 'She told the truth.', exRu: 'Она сказала правду.' },
+      { v1: 'think', v2: 'thought', v3: 'thought', ru: 'думать', p: 'ABB', lvl: 'A1', ex: 'I thought about it.', exRu: 'Я подумал об этом.' },
+      { v1: 'throw', v2: 'threw', v3: 'thrown', ru: 'бросать', p: 'ABC', lvl: 'A2', ex: 'He threw the ball.', exRu: 'Он бросил мяч.' },
+      { v1: 'understand', v2: 'understood', v3: 'understood', ru: 'понимать', p: 'ABB', lvl: 'A1', ex: 'I understood the rule.', exRu: 'Я понял правило.' },
+      { v1: 'wake', v2: 'woke', v3: 'woken', ru: 'просыпаться', p: 'ABC', lvl: 'A2', ex: 'I woke up early.', exRu: 'Я проснулся рано.' },
+      { v1: 'wear', v2: 'wore', v3: 'worn', ru: 'носить одежду', p: 'ABC', lvl: 'A1', ex: 'She wore a red coat.', exRu: 'Она была в красном пальто.' },
+      { v1: 'win', v2: 'won', v3: 'won', ru: 'побеждать', p: 'ABB', lvl: 'A2', ex: 'Our team won.', exRu: 'Наша команда победила.' },
+      { v1: 'write', v2: 'wrote', v3: 'written', ru: 'писать', p: 'ABC', lvl: 'A1', ex: 'He wrote a short email.', exRu: 'Он написал короткое письмо.' },
+      { v1: 'tear', v2: 'tore', v3: 'torn', ru: 'рвать', p: 'ABC', lvl: 'B2', ex: 'He tore the ticket.', exRu: 'Он порвал билет.' }
     ];
 
-    // =========================================================================
     // 1.1. БАЗА ФРАЗОВЫХ ГЛАГОЛОВ (36)
-    // =========================================================================
     const PHRASAL_VERBS = [
       { id: 'give up', base: 'give', particle: 'up', ru: 'сдаваться, бросать', lvl: 'A2', ex: 'Never give up on your dreams.', exRu: 'Никогда не отказывайся от своей мечты.' },
       { id: 'look after', base: 'look', particle: 'after', ru: 'присматривать за', lvl: 'A2', ex: 'Can you look after my dog tonight?', exRu: 'Можешь присмотреть за моей собакой сегодня вечером?' },
@@ -140,9 +594,7 @@
       { id: 'calm down', base: 'calm', particle: 'down', ru: 'успокоиться', lvl: 'A2', ex: 'Take a deep breath and calm down.', exRu: 'Сделай глубокий вдох и успокойся.' }
     ];
 
-    // =========================================================================
     // 1.2. БАЗА ИДИОМ (30)
-    // =========================================================================
     const IDIOMS = [
       { id: 'piece of cake', literal: 'кусок торта', ru: 'проще простого', lvl: 'A2', ex: 'That test was a piece of cake.', exRu: 'Тот тест был проще простого.' },
       { id: 'break a leg', literal: 'сломай ногу', ru: 'ни пуха ни пера (удачи!)', lvl: 'B1', ex: 'Break a leg at the interview!', exRu: 'Удачи на собеседовании!' },
@@ -176,10 +628,38 @@
       { id: 'when pigs fly', literal: 'когда свиньи полетят', ru: 'когда рак на горе свистнет', lvl: 'B1', ex: 'He will clean his room when pigs fly.', exRu: 'Он уберётся в комнате, когда рак на горе свистнет.' }
     ];
 
-    // =========================================================================
     // 2. СБАЛАНСИРОВАННЫЕ УРОВНИ И ДОСТИЖЕНИЯ
-    // =========================================================================
-<!-- ... existing code ... -->
+    const LEVELS = [
+      { lvl: 1, name: 'Новичок', minXp: 0 },
+      { lvl: 2, name: 'Ученик', minXp: 100 },
+      { lvl: 3, name: 'Практик', minXp: 300 },
+      { lvl: 4, name: 'Знаток', minXp: 600 },
+      { lvl: 5, name: 'Уверенный', minXp: 1000 },
+      { lvl: 6, name: 'Профи', minXp: 1600 },
+      { lvl: 7, name: 'Мастер', minXp: 2400 },
+      { lvl: 8, name: 'Легенда', minXp: 3500 }
+    ];
+
+    const ACHIEVEMENTS = [
+      { id: 'first_xp', icon: '✨', title: 'Первый шаг', desc: 'Заработать первые XP' },
+      { id: 'quiz_streak_5', icon: '🔥', title: 'В ударе', desc: 'Серия из 5 верных ответов в квизе' },
+      { id: 'master_10', icon: '🌱', title: 'Первая десятка', desc: 'Освоить 10 глаголов на 3★' },
+      { id: 'master_30', icon: '🌿', title: 'Уверенный старт', desc: 'Освоить 30 глаголов на 3★' },
+      { id: 'master_80', icon: '👑', title: 'Все глаголы', desc: 'Освоить все 80 глаголов на 3★' },
+      { id: 'sprint_10', icon: '⚡', title: 'Спринтер', desc: 'Набрать 10+ в спринте' },
+      { id: 'sprint_20', icon: '🚀', title: 'Молния', desc: 'Набрать 20+ в спринте' },
+      { id: 'daily_done', icon: '🎯', title: 'Цель дня', desc: 'Выполнить дневную цель' },
+      { id: 'streak_3', icon: '📅', title: 'Стабильность', desc: '3 дня занятий подряд' },
+      { id: 'xp_1000', icon: '💎', title: 'Тысячник', desc: 'Набрать 1000 XP' }
+    ];
+
+    // 3. СОСТОЯНИЕ И ЛОКАЛЬНОЕ ХРАНИЛИЩЕ
+    const STORAGE_KEY = 'irregular_verbs_trainer_v2';
+
+    function getTodayStr() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
     function getDefaultState() {
       return {
         xp: 0,
@@ -190,33 +670,52 @@
         dailyCount: 0,
         dailyBonusClaimed: false,
         bestSprint: 0,
-        mastery: {},      // { go: 0..3 }
-        mistakes: {},     // { go: true }
-        favorites: {},    // { go: true }
+        mastery: {},
+        mistakes: {},
+        favorites: {},
         phrasalMastery: {},
         phrasalMistakes: {},
         phrasalFavorites: {},
         idiomsMastery: {},
         idiomsMistakes: {},
         idiomsFavorites: {},
-        achievements: {}, // { first_xp: true }
-        settings: {
-          theme: 'dark',
-          accent: 'en-US',
-          sfx: true
-        },
+        achievements: {},
+        settings: { theme: 'dark', accent: 'en-US', sfx: true },
         updatedAt: 0
       };
     }
 
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed, settings: { ...getDefaultState().settings, ...(parsed.settings || {}) } };
+      } catch {
+        return getDefaultState();
+      }
+    }
+
     let state = loadLocalState();
-    let currentDeck = 'verbs'; // 'verbs' | 'phrasal' | 'idioms'
+    let currentDeck = 'verbs';
     let currentMode = 'table';
     let currentPattern = 'all';
     let currentLevel = 'all';
     let currentStatus = 'all';
     let searchQuery = '';
     let expandedRows = new Set();
+
+    let quizVerb = null;
+    let quizStreak = 0;
+    let quizHintUsed = false;
+    let quizAnswered = false;
+
+    let sprintTimerId = null;
+    let sprintTimeLeft = 60;
+    let sprintScore = 0;
+    let sprintWrong = 0;
+    let sprintCurrentVerb = null;
+    let sprintLocked = false;
 
     function getDeckConfig(deck = currentDeck) {
       if (deck === 'phrasal') {
@@ -246,20 +745,40 @@
       };
     }
 
-    // Состояние квиза
-<!-- ... existing code ... -->
-      const allMasteryKeys = new Set([...Object.keys(local.mastery || {}), ...Object.keys(remote.mastery || {})]);
-      allMasteryKeys.forEach(k => {
-        merged.mastery[k] = Math.max(local.mastery?.[k] || 0, remote.mastery?.[k] || 0);
-      });
+    function saveState() {
+      state.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('localStorage save error', e);
+      }
+      if (window.__cloudPush) window.__cloudPush(state);
+    }
+
+    function mergeStates(local, remote) {
+      if (!remote) return local;
+      const merged = { ...getDefaultState(), ...local };
+      merged.xp = Math.max(local.xp || 0, remote.xp || 0);
+      merged.bestSprint = Math.max(local.bestSprint || 0, remote.bestSprint || 0);
+      merged.streak = Math.max(local.streak || 0, remote.streak || 0);
+      if ((remote.lastActiveDate || '') > (local.lastActiveDate || '')) merged.lastActiveDate = remote.lastActiveDate;
+
+      const today = getTodayStr();
+      const lCount = local.dailyDate === today ? (local.dailyCount || 0) : 0;
+      const rCount = remote.dailyDate === today ? (remote.dailyCount || 0) : 0;
+      merged.dailyDate = today;
+      merged.dailyCount = Math.max(lCount, rCount);
+      merged.dailyBonusClaimed = (local.dailyDate === today && local.dailyBonusClaimed) || (remote.dailyDate === today && remote.dailyBonusClaimed);
 
       const newest = (remote.updatedAt || 0) >= (local.updatedAt || 0) ? remote : local;
-      merged.mistakes = { ...(newest.mistakes || {}) };
-      merged.favorites = { ...(local.favorites || {}), ...(remote.favorites || {}) };
+      merged.dailyGoal = newest.dailyGoal || 10;
 
-      ['phrasal', 'idioms'].forEach(prefix => {
-        const mKey = `${prefix}Mastery`, eKey = `${prefix}Mistakes`, fKey = `${prefix}Favorites`;
+      ['', 'phrasal', 'idioms'].forEach(prefix => {
+        const mKey = prefix ? `${prefix}Mastery` : 'mastery';
+        const eKey = prefix ? `${prefix}Mistakes` : 'mistakes';
+        const fKey = prefix ? `${prefix}Favorites` : 'favorites';
         const keys = new Set([...Object.keys(local[mKey] || {}), ...Object.keys(remote[mKey] || {})]);
+        merged[mKey] = {};
         keys.forEach(k => {
           merged[mKey][k] = Math.max(local[mKey]?.[k] || 0, remote[mKey]?.[k] || 0);
         });
@@ -273,10 +792,165 @@
       return merged;
     }
 
-    async function pushToCloud() {
-<!-- ... existing code ... -->
+    window.__onCloudData = function(remote) {
+      state = mergeStates(state, remote);
+      applyTheme();
+      updateAllUI();
+    };
+
+    // 4. ЗВУКИ, ОЗВУЧКА И ТОСТЫ
+    let audioCtx = null;
+    function playTone(freq, dur, type = 'sine') {
+      if (!state.settings.sfx) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch {}
+    }
+    function sfxSuccess() { playTone(587.33, 0.12); setTimeout(() => playTone(880, 0.18), 80); }
+    function sfxError() { playTone(220, 0.18, 'triangle'); }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = state.settings.accent || 'en-US';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+    window.speakText = speak;
+    window.speakVerbSequence = function(v1, v2, v3) {
+      speak(`${v1}. ${v2.replace('/', ' or ')}. ${v3.replace('/', ' or ')}.`);
+    };
+
+    function showToast(msg, icon = '✨', type = 'ok') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = type === 'err'
+        ? 'bg-rose-600 text-white'
+        : type === 'info'
+          ? 'bg-slate-800 text-white'
+          : 'bg-emerald-600 text-white';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl text-xs font-bold shadow-xl flex items-center gap-2 ${cls}`;
+      el.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2800);
+    }
+    window.__toast = showToast;
+
+    // 5. XP, УРОВНИ И ДОСТИЖЕНИЯ
+    function getCurrentLevelInfo() {
+      let current = LEVELS[0];
+      let next = LEVELS[1];
+      for (let i = 0; i < LEVELS.length; i++) {
+        if (state.xp >= LEVELS[i].minXp) {
+          current = LEVELS[i];
+          next = LEVELS[i + 1] || null;
+        }
+      }
+      return { current, next };
+    }
+
+    function addXp(amount, label = '') {
+      if (amount <= 0) return;
+      const prevLvl = getCurrentLevelInfo().current.lvl;
+      state.xp = (state.xp || 0) + amount;
+      const newLvl = getCurrentLevelInfo().current.lvl;
+      unlockAchievement('first_xp');
+      if (state.xp >= 1000) unlockAchievement('xp_1000');
+      if (newLvl > prevLvl) {
+        showToast(`Новый уровень: ${newLvl} (${getCurrentLevelInfo().current.name})!`, '🎉', 'ok');
+      } else if (label) {
+        showToast(`+${amount} XP • ${label}`, '✨', 'ok');
+      }
+      saveState();
+      updateHeaderUI();
+    }
+
+    function recordDailyActivity() {
+      const today = getTodayStr();
+      if (state.dailyDate !== today) {
+        state.dailyDate = today;
+        state.dailyCount = 0;
+        state.dailyBonusClaimed = false;
+      }
+      if (state.lastActiveDate !== today) {
+        const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        state.streak = state.lastActiveDate === yest ? (state.streak || 0) + 1 : 1;
+        state.lastActiveDate = today;
+        if (state.streak >= 3) unlockAchievement('streak_3');
+      }
+      state.dailyCount += 1;
+      if (state.dailyCount >= (state.dailyGoal || 10) && !state.dailyBonusClaimed) {
+        state.dailyBonusClaimed = true;
+        unlockAchievement('daily_done');
+        addXp(25, 'Цель дня выполнена!');
+      } else {
+        saveState();
+        updateHeaderUI();
+      }
+    }
+
+    function unlockAchievement(id) {
+      if (state.achievements[id]) return;
+      const a = ACHIEVEMENTS.find(x => x.id === id);
+      if (!a) return;
+      state.achievements[id] = true;
+      showToast(`Ачивка: ${a.title}`, a.icon, 'ok');
+      saveState();
+    }
+
+    function checkMasteryAchievements() {
+      const count = Object.values(state.mastery || {}).filter(s => s >= 3).length;
+      if (count >= 10) unlockAchievement('master_10');
+      if (count >= 30) unlockAchievement('master_30');
+      if (count >= VERBS.length) unlockAchievement('master_80');
+    }
+
+    // 6. РЕНДЕРИНГ UI
+    function renderStars(n) {
+      return '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
+    }
+
+    function applyTheme() {
+      const isDark = state.settings.theme !== 'light';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('theme-btn').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('sfx-btn').textContent = state.settings.sfx ? '🔊' : '🔇';
+    }
+
+    function updateHeaderUI() {
+      const { current, next } = getCurrentLevelInfo();
+      document.getElementById('level-badge').textContent = `Ур. ${current.lvl} • ${current.name}`;
+      document.getElementById('xp-text').textContent = `${state.xp} XP`;
+      if (next) {
+        const pct = Math.min(100, Math.max(0, ((state.xp - current.minXp) / (next.minXp - current.minXp)) * 100));
+        document.getElementById('xp-next').textContent = `До ур. ${next.lvl}: ${next.minXp - state.xp} XP`;
+        document.getElementById('xp-bar').style.width = `${pct}%`;
+      } else {
+        document.getElementById('xp-next').textContent = 'Максимум!';
+        document.getElementById('xp-bar').style.width = '100%';
+      }
+
+      const today = getTodayStr();
+      const dCount = state.dailyDate === today ? (state.dailyCount || 0) : 0;
+      const dGoal = state.dailyGoal || 10;
+      document.getElementById('daily-text').textContent = `${dCount} / ${dGoal}`;
+      document.getElementById('daily-bar').style.width = `${Math.min(100, (dCount / dGoal) * 100)}%`;
+      document.getElementById('daily-status').textContent = dCount >= dGoal ? '✓ Готово!' : '';
+      document.getElementById('daily-goal-select').value = String(dGoal);
+
       document.getElementById('streak-count').textContent = state.streak || 0;
-      document.getElementById('achievements-count').textContent = `${Object.keys(state.achievements).length}/${ACHIEVEMENTS.length}`;
+      document.getElementById('achievements-count').textContent = `${Object.keys(state.achievements || {}).length}/${ACHIEVEMENTS.length}`;
 
       const deck = getDeckConfig();
       const mastered = Object.values(deck.mastery).filter(s => s >= 3).length;
@@ -284,8 +958,13 @@
       document.getElementById('mastered-total').textContent = deck.items.length;
       document.getElementById('sprint-best-score').textContent = state.bestSprint || 0;
 
-      // Кнопки акцента
-<!-- ... existing code ... -->
+      const usBtn = document.getElementById('accent-us');
+      const ukBtn = document.getElementById('accent-uk');
+      const isUS = (state.settings.accent || 'en-US') === 'en-US';
+      usBtn.className = `px-2.5 py-1.5 transition ${isUS ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`;
+      ukBtn.className = `px-2.5 py-1.5 transition ${!isUS ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`;
+    }
+
     function updateFilterButtons() {
       document.querySelectorAll('.deck-tab').forEach(btn => {
         const active = btn.dataset.deck === currentDeck;
@@ -319,7 +998,14 @@
       });
     }
 
-    function getFilteredVerbs() {
+    function getPatternBadgeClass(p) {
+      if (p === 'AAA') return 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+      if (p === 'ABB') return 'bg-sky-500/15 text-sky-700 dark:text-sky-300';
+      if (p === 'ABA') return 'bg-amber-500/15 text-amber-700 dark:text-amber-300';
+      return 'bg-violet-500/15 text-violet-700 dark:text-violet-300';
+    }
+
+    function getFilteredItems() {
       const q = searchQuery.trim().toLowerCase();
       const deck = getDeckConfig();
       return deck.items.filter(v => {
@@ -332,61 +1018,28 @@
         if (currentStatus === 'learning' && !(hasMistake || (stars > 0 && stars < 3))) return false;
         if (currentStatus === 'mastered' && stars < 3) return false;
         if (q) {
-          if (currentDeck === 'verbs') {
-            return v.v1.includes(q) || v.v2.includes(q) || v.v3.includes(q) || v.ru.toLowerCase().includes(q);
-          }
-          if (currentDeck === 'phrasal') {
-            return v.id.toLowerCase().includes(q) || v.ru.toLowerCase().includes(q);
-          }
+          if (currentDeck === 'verbs') return v.v1.includes(q) || v.v2.includes(q) || v.v3.includes(q) || v.ru.toLowerCase().includes(q);
+          if (currentDeck === 'phrasal') return v.id.toLowerCase().includes(q) || v.ru.toLowerCase().includes(q);
           return v.id.toLowerCase().includes(q) || v.literal.toLowerCase().includes(q) || v.ru.toLowerCase().includes(q);
         }
         return true;
       });
     }
 
-    function getPatternBadgeClass(p) {
-<!-- ... existing code ... -->
     function renderTable() {
       const tbody = document.getElementById('verbs-tbody');
       const thead = document.getElementById('verbs-thead-row');
       const empty = document.getElementById('empty-state');
       const deck = getDeckConfig();
-      const list = getFilteredVerbs();
+      const list = getFilteredItems();
       document.getElementById('shown-count').textContent = `Показано: ${list.length} из ${deck.items.length}`;
 
       if (currentDeck === 'phrasal') {
-        thead.innerHTML = `
-          <th class="py-3 px-4 w-10 text-center">★</th>
-          <th class="py-3 px-4">Фразовый глагол</th>
-          <th class="py-3 px-4">Основа</th>
-          <th class="py-3 px-4">Предлог</th>
-          <th class="py-3 px-4">Перевод</th>
-          <th class="py-3 px-3 text-center">Уровень</th>
-          <th class="py-3 px-3 text-center">Освоение</th>
-          <th class="py-3 px-4 text-right">Действия</th>
-        `;
+        thead.innerHTML = `<th class="py-3 px-4 w-10 text-center">★</th><th class="py-3 px-4">Фразовый глагол</th><th class="py-3 px-4">Основа</th><th class="py-3 px-4">Предлог</th><th class="py-3 px-4">Перевод</th><th class="py-3 px-3 text-center">Уровень</th><th class="py-3 px-3 text-center">Освоение</th><th class="py-3 px-4 text-right">Действия</th>`;
       } else if (currentDeck === 'idioms') {
-        thead.innerHTML = `
-          <th class="py-3 px-4 w-10 text-center">★</th>
-          <th class="py-3 px-4">Идиома</th>
-          <th class="py-3 px-4">Буквальный перевод</th>
-          <th class="py-3 px-4">Реальный смысл</th>
-          <th class="py-3 px-3 text-center">Уровень</th>
-          <th class="py-3 px-3 text-center">Освоение</th>
-          <th class="py-3 px-4 text-right">Действия</th>
-        `;
+        thead.innerHTML = `<th class="py-3 px-4 w-10 text-center">★</th><th class="py-3 px-4">Идиома</th><th class="py-3 px-4">Буквальный перевод</th><th class="py-3 px-4">Реальный смысл</th><th class="py-3 px-3 text-center">Уровень</th><th class="py-3 px-3 text-center">Освоение</th><th class="py-3 px-4 text-right">Действия</th>`;
       } else {
-        thead.innerHTML = `
-          <th class="py-3 px-4 w-10 text-center">★</th>
-          <th class="py-3 px-4">V1 (Base)</th>
-          <th class="py-3 px-4">V2 (Past)</th>
-          <th class="py-3 px-4">V3 (Participle)</th>
-          <th class="py-3 px-4">Перевод</th>
-          <th class="py-3 px-3 text-center">Паттерн</th>
-          <th class="py-3 px-3 text-center">Уровень</th>
-          <th class="py-3 px-3 text-center">Освоение</th>
-          <th class="py-3 px-4 text-right">Действия</th>
-        `;
+        thead.innerHTML = `<th class="py-3 px-4 w-10 text-center">★</th><th class="py-3 px-4">V1 (Base)</th><th class="py-3 px-4">V2 (Past)</th><th class="py-3 px-4">V3 (Participle)</th><th class="py-3 px-4">Перевод</th><th class="py-3 px-3 text-center">Паттерн</th><th class="py-3 px-3 text-center">Уровень</th><th class="py-3 px-3 text-center">Освоение</th><th class="py-3 px-4 text-right">Действия</th>`;
       }
 
       if (!list.length) {
@@ -401,10 +1054,9 @@
       const hideV2 = isGuess && document.getElementById('hide-v2').checked;
       const hideV3 = isGuess && document.getElementById('hide-v3').checked;
       const hideRu = isGuess && document.getElementById('hide-ru').checked;
-
       const escAttr = (s) => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
-      const html = list.map(v => {
+      tbody.innerHTML = list.map(v => {
         const key = deck.keyOf(v);
         const safeKey = escAttr(key);
         const stars = deck.mastery[key] || 0;
@@ -413,62 +1065,28 @@
         const hasMistake = !!deck.mistakes[key];
         const isExpanded = expandedRows.has(key);
         const colSpan = currentDeck === 'verbs' ? 9 : (currentDeck === 'phrasal' ? 8 : 7);
-
-        const rowClass = hasMistake
-          ? 'bg-rose-500/[0.04] hover:bg-rose-500/[0.08]'
-          : 'hover:bg-slate-50 dark:hover:bg-slate-800/40';
-
-        const cellAttr = (hidden) => hidden
-          ? 'class="blur-cell inline-block px-2 py-0.5 rounded-lg bg-slate-200/60 dark:bg-slate-800/80" onclick="this.classList.add(\'revealed\')"'
-          : '';
+        const rowClass = hasMistake ? 'bg-rose-500/[0.04] hover:bg-rose-500/[0.08]' : 'hover:bg-slate-50 dark:hover:bg-slate-800/40';
+        const cellAttr = (h) => h ? 'class="blur-cell inline-block px-2 py-0.5 rounded-lg bg-slate-200/60 dark:bg-slate-800/80" onclick="this.classList.add(\'revealed\')"' : '';
 
         let mainCells = '';
         if (currentDeck === 'phrasal') {
-          mainCells = `
-            <td class="py-3 px-4 font-mono font-semibold text-slate-900 dark:text-white"><span ${cellAttr(hideV1)}>${v.id}</span></td>
-            <td class="py-3 px-4 font-mono text-indigo-600 dark:text-indigo-300">${v.base}</td>
-            <td class="py-3 px-4 font-mono font-semibold text-violet-600 dark:text-violet-300"><span ${cellAttr(hideV2 || hideV3)}>${v.particle}</span></td>
-            <td class="py-3 px-4 text-slate-600 dark:text-slate-300"><span ${cellAttr(hideRu)}>${v.ru}</span></td>
-          `;
+          mainCells = `<td class="py-3 px-4 font-mono font-semibold"><span ${cellAttr(hideV1)}>${v.id}</span></td><td class="py-3 px-4 font-mono text-indigo-600 dark:text-indigo-300">${v.base}</td><td class="py-3 px-4 font-mono font-semibold text-violet-600 dark:text-violet-300"><span ${cellAttr(hideV2 || hideV3)}>${v.particle}</span></td><td class="py-3 px-4 text-slate-600 dark:text-slate-300"><span ${cellAttr(hideRu)}>${v.ru}</span></td>`;
         } else if (currentDeck === 'idioms') {
-          mainCells = `
-            <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white"><span ${cellAttr(hideV1)}>${v.id}</span></td>
-            <td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic"><span ${cellAttr(hideV2)}>${v.literal}</span></td>
-            <td class="py-3 px-4 font-medium text-indigo-600 dark:text-indigo-300"><span ${cellAttr(hideRu || hideV3)}>${v.ru}</span></td>
-          `;
+          mainCells = `<td class="py-3 px-4 font-semibold"><span ${cellAttr(hideV1)}>${v.id}</span></td><td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic"><span ${cellAttr(hideV2)}>${v.literal}</span></td><td class="py-3 px-4 font-medium text-indigo-600 dark:text-indigo-300"><span ${cellAttr(hideRu || hideV3)}>${v.ru}</span></td>`;
         } else {
-          mainCells = `
-            <td class="py-3 px-4 font-mono font-semibold text-slate-900 dark:text-white"><span ${cellAttr(hideV1)}>${v.v1}</span></td>
-            <td class="py-3 px-4 font-mono font-semibold text-indigo-600 dark:text-indigo-300"><span ${cellAttr(hideV2)}>${v.v2}</span></td>
-            <td class="py-3 px-4 font-mono font-semibold text-violet-600 dark:text-violet-300"><span ${cellAttr(hideV3)}>${v.v3}</span></td>
-            <td class="py-3 px-4 text-slate-600 dark:text-slate-300"><span ${cellAttr(hideRu)}>${v.ru}</span></td>
-            <td class="py-3 px-3 text-center"><span class="inline-block px-2 py-0.5 rounded-lg text-[11px] font-bold ${getPatternBadgeClass(v.p)}">${v.p}</span></td>
-          `;
+          mainCells = `<td class="py-3 px-4 font-mono font-semibold"><span ${cellAttr(hideV1)}>${v.v1}</span></td><td class="py-3 px-4 font-mono font-semibold text-indigo-600 dark:text-indigo-300"><span ${cellAttr(hideV2)}>${v.v2}</span></td><td class="py-3 px-4 font-mono font-semibold text-violet-600 dark:text-violet-300"><span ${cellAttr(hideV3)}>${v.v3}</span></td><td class="py-3 px-4 text-slate-600 dark:text-slate-300"><span ${cellAttr(hideRu)}>${v.ru}</span></td><td class="py-3 px-3 text-center"><span class="inline-block px-2 py-0.5 rounded-lg text-[11px] font-bold ${getPatternBadgeClass(v.p)}">${v.p}</span></td>`;
         }
 
-        const speakAction = currentDeck === 'verbs'
-          ? `window.speakVerbSequence('${v.v1}','${v.v2}','${v.v3}')`
-          : `window.speakText('${safeKey}')`;
-
+        const speakAction = currentDeck === 'verbs' ? `window.speakVerbSequence('${v.v1}','${v.v2}','${v.v3}')` : `window.speakText('${safeKey}')`;
         return `
           <tr class="${rowClass} transition-colors">
-            <td class="py-3 px-4 text-center">
-              <button type="button" onclick="window.toggleFavorite('${safeKey}')" class="text-base transition hover:scale-110 ${isFav ? 'text-amber-400' : 'text-slate-300 dark:text-slate-600'}">
-                ${isFav ? '★' : '☆'}
-              </button>
-            </td>
+            <td class="py-3 px-4 text-center"><button type="button" onclick="window.toggleFavorite('${safeKey}')" class="text-base ${isFav ? 'text-amber-400' : 'text-slate-300 dark:text-slate-600'}">${isFav ? '★' : '☆'}</button></td>
             ${mainCells}
-            <td class="py-3 px-3 text-center">
-              <span class="inline-block px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${v.lvl}</span>
-            </td>
-            <td class="py-3 px-3 text-center">
-              <span class="text-xs tracking-tight ${isMastered ? 'text-emerald-500' : hasMistake ? 'text-rose-400' : 'text-amber-400'}" title="Освоение: ${stars}/3">
-                ${renderStars(stars)}
-              </span>
-            </td>
+            <td class="py-3 px-3 text-center"><span class="inline-block px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800">${v.lvl}</span></td>
+            <td class="py-3 px-3 text-center"><span class="text-xs ${isMastered ? 'text-emerald-500' : hasMistake ? 'text-rose-400' : 'text-amber-400'}">${renderStars(stars)}</span></td>
             <td class="py-3 px-4 text-right whitespace-nowrap">
-              <button type="button" onclick="${speakAction}" title="Озвучить" class="px-2 py-1 rounded-lg text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition">🔊</button>
-              <button type="button" onclick="window.toggleExpand('${safeKey}')" title="Пример предложения" class="px-2 py-1 rounded-lg text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition">${isExpanded ? '▲' : '▼'}</button>
+              <button type="button" onclick="${speakAction}" class="px-2 py-1 rounded-lg text-xs hover:bg-slate-200 dark:hover:bg-slate-700">🔊</button>
+              <button type="button" onclick="window.toggleExpand('${safeKey}')" class="px-2 py-1 rounded-lg text-xs hover:bg-slate-200 dark:hover:bg-slate-700">${isExpanded ? '▲' : '▼'}</button>
             </td>
           </tr>
           ${(isExpanded || isGuess) ? `
@@ -476,26 +1094,29 @@
             <td colspan="${colSpan}" class="px-6 py-2.5">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="text-xs">
-                  <span class="font-medium text-slate-800 dark:text-slate-200">${v.ex}</span>
-                  <button type="button" onclick="window.speakText('${escAttr(v.ex)}')" class="ml-1.5 text-indigo-500 hover:underline">🔊</button>
+                  <span class="font-medium">${v.ex}</span>
+                  <button type="button" onclick="window.speakText('${escAttr(v.ex)}')" class="ml-1.5 text-indigo-500">🔊</button>
                   <span class="block sm:inline sm:ml-2 text-slate-500 dark:text-slate-400">— ${v.exRu}</span>
                 </div>
                 ${isGuess ? `
                 <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" onclick="window.rateRecall('${safeKey}', true)" class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
-                    ✓ Помню (+${isMastered ? 1 : 2} XP)
-                  </button>
-                  <button type="button" onclick="window.rateRecall('${safeKey}', false)" class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition">
-                    ↻ Ещё учу
-                  </button>
+                  <button type="button" onclick="window.rateRecall('${safeKey}', true)" class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">✓ Помню (+${isMastered ? 1 : 2} XP)</button>
+                  <button type="button" onclick="window.rateRecall('${safeKey}', false)" class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">↻ Ещё учу</button>
                 </div>` : ''}
               </div>
             </td>
-          </tr>` : ''}
-        `;
+          </tr>` : ''}`;
       }).join('');
+    }
 
-      tbody.innerHTML = html;
+    function updateAllUI() {
+      updateHeaderUI();
+      updateFilterButtons();
+      document.getElementById('guess-controls').classList.toggle('hidden', currentMode !== 'guess');
+      document.getElementById('view-table').classList.toggle('hidden', !(currentMode === 'table' || currentMode === 'guess'));
+      document.getElementById('view-quiz').classList.toggle('hidden', currentMode !== 'quiz');
+      document.getElementById('view-sprint').classList.toggle('hidden', currentMode !== 'sprint');
+      if (currentMode === 'table' || currentMode === 'guess') renderTable();
     }
 
     function switchDeck(deck) {
@@ -505,21 +1126,20 @@
       expandedRows.clear();
       quizVerb = null;
       quizStreak = 0;
-      if (sprintTimerId) {
-        clearInterval(sprintTimerId);
-        sprintTimerId = null;
-      }
+      if (sprintTimerId) { clearInterval(sprintTimerId); sprintTimerId = null; }
       document.getElementById('sprint-game').classList.add('hidden');
       document.getElementById('sprint-result').classList.add('hidden');
       document.getElementById('sprint-intro').classList.remove('hidden');
-
       updateAllUI();
       if (currentMode === 'quiz') nextQuizQuestion();
     }
 
     function switchMode(mode) {
-<!-- ... existing code ... -->
-    // Глобальные функции для onclick в строках таблицы
+      currentMode = mode;
+      updateAllUI();
+      if (mode === 'quiz') nextQuizQuestion();
+    }
+
     window.toggleFavorite = function(key) {
       const deck = getDeckConfig();
       if (deck.favorites[key]) delete deck.favorites[key];
@@ -537,18 +1157,15 @@
     window.rateRecall = function(key, remembered) {
       const deck = getDeckConfig();
       if (remembered) {
-        const prevStars = deck.mastery[key] || 0;
-        const newStars = Math.min(3, prevStars + 1);
-        deck.mastery[key] = newStars;
+        const prev = deck.mastery[key] || 0;
+        const next = Math.min(3, prev + 1);
+        deck.mastery[key] = next;
         delete deck.mistakes[key];
         sfxSuccess();
-        const gained = prevStars >= 3 ? 1 : 2;
-        addXp(gained, 'Самопроверка');
-        if (prevStars < 3 && newStars === 3) {
-          addXp(15, `Освоен «${key}»!`);
-        }
+        addXp(prev >= 3 ? 1 : 2, 'Самопроверка');
+        if (prev < 3 && next === 3) addXp(15, `Освоено «${key}»!`);
         recordDailyActivity();
-        checkMasteryAchievements();
+        if (currentDeck === 'verbs') checkMasteryAchievements();
       } else {
         deck.mistakes[key] = true;
         sfxError();
@@ -559,95 +1176,88 @@
       updateHeaderUI();
     };
 
-    // =========================================================================
-    // 7. РЕЖИМ КВИЗ (адаптируется под выбранный раздел)
-    // =========================================================================
-    function pickQuizVerb() {
+    // 7. КВИЗ
+    function getQuizMultiplier(streak) {
+      if (streak >= 8) return 2;
+      if (streak >= 5) return 1.5;
+      if (streak >= 3) return 1.2;
+      return 1;
+    }
+
+    function updateQuizStatusUI() {
+      const mult = getQuizMultiplier(quizStreak);
+      document.getElementById('quiz-streak-badge').textContent = `Серия: ${quizStreak} • x${mult}`;
+    }
+
+    function isFormMatch(input, target) {
+      const clean = (s) => s.trim().toLowerCase().replace(/\s+/g, ' ');
+      const user = clean(input);
+      if (!user) return false;
+      return target.toLowerCase().split('/').map(clean).includes(user);
+    }
+
+    function nextQuizQuestion() {
       const deck = getDeckConfig();
       const pool = deck.items.filter(v => !quizVerb || deck.keyOf(v) !== deck.keyOf(quizVerb));
       const priority = pool.filter(v => deck.mistakes[deck.keyOf(v)] || (deck.mastery[deck.keyOf(v)] || 0) < 3);
       const source = priority.length && Math.random() < 0.78 ? priority : pool;
-      return source[Math.floor(Math.random() * source.length)];
-    }
-
-    function getQuizMultiplier(streak) {
-<!-- ... existing code ... -->
-    function nextQuizQuestion() {
-      const deck = getDeckConfig();
-      quizVerb = pickQuizVerb();
+      quizVerb = source[Math.floor(Math.random() * source.length)];
       quizHintUsed = false;
       quizAnswered = false;
       const key = deck.keyOf(quizVerb);
-      const stars = deck.mastery[key] || 0;
 
       document.getElementById('quiz-level-badge').textContent = quizVerb.lvl;
-      document.getElementById('quiz-stars').textContent = renderStars(stars);
+      document.getElementById('quiz-stars').textContent = renderStars(deck.mastery[key] || 0);
 
       const inputsGrid = document.getElementById('quiz-inputs-grid');
       const v3Wrap = document.getElementById('quiz-v3-wrap');
       const choiceBox = document.getElementById('quiz-choice-box');
       const v2Input = document.getElementById('quiz-input-v2');
       const v3Input = document.getElementById('quiz-input-v3');
-      const labelV2 = document.getElementById('quiz-label-v2');
-
-      v2Input.value = '';
-      v3Input.value = '';
-      v2Input.disabled = false;
-      v3Input.disabled = false;
-      v2Input.className = 'w-full px-4 py-3 rounded-xl font-mono text-base bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500';
-      v3Input.className = v2Input.className;
-
+      const baseInputCls = 'w-full px-4 py-3 rounded-xl font-mono text-base bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500';
+      v2Input.value = ''; v3Input.value = '';
+      v2Input.disabled = false; v3Input.disabled = false;
+      v2Input.className = baseInputCls; v3Input.className = baseInputCls;
       document.getElementById('quiz-feedback').classList.add('hidden');
       document.getElementById('quiz-next-btn').classList.add('hidden');
 
       if (currentDeck === 'verbs') {
         document.getElementById('quiz-v1').textContent = quizVerb.v1;
         document.getElementById('quiz-ru').textContent = quizVerb.ru;
-        labelV2.textContent = 'V2 (Past Simple)';
+        document.getElementById('quiz-label-v2').textContent = 'V2 (Past Simple)';
         v2Input.placeholder = 'Введите V2...';
         inputsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4';
-        inputsGrid.classList.remove('hidden');
         v3Wrap.classList.remove('hidden');
         choiceBox.classList.add('hidden');
         document.getElementById('quiz-submit-btn').classList.remove('hidden');
         document.getElementById('quiz-hint-btn').classList.remove('hidden');
-        updateQuizStatusUI();
         v2Input.focus();
       } else if (currentDeck === 'phrasal') {
         document.getElementById('quiz-v1').textContent = `${quizVerb.base} ___`;
         document.getElementById('quiz-ru').textContent = quizVerb.ru;
-        labelV2.textContent = 'Предлог / частица';
+        document.getElementById('quiz-label-v2').textContent = 'Предлог / частица';
         v2Input.placeholder = 'Например: up, off, out of...';
         inputsGrid.className = 'grid grid-cols-1 gap-4';
-        inputsGrid.classList.remove('hidden');
         v3Wrap.classList.add('hidden');
         choiceBox.classList.add('hidden');
         document.getElementById('quiz-submit-btn').classList.remove('hidden');
         document.getElementById('quiz-hint-btn').classList.remove('hidden');
-        updateQuizStatusUI();
         v2Input.focus();
       } else {
-        // Идиомы: выбор правильного смысла из 4 вариантов
         document.getElementById('quiz-v1').textContent = quizVerb.id;
         document.getElementById('quiz-ru').textContent = `Буквально: «${quizVerb.literal}»`;
         inputsGrid.classList.add('hidden');
         document.getElementById('quiz-submit-btn').classList.add('hidden');
         document.getElementById('quiz-hint-btn').classList.add('hidden');
         choiceBox.classList.remove('hidden');
-
         const others = IDIOMS.filter(i => i.id !== quizVerb.id).sort(() => Math.random() - 0.5).slice(0, 3);
         const options = [quizVerb, ...others].sort(() => Math.random() - 0.5);
-        choiceBox.innerHTML = options.map(opt => `
-          <button type="button" data-id="${opt.id.replace(/"/g, '&quot;')}" class="idiom-opt-btn p-3.5 rounded-2xl text-sm font-semibold text-left bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 hover:bg-indigo-500/10 transition">
-            ${opt.ru}
-          </button>
-        `).join('');
-
+        choiceBox.innerHTML = options.map(opt => `<button type="button" data-id="${opt.id.replace(/"/g, '&quot;')}" class="idiom-opt-btn p-3.5 rounded-2xl text-sm font-semibold text-left bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">${opt.ru}</button>`).join('');
         choiceBox.querySelectorAll('.idiom-opt-btn').forEach(btn => {
           btn.addEventListener('click', () => handleIdiomChoice(btn, choiceBox));
         });
-        updateQuizStatusUI();
       }
+      updateQuizStatusUI();
     }
 
     function handleIdiomChoice(btn, choiceBox) {
@@ -656,31 +1266,27 @@
       const deck = getDeckConfig();
       const key = deck.keyOf(quizVerb);
       const fb = document.getElementById('quiz-feedback');
-      const ok = btn.dataset.id === quizVerb.id;
-
-      if (ok) {
+      if (btn.dataset.id === quizVerb.id) {
         quizStreak += 1;
-        const prevStars = deck.mastery[key] || 0;
-        const newStars = Math.min(3, prevStars + 1);
-        deck.mastery[key] = newStars;
+        const prev = deck.mastery[key] || 0;
+        const next = Math.min(3, prev + 1);
+        deck.mastery[key] = next;
         delete deck.mistakes[key];
-        const gained = prevStars >= 3 ? 2 : 8;
+        const gained = prev >= 3 ? 2 : 8;
         btn.classList.add('!bg-emerald-600', '!text-white', '!border-emerald-500');
         fb.className = 'rounded-xl p-3.5 text-sm font-medium bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
         fb.innerHTML = `✅ Верно! <strong>${quizVerb.id}</strong> — ${quizVerb.ru} (+${gained} XP)`;
         sfxSuccess();
         addXp(gained, '');
-        if (prevStars < 3 && newStars === 3) addXp(15, `Освоена идиома!`);
+        if (prev < 3 && next === 3) addXp(15, 'Освоена идиома!');
         recordDailyActivity();
       } else {
         quizStreak = 0;
         deck.mistakes[key] = true;
         btn.classList.add('!bg-rose-600', '!text-white', '!border-rose-500');
-        choiceBox.querySelectorAll('.idiom-opt-btn').forEach(b => {
-          if (b.dataset.id === quizVerb.id) b.classList.add('!border-emerald-500', '!bg-emerald-500/20');
-        });
+        choiceBox.querySelectorAll('.idiom-opt-btn').forEach(b => { if (b.dataset.id === quizVerb.id) b.classList.add('!border-emerald-500', '!bg-emerald-500/20'); });
         fb.className = 'rounded-xl p-3.5 text-sm font-medium bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30';
-        fb.innerHTML = `❌ Правильный смысл: <strong>${quizVerb.ru}</strong>`;
+        fb.innerHTML = `❌ Правильно: <strong>${quizVerb.ru}</strong>`;
         sfxError();
         saveState();
       }
@@ -690,58 +1296,45 @@
       document.getElementById('quiz-stars').textContent = renderStars(deck.mastery[key] || 0);
     }
 
-    function isFormMatch(input, target) {
-<!-- ... existing code ... -->
     function checkQuizAnswer(e) {
       if (e) e.preventDefault();
       if (!quizVerb || quizAnswered || currentDeck === 'idioms') return;
-
       const deck = getDeckConfig();
       const key = deck.keyOf(quizVerb);
       const v2Input = document.getElementById('quiz-input-v2');
       const v3Input = document.getElementById('quiz-input-v3');
-      const okV2 = currentDeck === 'phrasal'
-        ? isFormMatch(v2Input.value, quizVerb.particle)
-        : isFormMatch(v2Input.value, quizVerb.v2);
-      const okV3 = currentDeck === 'phrasal'
-        ? true
-        : isFormMatch(v3Input.value, quizVerb.v3);
+      const okV2 = currentDeck === 'phrasal' ? isFormMatch(v2Input.value, quizVerb.particle) : isFormMatch(v2Input.value, quizVerb.v2);
+      const okV3 = currentDeck === 'phrasal' ? true : isFormMatch(v3Input.value, quizVerb.v3);
       const fb = document.getElementById('quiz-feedback');
       const card = document.getElementById('quiz-card');
 
       quizAnswered = true;
-      v2Input.disabled = true;
-      v3Input.disabled = true;
+      v2Input.disabled = true; v3Input.disabled = true;
       document.getElementById('quiz-submit-btn').classList.add('hidden');
       document.getElementById('quiz-hint-btn').classList.add('hidden');
       document.getElementById('quiz-next-btn').classList.remove('hidden');
 
       if (okV2 && okV3) {
         quizStreak += 1;
-        const prevStars = deck.mastery[key] || 0;
-        const newStars = Math.min(3, prevStars + 1);
-        deck.mastery[key] = newStars;
+        const prev = deck.mastery[key] || 0;
+        const next = Math.min(3, prev + 1);
+        deck.mastery[key] = next;
         delete deck.mistakes[key];
-
-        const base = prevStars >= 3 ? 2 : 10;
-        const mult = (quizHintUsed || prevStars >= 3) ? 1 : getQuizMultiplier(quizStreak);
+        const base = prev >= 3 ? 2 : 10;
+        const mult = (quizHintUsed || prev >= 3) ? 1 : getQuizMultiplier(quizStreak);
         const gained = Math.round(base * mult);
-
         fb.className = 'rounded-xl p-3.5 text-sm font-medium bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
         fb.innerHTML = currentDeck === 'phrasal'
-          ? `✅ Верно! <strong>${quizVerb.id}</strong> — ${quizVerb.ru} (+${gained} XP)`
+          ? `✅ Верно! <strong>${quizVerb.id}</strong> (+${gained} XP)`
           : `✅ Верно! <strong>${quizVerb.v1} — ${quizVerb.v2} — ${quizVerb.v3}</strong> (+${gained} XP${mult > 1 ? `, комбо x${mult}` : ''})`;
         v2Input.classList.add('border-emerald-500');
         v3Input.classList.add('border-emerald-500');
-
         sfxSuccess();
         addXp(gained, '');
-        if (prevStars < 3 && newStars === 3) {
-          addXp(15, `Освоен «${key}»!`);
-        }
+        if (prev < 3 && next === 3) addXp(15, `Освоено «${key}»!`);
         if (quizStreak >= 5) unlockAchievement('quiz_streak_5');
         recordDailyActivity();
-        checkMasteryAchievements();
+        if (currentDeck === 'verbs') checkMasteryAchievements();
       } else {
         quizStreak = 0;
         deck.mistakes[key] = true;
@@ -751,13 +1344,10 @@
           : `❌ Правильный ответ: <strong class="font-mono">${quizVerb.v2} — ${quizVerb.v3}</strong>`;
         if (!okV2) v2Input.classList.add('border-rose-500');
         if (!okV3) v3Input.classList.add('border-rose-500');
-        card.classList.remove('animate-shake');
-        void card.offsetWidth;
-        card.classList.add('animate-shake');
+        card.classList.remove('animate-shake'); void card.offsetWidth; card.classList.add('animate-shake');
         sfxError();
         saveState();
       }
-
       fb.classList.remove('hidden');
       updateQuizStatusUI();
       document.getElementById('quiz-stars').textContent = renderStars(deck.mastery[key] || 0);
@@ -779,16 +1369,49 @@
       v2Input.focus();
     }
 
-    // =========================================================================
-    // 8. РЕЖИМ СПРИНТ 60с (УСЛОЖНЁННЫЕ ЛОВУШКИ БЕЗ ПОДСКАЗКИ ПАТТЕРНА)
-<!-- ... existing code ... -->
+    // 8. СПРИНТ 60с
+    function generateTrickyDistractors(verb) {
+      const correct = `${verb.v2} — ${verb.v3}`;
+      const candidates = new Set();
+      if (verb.v2 !== verb.v3) candidates.add(`${verb.v3} — ${verb.v2}`);
+      candidates.add(`${verb.v2} — ${verb.v2}`);
+      candidates.add(`${verb.v3} — ${verb.v3}`);
+      const fakeEd = verb.v1.endsWith('e') ? `${verb.v1}d` : `${verb.v1}ed`;
+      candidates.add(`${fakeEd} — ${fakeEd}`);
+      if (verb.v2.includes('ought')) candidates.add(`${verb.v2.replace('ought', 'aught')} — ${verb.v3.replace('ought', 'aught')}`);
+      if (verb.v2.includes('aught')) candidates.add(`${verb.v2.replace('aught', 'ought')} — ${verb.v3.replace('aught', 'ought')}`);
+      candidates.delete(correct);
+
+      const pool = Array.from(candidates);
+      while (pool.length < 3) {
+        const rnd = VERBS[Math.floor(Math.random() * VERBS.length)];
+        const opt = `${rnd.v2} — ${rnd.v3}`;
+        if (opt !== correct && !pool.includes(opt)) pool.push(opt);
+      }
+      return [correct, ...pool.sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+    }
+
+    function startSprint() {
+      sprintScore = 0; sprintWrong = 0; sprintTimeLeft = 60; sprintLocked = false;
+      document.getElementById('sprint-intro').classList.add('hidden');
+      document.getElementById('sprint-result').classList.add('hidden');
+      document.getElementById('sprint-game').classList.remove('hidden');
+      document.getElementById('sprint-time').textContent = sprintTimeLeft;
+      document.getElementById('sprint-score').textContent = sprintScore;
+      nextSprintQuestion();
+      if (sprintTimerId) clearInterval(sprintTimerId);
+      sprintTimerId = setInterval(() => {
+        sprintTimeLeft -= 1;
+        document.getElementById('sprint-time').textContent = sprintTimeLeft;
+        if (sprintTimeLeft <= 0) finishSprint();
+      }, 1000);
+    }
+
     function nextSprintQuestion() {
       sprintLocked = false;
       const deck = getDeckConfig();
       sprintCurrentVerb = deck.items[Math.floor(Math.random() * deck.items.length)];
-      let correct = '';
-      let options = [];
-
+      let correct = '', options = [];
       if (currentDeck === 'verbs') {
         correct = `${sprintCurrentVerb.v2} — ${sprintCurrentVerb.v3}`;
         options = generateTrickyDistractors(sprintCurrentVerb);
@@ -796,39 +1419,28 @@
         document.getElementById('sprint-ru').textContent = sprintCurrentVerb.ru;
       } else {
         correct = sprintCurrentVerb.ru;
-        const others = deck.items.filter(x => deck.keyOf(x) !== deck.keyOf(sprintCurrentVerb))
-          .sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.ru);
+        const others = deck.items.filter(x => deck.keyOf(x) !== deck.keyOf(sprintCurrentVerb)).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.ru);
         options = [correct, ...others].sort(() => Math.random() - 0.5);
         document.getElementById('sprint-v1').textContent = sprintCurrentVerb.id;
         document.getElementById('sprint-ru').textContent = currentDeck === 'idioms' ? `Буквально: «${sprintCurrentVerb.literal}»` : 'Выбери перевод';
       }
-
       const box = document.getElementById('sprint-options');
-      box.innerHTML = options.map(opt => `
-        <button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" class="sprint-opt-btn py-3.5 px-4 rounded-2xl ${currentDeck === 'verbs' ? 'font-mono' : ''} text-sm sm:text-base font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 hover:bg-indigo-500/10 transition">
-          ${opt}
-        </button>
-      `).join('');
-
+      box.innerHTML = options.map(opt => `<button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" class="sprint-opt-btn py-3.5 px-4 rounded-2xl ${currentDeck === 'verbs' ? 'font-mono' : ''} text-sm sm:text-base font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">${opt}</button>`).join('');
       box.querySelectorAll('.sprint-opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           if (sprintLocked) return;
           sprintLocked = true;
-          const chosen = btn.dataset.opt;
           const key = deck.keyOf(sprintCurrentVerb);
-          if (chosen === correct) {
+          if (btn.dataset.opt === correct) {
             sprintScore += 1;
-            const prevStars = deck.mastery[key] || 0;
-            addXp(prevStars >= 3 ? 1 : 3, '');
+            addXp((deck.mastery[key] || 0) >= 3 ? 1 : 3, '');
             btn.classList.add('!bg-emerald-600', '!text-white', '!border-emerald-500');
             sfxSuccess();
           } else {
             sprintWrong += 1;
             deck.mistakes[key] = true;
             btn.classList.add('!bg-rose-600', '!text-white', '!border-rose-500');
-            box.querySelectorAll('.sprint-opt-btn').forEach(b => {
-              if (b.dataset.opt === correct) b.classList.add('!border-emerald-500', '!bg-emerald-500/20');
-            });
+            box.querySelectorAll('.sprint-opt-btn').forEach(b => { if (b.dataset.opt === correct) b.classList.add('!border-emerald-500', '!bg-emerald-500/20'); });
             sfxError();
             saveState();
           }
@@ -839,22 +1451,109 @@
     }
 
     function finishSprint() {
-<!-- ... existing code ... -->
+      if (sprintTimerId) { clearInterval(sprintTimerId); sprintTimerId = null; }
+      document.getElementById('sprint-game').classList.add('hidden');
+      document.getElementById('sprint-result').classList.remove('hidden');
+      document.getElementById('sprint-res-ok').textContent = sprintScore;
+      document.getElementById('sprint-res-err').textContent = sprintWrong;
+      if (sprintScore > (state.bestSprint || 0)) state.bestSprint = sprintScore;
+      if (sprintScore >= 10) unlockAchievement('sprint_10');
+      if (sprintScore >= 20) unlockAchievement('sprint_20');
+      recordDailyActivity();
+      saveState();
+      updateHeaderUI();
+    }
+
+    // 9. СОБЫТИЯ И ЗАПУСК
+    function renderAchievementsModal() {
+      const list = document.getElementById('achievements-list');
+      list.innerHTML = ACHIEVEMENTS.map(a => {
+        const ok = !!state.achievements[a.id];
+        return `<div class="p-3 rounded-2xl border flex items-start gap-3 ${ok ? 'bg-indigo-500/10 border-indigo-500/30' : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 opacity-55'}">
+          <div class="text-2xl">${a.icon}</div>
+          <div><div class="text-sm font-bold">${a.title}</div><div class="text-xs text-slate-500 dark:text-slate-400">${a.desc}</div></div>
+        </div>`;
+      }).join('');
+    }
+
     function bindEvents() {
-      // Переключение разделов (Неправильные глаголы / Фразовые глаголы / Идиомы)
-      document.querySelectorAll('.deck-tab').forEach(btn => {
-        btn.addEventListener('click', () => switchDeck(btn.dataset.deck));
-      });
+      document.querySelectorAll('.deck-tab').forEach(btn => btn.addEventListener('click', () => switchDeck(btn.dataset.deck)));
+      document.querySelectorAll('.mode-tab').forEach(btn => btn.addEventListener('click', () => switchMode(btn.dataset.mode)));
+      document.querySelectorAll('.pattern-btn').forEach(btn => btn.addEventListener('click', () => { currentPattern = btn.dataset.pattern; updateFilterButtons(); renderTable(); }));
+      document.getElementById('search-input').addEventListener('input', e => { searchQuery = e.target.value; renderTable(); });
+      document.getElementById('level-filter').addEventListener('change', e => { currentLevel = e.target.value; renderTable(); });
+      document.getElementById('status-filter').addEventListener('change', e => { currentStatus = e.target.value; renderTable(); });
+      ['hide-v1', 'hide-v2', 'hide-v3', 'hide-ru'].forEach(id => document.getElementById(id).addEventListener('change', renderTable));
 
-      // Переключение режимов
-      document.querySelectorAll('.mode-tab').forEach(btn => {
-        btn.addEventListener('click', () => switchMode(btn.dataset.mode));
-      });
-<!-- ... existing code ... -->
-      document.getElementById('quiz-speak-btn').addEventListener('click', () => {
-        if (!quizVerb) return;
-        speak(currentDeck === 'verbs' ? quizVerb.v1 : quizVerb.id);
-      });
+      document.getElementById('daily-goal-select').addEventListener('change', e => { state.dailyGoal = Number(e.target.value); saveState(); updateHeaderUI(); });
+      document.getElementById('accent-us').addEventListener('click', () => { state.settings.accent = 'en-US'; saveState(); updateHeaderUI(); });
+      document.getElementById('accent-uk').addEventListener('click', () => { state.settings.accent = 'en-GB'; saveState(); updateHeaderUI(); });
+      document.getElementById('sfx-btn').addEventListener('click', () => { state.settings.sfx = !state.settings.sfx; saveState(); applyTheme(); });
+      document.getElementById('theme-btn').addEventListener('click', () => { state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); });
+      document.getElementById('auth-btn').addEventListener('click', () => { if (window.__toggleAuth) window.__toggleAuth(); });
 
-      // Спринт
-<!-- ... existing code ... -->
+      document.getElementById('quiz-form').addEventListener('submit', checkQuizAnswer);
+      document.getElementById('quiz-hint-btn').addEventListener('click', giveQuizHint);
+      document.getElementById('quiz-next-btn').addEventListener('click', nextQuizQuestion);
+      document.getElementById('quiz-speak-btn').addEventListener('click', () => { if (quizVerb) speak(currentDeck === 'verbs' ? quizVerb.v1 : quizVerb.id); });
+
+      document.getElementById('sprint-start-btn').addEventListener('click', startSprint);
+      document.getElementById('sprint-retry-btn').addEventListener('click', startSprint);
+
+      document.getElementById('achievements-btn').addEventListener('click', () => { renderAchievementsModal(); document.getElementById('achievements-modal').classList.remove('hidden'); });
+      document.getElementById('close-ach-btn').addEventListener('click', () => document.getElementById('achievements-modal').classList.add('hidden'));
+
+      document.getElementById('data-btn').addEventListener('click', () => document.getElementById('data-modal').classList.remove('hidden'));
+      document.getElementById('close-data-btn').addEventListener('click', () => document.getElementById('data-modal').classList.add('hidden'));
+      document.getElementById('export-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `english-trainer-backup-${getTodayStr()}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Резервная копия скачана', '💾', 'ok');
+      });
+      document.getElementById('import-input').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            state = mergeStates(getDefaultState(), parsed);
+            saveState();
+            applyTheme();
+            updateAllUI();
+            showToast('Прогресс успешно загружен!', '✅', 'ok');
+          } catch {
+            showToast('Ошибка чтения JSON файла', '⚠️', 'err');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        state = getDefaultState();
+        saveState();
+        applyTheme();
+        updateAllUI();
+        document.getElementById('data-modal').classList.add('hidden');
+        showToast('Прогресс сброшен', '🗑️', 'info');
+      });
+    }
+
+    function init() {
+      applyTheme();
+      bindEvents();
+      updateAllUI();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
