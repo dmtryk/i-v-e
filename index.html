@@ -1122,7 +1122,9 @@
     function updateAllUI() {
       updateHeaderUI();
       updateFilterButtons();
-      document.getElementById('guess-controls').classList.toggle('hidden', currentMode !== 'guess');
+      const guessControls = document.getElementById('guess-controls');
+      guessControls.classList.toggle('hidden', currentMode !== 'guess');
+      guessControls.classList.toggle('flex', currentMode === 'guess');
       document.getElementById('view-table').classList.toggle('hidden', !(currentMode === 'table' || currentMode === 'guess'));
       document.getElementById('view-quiz').classList.toggle('hidden', currentMode !== 'quiz');
       document.getElementById('view-sprint').classList.toggle('hidden', currentMode !== 'sprint');
