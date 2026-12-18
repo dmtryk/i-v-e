@@ -696,7 +696,7 @@
         </div>
 
         <div class="text-center mb-6">
-          <span id="sprint-pattern-badge" class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-semibold mb-2">ABC</span>
+          <span id="sprint-pattern-badge" class="hidden inline-block px-2.5 py-0.5 rounded-lg text-xs font-semibold mb-2">ABC</span>
           <h3 id="sprint-v1" class="text-4xl font-bold font-mono text-slate-900 dark:text-white tracking-tight">write</h3>
           <p id="sprint-ru" class="text-base text-slate-500 dark:text-slate-400 mt-1">писать</p>
         </div>
@@ -1837,77 +1837,77 @@
       document.getElementById('quiz-multiplier').textContent = mult;
       document.getElementById('quiz-streak').textContent = state.quiz.streak;
       document.getElementById('quiz-correct').textContent = state.quiz.correct;
-      document.getElementById('quiz-attempts').textContent = state.quiz.attempts;
-      document.getElementById('quiz-stars').innerHTML = renderStars(state.mastery[verb.v1] || 0);
+    function generateSprintDistractors(target) {
+      const correctText = `${target.v2} — ${target.v3}`;
+      const candidates = new Set();
+      const addCandidate = (v2, v3) => {
+        const text = `${v2} — ${v3}`;
+        if (text !== correctText) candidates.add(text);
+      };
 
-      document.getElementById('quiz-example-en').textContent = verb.ex;
-      document.getElementById('quiz-example-ru').textContent = verb.exRu;
-      document.getElementById('quiz-example-box').classList.remove('hidden');
+      // 1. Ловушка «перепутаны V2 и V3» (для ABC и ABA)
+      if (target.v2 !== target.v3) {
+        addCandidate(target.v3, target.v2);
+      }
 
-      inV2.disabled = true;
-      inV3.disabled = true;
-      document.getElementById('quiz-check-btn').classList.add('hidden');
-      document.getElementById('quiz-next-btn').classList.remove('hidden');
-      document.getElementById('quiz-next-btn').focus();
-      saveProgress();
-    }
+      // 2. Ловушка «как ABB» (одинаковые 2-я и 3-я формы)
+      addCandidate(target.v2, target.v2);
+      addCandidate(target.v3, target.v3);
 
-    function giveQuizHint() {
-      const verb = state.quiz.currentVerb;
-      if (!verb || state.quiz.checked) return;
-      state.quiz.hintLevel += 1;
-      const n = state.quiz.hintLevel;
-      document.getElementById('quiz-input-v2').value = verb.v2.slice(0, Math.min(n, verb.v2.length));
-      document.getElementById('quiz-input-v3').value = verb.v3.slice(0, Math.min(n, verb.v3.length));
-    }
+      // 3. Ловушка «как AAA» (ничего не меняется)
+      addCandidate(target.v1, target.v1);
 
-    // =========================================================================
-    // 8. РЕЖИМ «СПРИНТ 60 СЕК»
-    // =========================================================================
-    function startSprint() {
-      state.sprint.active = true;
-      state.sprint.timeLeft = 60;
-      state.sprint.score = 0;
+      // 4. Ловушка «правильный глагол +ed»
+      const base = target.v1;
+      let edForm = `${base}ed`;
+      if (base.endsWith('e')) edForm = `${base}d`;
+      else if (base.endsWith('y') && !/[aeiou]y$/.test(base)) edForm = `${base.slice(0, -1)}ied`;
+      addCandidate(edForm, edForm);
+      addCandidate(target.v2, edForm);
+      addCandidate(edForm, target.v3);
 
-      document.getElementById('sprint-intro').classList.add('hidden');
-      document.getElementById('sprint-result').classList.add('hidden');
-      document.getElementById('sprint-active').classList.remove('hidden');
-      document.getElementById('sprint-timer').textContent = '60';
-      document.getElementById('sprint-score').textContent = '0';
-      document.getElementById('sprint-best-live').textContent = state.sprintBest;
-      document.getElementById('sprint-timer-bar').style.width = '100%';
+      // 5. Орфографические ловушки (ought/aught, двойные согласные, e/a)
+      if (target.v2.includes('ought')) {
+        const alt = target.v2.replace('ought', 'aught');
+        addCandidate(alt, alt);
+      } else if (target.v2.includes('aught')) {
+        const alt = target.v2.replace('aught', 'ought');
+        addCandidate(alt, alt);
+      }
+      if (target.v3.endsWith('en')) {
+        addCandidate(target.v2, target.v3.slice(0, -2));
+      } else if (target.v3.endsWith('n') && !target.v3.endsWith('en')) {
+        addCandidate(target.v2, `${target.v3}en`);
+      }
 
-      nextSprintQuestion();
+      // 6. Если вдруг вариантов мало — добавляем глаголы с тем же паттерном
+      const samePatternPool = VERBS
+        .filter(v => v.v1 !== target.v1 && v.pattern === target.pattern)
+        .sort(() => Math.random() - 0.5);
+      for (const pick of samePatternPool) {
+        if (candidates.size >= 6) break;
+        addCandidate(pick.v2, pick.v3);
+      }
 
-      if (state.sprint.timerId) clearInterval(state.sprint.timerId);
-      state.sprint.timerId = setInterval(() => {
-        state.sprint.timeLeft -= 1;
-        document.getElementById('sprint-timer').textContent = state.sprint.timeLeft;
-        document.getElementById('sprint-timer-bar').style.width = `${(state.sprint.timeLeft / 60) * 100}%`;
-        if (state.sprint.timeLeft <= 0) {
-          finishSprint();
-        }
-      }, 1000);
+      // Перемешиваем и берём 3 самые правдоподобные ловушки
+      return Array.from(candidates)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
     }
 
     function nextSprintQuestion() {
       const target = VERBS[Math.floor(Math.random() * VERBS.length)];
       state.sprint.currentVerb = target;
 
+      // Скрываем бейдж паттерна в спринте, чтобы он не подсказывал ответ
       const pb = document.getElementById('sprint-pattern-badge');
       pb.textContent = target.pattern;
-      pb.className = `inline-block px-2.5 py-0.5 rounded-lg text-xs font-semibold mb-2 ${getPatternBadgeClasses(target.pattern)}`;
+      pb.className = `hidden inline-block px-2.5 py-0.5 rounded-lg text-xs font-semibold mb-2 ${getPatternBadgeClasses(target.pattern)}`;
       document.getElementById('sprint-v1').textContent = target.v1;
       document.getElementById('sprint-ru').textContent = target.ru;
 
-      // Собираем 3 дистрактора
-      const distractors = [];
-      const pool = VERBS.filter(v => v.v1 !== target.v1 && (v.v2 !== target.v2 || v.v3 !== target.v3));
-      while (distractors.length < 3 && pool.length > 0) {
-        const idx = Math.floor(Math.random() * pool.length);
-        const pick = pool.splice(idx, 1)[0];
-        distractors.push(`${pick.v2} — ${pick.v3}`);
-      }
+      // Собираем 3 сложные ловушки вместо случайных глаголов
+      const distractors = generateSprintDistractors(target);
       const correctText = `${target.v2} — ${target.v3}`;
       const options = [correctText, ...distractors].sort(() => Math.random() - 0.5);
 
