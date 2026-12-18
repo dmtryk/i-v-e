@@ -2261,7 +2261,11 @@
       });
     }
 
-    document.addEventListener('DOMContentLoaded', init);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   </script>
 
   <!-- Firebase: Автоматическая облачная синхронизация (Google Auth + Cloud Firestore) -->
@@ -2377,9 +2381,15 @@
       }
       if (!user || !db) return;
       setSyncStatus('syncing', 'Синхронизация...');
+      const syncTimeout = setTimeout(() => {
+        if (syncLabel && syncLabel.textContent === 'Синхронизация...') {
+          setSyncStatus('offline', 'Офлайн / локально');
+        }
+      }, 5000);
       unsubscribeSnapshot = onSnapshot(
         getUserProgressRef(user.uid),
         (snap) => {
+          clearTimeout(syncTimeout);
           if (snap.exists()) {
             isApplyingRemote = true;
             window.mergeProgressData(snap.data());
@@ -2391,6 +2401,7 @@
           }
         },
         (err) => {
+          clearTimeout(syncTimeout);
           console.warn('Ошибка подписки Firestore:', err);
           setSyncStatus('error', 'Офлайн / локально');
         }
