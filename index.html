@@ -1837,6 +1837,70 @@
       document.getElementById('quiz-multiplier').textContent = mult;
       document.getElementById('quiz-streak').textContent = state.quiz.streak;
       document.getElementById('quiz-correct').textContent = state.quiz.correct;
+      document.getElementById('quiz-attempts').textContent = state.quiz.attempts;
+      document.getElementById('quiz-stars').innerHTML = renderStars(state.mastery[verb.v1] || 0);
+
+      document.getElementById('quiz-example-en').textContent = verb.ex;
+      document.getElementById('quiz-example-ru').textContent = verb.exRu;
+      document.getElementById('quiz-example-box').classList.remove('hidden');
+
+      inV2.disabled = true;
+      inV3.disabled = true;
+      document.getElementById('quiz-check-btn').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.remove('hidden');
+      saveProgress();
+      updateGamificationUI();
+    }
+
+    function giveQuizHint() {
+      const verb = state.quiz.currentVerb;
+      if (!verb || state.quiz.checked) return;
+      state.quiz.hintLevel += 1;
+      const inV2 = document.getElementById('quiz-input-v2');
+      const inV3 = document.getElementById('quiz-input-v3');
+      const len = state.quiz.hintLevel;
+      const targetV2 = verb.v2.split('/')[0];
+      if (!inV2.value || inV2.value.length < len) {
+        inV2.value = targetV2.slice(0, Math.min(len, targetV2.length - 1 || 1));
+      }
+      if (!inV3.value || inV3.value.length < len) {
+        inV3.value = verb.v3.slice(0, Math.min(len, verb.v3.length - 1 || 1));
+      }
+      showToast('Подсказка открыла букву', '💡');
+    }
+
+    // =========================================================================
+    // 8. СПРИНТ 60 СЕКУНД
+    // =========================================================================
+    function startSprint() {
+      clearInterval(state.sprint.timerId);
+      state.sprint.active = true;
+      state.sprint.timeLeft = 60;
+      state.sprint.score = 0;
+
+      document.getElementById('sprint-intro').classList.add('hidden');
+      document.getElementById('sprint-result').classList.add('hidden');
+      document.getElementById('sprint-active').classList.remove('hidden');
+
+      document.getElementById('sprint-timer').textContent = state.sprint.timeLeft;
+      document.getElementById('sprint-score').textContent = state.sprint.score;
+      document.getElementById('sprint-best-live').textContent = state.sprintBest;
+      document.getElementById('sprint-timer-bar').style.width = '100%';
+
+      nextSprintQuestion();
+
+      state.sprint.timerId = setInterval(() => {
+        state.sprint.timeLeft -= 1;
+        document.getElementById('sprint-timer').textContent = state.sprint.timeLeft;
+        const pct = Math.max(0, (state.sprint.timeLeft / 60) * 100);
+        document.getElementById('sprint-timer-bar').style.width = `${pct}%`;
+
+        if (state.sprint.timeLeft <= 0) {
+          finishSprint();
+        }
+      }, 1000);
+    }
+
     function generateSprintDistractors(target) {
       const correctText = `${target.v2} — ${target.v3}`;
       const candidates = new Set();
