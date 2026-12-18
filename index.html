@@ -206,12 +206,12 @@
         </div>
 
         <!-- Настройки скрытия для режима Угадывание -->
-        <div id="guess-controls" class="hidden flex-wrap items-center gap-4 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold">
-          <span class="text-slate-500 dark:text-slate-400">Скрыть колонки:</span>
-          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="hide-v1" type="checkbox" class="rounded accent-indigo-600"> Слово / V1</label>
-          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="hide-v2" type="checkbox" checked class="rounded accent-indigo-600"> V2 / предлог</label>
-          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="hide-v3" type="checkbox" checked class="rounded accent-indigo-600"> V3 / смысл</label>
-          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="hide-ru" type="checkbox" class="rounded accent-indigo-600"> Перевод</label>
+        <div id="guess-controls" class="hidden flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Скрыть колонки:</span>
+          <button data-hide="v1" type="button" class="hide-col-btn">Слово / V1</button>
+          <button data-hide="v2" type="button" class="hide-col-btn">V2 / предлог</button>
+          <button data-hide="v3" type="button" class="hide-col-btn">V3 / смысл</button>
+          <button data-hide="ru" type="button" class="hide-col-btn">Перевод</button>
         </div>
 
         <!-- Паттерны и счётчик -->
@@ -704,6 +704,7 @@
     let currentStatus = 'all';
     let searchQuery = '';
     let expandedRows = new Set();
+    let hiddenCols = { v1: false, v2: true, v3: true, ru: false };
 
     let quizVerb = null;
     let quizStreak = 0;
@@ -996,6 +997,15 @@
             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
         }`;
       });
+
+      document.querySelectorAll('.hide-col-btn').forEach(btn => {
+        const active = !!hiddenCols[btn.dataset.hide];
+        btn.className = `hide-col-btn px-3 py-1 rounded-lg text-xs font-semibold transition ${
+          active
+            ? 'bg-indigo-600 text-white'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+        }`;
+      });
     }
 
     function getPatternBadgeClass(p) {
@@ -1050,10 +1060,10 @@
       empty.classList.add('hidden');
 
       const isGuess = currentMode === 'guess';
-      const hideV1 = isGuess && document.getElementById('hide-v1').checked;
-      const hideV2 = isGuess && document.getElementById('hide-v2').checked;
-      const hideV3 = isGuess && document.getElementById('hide-v3').checked;
-      const hideRu = isGuess && document.getElementById('hide-ru').checked;
+      const hideV1 = isGuess && hiddenCols.v1;
+      const hideV2 = isGuess && hiddenCols.v2;
+      const hideV3 = isGuess && hiddenCols.v3;
+      const hideRu = isGuess && hiddenCols.ru;
       const escAttr = (s) => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
       tbody.innerHTML = list.map(v => {
@@ -1483,7 +1493,14 @@
       document.getElementById('search-input').addEventListener('input', e => { searchQuery = e.target.value; renderTable(); });
       document.getElementById('level-filter').addEventListener('change', e => { currentLevel = e.target.value; renderTable(); });
       document.getElementById('status-filter').addEventListener('change', e => { currentStatus = e.target.value; renderTable(); });
-      ['hide-v1', 'hide-v2', 'hide-v3', 'hide-ru'].forEach(id => document.getElementById(id).addEventListener('change', renderTable));
+      document.querySelectorAll('.hide-col-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const col = btn.dataset.hide;
+          hiddenCols[col] = !hiddenCols[col];
+          updateFilterButtons();
+          renderTable();
+        });
+      });
 
       document.getElementById('daily-goal-select').addEventListener('change', e => { state.dailyGoal = Number(e.target.value); saveState(); updateHeaderUI(); });
       document.getElementById('accent-us').addEventListener('click', () => { state.settings.accent = 'en-US'; saveState(); updateHeaderUI(); });
