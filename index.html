@@ -187,7 +187,7 @@
     <section id="view-table" class="space-y-4">
       <!-- Фильтры -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2.5 sm:p-3 space-y-2 shadow-sm">
-        <div class="grid grid-cols-2 lg:flex lg:items-center gap-2">
+        <div id="table-filters-row" class="grid grid-cols-2 lg:flex lg:items-center gap-2">
           <div class="col-span-2 lg:flex-1 relative min-w-0">
             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
             <input id="search-input" type="text" placeholder="Поиск по EN или RU..." class="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -213,11 +213,11 @@
         </div>
 
         <!-- Настройки скрытия для режима Угадывание -->
-        <div id="guess-controls" class="hidden flex-wrap items-center gap-1.5 pt-1.5 border-t border-slate-100 dark:border-slate-800">
+        <div id="guess-controls" class="hidden flex-wrap items-center gap-1.5">
           <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Скрыть:</span>
-          <button data-hide="v1" type="button" class="hide-col-btn">Слово / V1</button>
-          <button data-hide="v2" type="button" class="hide-col-btn">V2 / предлог</button>
-          <button data-hide="v3" type="button" class="hide-col-btn">V3 / смысл</button>
+          <button data-hide="v1" type="button" class="hide-col-btn">V1</button>
+          <button data-hide="v2" type="button" class="hide-col-btn">V2</button>
+          <button data-hide="v3" type="button" class="hide-col-btn">V3</button>
           <button data-hide="ru" type="button" class="hide-col-btn">Перевод</button>
         </div>
 
@@ -1161,7 +1161,7 @@
       });
 
       const isVerbs = currentDeck === 'verbs';
-      document.getElementById('pattern-filter-row').classList.toggle('hidden', !isVerbs);
+      document.getElementById('pattern-filter-row').classList.toggle('hidden', !isVerbs || currentMode === 'guess');
 
       document.querySelectorAll('.pattern-btn').forEach(btn => {
         const active = btn.dataset.pattern === currentPattern;
@@ -1172,9 +1172,19 @@
         }`;
       });
 
+      // Подписи кнопок скрытия под текущий раздел
+      const hideLabels = currentDeck === 'phrasal'
+        ? { v1: 'Глагол', v2: 'Основа', v3: 'Предлог', ru: 'Перевод' }
+        : currentDeck === 'idioms'
+          ? { v1: 'Идиома', v2: 'Буквально', v3: null, ru: 'Смысл' }
+          : { v1: 'V1', v2: 'V2', v3: 'V3', ru: 'Перевод' };
       document.querySelectorAll('.hide-col-btn').forEach(btn => {
-        const active = !!hiddenCols[btn.dataset.hide];
-        btn.className = `hide-col-btn px-3 py-1 rounded-lg text-xs font-semibold transition ${
+        const col = btn.dataset.hide;
+        const label = hideLabels[col];
+        btn.classList.toggle('hidden', !label);
+        if (label) btn.textContent = label;
+        const active = !!hiddenCols[col];
+        btn.className = `hide-col-btn px-3 py-1 rounded-lg text-xs font-semibold transition ${!label ? 'hidden ' : ''}${
           active
             ? 'bg-indigo-600 text-white'
             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -1257,7 +1267,7 @@
 
         let mainCells = '';
         if (currentDeck === 'phrasal') {
-          mainCells = `<td class="py-3 px-4 font-mono font-semibold"><span ${cellAttr(hideV1)}>${v.id}</span></td><td class="py-3 px-4 font-mono text-indigo-600 dark:text-indigo-300">${v.base}</td><td class="py-3 px-4 font-mono font-semibold text-violet-600 dark:text-violet-300"><span ${cellAttr(hideV2 || hideV3)}>${v.particle}</span></td><td class="py-3 px-4 text-slate-600 dark:text-slate-300"><span ${cellAttr(hideRu)}>${v.ru}</span></td>`;
+          mainCells = `<td class="py-3 px-4 font-mono font-semibold"><span ${cellAttr(hideV1)}>${v.id}</span></td><td class="py-3 px-4 font-mono text-indigo-600 dark:text-indigo-300"><span ${cellAttr(hideV2)}>${v.base}</span></td><td class="py-3 px-4 font-mono font-semibold text-violet-600 dark:text-violet-300"><span ${cellAttr(hideV3)}>${v.particle}</span></td><td class="py-3 px-4 text-slate-600 dark:text-slate-300"><span ${cellAttr(hideRu)}>${v.ru}</span></td>`;
         } else if (currentDeck === 'idioms') {
           mainCells = `<td class="py-3 px-4 font-semibold"><span ${cellAttr(hideV1)}>${v.id}</span></td><td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic"><span ${cellAttr(hideV2)}>${v.literal}</span></td><td class="py-3 px-4 font-medium text-indigo-600 dark:text-indigo-300"><span ${cellAttr(hideRu || hideV3)}>${v.ru}</span></td>`;
         } else {
@@ -1307,7 +1317,7 @@
             titleHtml = `<span class="font-mono font-bold text-sm${blurCls(hideV1)}"${blurClick(hideV1)}>${v.v1}</span> <span class="text-slate-400">—</span> <span class="font-mono font-semibold text-sm text-indigo-600 dark:text-indigo-300${blurCls(hideV2)}"${blurClick(hideV2)}>${v.v2}</span> <span class="text-slate-400">—</span> <span class="font-mono font-semibold text-sm text-violet-600 dark:text-violet-300${blurCls(hideV3)}"${blurClick(hideV3)}>${v.v3}</span>`;
             subHtml = `<span class="text-xs text-slate-600 dark:text-slate-300${blurCls(hideRu)}"${blurClick(hideRu)}>${v.ru}</span>`;
           } else if (currentDeck === 'phrasal') {
-            titleHtml = `<span class="font-mono font-bold text-sm${blurCls(hideV1)}"${blurClick(hideV1)}>${v.base}</span> <span class="font-mono font-semibold text-sm text-violet-600 dark:text-violet-300${blurCls(hideV2 || hideV3)}"${blurClick(hideV2 || hideV3)}>${v.particle}</span>`;
+            titleHtml = `<span class="font-mono font-bold text-sm${blurCls(hideV1 || hideV2)}"${blurClick(hideV1 || hideV2)}>${v.base}</span> <span class="font-mono font-semibold text-sm text-violet-600 dark:text-violet-300${blurCls(hideV1 || hideV3)}"${blurClick(hideV1 || hideV3)}>${v.particle}</span>`;
             subHtml = `<span class="text-xs text-slate-600 dark:text-slate-300${blurCls(hideRu)}"${blurClick(hideRu)}>${v.ru}</span>`;
           } else {
             titleHtml = `<span class="font-bold text-sm${blurCls(hideV1)}"${blurClick(hideV1)}>${v.id}</span>`;
@@ -1346,13 +1356,16 @@
     function updateAllUI() {
       updateHeaderUI();
       updateFilterButtons();
+      const isGuess = currentMode === 'guess';
+      const filtersRow = document.getElementById('table-filters-row');
+      if (filtersRow) filtersRow.classList.toggle('hidden', isGuess);
       const guessControls = document.getElementById('guess-controls');
-      guessControls.classList.toggle('hidden', currentMode !== 'guess');
-      guessControls.classList.toggle('flex', currentMode === 'guess');
-      document.getElementById('view-table').classList.toggle('hidden', !(currentMode === 'table' || currentMode === 'guess'));
+      guessControls.classList.toggle('hidden', !isGuess);
+      guessControls.classList.toggle('flex', isGuess);
+      document.getElementById('view-table').classList.toggle('hidden', !(currentMode === 'table' || isGuess));
       document.getElementById('view-quiz').classList.toggle('hidden', currentMode !== 'quiz');
       document.getElementById('view-sprint').classList.toggle('hidden', currentMode !== 'sprint');
-      if (currentMode === 'table' || currentMode === 'guess') renderTable();
+      if (currentMode === 'table' || isGuess) renderTable();
     }
 
     function switchDeck(deck) {
