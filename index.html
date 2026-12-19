@@ -230,13 +230,13 @@
         <!-- Паттерны и счётчик -->
         <div class="flex items-center justify-between gap-2">
           <div id="pattern-filter-row" class="flex flex-wrap items-center gap-1">
-            <button data-pattern="all" type="button" class="pattern-btn">Все</button>
-            <button data-pattern="AAA" type="button" class="pattern-btn">AAA</button>
-            <button data-pattern="ABB" type="button" class="pattern-btn">ABB</button>
-            <button data-pattern="ABA" type="button" class="pattern-btn">ABA</button>
-            <button data-pattern="ABC" type="button" class="pattern-btn">ABC</button>
-          </div>
-          <div id="shown-count" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0 ml-auto">100 / 100</div>
+        <!-- Паттерны -->
+        <div id="pattern-filter-row" class="flex flex-wrap items-center gap-1">
+          <button data-pattern="all" type="button" class="pattern-btn">Все</button>
+          <button data-pattern="AAA" type="button" class="pattern-btn">AAA</button>
+          <button data-pattern="ABB" type="button" class="pattern-btn">ABB</button>
+          <button data-pattern="ABA" type="button" class="pattern-btn">ABA</button>
+          <button data-pattern="ABC" type="button" class="pattern-btn">ABC</button>
         </div>
       </div>
       <!-- Таблица (десктоп) и карточки (мобильные) -->
@@ -1221,7 +1221,6 @@
       const empty = document.getElementById('empty-state');
       const deck = getDeckConfig();
       const list = getFilteredItems();
-      document.getElementById('shown-count').textContent = `${list.length} / ${deck.items.length}`;
 
       if (currentDeck === 'phrasal') {
         thead.innerHTML = `<th class="py-3 px-4 w-10 text-center">★</th><th class="py-3 px-4">Фразовый глагол</th><th class="py-3 px-4">Основа</th><th class="py-3 px-4">Предлог</th><th class="py-3 px-4">Перевод</th><th class="py-3 px-3 text-center">Уровень</th><th class="py-3 px-3 text-center">Освоение</th><th class="py-3 px-4 text-right">Действия</th>`;
