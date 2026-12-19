@@ -192,14 +192,14 @@
     <!-- ===== РЕЖИМЫ ТАБЛИЦА И УГАДЫВАНИЕ ===== -->
     <section id="view-table" class="space-y-4">
       <!-- Фильтры -->
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3 shadow-sm">
-        <div class="grid grid-cols-2 md:grid-cols-12 gap-3">
-          <div class="col-span-2 md:col-span-6 relative">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
-            <input id="search-input" type="text" placeholder="Поиск по EN или RU..." class="w-full pl-9 pr-4 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2.5 sm:p-3 space-y-2 shadow-sm">
+        <div class="grid grid-cols-2 lg:flex lg:items-center gap-2">
+          <div class="col-span-2 lg:flex-1 relative min-w-0">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+            <input id="search-input" type="text" placeholder="Поиск по EN или RU..." class="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
-          <div class="col-span-1 md:col-span-3">
-            <select id="level-filter" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <div class="col-span-1 lg:w-36">
+            <select id="level-filter" class="w-full px-2.5 py-1.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="all">Уровень: Все</option>
               <option value="A1">A1 (Beginner)</option>
               <option value="A2">A2 (Elementary)</option>
@@ -207,9 +207,10 @@
               <option value="B2">B2 (Upper-Int)</option>
             </select>
           </div>
-          <div class="col-span-1 md:col-span-3">
-            <select id="status-filter" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <div class="col-span-1 lg:w-40">
+            <select id="status-filter" class="w-full px-2.5 py-1.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="all">Статус: Все</option>
+              <option value="fav">★ Избранное</option>
               <option value="new">Новые (0★)</option>
               <option value="learning">Учу / ошибки</option>
               <option value="mastered">Освоенные (3★)</option>
@@ -218,8 +219,8 @@
         </div>
 
         <!-- Настройки скрытия для режима Угадывание -->
-        <div id="guess-controls" class="hidden flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Скрыть колонки:</span>
+        <div id="guess-controls" class="hidden flex-wrap items-center gap-1.5 pt-1.5 border-t border-slate-100 dark:border-slate-800">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Скрыть:</span>
           <button data-hide="v1" type="button" class="hide-col-btn">Слово / V1</button>
           <button data-hide="v2" type="button" class="hide-col-btn">V2 / предлог</button>
           <button data-hide="v3" type="button" class="hide-col-btn">V3 / смысл</button>
@@ -227,16 +228,15 @@
         </div>
 
         <!-- Паттерны и счётчик -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-          <div id="pattern-filter-row" class="flex flex-wrap items-center gap-1.5">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Паттерн:</span>
+        <div class="flex items-center justify-between gap-2">
+          <div id="pattern-filter-row" class="flex flex-wrap items-center gap-1">
             <button data-pattern="all" type="button" class="pattern-btn">Все</button>
             <button data-pattern="AAA" type="button" class="pattern-btn">AAA</button>
             <button data-pattern="ABB" type="button" class="pattern-btn">ABB</button>
             <button data-pattern="ABA" type="button" class="pattern-btn">ABA</button>
             <button data-pattern="ABC" type="button" class="pattern-btn">ABC</button>
           </div>
-          <div id="shown-count" class="text-xs font-medium text-slate-500 dark:text-slate-400">Показано: 80 из 80</div>
+          <div id="shown-count" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0 ml-auto">100 / 100</div>
         </div>
       </div>
       <!-- Таблица (десктоп) и карточки (мобильные) -->
@@ -1200,6 +1200,8 @@
         const key = deck.keyOf(v);
         const stars = deck.mastery[key] || 0;
         const hasMistake = !!deck.mistakes[key];
+        const isFav = !!deck.favorites[key];
+        if (currentStatus === 'fav' && !isFav) return false;
         if (currentStatus === 'new' && stars > 0) return false;
         if (currentStatus === 'learning' && !(hasMistake || (stars > 0 && stars < 3))) return false;
         if (currentStatus === 'mastered' && stars < 3) return false;
@@ -1219,7 +1221,7 @@
       const empty = document.getElementById('empty-state');
       const deck = getDeckConfig();
       const list = getFilteredItems();
-      document.getElementById('shown-count').textContent = `Показано: ${list.length} из ${deck.items.length}`;
+      document.getElementById('shown-count').textContent = `${list.length} / ${deck.items.length}`;
 
       if (currentDeck === 'phrasal') {
         thead.innerHTML = `<th class="py-3 px-4 w-10 text-center">★</th><th class="py-3 px-4">Фразовый глагол</th><th class="py-3 px-4">Основа</th><th class="py-3 px-4">Предлог</th><th class="py-3 px-4">Перевод</th><th class="py-3 px-3 text-center">Уровень</th><th class="py-3 px-3 text-center">Освоение</th><th class="py-3 px-4 text-right">Действия</th>`;
@@ -1460,7 +1462,10 @@
     function nextQuizQuestion() {
       const deck = getDeckConfig();
       const pool = deck.items.filter(v => !quizVerb || deck.keyOf(v) !== deck.keyOf(quizVerb));
-      const priority = pool.filter(v => deck.mistakes[deck.keyOf(v)] || (deck.mastery[deck.keyOf(v)] || 0) < 3);
+      const priority = pool.filter(v => {
+        const k = deck.keyOf(v);
+        return deck.favorites[k] || deck.mistakes[k] || (deck.mastery[k] || 0) < 3;
+      });
       const source = priority.length && Math.random() < 0.78 ? priority : pool;
       quizVerb = source[Math.floor(Math.random() * source.length)];
       quizHintUsed = false;
