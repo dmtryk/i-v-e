@@ -1276,20 +1276,13 @@
               <button type="button" onclick="window.toggleExpand('${safeKey}')" class="px-2 py-1 rounded-lg text-xs hover:bg-slate-200 dark:hover:bg-slate-700">${isExpanded ? '▲' : '▼'}</button>
             </td>
           </tr>
-          ${(isExpanded || isGuess) ? `
+          ${isExpanded ? `
           <tr class="bg-slate-50/70 dark:bg-slate-950/40">
             <td colspan="${colSpan}" class="px-6 py-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="text-xs">
-                  <span class="font-medium">${v.ex}</span>
-                  <button type="button" onclick="window.speakText('${escAttr(v.ex)}')" class="ml-1.5 text-indigo-500">🔊</button>
-                  <span class="block sm:inline sm:ml-2 text-slate-500 dark:text-slate-400">— ${v.exRu}</span>
-                </div>
-                ${isGuess ? `
-                <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" onclick="window.rateRecall('${safeKey}', true)" class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">✓ Помню (+${isMastered ? 1 : 2} XP)</button>
-                  <button type="button" onclick="window.rateRecall('${safeKey}', false)" class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">↻ Ещё учу</button>
-                </div>` : ''}
+              <div class="text-xs">
+                <span class="font-medium">${v.ex}</span>
+                <button type="button" onclick="window.speakText('${escAttr(v.ex)}')" class="ml-1.5 text-indigo-500">🔊</button>
+                <span class="block sm:inline sm:ml-2 text-slate-500 dark:text-slate-400">— ${v.exRu}</span>
               </div>
             </td>
           </tr>` : ''}`;
@@ -1300,25 +1293,25 @@
           const key = deck.keyOf(v);
           const safeKey = escAttr(key);
           const stars = deck.mastery[key] || 0;
-          const isMastered = stars >= 3;
           const isFav = !!deck.favorites[key];
           const hasMistake = !!deck.mistakes[key];
           const isExpanded = expandedRows.has(key);
           const cardBg = hasMistake ? 'bg-rose-500/[0.04]' : '';
-          const blurAttr = (h) => h ? 'class="blur-cell inline-block px-1.5 py-0.5 rounded bg-slate-200/60 dark:bg-slate-800/80" onclick="event.stopPropagation(); this.classList.add(\'revealed\')"' : '';
+          const blurCls = (h) => h ? ' blur-cell inline-block px-1.5 py-0.5 rounded bg-slate-200/60 dark:bg-slate-800/80' : '';
+          const blurClick = (h) => h ? ` onclick="event.stopPropagation(); this.classList.add('revealed')"` : '';
           const speakAction = currentDeck === 'verbs' ? `window.speakVerbSequence('${v.v1}','${v.v2}','${v.v3}')` : `window.speakText('${safeKey}')`;
 
           let titleHtml = '';
           let subHtml = '';
           if (currentDeck === 'verbs') {
-            titleHtml = `<span class="font-mono font-bold text-sm" ${blurAttr(hideV1)}>${v.v1}</span> <span class="text-slate-400">—</span> <span class="font-mono font-semibold text-sm text-indigo-600 dark:text-indigo-300" ${blurAttr(hideV2)}>${v.v2}</span> <span class="text-slate-400">—</span> <span class="font-mono font-semibold text-sm text-violet-600 dark:text-violet-300" ${blurAttr(hideV3)}>${v.v3}</span>`;
-            subHtml = `<span class="text-xs text-slate-600 dark:text-slate-300" ${blurAttr(hideRu)}>${v.ru}</span>`;
+            titleHtml = `<span class="font-mono font-bold text-sm${blurCls(hideV1)}"${blurClick(hideV1)}>${v.v1}</span> <span class="text-slate-400">—</span> <span class="font-mono font-semibold text-sm text-indigo-600 dark:text-indigo-300${blurCls(hideV2)}"${blurClick(hideV2)}>${v.v2}</span> <span class="text-slate-400">—</span> <span class="font-mono font-semibold text-sm text-violet-600 dark:text-violet-300${blurCls(hideV3)}"${blurClick(hideV3)}>${v.v3}</span>`;
+            subHtml = `<span class="text-xs text-slate-600 dark:text-slate-300${blurCls(hideRu)}"${blurClick(hideRu)}>${v.ru}</span>`;
           } else if (currentDeck === 'phrasal') {
-            titleHtml = `<span class="font-mono font-bold text-sm" ${blurAttr(hideV1)}>${v.base}</span> <span class="font-mono font-semibold text-sm text-violet-600 dark:text-violet-300" ${blurAttr(hideV2 || hideV3)}>${v.particle}</span>`;
-            subHtml = `<span class="text-xs text-slate-600 dark:text-slate-300" ${blurAttr(hideRu)}>${v.ru}</span>`;
+            titleHtml = `<span class="font-mono font-bold text-sm${blurCls(hideV1)}"${blurClick(hideV1)}>${v.base}</span> <span class="font-mono font-semibold text-sm text-violet-600 dark:text-violet-300${blurCls(hideV2 || hideV3)}"${blurClick(hideV2 || hideV3)}>${v.particle}</span>`;
+            subHtml = `<span class="text-xs text-slate-600 dark:text-slate-300${blurCls(hideRu)}"${blurClick(hideRu)}>${v.ru}</span>`;
           } else {
-            titleHtml = `<span class="font-bold text-sm" ${blurAttr(hideV1)}>${v.id}</span>`;
-            subHtml = `<div class="text-xs font-medium text-indigo-600 dark:text-indigo-300" ${blurAttr(hideRu || hideV3)}>${v.ru}</div><div class="text-[11px] italic text-slate-400" ${blurAttr(hideV2)}>буквально: ${v.literal}</div>`;
+            titleHtml = `<span class="font-bold text-sm${blurCls(hideV1)}"${blurClick(hideV1)}>${v.id}</span>`;
+            subHtml = `<div class="text-xs font-medium text-indigo-600 dark:text-indigo-300${blurCls(hideRu || hideV3)}"${blurClick(hideRu || hideV3)}>${v.ru}</div><div class="text-[11px] italic text-slate-400${blurCls(hideV2)}"${blurClick(hideV2)}>буквально: ${v.literal}</div>`;
           }
 
           return `
@@ -1337,18 +1330,13 @@
                 <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-slate-800">${v.lvl}</span>
               </div>
             </div>
-            ${(isExpanded || isGuess) ? `
-            <div class="mt-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 space-y-2" onclick="event.stopPropagation()">
+            ${isExpanded ? `
+            <div class="mt-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800/80" onclick="event.stopPropagation()">
               <div class="text-xs">
                 <span class="font-medium">${v.ex}</span>
                 <button type="button" onclick="window.speakText('${escAttr(v.ex)}')" class="ml-1 text-indigo-500">🔊</button>
                 <div class="text-slate-500 dark:text-slate-400 mt-0.5">— ${v.exRu}</div>
               </div>
-              ${isGuess ? `
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="window.rateRecall('${safeKey}', true)" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">✓ Помню (+${isMastered ? 1 : 2} XP)</button>
-                <button type="button" onclick="window.rateRecall('${safeKey}', false)" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">↻ Ещё учу</button>
-              </div>` : ''}
             </div>` : ''}
           </div>`;
         }).join('');
@@ -1400,28 +1388,6 @@
       if (expandedRows.has(key)) expandedRows.delete(key);
       else expandedRows.add(key);
       renderTable();
-    };
-
-    window.rateRecall = function(key, remembered) {
-      const deck = getDeckConfig();
-      if (remembered) {
-        const prev = deck.mastery[key] || 0;
-        const next = Math.min(3, prev + 1);
-        deck.mastery[key] = next;
-        delete deck.mistakes[key];
-        sfxSuccess();
-        addXp(prev >= 3 ? 1 : 2, 'Самопроверка');
-        if (prev < 3 && next === 3) addXp(15, `Освоено «${key}»!`);
-        recordDailyActivity();
-        if (currentDeck === 'verbs') checkMasteryAchievements();
-      } else {
-        deck.mistakes[key] = true;
-        sfxError();
-        showToast(`Отметил «${key}» для повторения`, '📌', 'info');
-        saveState();
-      }
-      renderTable();
-      updateHeaderUI();
     };
 
     // 7. КВИЗ
@@ -1519,44 +1485,6 @@
         v2Input.focus();
       }
       updateQuizStatusUI();
-    }
-
-    function handleIdiomChoice(btn, choiceBox) {
-      if (quizAnswered) return;
-      quizAnswered = true;
-      const deck = getDeckConfig();
-      const key = deck.keyOf(quizVerb);
-      const fb = document.getElementById('quiz-feedback');
-      if (btn.dataset.id === quizVerb.id) {
-        quizStreak += 1;
-        const prev = deck.mastery[key] || 0;
-        const next = Math.min(3, prev + 1);
-        deck.mastery[key] = next;
-        delete deck.mistakes[key];
-        const gained = prev >= 3 ? 2 : 8;
-        btn.classList.add('!bg-emerald-600', '!text-white', '!border-emerald-500');
-        fb.className = 'rounded-xl p-3.5 text-sm font-medium bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
-        fb.innerHTML = `✅ Верно! <strong>${quizVerb.id}</strong> — ${quizVerb.ru} (+${gained} XP)`;
-        sfxSuccess();
-        addXp(gained, '');
-        if (prev < 3 && next === 3) addXp(15, 'Освоена идиома!');
-        recordDailyActivity();
-      } else {
-        quizStreak = 0;
-        const prev = deck.mastery[key] || 0;
-        if (prev > 0) deck.mastery[key] = prev - 1;
-        deck.mistakes[key] = true;
-        btn.classList.add('!bg-rose-600', '!text-white', '!border-rose-500');
-        choiceBox.querySelectorAll('.idiom-opt-btn').forEach(b => { if (b.dataset.id === quizVerb.id) b.classList.add('!border-emerald-500', '!bg-emerald-500/20'); });
-        fb.className = 'rounded-xl p-3.5 text-sm font-medium bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30';
-        fb.innerHTML = `❌ Правильно: <strong>${quizVerb.ru}</strong>`;
-        sfxError();
-        saveState();
-      }
-      fb.classList.remove('hidden');
-      document.getElementById('quiz-next-btn').classList.remove('hidden');
-      updateQuizStatusUI();
-      document.getElementById('quiz-stars').textContent = renderStars(deck.mastery[key] || 0);
     }
 
     function checkQuizAnswer(e) {
