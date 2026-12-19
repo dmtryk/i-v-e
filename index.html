@@ -83,19 +83,10 @@
               <!-- Авторизация / профиль Google -->
               <button id="auth-btn" type="button" class="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-between gap-2">
                 <span id="auth-label" class="truncate">Войти через Google</span>
-                <span class="text-slate-400">→</span>
+                <span id="auth-action-hint" class="text-slate-400 shrink-0">→</span>
               </button>
 
               <div class="h-px bg-slate-100 dark:bg-slate-800"></div>
-
-              <!-- Акцент -->
-              <div class="flex items-center justify-between px-1">
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Акцент озвучки</span>
-                <div class="inline-flex rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 text-xs font-bold">
-                  <button id="accent-us" type="button" class="px-2.5 py-1 transition">US</button>
-                  <button id="accent-uk" type="button" class="px-2.5 py-1 transition">UK</button>
-                </div>
-              </div>
 
               <!-- Цель дня -->
               <div class="flex items-center justify-between px-1">
@@ -111,14 +102,17 @@
 
               <!-- Быстрые переключатели -->
               <div class="grid grid-cols-3 gap-1.5">
-                <button id="sfx-btn" type="button" class="py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-center text-sm" title="Звуковые эффекты">
-                  🔊
+                <button id="sfx-btn" type="button" class="py-2 px-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex flex-col items-center justify-center gap-0.5 text-sm" title="Звуковые эффекты">
+                  <span id="sfx-icon">🔊</span>
+                  <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Звук</span>
                 </button>
-                <button id="theme-btn" type="button" class="py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-center text-sm" title="Сменить тему">
-                  ☀️
+                <button id="theme-btn" type="button" class="py-2 px-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex flex-col items-center justify-center gap-0.5 text-sm" title="Сменить тему">
+                  <span id="theme-icon">☀️</span>
+                  <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Тема</span>
                 </button>
-                <button id="data-btn" type="button" class="py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-center text-sm" title="Экспорт / Импорт JSON">
-                  💾
+                <button id="data-btn" type="button" class="py-2 px-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex flex-col items-center justify-center gap-0.5 text-sm" title="Экспорт / Импорт JSON">
+                  <span>💾</span>
+                  <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Бэкап</span>
                 </button>
               </div>
             </div>
@@ -408,6 +402,7 @@
     function setSyncStatus(mode, text) {
       const dot = document.getElementById('sync-dot');
       const label = document.getElementById('auth-label');
+      const hint = document.getElementById('auth-action-hint');
       if (!dot || !label) return;
       const colors = {
         ok: 'bg-emerald-500',
@@ -417,6 +412,15 @@
       };
       dot.className = `w-2 h-2 rounded-full ${colors[mode] || colors.off}`;
       label.textContent = text;
+      if (hint) {
+        if (currentUser) {
+          hint.textContent = 'Выйти';
+          hint.className = 'text-[11px] font-bold text-rose-500 dark:text-rose-400 shrink-0';
+        } else {
+          hint.textContent = '→';
+          hint.className = 'text-slate-400 shrink-0';
+        }
+      }
     }
 
     function attachSnapshot(user) {
@@ -482,109 +486,109 @@
   <script>
     // 1. БАЗА НЕПРАВИЛЬНЫХ ГЛАГОЛОВ (100)
     const VERBS = [
-      { v1: 'bet', v2: 'bet', v3: 'bet', ru: 'ставить (пари)', p: 'AAA', lvl: 'B1', ex: "I bet you can't finish this in an hour.", exRu: 'Ставлю на то, что ты не успеешь за час.' },
-      { v1: 'cost', v2: 'cost', v3: 'cost', ru: 'стоить', p: 'AAA', lvl: 'A2', ex: 'The repairs cost a lot of money.', exRu: 'Ремонт стоил много денег.' },
-      { v1: 'cut', v2: 'cut', v3: 'cut', ru: 'резать', p: 'AAA', lvl: 'A1', ex: 'I cut my finger while chopping vegetables.', exRu: 'Я порезал палец, пока резал овощи.' },
-      { v1: 'hit', v2: 'hit', v3: 'hit', ru: 'ударять, попадать', p: 'AAA', lvl: 'A2', ex: 'He hit the ball over the fence.', exRu: 'Он перебил мяч через забор.' },
-      { v1: 'hurt', v2: 'hurt', v3: 'hurt', ru: 'причинять боль, болеть', p: 'AAA', lvl: 'A2', ex: 'My back hurt after the long run.', exRu: 'Спина болела после долгой пробежки.' },
-      { v1: 'let', v2: 'let', v3: 'let', ru: 'позволять, разрешать', p: 'AAA', lvl: 'A2', ex: 'They let us leave early on Friday.', exRu: 'Нам разрешили уйти пораньше в пятницу.' },
-      { v1: 'put', v2: 'put', v3: 'put', ru: 'класть, ставить', p: 'AAA', lvl: 'A1', ex: 'I put my keys on the table.', exRu: 'Я положил ключи на стол.' },
-      { v1: 'quit', v2: 'quit', v3: 'quit', ru: 'бросать, увольняться', p: 'AAA', lvl: 'B1', ex: 'He quit his job last month.', exRu: 'Он уволился в прошлом месяце.' },
-      { v1: 'read', v2: 'read', v3: 'read', ru: 'читать', p: 'AAA', lvl: 'A1', ex: 'I read that book two years ago.', exRu: 'Я читал эту книгу два года назад.' },
-      { v1: 'set', v2: 'set', v3: 'set', ru: 'устанавливать, настраивать', p: 'AAA', lvl: 'A2', ex: 'She set the alarm for 7 a.m.', exRu: 'Она поставила будильник на 7 утра.' },
-      { v1: 'shut', v2: 'shut', v3: 'shut', ru: 'закрывать', p: 'AAA', lvl: 'A2', ex: "Please shut the window, it's cold.", exRu: 'Закрой окно, пожалуйста, холодно.' },
-      { v1: 'spread', v2: 'spread', v3: 'spread', ru: 'распространять, намазывать', p: 'AAA', lvl: 'B2', ex: 'The news spread quickly.', exRu: 'Новости быстро распространились.' },
-      { v1: 'bring', v2: 'brought', v3: 'brought', ru: 'приносить', p: 'ABB', lvl: 'A1', ex: 'She brought coffee for everyone.', exRu: 'Она принесла кофе для всех.' },
-      { v1: 'build', v2: 'built', v3: 'built', ru: 'строить', p: 'ABB', lvl: 'A2', ex: 'They built this house in 1995.', exRu: 'Они построили этот дом в 1995 году.' },
-      { v1: 'buy', v2: 'bought', v3: 'bought', ru: 'покупать', p: 'ABB', lvl: 'A1', ex: 'We bought a new laptop yesterday.', exRu: 'Вчера мы купили новый ноутбук.' },
-      { v1: 'catch', v2: 'caught', v3: 'caught', ru: 'ловить, успеть на', p: 'ABB', lvl: 'A2', ex: 'I caught the last bus home.', exRu: 'Я успел на последний автобус домой.' },
-      { v1: 'deal', v2: 'dealt', v3: 'dealt', ru: 'иметь дело, справляться', p: 'ABB', lvl: 'B1', ex: 'We dealt with this issue last week.', exRu: 'Мы разобрались с этим вопросом на прошлой неделе.' },
-      { v1: 'feed', v2: 'fed', v3: 'fed', ru: 'кормить', p: 'ABB', lvl: 'A2', ex: 'Have you fed the cat yet?', exRu: 'Ты уже покормил кота?' },
-      { v1: 'feel', v2: 'felt', v3: 'felt', ru: 'чувствовать', p: 'ABB', lvl: 'A1', ex: 'I felt much better after sleeping.', exRu: 'После сна я почувствовал себя намного лучше.' },
-      { v1: 'fight', v2: 'fought', v3: 'fought', ru: 'бороться, драться', p: 'ABB', lvl: 'B1', ex: 'They fought hard to win.', exRu: 'Они упорно боролись за победу.' },
-      { v1: 'find', v2: 'found', v3: 'found', ru: 'находить', p: 'ABB', lvl: 'A1', ex: 'I finally found my wallet.', exRu: 'Я наконец нашёл свой кошелёк.' },
-      { v1: 'get', v2: 'got', v3: 'got/gotten', ru: 'получать, становиться', p: 'ABB', lvl: 'A1', ex: 'He got a message from his manager.', exRu: 'Он получил сообщение от руководителя.' },
-      { v1: 'hang', v2: 'hung', v3: 'hung', ru: 'вешать, висеть', p: 'ABB', lvl: 'B1', ex: 'We hung the picture on the wall.', exRu: 'Мы повесили картину на стену.' },
-      { v1: 'have', v2: 'had', v3: 'had', ru: 'иметь', p: 'ABB', lvl: 'A1', ex: 'We had a great time in the park.', exRu: 'Мы отлично провели время в парке.' },
-      { v1: 'hear', v2: 'heard', v3: 'heard', ru: 'слышать', p: 'ABB', lvl: 'A1', ex: 'Did you hear what he said?', exRu: 'Ты слышал, что он сказал?' },
-      { v1: 'hold', v2: 'held', v3: 'held', ru: 'держать, проводить', p: 'ABB', lvl: 'A2', ex: 'The meeting was held online.', exRu: 'Встреча прошла онлайн.' },
-      { v1: 'keep', v2: 'kept', v3: 'kept', ru: 'хранить, продолжать', p: 'ABB', lvl: 'A2', ex: 'She kept all the receipts.', exRu: 'Она сохранила все чеки.' },
-      { v1: 'lead', v2: 'led', v3: 'led', ru: 'вести, руководить', p: 'ABB', lvl: 'B1', ex: 'He led the team through the project.', exRu: 'Он вёл команду через весь проект.' },
-      { v1: 'leave', v2: 'left', v3: 'left', ru: 'уходить, оставлять', p: 'ABB', lvl: 'A1', ex: 'I left my charger at work.', exRu: 'Я оставил зарядку на работе.' },
-      { v1: 'lend', v2: 'lent', v3: 'lent', ru: 'одалживать (кому-то)', p: 'ABB', lvl: 'B1', ex: 'He lent me his umbrella.', exRu: 'Он одолжил мне свой зонт.' },
-      { v1: 'lose', v2: 'lost', v3: 'lost', ru: 'терять, проигрывать', p: 'ABB', lvl: 'A2', ex: 'I lost track of time.', exRu: 'Я потерял счёт времени.' },
-      { v1: 'make', v2: 'made', v3: 'made', ru: 'делать, создавать', p: 'ABB', lvl: 'A1', ex: 'We made dinner together.', exRu: 'Мы вместе приготовили ужин.' },
-      { v1: 'mean', v2: 'meant', v3: 'meant', ru: 'означать, иметь в виду', p: 'ABB', lvl: 'A2', ex: "I didn't mean to interrupt you.", exRu: 'Я не хотел тебя перебивать.' },
-      { v1: 'meet', v2: 'met', v3: 'met', ru: 'встречать(ся)', p: 'ABB', lvl: 'A1', ex: 'We met at a conference in Moscow.', exRu: 'Мы встретились на конференции в Москве.' },
-      { v1: 'pay', v2: 'paid', v3: 'paid', ru: 'платить', p: 'ABB', lvl: 'A1', ex: 'Have you paid the electricity bill?', exRu: 'Ты оплатил счёт за электричество?' },
-      { v1: 'say', v2: 'said', v3: 'said', ru: 'говорить, сказать', p: 'ABB', lvl: 'A1', ex: 'She said she would be late.', exRu: 'Она сказала, что опоздает.' },
-      { v1: 'sell', v2: 'sold', v3: 'sold', ru: 'продавать', p: 'ABB', lvl: 'A2', ex: 'They sold their old car.', exRu: 'Они продали свою старую машину.' },
-      { v1: 'send', v2: 'sent', v3: 'sent', ru: 'отправлять', p: 'ABB', lvl: 'A1', ex: 'I sent you the report an hour ago.', exRu: 'Я отправил тебе отчёт час назад.' },
-      { v1: 'shine', v2: 'shone', v3: 'shone', ru: 'светить, сиять', p: 'ABB', lvl: 'B1', ex: 'The sun shone all day long.', exRu: 'Солнце светило весь день.' },
-      { v1: 'shoot', v2: 'shot', v3: 'shot', ru: 'стрелять, снимать (видео)', p: 'ABB', lvl: 'B1', ex: 'They shot the film in two months.', exRu: 'Они сняли фильм за два месяца.' },
-      { v1: 'sit', v2: 'sat', v3: 'sat', ru: 'сидеть', p: 'ABB', lvl: 'A1', ex: 'We sat by the window.', exRu: 'Мы сидели у окна.' },
-      { v1: 'sleep', v2: 'slept', v3: 'slept', ru: 'спать', p: 'ABB', lvl: 'A1', ex: 'I slept only five hours last night.', exRu: 'Прошлой ночью я спал всего пять часов.' },
-      { v1: 'spend', v2: 'spent', v3: 'spent', ru: 'тратить, проводить (время)', p: 'ABB', lvl: 'A2', ex: 'We spent the weekend at home.', exRu: 'Мы провели выходные дома.' },
-      { v1: 'stand', v2: 'stood', v3: 'stood', ru: 'стоять', p: 'ABB', lvl: 'A2', ex: 'He stood near the entrance.', exRu: 'Он стоял возле входа.' },
-      { v1: 'stick', v2: 'stuck', v3: 'stuck', ru: 'приклеивать, застревать', p: 'ABB', lvl: 'B1', ex: 'We got stuck in traffic.', exRu: 'Мы застряли в пробке.' },
-      { v1: 'strike', v2: 'struck', v3: 'struck', ru: 'ударять, поражать', p: 'ABB', lvl: 'B2', ex: 'An idea suddenly struck me.', exRu: 'Мне внезапно пришла в голову идея.' },
-      { v1: 'teach', v2: 'taught', v3: 'taught', ru: 'учить, обучать', p: 'ABB', lvl: 'A2', ex: 'He taught me how to use Python.', exRu: 'Он научил меня пользоваться Python.' },
-      { v1: 'tell', v2: 'told', v3: 'told', ru: 'рассказывать, говорить', p: 'ABB', lvl: 'A1', ex: 'She told us a funny story.', exRu: 'Она рассказала нам смешную историю.' },
-      { v1: 'think', v2: 'thought', v3: 'thought', ru: 'думать', p: 'ABB', lvl: 'A1', ex: 'I thought the meeting was tomorrow.', exRu: 'Я думал, что встреча завтра.' },
-      { v1: 'understand', v2: 'understood', v3: 'understood', ru: 'понимать', p: 'ABB', lvl: 'A2', ex: 'Everyone understood the instructions.', exRu: 'Все поняли инструкции.' },
-      { v1: 'win', v2: 'won', v3: 'won', ru: 'выигрывать, побеждать', p: 'ABB', lvl: 'A2', ex: 'Our team won the match.', exRu: 'Наша команда выиграла матч.' },
-      { v1: 'become', v2: 'became', v3: 'become', ru: 'становиться', p: 'ABA', lvl: 'A2', ex: 'It became very quiet in the room.', exRu: 'В комнате стало очень тихо.' },
-      { v1: 'come', v2: 'came', v3: 'come', ru: 'приходить', p: 'ABA', lvl: 'A1', ex: 'They came back late at night.', exRu: 'Они вернулись поздно ночью.' },
-      { v1: 'run', v2: 'ran', v3: 'run', ru: 'бегать, управлять', p: 'ABA', lvl: 'A1', ex: 'I ran five kilometers this morning.', exRu: 'Сегодня утром я пробежал пять километров.' },
-      { v1: 'be', v2: 'was/were', v3: 'been', ru: 'быть', p: 'ABC', lvl: 'A1', ex: 'She has been very busy lately.', exRu: 'В последнее время она очень занята.' },
-      { v1: 'begin', v2: 'began', v3: 'begun', ru: 'начинать', p: 'ABC', lvl: 'A1', ex: 'The show began at 8 p.m.', exRu: 'Шоу началось в 8 вечера.' },
-      { v1: 'bite', v2: 'bit', v3: 'bitten', ru: 'кусать', p: 'ABC', lvl: 'B1', ex: 'A mosquito bit me on the arm.', exRu: 'Комар укусил меня в руку.' },
-      { v1: 'blow', v2: 'blew', v3: 'blown', ru: 'дуть', p: 'ABC', lvl: 'B1', ex: 'The wind blew hard all night.', exRu: 'Ветер сильно дул всю ночь.' },
-      { v1: 'break', v2: 'broke', v3: 'broken', ru: 'ломать(ся)', p: 'ABC', lvl: 'A2', ex: 'My phone screen broke yesterday.', exRu: 'Вчера у меня разбился экран телефона.' },
-      { v1: 'choose', v2: 'chose', v3: 'chosen', ru: 'выбирать', p: 'ABC', lvl: 'A2', ex: 'We chose the blue option.', exRu: 'Мы выбрали синий вариант.' },
-      { v1: 'do', v2: 'did', v3: 'done', ru: 'делать', p: 'ABC', lvl: 'A1', ex: 'Have you done your homework?', exRu: 'Ты сделал домашнее задание?' },
-      { v1: 'draw', v2: 'drew', v3: 'drawn', ru: 'рисовать, тянуть', p: 'ABC', lvl: 'A2', ex: 'She drew a quick sketch.', exRu: 'Она сделала быстрый набросок.' },
-      { v1: 'drink', v2: 'drank', v3: 'drunk', ru: 'пить', p: 'ABC', lvl: 'A1', ex: 'I drank two cups of coffee.', exRu: 'Я выпил две чашки кофе.' },
-      { v1: 'drive', v2: 'drove', v3: 'driven', ru: 'водить (машину)', p: 'ABC', lvl: 'A1', ex: 'We drove along the coast.', exRu: 'Мы ехали вдоль побережья.' },
-      { v1: 'eat', v2: 'ate', v3: 'eaten', ru: 'есть', p: 'ABC', lvl: 'A1', ex: 'We ate pizza for dinner.', exRu: 'На ужин мы ели пиццу.' },
-      { v1: 'fall', v2: 'fell', v3: 'fallen', ru: 'падать', p: 'ABC', lvl: 'A2', ex: 'Prices fell by ten percent.', exRu: 'Цены упали на десять процентов.' },
-      { v1: 'fly', v2: 'flew', v3: 'flown', ru: 'летать', p: 'ABC', lvl: 'A2', ex: 'We flew to Sochi last summer.', exRu: 'Прошлым летом мы летали в Сочи.' },
-      { v1: 'forbid', v2: 'forbade', v3: 'forbidden', ru: 'запрещать', p: 'ABC', lvl: 'B2', ex: 'Smoking is forbidden here.', exRu: 'Здесь курение запрещено.' },
-      { v1: 'forget', v2: 'forgot', v3: 'forgotten', ru: 'забывать', p: 'ABC', lvl: 'A1', ex: 'I forgot to save the file.', exRu: 'Я забыл сохранить файл.' },
-      { v1: 'forgive', v2: 'forgave', v3: 'forgiven', ru: 'прощать', p: 'ABC', lvl: 'B1', ex: 'She forgave him for being late.', exRu: 'Она простила его за опоздание.' },
-      { v1: 'freeze', v2: 'froze', v3: 'frozen', ru: 'замерзать, замораживать', p: 'ABC', lvl: 'B1', ex: 'The lake froze in December.', exRu: 'Озеро замёрзло в декабре.' },
-      { v1: 'give', v2: 'gave', v3: 'given', ru: 'давать', p: 'ABC', lvl: 'A1', ex: 'They gave us clear feedback.', exRu: 'Они дали нам понятную обратную связь.' },
-      { v1: 'go', v2: 'went', v3: 'gone', ru: 'идти, ехать', p: 'ABC', lvl: 'A1', ex: 'He has gone to the store.', exRu: 'Он ушёл в магазин.' },
-      { v1: 'grow', v2: 'grew', v3: 'grown', ru: 'расти, выращивать', p: 'ABC', lvl: 'A2', ex: 'The company grew very fast.', exRu: 'Компания росла очень быстро.' },
-      { v1: 'hide', v2: 'hid', v3: 'hidden', ru: 'прятать(ся)', p: 'ABC', lvl: 'B1', ex: 'He hid the gift in the closet.', exRu: 'Он спрятал подарок в шкафу.' },
-      { v1: 'know', v2: 'knew', v3: 'known', ru: 'знать', p: 'ABC', lvl: 'A1', ex: 'I knew the answer right away.', exRu: 'Я сразу знал ответ.' },
-      { v1: 'lie', v2: 'lay', v3: 'lain', ru: 'лежать', p: 'ABC', lvl: 'B2', ex: 'He lay down to rest for a bit.', exRu: 'Он прилёг немного отдохнуть.' },
-      { v1: 'mistake', v2: 'mistook', v3: 'mistaken', ru: 'ошибаться, путать', p: 'ABC', lvl: 'B2', ex: 'I mistook him for someone else.', exRu: 'Я принял его за другого человека.' },
-      { v1: 'prove', v2: 'proved', v3: 'proven', ru: 'доказывать', p: 'ABC', lvl: 'B2', ex: 'He proved that the theory works.', exRu: 'Он доказал, что теория работает.' },
-      { v1: 'ride', v2: 'rode', v3: 'ridden', ru: 'ездить верхом / на вело', p: 'ABC', lvl: 'A2', ex: 'We rode bikes in the park.', exRu: 'Мы катались на велосипедах в парке.' },
-      { v1: 'ring', v2: 'rang', v3: 'rung', ru: 'звонить', p: 'ABC', lvl: 'A2', ex: 'The phone rang three times.', exRu: 'Телефон прозвонил три раза.' },
-      { v1: 'rise', v2: 'rose', v3: 'risen', ru: 'подниматься, расти', p: 'ABC', lvl: 'B1', ex: "The sun rose at six o'clock.", exRu: 'Солнце взошло в шесть часов.' },
-      { v1: 'see', v2: 'saw', v3: 'seen', ru: 'видеть', p: 'ABC', lvl: 'A1', ex: "I haven't seen that movie yet.", exRu: 'Я ещё не видел этот фильм.' },
-      { v1: 'shake', v2: 'shook', v3: 'shaken', ru: 'трясти', p: 'ABC', lvl: 'B1', ex: 'They shook hands and agreed.', exRu: 'Они пожали руки и договорились.' },
-      { v1: 'show', v2: 'showed', v3: 'shown', ru: 'показывать', p: 'ABC', lvl: 'A2', ex: 'She showed me how it works.', exRu: 'Она показала мне, как это работает.' },
-      { v1: 'sing', v2: 'sang', v3: 'sung', ru: 'петь', p: 'ABC', lvl: 'A2', ex: 'Everyone sang along to the song.', exRu: 'Все подпевали песне.' },
-      { v1: 'sink', v2: 'sank', v3: 'sunk', ru: 'тонуть, погружаться', p: 'ABC', lvl: 'B2', ex: 'The ship sank in deep water.', exRu: 'Корабль затонул на глубине.' },
-      { v1: 'speak', v2: 'spoke', v3: 'spoken', ru: 'говорить (на языке)', p: 'ABC', lvl: 'A1', ex: 'We spoke about the new plan.', exRu: 'Мы поговорили о новом плане.' },
-      { v1: 'steal', v2: 'stole', v3: 'stolen', ru: 'красть', p: 'ABC', lvl: 'B1', ex: 'Someone stole his bicycle.', exRu: 'Кто-то украл его велосипед.' },
-      { v1: 'swear', v2: 'swore', v3: 'sworn', ru: 'клясться, ругаться', p: 'ABC', lvl: 'B2', ex: "He swore he didn't do it.", exRu: 'Он поклялся, что не делал этого.' },
-      { v1: 'swim', v2: 'swam', v3: 'swum', ru: 'плавать', p: 'ABC', lvl: 'A2', ex: 'We swam across the river.', exRu: 'Мы переплыли реку.' },
-      { v1: 'take', v2: 'took', v3: 'taken', ru: 'брать, занимать (время)', p: 'ABC', lvl: 'A1', ex: 'It took me an hour to get there.', exRu: 'У меня ушёл час, чтобы добраться туда.' },
-      { v1: 'tear', v2: 'tore', v3: 'torn', ru: 'рвать', p: 'ABC', lvl: 'B2', ex: 'I accidentally tore the paper.', exRu: 'Я случайно порвал бумагу.' },
-      { v1: 'throw', v2: 'threw', v3: 'thrown', ru: 'бросать', p: 'ABC', lvl: 'A2', ex: 'He threw the ball to me.', exRu: 'Он бросил мне мяч.' },
-      { v1: 'wake', v2: 'woke', v3: 'woken', ru: 'просыпаться, будить', p: 'ABC', lvl: 'A2', ex: 'I woke up early today.', exRu: 'Сегодня я проснулся рано.' },
-      { v1: 'wear', v2: 'wore', v3: 'worn', ru: 'носить (одежду)', p: 'ABC', lvl: 'A2', ex: 'She wore a red jacket.', exRu: 'На ней была красная куртка.' },
-      { v1: 'write', v2: 'wrote', v3: 'written', ru: 'писать', p: 'ABC', lvl: 'A1', ex: 'He wrote a very clear email.', exRu: 'Он написал очень понятное письмо.' },
-      { v1: 'beat', v2: 'beat', v3: 'beaten', ru: 'бить, побеждать', p: 'ABC', lvl: 'B1', ex: 'We beat them in the final game.', exRu: 'Мы обыграли их в финальной игре.' },
-      { v1: 'shrink', v2: 'shrank', v3: 'shrunk', ru: 'уменьшаться, садиться (об одежде)', p: 'ABC', lvl: 'B2', ex: 'My sweater shrank in the wash.', exRu: 'Мой свитер сел после стирки.' },
-      { v1: 'undo', v2: 'undid', v3: 'undone', ru: 'отменять, расстегивать', p: 'ABC', lvl: 'B2', ex: 'I accidentally undid the last change.', exRu: 'Я случайно отменил последнее изменение.' }
+      { v1: "bet", v2: "bet", v3: "bet", ru: "ставить (пари)", p: "AAA", lvl: "B1", ex: "I bet you can't finish this in an hour.", exRu: "Спорю, ты не закончишь это за час." },
+      { v1: "cost", v2: "cost", v3: "cost", ru: "стоить", p: "AAA", lvl: "A1", ex: "The repairs cost a lot of money.", exRu: "Ремонт стоил много денег." },
+      { v1: "cut", v2: "cut", v3: "cut", ru: "резать", p: "AAA", lvl: "A1", ex: "I cut my finger while chopping vegetables.", exRu: "Я порезал палец, когда резал овощи." },
+      { v1: "hit", v2: "hit", v3: "hit", ru: "ударять, попадать", p: "AAA", lvl: "A2", ex: "He hit the ball over the fence.", exRu: "Он ударил по мячу через забор." },
+      { v1: "hurt", v2: "hurt", v3: "hurt", ru: "причинять боль, болеть", p: "AAA", lvl: "A2", ex: "My back hurt after the long run.", exRu: "У меня болела спина после долгой пробежки." },
+      { v1: "let", v2: "let", v3: "let", ru: "позволять, разрешать", p: "AAA", lvl: "A2", ex: "They let us leave early on Friday.", exRu: "Нам разрешили уйти пораньше в пятницу." },
+      { v1: "put", v2: "put", v3: "put", ru: "класть, ставить", p: "AAA", lvl: "A1", ex: "I put my keys on the table.", exRu: "Я положил ключи на стол." },
+      { v1: "quit", v2: "quit", v3: "quit", ru: "бросать, увольняться", p: "AAA", lvl: "B1", ex: "He quit his job last month.", exRu: "Он уволился с работы в прошлом месяце." },
+      { v1: "read", v2: "read", v3: "read", ru: "читать", p: "AAA", lvl: "A1", ex: "I read that book two years ago.", exRu: "Я читал ту книгу два года назад." },
+      { v1: "set", v2: "set", v3: "set", ru: "устанавливать, настраивать", p: "AAA", lvl: "A2", ex: "She set the alarm for 7 a.m.", exRu: "Она поставила будильник на 7 утра." },
+      { v1: "shut", v2: "shut", v3: "shut", ru: "закрывать", p: "AAA", lvl: "A2", ex: "Please shut the window, it's cold.", exRu: "Пожалуйста, закрой окно, холодно." },
+      { v1: "spread", v2: "spread", v3: "spread", ru: "распространять, намазывать", p: "AAA", lvl: "B1", ex: "The news spread quickly.", exRu: "Новость быстро распространилась." },
+      { v1: "bring", v2: "brought", v3: "brought", ru: "приносить", p: "ABB", lvl: "A1", ex: "She brought coffee for everyone.", exRu: "Она принесла кофе всем." },
+      { v1: "build", v2: "built", v3: "built", ru: "строить", p: "ABB", lvl: "A2", ex: "They built this house in 1995.", exRu: "Они построили этот дом в 1995 году." },
+      { v1: "buy", v2: "bought", v3: "bought", ru: "покупать", p: "ABB", lvl: "A1", ex: "We bought a new laptop yesterday.", exRu: "Вчера мы купили новый ноутбук." },
+      { v1: "catch", v2: "caught", v3: "caught", ru: "ловить, успеть на", p: "ABB", lvl: "A2", ex: "I caught the last bus home.", exRu: "Я успел на последний автобус домой." },
+      { v1: "deal", v2: "dealt", v3: "dealt", ru: "иметь дело, справляться", p: "ABB", lvl: "B1", ex: "We dealt with this issue last week.", exRu: "Мы разобрались с этой проблемой на прошлой неделе." },
+      { v1: "feed", v2: "fed", v3: "fed", ru: "кормить", p: "ABB", lvl: "A2", ex: "Have you fed the cat yet?", exRu: "Ты уже покормил кота?" },
+      { v1: "feel", v2: "felt", v3: "felt", ru: "чувствовать", p: "ABB", lvl: "A1", ex: "I felt much better after sleeping.", exRu: "После сна я почувствовал себя намного лучше." },
+      { v1: "fight", v2: "fought", v3: "fought", ru: "бороться, драться", p: "ABB", lvl: "A2", ex: "They fought hard to win.", exRu: "Они упорно боролись за победу." },
+      { v1: "find", v2: "found", v3: "found", ru: "находить", p: "ABB", lvl: "A1", ex: "I finally found my wallet.", exRu: "Я наконец нашёл свой кошелёк." },
+      { v1: "get", v2: "got", v3: "got/gotten", ru: "получать, становиться", p: "ABB", lvl: "A1", ex: "He got a message from his manager.", exRu: "Он получил сообщение от руководителя." },
+      { v1: "hang", v2: "hung", v3: "hung", ru: "вешать, висеть", p: "ABB", lvl: "B1", ex: "We hung the picture on the wall.", exRu: "Мы повесили картину на стену." },
+      { v1: "have", v2: "had", v3: "had", ru: "иметь", p: "ABB", lvl: "A1", ex: "We had a great time in the park.", exRu: "Мы отлично провели время в парке." },
+      { v1: "hear", v2: "heard", v3: "heard", ru: "слышать", p: "ABB", lvl: "A1", ex: "Did you hear what he said?", exRu: "Ты слышал, что он сказал?" },
+      { v1: "hold", v2: "held", v3: "held", ru: "держать, проводить", p: "ABB", lvl: "A2", ex: "The meeting was held online.", exRu: "Встреча прошла онлайн." },
+      { v1: "keep", v2: "kept", v3: "kept", ru: "хранить, продолжать", p: "ABB", lvl: "A2", ex: "She kept all the receipts.", exRu: "Она сохранила все чеки." },
+      { v1: "lead", v2: "led", v3: "led", ru: "вести, руководить", p: "ABB", lvl: "B1", ex: "He led the team through the project.", exRu: "Он вёл команду на протяжении проекта." },
+      { v1: "leave", v2: "left", v3: "left", ru: "уходить, оставлять", p: "ABB", lvl: "A1", ex: "I left my charger at work.", exRu: "Я оставил зарядку на работе." },
+      { v1: "lend", v2: "lent", v3: "lent", ru: "одалживать (кому-то)", p: "ABB", lvl: "A2", ex: "He lent me his umbrella.", exRu: "Он одолжил мне свой зонт." },
+      { v1: "lose", v2: "lost", v3: "lost", ru: "терять, проигрывать", p: "ABB", lvl: "A2", ex: "I lost track of time.", exRu: "Я потерял счёт времени." },
+      { v1: "make", v2: "made", v3: "made", ru: "делать, создавать", p: "ABB", lvl: "A1", ex: "We made dinner together.", exRu: "Мы вместе приготовили ужин." },
+      { v1: "mean", v2: "meant", v3: "meant", ru: "означать, иметь в виду", p: "ABB", lvl: "A2", ex: "I didn't mean to interrupt you.", exRu: "Я не хотел тебя перебивать." },
+      { v1: "meet", v2: "met", v3: "met", ru: "встречать(ся)", p: "ABB", lvl: "A1", ex: "We met at a conference in Moscow.", exRu: "Мы встретились на конференции в Москве." },
+      { v1: "pay", v2: "paid", v3: "paid", ru: "платить", p: "ABB", lvl: "A1", ex: "Have you paid the electricity bill?", exRu: "Ты оплатил счёт за электричество?" },
+      { v1: "say", v2: "said", v3: "said", ru: "говорить, сказать", p: "ABB", lvl: "A1", ex: "She said she would be late.", exRu: "Она сказала, что опоздает." },
+      { v1: "sell", v2: "sold", v3: "sold", ru: "продавать", p: "ABB", lvl: "A2", ex: "They sold their old car.", exRu: "Они продали свою старую машину." },
+      { v1: "send", v2: "sent", v3: "sent", ru: "отправлять", p: "ABB", lvl: "A1", ex: "I sent you the report an hour ago.", exRu: "Я отправил тебе отчёт час назад." },
+      { v1: "shine", v2: "shone", v3: "shone", ru: "светить, сиять", p: "ABB", lvl: "B1", ex: "The sun shone all day long.", exRu: "Солнце светило весь день." },
+      { v1: "shoot", v2: "shot", v3: "shot", ru: "стрелять, снимать (видео)", p: "ABB", lvl: "B1", ex: "They shot the film in two months.", exRu: "Они сняли фильм за два месяца." },
+      { v1: "sit", v2: "sat", v3: "sat", ru: "сидеть", p: "ABB", lvl: "A1", ex: "We sat by the window.", exRu: "Мы сидели у окна." },
+      { v1: "sleep", v2: "slept", v3: "slept", ru: "спать", p: "ABB", lvl: "A1", ex: "I slept only five hours last night.", exRu: "Прошлой ночью я спал всего пять часов." },
+      { v1: "spend", v2: "spent", v3: "spent", ru: "тратить, проводить (время)", p: "ABB", lvl: "A2", ex: "We spent the weekend at home.", exRu: "Мы провели выходные дома." },
+      { v1: "stand", v2: "stood", v3: "stood", ru: "стоять", p: "ABB", lvl: "A1", ex: "He stood near the entrance.", exRu: "Он стоял рядом со входом." },
+      { v1: "stick", v2: "stuck", v3: "stuck", ru: "приклеивать, застревать", p: "ABB", lvl: "B1", ex: "We got stuck in traffic.", exRu: "Мы застряли в пробке." },
+      { v1: "strike", v2: "struck", v3: "struck", ru: "ударять, поражать", p: "ABB", lvl: "B2", ex: "An idea suddenly struck me.", exRu: "Меня вдруг осенила идея." },
+      { v1: "teach", v2: "taught", v3: "taught", ru: "учить, обучать", p: "ABB", lvl: "A2", ex: "He taught me how to use Python.", exRu: "Он научил меня пользоваться Python." },
+      { v1: "tell", v2: "told", v3: "told", ru: "рассказывать, говорить", p: "ABB", lvl: "A1", ex: "She told us a funny story.", exRu: "Она рассказала нам смешную историю." },
+      { v1: "think", v2: "thought", v3: "thought", ru: "думать", p: "ABB", lvl: "A1", ex: "I thought the meeting was tomorrow.", exRu: "Я думал, что встреча завтра." },
+      { v1: "understand", v2: "understood", v3: "understood", ru: "понимать", p: "ABB", lvl: "A1", ex: "Everyone understood the instructions.", exRu: "Все поняли инструкции." },
+      { v1: "win", v2: "won", v3: "won", ru: "выигрывать, побеждать", p: "ABB", lvl: "A1", ex: "Our team won the match.", exRu: "Наша команда выиграла матч." },
+      { v1: "become", v2: "became", v3: "become", ru: "становиться", p: "ABA", lvl: "A2", ex: "It became very quiet in the room.", exRu: "В комнате стало очень тихо." },
+      { v1: "come", v2: "came", v3: "come", ru: "приходить", p: "ABA", lvl: "A1", ex: "They came back late at night.", exRu: "Они вернулись поздно ночью." },
+      { v1: "run", v2: "ran", v3: "run", ru: "бегать, управлять", p: "ABA", lvl: "A1", ex: "I ran five kilometers this morning.", exRu: "Сегодня утром я пробежал пять километров." },
+      { v1: "be", v2: "was/were", v3: "been", ru: "быть", p: "ABC", lvl: "A1", ex: "She has been very busy lately.", exRu: "В последнее время она очень занята." },
+      { v1: "begin", v2: "began", v3: "begun", ru: "начинать", p: "ABC", lvl: "A1", ex: "The show began at 8 p.m.", exRu: "Шоу началось в 8 вечера." },
+      { v1: "bite", v2: "bit", v3: "bitten", ru: "кусать", p: "ABC", lvl: "B1", ex: "A mosquito bit me on the arm.", exRu: "Комар укусил меня за руку." },
+      { v1: "blow", v2: "blew", v3: "blown", ru: "дуть", p: "ABC", lvl: "B1", ex: "The wind blew hard all night.", exRu: "Ветер сильно дул всю ночь." },
+      { v1: "break", v2: "broke", v3: "broken", ru: "ломать(ся)", p: "ABC", lvl: "A2", ex: "My phone screen broke yesterday.", exRu: "Вчера у меня разбился экран телефона." },
+      { v1: "choose", v2: "chose", v3: "chosen", ru: "выбирать", p: "ABC", lvl: "A2", ex: "We chose the blue option.", exRu: "Мы выбрали синий вариант." },
+      { v1: "do", v2: "did", v3: "done", ru: "делать", p: "ABC", lvl: "A1", ex: "Have you done your homework?", exRu: "Ты сделал домашнее задание?" },
+      { v1: "draw", v2: "drew", v3: "drawn", ru: "рисовать, тянуть", p: "ABC", lvl: "A2", ex: "She drew a quick sketch.", exRu: "Она сделала быстрый набросок." },
+      { v1: "drink", v2: "drank", v3: "drunk", ru: "пить", p: "ABC", lvl: "A1", ex: "I drank two cups of coffee.", exRu: "Я выпил две чашки кофе." },
+      { v1: "drive", v2: "drove", v3: "driven", ru: "водить (машину)", p: "ABC", lvl: "A2", ex: "We drove along the coast.", exRu: "Мы ехали вдоль побережья." },
+      { v1: "eat", v2: "ate", v3: "eaten", ru: "есть", p: "ABC", lvl: "A1", ex: "We ate pizza for dinner.", exRu: "Мы ели пиццу на ужин." },
+      { v1: "fall", v2: "fell", v3: "fallen", ru: "падать", p: "ABC", lvl: "A2", ex: "Prices fell by ten percent.", exRu: "Цены упали на десять процентов." },
+      { v1: "fly", v2: "flew", v3: "flown", ru: "летать", p: "ABC", lvl: "A2", ex: "We flew to Sochi last summer.", exRu: "Прошлым летом мы летали в Сочи." },
+      { v1: "forbid", v2: "forbade", v3: "forbidden", ru: "запрещать", p: "ABC", lvl: "B2", ex: "Smoking is forbidden here.", exRu: "Здесь курить запрещено." },
+      { v1: "forget", v2: "forgot", v3: "forgotten", ru: "забывать", p: "ABC", lvl: "A2", ex: "I forgot to save the file.", exRu: "Я забыл сохранить файл." },
+      { v1: "forgive", v2: "forgave", v3: "forgiven", ru: "прощать", p: "ABC", lvl: "B1", ex: "She forgave him for being late.", exRu: "Она простила его за опоздание." },
+      { v1: "freeze", v2: "froze", v3: "frozen", ru: "замерзать, замораживать", p: "ABC", lvl: "B1", ex: "The lake froze in December.", exRu: "Озеро замёрзло в декабре." },
+      { v1: "give", v2: "gave", v3: "given", ru: "давать", p: "ABC", lvl: "A1", ex: "They gave us clear feedback.", exRu: "Они дали нам чёткую обратную связь." },
+      { v1: "go", v2: "went", v3: "gone", ru: "идти, ехать", p: "ABC", lvl: "A1", ex: "He has gone to the store.", exRu: "Он ушёл в магазин." },
+      { v1: "grow", v2: "grew", v3: "grown", ru: "расти, выращивать", p: "ABC", lvl: "A2", ex: "The company grew very fast.", exRu: "Компания росла очень быстро." },
+      { v1: "hide", v2: "hid", v3: "hidden", ru: "прятать(ся)", p: "ABC", lvl: "B1", ex: "He hid the gift in the closet.", exRu: "Он спрятал подарок в шкафу." },
+      { v1: "know", v2: "knew", v3: "known", ru: "знать", p: "ABC", lvl: "A1", ex: "I knew the answer right away.", exRu: "Я сразу знал ответ." },
+      { v1: "lie", v2: "lay", v3: "lain", ru: "лежать", p: "ABC", lvl: "B1", ex: "He lay down to rest for a bit.", exRu: "Он прилёг немного отдохнуть." },
+      { v1: "mistake", v2: "mistook", v3: "mistaken", ru: "ошибаться, путать", p: "ABC", lvl: "B2", ex: "I mistook him for someone else.", exRu: "Я принял его за другого человека." },
+      { v1: "prove", v2: "proved", v3: "proven", ru: "доказывать", p: "ABC", lvl: "B1", ex: "He proved that the theory works.", exRu: "Он доказал, что теория работает." },
+      { v1: "ride", v2: "rode", v3: "ridden", ru: "ездить верхом / на вело", p: "ABC", lvl: "A2", ex: "We rode bikes in the park.", exRu: "Мы катались на велосипедах в парке." },
+      { v1: "ring", v2: "rang", v3: "rung", ru: "звонить", p: "ABC", lvl: "A2", ex: "The phone rang three times.", exRu: "Телефон прозвонил три раза." },
+      { v1: "rise", v2: "rose", v3: "risen", ru: "подниматься, расти", p: "ABC", lvl: "B1", ex: "The sun rose at six o'clock.", exRu: "Солнце взошло в шесть часов." },
+      { v1: "see", v2: "saw", v3: "seen", ru: "видеть", p: "ABC", lvl: "A1", ex: "I haven't seen that movie yet.", exRu: "Я ещё не видел этот фильм." },
+      { v1: "shake", v2: "shook", v3: "shaken", ru: "трясти", p: "ABC", lvl: "B1", ex: "They shook hands and agreed.", exRu: "Они пожали руки и договорились." },
+      { v1: "show", v2: "showed", v3: "shown", ru: "показывать", p: "ABC", lvl: "A2", ex: "She showed me how it works.", exRu: "Она показала мне, как это работает." },
+      { v1: "sing", v2: "sang", v3: "sung", ru: "петь", p: "ABC", lvl: "A2", ex: "Everyone sang along to the song.", exRu: "Все подпевали песне." },
+      { v1: "sink", v2: "sank", v3: "sunk", ru: "тонуть, погружаться", p: "ABC", lvl: "B1", ex: "The ship sank in deep water.", exRu: "Корабль затонул на глубине." },
+      { v1: "speak", v2: "spoke", v3: "spoken", ru: "говорить (на языке)", p: "ABC", lvl: "A1", ex: "We spoke about the new plan.", exRu: "Мы поговорили о новом плане." },
+      { v1: "steal", v2: "stole", v3: "stolen", ru: "красть", p: "ABC", lvl: "B1", ex: "Someone stole his bicycle.", exRu: "Кто-то украл его велосипед." },
+      { v1: "swear", v2: "swore", v3: "sworn", ru: "клясться, ругаться", p: "ABC", lvl: "B2", ex: "He swore he didn't do it.", exRu: "Он поклялся, что не делал этого." },
+      { v1: "swim", v2: "swam", v3: "swum", ru: "плавать", p: "ABC", lvl: "A2", ex: "We swam across the river.", exRu: "Мы переплыли реку." },
+      { v1: "take", v2: "took", v3: "taken", ru: "брать, занимать (время)", p: "ABC", lvl: "A1", ex: "It took me an hour to get there.", exRu: "У меня ушёл час, чтобы добраться туда." },
+      { v1: "tear", v2: "tore", v3: "torn", ru: "рвать", p: "ABC", lvl: "B1", ex: "I accidentally tore the paper.", exRu: "Я случайно порвал бумагу." },
+      { v1: "throw", v2: "threw", v3: "thrown", ru: "бросать", p: "ABC", lvl: "A2", ex: "He threw the ball to me.", exRu: "Он бросил мне мяч." },
+      { v1: "wake", v2: "woke", v3: "woken", ru: "просыпаться, будить", p: "ABC", lvl: "A2", ex: "I woke up early today.", exRu: "Сегодня я проснулся рано." },
+      { v1: "wear", v2: "wore", v3: "worn", ru: "носить (одежду)", p: "ABC", lvl: "A2", ex: "She wore a red jacket.", exRu: "На ней была красная куртка." },
+      { v1: "write", v2: "wrote", v3: "written", ru: "писать", p: "ABC", lvl: "A1", ex: "He wrote a very clear email.", exRu: "Он написал очень понятное письмо." },
+      { v1: "beat", v2: "beat", v3: "beaten", ru: "бить, побеждать", p: "ABC", lvl: "B1", ex: "We beat them in the final game.", exRu: "Мы победили их в финальной игре." },
+      { v1: "shrink", v2: "shrank", v3: "shrunk", ru: "уменьшаться, садиться (об одежде)", p: "ABC", lvl: "B2", ex: "My sweater shrank in the wash.", exRu: "Мой свитер сел после стирки." },
+      { v1: "undo", v2: "undid", v3: "undone", ru: "отменять, расстегивать", p: "ABC", lvl: "B1", ex: "I accidentally undid the last change.", exRu: "Я случайно отменил последнее изменение." }
     ];
 
-    // 1.1. БАЗА ФРАЗОВЫХ ГЛАГОЛОВ (100)
+    // 1.1. БАЗА ФРАЗОВЫХ ГЛАГОЛОВ (110)
     const PHRASAL_VERBS = [
       { id: 'give up', base: 'give', particle: 'up', ru: 'сдаваться, бросать', lvl: 'A2', ex: 'Never give up on your dreams.', exRu: 'Никогда не отказывайся от своей мечты.' },
       { id: 'look after', base: 'look', particle: 'after', ru: 'присматривать за', lvl: 'A2', ex: 'Can you look after my dog tonight?', exRu: 'Можешь присмотреть за моей собакой сегодня вечером?' },
@@ -820,7 +824,7 @@
       { id: 'quiz_streak_5', icon: '🔥', title: 'В ударе', desc: 'Серия из 5 верных ответов в квизе' },
       { id: 'master_10', icon: '🌱', title: 'Первая десятка', desc: 'Освоить 10 глаголов на 3★' },
       { id: 'master_30', icon: '🌿', title: 'Уверенный старт', desc: 'Освоить 30 глаголов на 3★' },
-      { id: 'master_80', icon: '👑', title: 'Все глаголы', desc: 'Освоить все 80 глаголов на 3★' },
+      { id: 'master_80', icon: '👑', title: 'Все глаголы', desc: 'Освоить все глаголы на 3★' },
       { id: 'sprint_10', icon: '⚡', title: 'Спринтер', desc: 'Набрать 10+ в спринте' },
       { id: 'sprint_20', icon: '🚀', title: 'Молния', desc: 'Набрать 20+ в спринте' },
       { id: 'daily_done', icon: '🎯', title: 'Цель дня', desc: 'Выполнить дневную цель' },
@@ -999,7 +1003,7 @@
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = state.settings.accent || 'en-US';
+      u.lang = 'en-US';
       u.rate = 0.92;
       window.speechSynthesis.speak(u);
     }
@@ -1100,8 +1104,10 @@
     function applyTheme() {
       const isDark = state.settings.theme !== 'light';
       document.documentElement.classList.toggle('dark', isDark);
-      document.getElementById('theme-btn').textContent = isDark ? '☀️' : '🌙';
-      document.getElementById('sfx-btn').textContent = state.settings.sfx ? '🔊' : '🔇';
+      const themeIcon = document.getElementById('theme-icon');
+      const sfxIcon = document.getElementById('sfx-icon');
+      if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+      if (sfxIcon) sfxIcon.textContent = state.settings.sfx ? '🔊' : '🔇';
     }
 
     function updateHeaderUI() {
@@ -1133,12 +1139,6 @@
       document.getElementById('mastered-count').textContent = mastered;
       document.getElementById('mastered-total').textContent = deck.items.length;
       document.getElementById('sprint-best-score').textContent = state.bestSprint || 0;
-
-      const usBtn = document.getElementById('accent-us');
-      const ukBtn = document.getElementById('accent-uk');
-      const isUS = (state.settings.accent || 'en-US') === 'en-US';
-      usBtn.className = `px-2.5 py-1.5 transition ${isUS ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`;
-      ukBtn.className = `px-2.5 py-1.5 transition ${!isUS ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`;
     }
 
     function updateFilterButtons() {
@@ -1778,8 +1778,6 @@
       });
 
       document.getElementById('daily-goal-select').addEventListener('change', e => { state.dailyGoal = Number(e.target.value); saveState(); updateHeaderUI(); });
-      document.getElementById('accent-us').addEventListener('click', () => { state.settings.accent = 'en-US'; saveState(); updateHeaderUI(); });
-      document.getElementById('accent-uk').addEventListener('click', () => { state.settings.accent = 'en-GB'; saveState(); updateHeaderUI(); });
       document.getElementById('sfx-btn').addEventListener('click', () => { state.settings.sfx = !state.settings.sfx; saveState(); applyTheme(); });
       document.getElementById('theme-btn').addEventListener('click', () => { state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); });
       document.getElementById('auth-btn').addEventListener('click', () => { if (window.__toggleAuth) window.__toggleAuth(); });
