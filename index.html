@@ -60,12 +60,6 @@
 
         <!-- Правые бейджи и кнопки -->
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Статус синхронизации / Вход Google -->
-          <button id="auth-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center gap-2">
-            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="auth-label">Войти через Google</span>
-          </button>
-
           <!-- Серия дней -->
           <div class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 flex items-center gap-1" title="Серия дней подряд">
             <span>🔥</span> <span id="streak-count">0</span>
@@ -76,26 +70,57 @@
             <span>🏆</span> <span id="achievements-count">0/10</span>
           </button>
 
-          <!-- Акцент -->
-          <div class="inline-flex rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 text-xs font-bold">
-            <button id="accent-us" type="button" class="px-2.5 py-1.5 transition">US</button>
-            <button id="accent-uk" type="button" class="px-2.5 py-1.5 transition">UK</button>
+          <!-- Раскрывающееся меню настроек -->
+          <div class="relative" id="settings-menu-wrap">
+            <button id="settings-toggle-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center gap-1.5" title="Настройки и профиль">
+              <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span>⚙️</span>
+            </button>
+
+            <div id="settings-dropdown" class="hidden absolute right-0 mt-2 w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-3 z-40 space-y-2.5">
+              <!-- Авторизация / профиль Google -->
+              <button id="auth-btn" type="button" class="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-between gap-2">
+                <span id="auth-label" class="truncate">Войти через Google</span>
+                <span class="text-slate-400">→</span>
+              </button>
+
+              <div class="h-px bg-slate-100 dark:bg-slate-800"></div>
+
+              <!-- Акцент -->
+              <div class="flex items-center justify-between px-1">
+                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Акцент озвучки</span>
+                <div class="inline-flex rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                  <button id="accent-us" type="button" class="px-2.5 py-1 transition">US</button>
+                  <button id="accent-uk" type="button" class="px-2.5 py-1 transition">UK</button>
+                </div>
+              </div>
+
+              <!-- Цель дня -->
+              <div class="flex items-center justify-between px-1">
+                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Цель дня</span>
+                <select id="daily-goal-select" class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="5">5 / день</option>
+                  <option value="10" selected>10 / день</option>
+                  <option value="20">20 / день</option>
+                </select>
+              </div>
+
+              <div class="h-px bg-slate-100 dark:bg-slate-800"></div>
+
+              <!-- Быстрые переключатели -->
+              <div class="grid grid-cols-3 gap-1.5">
+                <button id="sfx-btn" type="button" class="py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-center text-sm" title="Звуковые эффекты">
+                  🔊
+                </button>
+                <button id="theme-btn" type="button" class="py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-center text-sm" title="Сменить тему">
+                  ☀️
+                </button>
+                <button id="data-btn" type="button" class="py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-center text-sm" title="Экспорт / Импорт JSON">
+                  💾
+                </button>
+              </div>
+            </div>
           </div>
-
-          <!-- Звук -->
-          <button id="sfx-btn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-center text-sm" title="Звуковые эффекты">
-            🔊
-          </button>
-
-          <!-- Тема -->
-          <button id="theme-btn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-center text-sm" title="Сменить тему">
-            ☀️
-          </button>
-
-          <!-- Экспорт / Импорт / Сброс -->
-          <button id="data-btn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-center text-sm" title="Экспорт / Импорт JSON">
-            💾
-          </button>
         </div>
       </div>
 
@@ -107,7 +132,7 @@
         </div>
 
         <!-- XP бар -->
-        <div class="md:col-span-4">
+        <div class="md:col-span-5">
           <div class="flex justify-between text-[11px] font-semibold mb-1">
             <span id="xp-text">0 XP</span>
             <span id="xp-next" class="text-slate-500 dark:text-slate-400">До ур. 2: 100 XP</span>
@@ -118,7 +143,7 @@
         </div>
 
         <!-- Цель дня -->
-        <div class="md:col-span-4">
+        <div class="md:col-span-5">
           <div class="flex justify-between text-[11px] font-semibold mb-1">
             <span>🎯 Цель дня: <strong id="daily-text">0 / 10</strong></span>
             <span id="daily-status" class="text-emerald-600 dark:text-emerald-400"></span>
@@ -126,15 +151,6 @@
           <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
             <div id="daily-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
-        </div>
-
-        <!-- Выбор цели -->
-        <div class="md:col-span-2 flex md:justify-end">
-          <select id="daily-goal-select" class="w-full md:w-auto px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="5">5 / день</option>
-            <option value="10" selected>10 / день</option>
-            <option value="20">20 / день</option>
-          </select>
         </div>
       </div>
     </header>
@@ -167,12 +183,6 @@
       <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
         <div class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           Освоено: <span id="mastered-count" class="text-emerald-600 dark:text-emerald-400">0</span> / <span id="mastered-total">100</span>
-        </div>
-        <div id="pattern-legend" class="flex items-center gap-1.5">
-          <span class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">AAA</span>
-          <span class="px-2 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300">ABB</span>
-          <span class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300">ABA</span>
-          <span class="px-2 py-1 rounded-lg bg-violet-500/15 text-violet-700 dark:text-violet-300">ABC</span>
         </div>
       </div>
     </div>
@@ -1074,7 +1084,6 @@
       });
 
       const isVerbs = currentDeck === 'verbs';
-      document.getElementById('pattern-legend').classList.toggle('hidden', !isVerbs);
       document.getElementById('pattern-filter-row').classList.toggle('hidden', !isVerbs);
 
       document.querySelectorAll('.pattern-btn').forEach(btn => {
@@ -1181,7 +1190,7 @@
             <td class="py-3 px-4 text-center"><button type="button" onclick="window.toggleFavorite('${safeKey}')" class="text-base ${isFav ? 'text-amber-400' : 'text-slate-300 dark:text-slate-600'}">${isFav ? '★' : '☆'}</button></td>
             ${mainCells}
             <td class="py-3 px-3 text-center"><span class="inline-block px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800">${v.lvl}</span></td>
-            <td class="py-3 px-3 text-center"><span class="text-xs ${isMastered ? 'text-emerald-500' : hasMistake ? 'text-rose-400' : 'text-amber-400'}">${renderStars(stars)}</span></td>
+            <td class="py-3 px-3 text-center"><span class="text-xs text-amber-400">${renderStars(stars)}</span></td>
             <td class="py-3 px-4 text-right whitespace-nowrap">
               <button type="button" onclick="${speakAction}" class="px-2 py-1 rounded-lg text-xs hover:bg-slate-200 dark:hover:bg-slate-700">🔊</button>
               <button type="button" onclick="window.toggleExpand('${safeKey}')" class="px-2 py-1 rounded-lg text-xs hover:bg-slate-200 dark:hover:bg-slate-700">${isExpanded ? '▲' : '▼'}</button>
@@ -1633,6 +1642,20 @@
       document.getElementById('theme-btn').addEventListener('click', () => { state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); });
       document.getElementById('auth-btn').addEventListener('click', () => { if (window.__toggleAuth) window.__toggleAuth(); });
 
+      const settingsBtn = document.getElementById('settings-toggle-btn');
+      const settingsDropdown = document.getElementById('settings-dropdown');
+      const settingsWrap = document.getElementById('settings-menu-wrap');
+      settingsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        settingsDropdown.classList.toggle('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        if (!settingsWrap.contains(e.target)) settingsDropdown.classList.add('hidden');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') settingsDropdown.classList.add('hidden');
+      });
+
       document.getElementById('quiz-form').addEventListener('submit', checkQuizAnswer);
       document.getElementById('quiz-hint-btn').addEventListener('click', giveQuizHint);
       document.getElementById('quiz-next-btn').addEventListener('click', nextQuizQuestion);
@@ -1641,10 +1664,10 @@
       document.getElementById('sprint-start-btn').addEventListener('click', startSprint);
       document.getElementById('sprint-retry-btn').addEventListener('click', startSprint);
 
-      document.getElementById('achievements-btn').addEventListener('click', () => { renderAchievementsModal(); document.getElementById('achievements-modal').classList.remove('hidden'); });
-      document.getElementById('close-ach-btn').addEventListener('click', () => document.getElementById('achievements-modal').classList.add('hidden'));
-
-      document.getElementById('data-btn').addEventListener('click', () => document.getElementById('data-modal').classList.remove('hidden'));
+      document.getElementById('data-btn').addEventListener('click', () => {
+        settingsDropdown.classList.add('hidden');
+        document.getElementById('data-modal').classList.remove('hidden');
+      });
       document.getElementById('close-data-btn').addEventListener('click', () => document.getElementById('data-modal').classList.add('hidden'));
       document.getElementById('export-btn').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
