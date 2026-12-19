@@ -1296,6 +1296,18 @@
       return target.toLowerCase().split('/').map(clean).includes(user);
     }
 
+    function isPhraseMatch(input, target) {
+      const clean = (s) => s
+        .trim()
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/[.,!?;:"()]/g, '')
+        .replace(/\s+/g, ' ');
+      const user = clean(input);
+      if (!user) return false;
+      return user === clean(target);
+    }
+
     function nextQuizQuestion() {
       const deck = getDeckConfig();
       const pool = deck.items.filter(v => !quizVerb || deck.keyOf(v) !== deck.keyOf(quizVerb));
@@ -1344,18 +1356,16 @@
         document.getElementById('quiz-hint-btn').classList.remove('hidden');
         v2Input.focus();
       } else {
-        document.getElementById('quiz-v1').textContent = quizVerb.id;
+        document.getElementById('quiz-v1').textContent = quizVerb.ru;
         document.getElementById('quiz-ru').textContent = `Буквально: «${quizVerb.literal}»`;
-        inputsGrid.classList.add('hidden');
-        document.getElementById('quiz-submit-btn').classList.add('hidden');
-        document.getElementById('quiz-hint-btn').classList.add('hidden');
-        choiceBox.classList.remove('hidden');
-        const others = IDIOMS.filter(i => i.id !== quizVerb.id).sort(() => Math.random() - 0.5).slice(0, 3);
-        const options = [quizVerb, ...others].sort(() => Math.random() - 0.5);
-        choiceBox.innerHTML = options.map(opt => `<button type="button" data-id="${opt.id.replace(/"/g, '&quot;')}" class="idiom-opt-btn p-3.5 rounded-2xl text-sm font-semibold text-left bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">${opt.ru}</button>`).join('');
-        choiceBox.querySelectorAll('.idiom-opt-btn').forEach(btn => {
-          btn.addEventListener('click', () => handleIdiomChoice(btn, choiceBox));
-        });
+        document.getElementById('quiz-label-v2').textContent = 'Идиома на английском';
+        v2Input.placeholder = 'Введите фразу целиком...';
+        inputsGrid.className = 'grid grid-cols-1 gap-4';
+        v3Wrap.classList.add('hidden');
+        choiceBox.classList.add('hidden');
+        document.getElementById('quiz-submit-btn').classList.remove('hidden');
+        document.getElementById('quiz-hint-btn').classList.remove('hidden');
+        v2Input.focus();
       }
       updateQuizStatusUI();
     }
@@ -1382,6 +1392,8 @@
         recordDailyActivity();
       } else {
         quizStreak = 0;
+        const prev = deck.mastery[key] || 0;
+        if (prev > 0) deck.mastery[key] = prev - 1;
         deck.mistakes[key] = true;
         btn.classList.add('!bg-rose-600', '!text-white', '!border-rose-500');
         choiceBox.querySelectorAll('.idiom-opt-btn').forEach(b => { if (b.dataset.id === quizVerb.id) b.classList.add('!border-emerald-500', '!bg-emerald-500/20'); });
@@ -1398,13 +1410,17 @@
 
     function checkQuizAnswer(e) {
       if (e) e.preventDefault();
-      if (!quizVerb || quizAnswered || currentDeck === 'idioms') return;
+      if (!quizVerb || quizAnswered) return;
       const deck = getDeckConfig();
       const key = deck.keyOf(quizVerb);
       const v2Input = document.getElementById('quiz-input-v2');
       const v3Input = document.getElementById('quiz-input-v3');
-      const okV2 = currentDeck === 'phrasal' ? isFormMatch(v2Input.value, quizVerb.particle) : isFormMatch(v2Input.value, quizVerb.v2);
-      const okV3 = currentDeck === 'phrasal' ? true : isFormMatch(v3Input.value, quizVerb.v3);
+      const okV2 = currentDeck === 'phrasal'
+        ? isFormMatch(v2Input.value, quizVerb.particle)
+        : currentDeck === 'idioms'
+          ? isPhraseMatch(v2Input.value, quizVerb.id)
+          : isFormMatch(v2Input.value, quizVerb.v2);
+      const okV3 = currentDeck === 'verbs' ? isFormMatch(v3Input.value, quizVerb.v3) : true;
       const fb = document.getElementById('quiz-feedback');
       const card = document.getElementById('quiz-card');
 
@@ -1424,7 +1440,7 @@
         const mult = (quizHintUsed || prev >= 3) ? 1 : getQuizMultiplier(quizStreak);
         const gained = Math.round(base * mult);
         fb.className = 'rounded-xl p-3.5 text-sm font-medium bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
-        fb.innerHTML = currentDeck === 'phrasal'
+        fb.innerHTML = currentDeck === 'phrasal' || currentDeck === 'idioms'
           ? `✅ Верно! <strong>${quizVerb.id}</strong> (+${gained} XP)`
           : `✅ Верно! <strong>${quizVerb.v1} — ${quizVerb.v2} — ${quizVerb.v3}</strong> (+${gained} XP${mult > 1 ? `, комбо x${mult}` : ''})`;
         v2Input.classList.add('border-emerald-500');
@@ -1437,9 +1453,11 @@
         if (currentDeck === 'verbs') checkMasteryAchievements();
       } else {
         quizStreak = 0;
+        const prev = deck.mastery[key] || 0;
+        if (prev > 0) deck.mastery[key] = prev - 1;
         deck.mistakes[key] = true;
         fb.className = 'rounded-xl p-3.5 text-sm font-medium bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30';
-        fb.innerHTML = currentDeck === 'phrasal'
+        fb.innerHTML = currentDeck === 'phrasal' || currentDeck === 'idioms'
           ? `❌ Правильный ответ: <strong class="font-mono">${quizVerb.id}</strong>`
           : `❌ Правильный ответ: <strong class="font-mono">${quizVerb.v2} — ${quizVerb.v3}</strong>`;
         if (!okV2) v2Input.classList.add('border-rose-500');
@@ -1455,12 +1473,15 @@
     }
 
     function giveQuizHint() {
-      if (!quizVerb || quizAnswered || currentDeck === 'idioms') return;
+      if (!quizVerb || quizAnswered) return;
       quizHintUsed = true;
       const v2Input = document.getElementById('quiz-input-v2');
       const v3Input = document.getElementById('quiz-input-v3');
       if (currentDeck === 'phrasal') {
         if (!v2Input.value) v2Input.value = quizVerb.particle.slice(0, 1);
+      } else if (currentDeck === 'idioms') {
+        const firstWord = quizVerb.id.split(' ')[0];
+        if (!v2Input.value) v2Input.value = firstWord + ' ';
       } else {
         if (!v2Input.value) v2Input.value = quizVerb.v2.slice(0, 1);
         if (!v3Input.value) v3Input.value = quizVerb.v3.slice(0, 1);
@@ -1549,6 +1570,8 @@
             sfxSuccess();
           } else {
             sprintWrong += 1;
+            const prev = deck.mastery[key] || 0;
+            if (prev > 0) deck.mastery[key] = prev - 1;
             deck.mistakes[key] = true;
             btn.classList.add('!bg-rose-600', '!text-white', '!border-rose-500');
             box.querySelectorAll('.sprint-opt-btn').forEach(b => { if (b.dataset.opt === correct) b.classList.add('!border-emerald-500', '!bg-emerald-500/20'); });
@@ -1556,7 +1579,7 @@
             saveState();
           }
           document.getElementById('sprint-score').textContent = sprintScore;
-          setTimeout(nextSprintQuestion, 1200);
+          setTimeout(nextSprintQuestion, 380);
         });
       });
     }
