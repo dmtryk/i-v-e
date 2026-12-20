@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Тренажёр английского: Глаголы, Фразовые, Идиомы</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,8 +80,8 @@
               <span>⚙️</span>
             </button>
 
-            <div id="settings-dropdown" class="hidden fixed inset-x-3 sm:absolute sm:inset-x-auto sm:right-0 mt-2 sm:w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-3 z-40 space-y-2.5">
-              <!-- Авторизация / профиль Google -->
+            <div id="settings-dropdown" class="hidden fixed inset-x-3 top-20 sm:top-auto sm:absolute sm:inset-x-auto sm:right-0 sm:mt-2 sm:w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-3 z-40 space-y-2.5">
+              <!-- Авторизация / профиль Google или Telegram -->
               <button id="auth-btn" type="button" class="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition flex items-center justify-between gap-2">
                 <span id="auth-label" class="truncate">Войти через Google</span>
                 <span id="auth-action-hint" class="text-slate-400 shrink-0">→</span>
@@ -212,6 +213,7 @@
         <!-- Настройки скрытия для режима Угадывание -->
         <div id="guess-controls" class="hidden flex-wrap items-center gap-1.5">
           <button data-hide="v1" type="button" class="hide-col-btn">V1</button>
+          <button data-hide="base" type="button" class="hide-col-btn hidden">Основа</button>
           <button data-hide="v2" type="button" class="hide-col-btn">V2</button>
           <button data-hide="v3" type="button" class="hide-col-btn">V3</button>
           <button data-hide="ru" type="button" class="hide-col-btn">Перевод</button>
@@ -372,7 +374,7 @@
   <!-- ===== FIREBASE ===== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -395,6 +397,24 @@
     let unsubSnapshot = null;
     let syncTimeoutId = null;
 
+    const tgWebApp = window.Telegram?.WebApp;
+    const tgUser = tgWebApp?.initDataUnsafe?.user || null;
+
+    if (tgWebApp) {
+      tgWebApp.ready();
+      tgWebApp.expand();
+    }
+
+    function getActiveUserId() {
+      if (tgUser?.id) return `tg_${tgUser.id}`;
+      return currentUser?.uid || null;
+    }
+
+    function getActiveUserName() {
+      if (tgUser) return tgUser.first_name || tgUser.username || 'Telegram';
+      return currentUser?.displayName?.split(' ')[0] || 'В сети';
+    }
+
     function setSyncStatus(mode, text) {
       const dot = document.getElementById('sync-dot');
       const label = document.getElementById('auth-label');
@@ -409,7 +429,10 @@
       dot.className = `w-2 h-2 rounded-full ${colors[mode] || colors.off}`;
       label.textContent = text;
       if (hint) {
-        if (currentUser) {
+        if (tgUser) {
+          hint.textContent = 'Telegram';
+          hint.className = 'text-[11px] font-bold text-sky-500 dark:text-sky-400 shrink-0';
+        } else if (currentUser) {
           hint.textContent = 'Выйти';
           hint.className = 'text-[11px] font-bold text-rose-500 dark:text-rose-400 shrink-0';
         } else {
@@ -419,21 +442,21 @@
       }
     }
 
-    function attachSnapshot(user) {
+    function attachSnapshot(uid, displayName) {
       if (unsubSnapshot) unsubSnapshot();
       setSyncStatus('sync', 'Синхронизация...');
       if (syncTimeoutId) clearTimeout(syncTimeoutId);
       syncTimeoutId = setTimeout(() => {
-        if (currentUser) setSyncStatus('ok', currentUser.displayName?.split(' ')[0] || 'В сети');
+        if (getActiveUserId()) setSyncStatus('ok', displayName);
       }, 5000);
 
-      const ref = doc(db, 'artifacts', appId, 'users', user.uid, 'data', 'progress');
+      const ref = doc(db, 'artifacts', appId, 'users', uid, 'data', 'progress');
       unsubSnapshot = onSnapshot(ref, (snap) => {
         if (syncTimeoutId) clearTimeout(syncTimeoutId);
         if (snap.exists() && window.__onCloudData) {
           window.__onCloudData(snap.data());
         }
-        setSyncStatus('ok', user.displayName?.split(' ')[0] || 'В сети');
+        setSyncStatus('ok', displayName);
       }, () => {
         if (syncTimeoutId) clearTimeout(syncTimeoutId);
         setSyncStatus('err', 'Оффлайн-кэш');
@@ -441,9 +464,10 @@
     }
 
     window.__cloudPush = async function(data) {
-      if (!currentUser) return;
+      const uid = getActiveUserId();
+      if (!uid) return;
       try {
-        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'data', 'progress');
+        const ref = doc(db, 'artifacts', appId, 'users', uid, 'data', 'progress');
         await setDoc(ref, data, { merge: true });
       } catch (e) {
         console.warn('Cloud push failed:', e);
@@ -451,6 +475,10 @@
     };
 
     window.__toggleAuth = async function() {
+      if (tgUser) {
+        if (window.__toast) window.__toast(`Вы вошли через Telegram (${getActiveUserName()})`, '✈️', 'info');
+        return;
+      }
       if (currentUser) {
         await signOut(auth);
         if (window.__toast) window.__toast('Вы вышли из аккаунта', '👋', 'info');
@@ -467,15 +495,26 @@
       }
     };
 
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      if (user) {
-        attachSnapshot(user);
-      } else {
-        if (unsubSnapshot) unsubSnapshot();
-        setSyncStatus('off', 'Войти через Google');
-      }
-    });
+    if (tgUser) {
+      setSyncStatus('sync', 'Вход через Telegram...');
+      signInAnonymously(auth)
+        .then(() => {
+          attachSnapshot(`tg_${tgUser.id}`, getActiveUserName());
+        })
+        .catch(() => {
+          attachSnapshot(`tg_${tgUser.id}`, getActiveUserName());
+        });
+    } else {
+      onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        if (user) {
+          attachSnapshot(user.uid, getActiveUserName());
+        } else {
+          if (unsubSnapshot) unsubSnapshot();
+          setSyncStatus('off', 'Войти через Google');
+        }
+      });
+    }
   </script>
 
   <!-- ===== ОСНОВНОЙ СКРИПТ ===== -->
@@ -879,7 +918,7 @@
     let currentStatus = 'all';
     let searchQuery = '';
     let expandedRows = new Set();
-    let hiddenCols = { v1: false, v2: true, v3: true, ru: false };
+    let hiddenCols = { v1: false, base: false, v2: true, v3: true, ru: false };
 
     let quizVerb = null;
     let quizStreak = 0;
@@ -1157,7 +1196,9 @@
       });
 
       const isVerbs = currentDeck === 'verbs';
-      document.getElementById('pattern-filter-row').classList.toggle('hidden', !isVerbs || currentMode === 'guess');
+      const isGuess = currentMode === 'guess';
+      document.getElementById('table-filters-row').classList.toggle('hidden', isGuess);
+      document.getElementById('pattern-filter-row').classList.toggle('hidden', !isVerbs || isGuess);
 
       document.querySelectorAll('.pattern-btn').forEach(btn => {
         const active = btn.dataset.pattern === currentPattern;
@@ -1168,19 +1209,23 @@
         }`;
       });
 
-      // Подписи кнопок скрытия под текущий раздел
       const hideLabels = currentDeck === 'phrasal'
-        ? { v1: 'Глагол', v2: 'Основа', v3: 'Предлог', ru: 'Перевод' }
+        ? { v1: 'Глагол', base: 'Основа', v2: 'Предлог', v3: null, ru: 'Перевод' }
         : currentDeck === 'idioms'
-          ? { v1: 'Идиома', v2: 'Буквально', v3: null, ru: 'Смысл' }
-          : { v1: 'V1', v2: 'V2', v3: 'V3', ru: 'Перевод' };
+          ? { v1: 'Идиома', base: null, v2: 'Буквально', v3: null, ru: 'Смысл' }
+          : { v1: 'V1', base: null, v2: 'V2', v3: 'V3', ru: 'Перевод' };
+
       document.querySelectorAll('.hide-col-btn').forEach(btn => {
-        const col = btn.dataset.hide;
-        const label = hideLabels[col];
-        btn.classList.toggle('hidden', !label);
-        if (label) btn.textContent = label;
-        const active = !!hiddenCols[col];
-        btn.className = `hide-col-btn px-3 py-1 rounded-lg text-xs font-semibold transition ${!label ? 'hidden ' : ''}${
+        const key = btn.dataset.hide;
+        const label = hideLabels[key];
+        if (!label) {
+          btn.classList.add('hidden');
+          return;
+        }
+        btn.classList.remove('hidden');
+        btn.textContent = label;
+        const active = !!hiddenCols[key];
+        btn.className = `hide-col-btn px-3 py-1 rounded-lg text-xs font-semibold transition ${
           active
             ? 'bg-indigo-600 text-white'
             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -1196,8 +1241,9 @@
     }
 
     function getFilteredItems() {
-      const q = searchQuery.trim().toLowerCase();
       const deck = getDeckConfig();
+      if (currentMode === 'guess') return deck.items;
+      const q = searchQuery.trim().toLowerCase();
       return deck.items.filter(v => {
         if (currentDeck === 'verbs' && currentPattern !== 'all' && v.p !== currentPattern) return false;
         if (currentLevel !== 'all' && v.lvl !== currentLevel) return false;
@@ -1244,6 +1290,7 @@
 
       const isGuess = currentMode === 'guess';
       const hideV1 = isGuess && hiddenCols.v1;
+      const hideBase = isGuess && hiddenCols.base;
       const hideV2 = isGuess && hiddenCols.v2;
       const hideV3 = isGuess && hiddenCols.v3;
       const hideRu = isGuess && hiddenCols.ru;
@@ -1253,7 +1300,6 @@
         const key = deck.keyOf(v);
         const safeKey = escAttr(key);
         const stars = deck.mastery[key] || 0;
-        const isMastered = stars >= 3;
         const isFav = !!deck.favorites[key];
         const hasMistake = !!deck.mistakes[key];
         const isExpanded = expandedRows.has(key);
@@ -1263,9 +1309,9 @@
 
         let mainCells = '';
         if (currentDeck === 'phrasal') {
-          mainCells = `<td class="py-3 px-4 font-mono font-semibold"><span ${cellAttr(hideV1)}>${v.id}</span></td><td class="py-3 px-4 font-mono text-indigo-600 dark:text-indigo-300"><span ${cellAttr(hideV2)}>${v.base}</span></td><td class="py-3 px-4 font-mono font-semibold text-violet-600 dark:text-violet-300"><span ${cellAttr(hideV3)}>${v.particle}</span></td><td class="py-3 px-4 text-slate-600 dark:text-slate-300"><span ${cellAttr(hideRu)}>${v.ru}</span></td>`;
+          mainCells = `<td class="py-3 px-4 font-mono font-semibold"><span ${cellAttr(hideV1)}>${v.id}</span></td><td class="py-3 px-4 font-mono text-indigo-600 dark:text-indigo-300"><span ${cellAttr(hideBase)}>${v.base}</span></td><td class="py-3 px-4 font-mono font-semibold text-violet-600 dark:text-violet-300"><span ${cellAttr(hideV2)}>${v.particle}</span></td><td class="py-3 px-4 text-slate-600 dark:text-slate-300"><span ${cellAttr(hideRu)}>${v.ru}</span></td>`;
         } else if (currentDeck === 'idioms') {
-          mainCells = `<td class="py-3 px-4 font-semibold"><span ${cellAttr(hideV1)}>${v.id}</span></td><td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic"><span ${cellAttr(hideV2)}>${v.literal}</span></td><td class="py-3 px-4 font-medium text-indigo-600 dark:text-indigo-300"><span ${cellAttr(hideRu || hideV3)}>${v.ru}</span></td>`;
+          mainCells = `<td class="py-3 px-4 font-semibold"><span ${cellAttr(hideV1)}>${v.id}</span></td><td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic"><span ${cellAttr(hideV2)}>${v.literal}</span></td><td class="py-3 px-4 font-medium text-indigo-600 dark:text-indigo-300"><span ${cellAttr(hideRu)}>${v.ru}</span></td>`;
         } else {
           mainCells = `<td class="py-3 px-4 font-mono font-semibold"><span ${cellAttr(hideV1)}>${v.v1}</span></td><td class="py-3 px-4 font-mono font-semibold text-indigo-600 dark:text-indigo-300"><span ${cellAttr(hideV2)}>${v.v2}</span></td><td class="py-3 px-4 font-mono font-semibold text-violet-600 dark:text-violet-300"><span ${cellAttr(hideV3)}>${v.v3}</span></td><td class="py-3 px-4 text-slate-600 dark:text-slate-300"><span ${cellAttr(hideRu)}>${v.ru}</span></td><td class="py-3 px-3 text-center"><span class="inline-block px-2 py-0.5 rounded-lg text-[11px] font-bold ${getPatternBadgeClass(v.p)}">${v.p}</span></td>`;
         }
@@ -1303,21 +1349,21 @@
           const hasMistake = !!deck.mistakes[key];
           const isExpanded = expandedRows.has(key);
           const cardBg = hasMistake ? 'bg-rose-500/[0.04]' : '';
-          const blurCls = (h) => h ? ' blur-cell inline-block px-1.5 py-0.5 rounded bg-slate-200/60 dark:bg-slate-800/80' : '';
-          const blurClick = (h) => h ? ` onclick="event.stopPropagation(); this.classList.add('revealed')"` : '';
+          const blurCls = (h) => h ? 'blur-cell inline-block px-1.5 py-0.5 rounded bg-slate-200/60 dark:bg-slate-800/80' : '';
+          const blurEvt = (h) => h ? ' onclick="event.stopPropagation(); this.classList.add(\'revealed\')"' : '';
           const speakAction = currentDeck === 'verbs' ? `window.speakVerbSequence('${v.v1}','${v.v2}','${v.v3}')` : `window.speakText('${safeKey}')`;
 
           let titleHtml = '';
           let subHtml = '';
           if (currentDeck === 'verbs') {
-            titleHtml = `<span class="font-mono font-bold text-sm${blurCls(hideV1)}"${blurClick(hideV1)}>${v.v1}</span> <span class="text-slate-400">—</span> <span class="font-mono font-semibold text-sm text-indigo-600 dark:text-indigo-300${blurCls(hideV2)}"${blurClick(hideV2)}>${v.v2}</span> <span class="text-slate-400">—</span> <span class="font-mono font-semibold text-sm text-violet-600 dark:text-violet-300${blurCls(hideV3)}"${blurClick(hideV3)}>${v.v3}</span>`;
-            subHtml = `<span class="text-xs text-slate-600 dark:text-slate-300${blurCls(hideRu)}"${blurClick(hideRu)}>${v.ru}</span>`;
+            titleHtml = `<span class="font-mono font-bold text-sm ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.v1}</span> <span class="text-slate-400">—</span> <span class="font-mono font-semibold text-sm text-indigo-600 dark:text-indigo-300 ${blurCls(hideV2)}"${blurEvt(hideV2)}>${v.v2}</span> <span class="text-slate-400">—</span> <span class="font-mono font-semibold text-sm text-violet-600 dark:text-violet-300 ${blurCls(hideV3)}"${blurEvt(hideV3)}>${v.v3}</span>`;
+            subHtml = `<span class="text-xs text-slate-600 dark:text-slate-300 ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
           } else if (currentDeck === 'phrasal') {
-            titleHtml = `<span class="font-mono font-bold text-sm${blurCls(hideV1 || hideV2)}"${blurClick(hideV1 || hideV2)}>${v.base}</span> <span class="font-mono font-semibold text-sm text-violet-600 dark:text-violet-300${blurCls(hideV1 || hideV3)}"${blurClick(hideV1 || hideV3)}>${v.particle}</span>`;
-            subHtml = `<span class="text-xs text-slate-600 dark:text-slate-300${blurCls(hideRu)}"${blurClick(hideRu)}>${v.ru}</span>`;
+            titleHtml = `<span class="font-mono font-bold text-sm ${blurCls(hideV1 || hideBase)}"${blurEvt(hideV1 || hideBase)}>${v.base}</span> <span class="font-mono font-semibold text-sm text-violet-600 dark:text-violet-300 ${blurCls(hideV1 || hideV2)}"${blurEvt(hideV1 || hideV2)}>${v.particle}</span>`;
+            subHtml = `<span class="text-xs text-slate-600 dark:text-slate-300 ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
           } else {
-            titleHtml = `<span class="font-bold text-sm${blurCls(hideV1)}"${blurClick(hideV1)}>${v.id}</span>`;
-            subHtml = `<div class="text-xs font-medium text-indigo-600 dark:text-indigo-300${blurCls(hideRu || hideV3)}"${blurClick(hideRu || hideV3)}>${v.ru}</div><div class="text-[11px] italic text-slate-400${blurCls(hideV2)}"${blurClick(hideV2)}>буквально: ${v.literal}</div>`;
+            titleHtml = `<span class="font-bold text-sm ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.id}</span>`;
+            subHtml = `<div class="text-xs font-medium text-indigo-600 dark:text-indigo-300 ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</div><div class="text-[11px] italic text-slate-400 ${blurCls(hideV2)}"${blurEvt(hideV2)}>буквально: ${v.literal}</div>`;
           }
 
           return `
@@ -1352,16 +1398,13 @@
     function updateAllUI() {
       updateHeaderUI();
       updateFilterButtons();
-      const isGuess = currentMode === 'guess';
-      const filtersRow = document.getElementById('table-filters-row');
-      if (filtersRow) filtersRow.classList.toggle('hidden', isGuess);
       const guessControls = document.getElementById('guess-controls');
-      guessControls.classList.toggle('hidden', !isGuess);
-      guessControls.classList.toggle('flex', isGuess);
-      document.getElementById('view-table').classList.toggle('hidden', !(currentMode === 'table' || isGuess));
+      guessControls.classList.toggle('hidden', currentMode !== 'guess');
+      guessControls.classList.toggle('flex', currentMode === 'guess');
+      document.getElementById('view-table').classList.toggle('hidden', !(currentMode === 'table' || currentMode === 'guess'));
       document.getElementById('view-quiz').classList.toggle('hidden', currentMode !== 'quiz');
       document.getElementById('view-sprint').classList.toggle('hidden', currentMode !== 'sprint');
-      if (currentMode === 'table' || isGuess) renderTable();
+      if (currentMode === 'table' || currentMode === 'guess') renderTable();
     }
 
     function switchDeck(deck) {
@@ -1667,7 +1710,7 @@
             saveState();
           }
           document.getElementById('sprint-score').textContent = sprintScore;
-          setTimeout(nextSprintQuestion, 380);
+          setTimeout(nextSprintQuestion, 1200);
         });
       });
     }
