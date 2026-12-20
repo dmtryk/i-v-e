@@ -90,6 +90,7 @@
                 </div>
                 <span id="auth-action-hint" class="text-rose-500 dark:text-rose-400 shrink-0">→</span>
               </button>
+              <div id="debug-uid-label" class="hidden text-[10px] font-mono text-slate-400 text-center select-all"></div>
 
               <!-- Виджет входа через Telegram в едином стиле (только для браузера) -->
               <div id="tg-login-wrap" class="relative w-full h-[38px] rounded-xl overflow-hidden bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-600 dark:text-sky-400 transition flex items-center justify-between px-3.5 cursor-pointer">
@@ -579,6 +580,11 @@
     function attachSnapshot(uid, displayName) {
       if (unsubSnapshot) unsubSnapshot();
       activeStorageUid = uid;
+      const dbg = document.getElementById('debug-uid-label');
+      if (dbg) {
+        dbg.textContent = `UID: ${uid}`;
+        dbg.classList.remove('hidden');
+      }
       setSyncStatus('sync', 'Синхронизация...');
       if (syncTimeoutId) clearTimeout(syncTimeoutId);
       syncTimeoutId = setTimeout(() => {
