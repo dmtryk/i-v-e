@@ -650,10 +650,14 @@
         throw new Error(data.error || 'No custom token');
       } catch (e) {
         console.warn('Custom token fallback to anonymous:', e);
+        if (window.__toast) window.__toast('TG Auth ошибка: ' + (e.message || e), '⚠️', 'err');
         const fallbackUid = await resolveCanonicalUid(`tg_${tgUser.id}`);
         signInAnonymously(auth)
           .then(() => attachSnapshot(fallbackUid, getActiveUserName()))
-          .catch(() => attachSnapshot(fallbackUid, getActiveUserName()));
+          .catch(() => {
+            setSyncStatus('err', 'Оффлайн-кэш');
+            attachSnapshot(fallbackUid, getActiveUserName());
+          });
       }
     }
 
