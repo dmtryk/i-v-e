@@ -366,7 +366,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithCustomToken, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const AUTH_WORKER_URL = "https://ive-auth.givemecookie3.workers.dev";
     const TG_BOT_USERNAME = "ive_eng_bot";
@@ -388,6 +388,8 @@
     const provider = new GoogleAuthProvider();
 
     let currentUser = null;
+    let activeStorageUid = null;
+    let linkedTgId = null;
     let unsubSnapshot = null;
     let syncTimeoutId = null;
 
@@ -400,6 +402,7 @@
     }
 
     function getActiveUserId() {
+      if (activeStorageUid) return activeStorageUid;
       if (currentUser?.uid) return currentUser.uid;
       if (tgUser?.id) return `tg_${tgUser.id}`;
       return null;
@@ -425,21 +428,40 @@
       };
       dot.className = `w-2 h-2 rounded-full ${colors[mode] || colors.off}`;
       label.textContent = text;
+      const isTgAuth = !!(tgUser || currentUser?.uid?.startsWith('tg_'));
       if (hint) {
-        if (tgUser || currentUser?.uid?.startsWith('tg_')) {
+        if (isTgAuth) {
           hint.textContent = 'Telegram';
           hint.className = 'text-[11px] font-bold text-sky-500 dark:text-sky-400 shrink-0';
         } else if (currentUser) {
-          hint.textContent = 'Выйти';
-          hint.className = 'text-[11px] font-bold text-rose-500 dark:text-rose-400 shrink-0';
+          hint.textContent = linkedTgId ? 'G + TG' : 'Выйти';
+          hint.className = linkedTgId
+            ? 'text-[11px] font-bold text-emerald-500 dark:text-emerald-400 shrink-0'
+            : 'text-[11px] font-bold text-rose-500 dark:text-rose-400 shrink-0';
         } else {
           hint.textContent = '→';
           hint.className = 'text-slate-400 shrink-0';
         }
       }
       if (tgContainer) {
-        tgContainer.style.display = (tgUser || currentUser) ? 'none' : 'flex';
+        // В браузере показываем виджет TG, если пользователь НЕ вошёл ИЛИ вошёл через Google и ещё не привязал TG
+        const shouldShowWidget = !isTgAuth && (!currentUser || !linkedTgId);
+        tgContainer.style.display = shouldShowWidget ? 'flex' : 'none';
       }
+    }
+
+    async function resolveCanonicalUid(rawUid) {
+      if (!rawUid || !rawUid.startsWith('tg_')) return rawUid;
+      try {
+        const linkRef = doc(db, 'artifacts', appId, 'tgLinks', rawUid);
+        const linkSnap = await getDoc(linkRef);
+        if (linkSnap.exists() && linkSnap.data()?.uid) {
+          return linkSnap.data().uid;
+        }
+      } catch (e) {
+        console.warn('tgLinks lookup failed:', e);
+      }
+      return rawUid;
     }
 
     function mountTelegramLoginWidget() {
@@ -459,7 +481,43 @@
           if (!res.ok || !data.token) {
             throw new Error(data.error || 'Ошибка авторизации Telegram');
           }
+
+          // Если уже вошёл через Google — ПРИВЯЗЫВАЕМ Telegram к текущему Google-аккаунту!
+          if (currentUser && !currentUser.uid.startsWith('tg_')) {
+            const tgUid = data.uid; // tg_<id>
+            const googleUid = currentUser.uid;
+            // Подтягиваем старый прогресс из tg_<id> и сливаем с текущим
+            try {
+              const oldTgSnap = await getDoc(doc(db, 'artifacts', appId, 'users', tgUid, 'data', 'progress'));
+              if (oldTgSnap.exists() && window.__onCloudData) {
+                window.__onCloudData(oldTgSnap.data());
+              }
+            } catch (e) {
+              console.warn('Merge old TG data skipped:', e);
+            }
+            // Сохраняем связку tg_<id> -> googleUid
+            await setDoc(doc(db, 'artifacts', appId, 'tgLinks', tgUid), {
+              uid: googleUid,
+              tgId: data.user?.id || null,
+              linkedAt: Date.now()
+            }, { merge: true });
+            // Отмечаем в Google-профиле, что TG привязан
+            await setDoc(doc(db, 'artifacts', appId, 'users', googleUid, 'data', 'progress'), {
+              linkedTgId: tgUid
+            }, { merge: true });
+
+            linkedTgId = tgUid;
+            activeStorageUid = googleUid;
+            setSyncStatus('ok', getActiveUserName());
+            if (window.__toast) window.__toast(`Telegram (${data.user?.first_name || 'OK'}) привязан к Google!`, '🔗', 'ok');
+            return;
+          }
+
+          // Обычный вход через Telegram (в браузере)
           await signInWithCustomToken(auth, data.token);
+          const canonicalUid = await resolveCanonicalUid(data.uid);
+          activeStorageUid = canonicalUid;
+          attachSnapshot(canonicalUid, data.user?.first_name || 'Telegram');
           if (window.__toast) window.__toast(`Вы вошли через Telegram (${data.user?.first_name || 'OK'})`, '✈️', 'ok');
         } catch (e) {
           console.error('TG widget auth error:', e);
@@ -481,6 +539,7 @@
 
     function attachSnapshot(uid, displayName) {
       if (unsubSnapshot) unsubSnapshot();
+      activeStorageUid = uid;
       setSyncStatus('sync', 'Синхронизация...');
       if (syncTimeoutId) clearTimeout(syncTimeoutId);
       syncTimeoutId = setTimeout(() => {
@@ -490,8 +549,10 @@
       const ref = doc(db, 'artifacts', appId, 'users', uid, 'data', 'progress');
       unsubSnapshot = onSnapshot(ref, (snap) => {
         if (syncTimeoutId) clearTimeout(syncTimeoutId);
-        if (snap.exists() && window.__onCloudData) {
-          window.__onCloudData(snap.data());
+        if (snap.exists()) {
+          const remote = snap.data();
+          if (remote?.linkedTgId) linkedTgId = remote.linkedTgId;
+          if (window.__onCloudData) window.__onCloudData(remote);
         }
         setSyncStatus('ok', displayName);
       }, () => {
@@ -543,15 +604,17 @@
         const data = await res.json();
         if (res.ok && data.token) {
           await signInWithCustomToken(auth, data.token);
-          attachSnapshot(data.uid, getActiveUserName());
+          const canonicalUid = await resolveCanonicalUid(data.uid);
+          attachSnapshot(canonicalUid, getActiveUserName());
           return;
         }
         throw new Error(data.error || 'No custom token');
       } catch (e) {
         console.warn('Custom token fallback to anonymous:', e);
+        const fallbackUid = await resolveCanonicalUid(`tg_${tgUser.id}`);
         signInAnonymously(auth)
-          .then(() => attachSnapshot(`tg_${tgUser.id}`, getActiveUserName()))
-          .catch(() => attachSnapshot(`tg_${tgUser.id}`, getActiveUserName()));
+          .then(() => attachSnapshot(fallbackUid, getActiveUserName()))
+          .catch(() => attachSnapshot(fallbackUid, getActiveUserName()));
       }
     }
 
@@ -559,11 +622,14 @@
       initMiniAppAuth();
     } else {
       mountTelegramLoginWidget();
-      onAuthStateChanged(auth, (user) => {
+      onAuthStateChanged(auth, async (user) => {
         currentUser = user;
+        linkedTgId = null;
         if (user) {
-          attachSnapshot(user.uid, getActiveUserName());
+          const canonicalUid = await resolveCanonicalUid(user.uid);
+          attachSnapshot(canonicalUid, getActiveUserName());
         } else {
+          activeStorageUid = null;
           if (unsubSnapshot) unsubSnapshot();
           setSyncStatus('off', 'Войти через Google');
         }
