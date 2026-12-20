@@ -2,7 +2,7 @@
 <html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Тренажёр английского: Глаголы, Фразовые, Идиомы</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,7 +23,11 @@
     };
   </script>
   <style>
-    body { font-family: 'Inter', sans-serif; }
+    body {
+      font-family: 'Inter', sans-serif;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
     .blur-cell {
       filter: blur(6px);
       user-select: none;
@@ -276,11 +280,11 @@
           <div id="quiz-inputs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div id="quiz-v2-wrap">
               <label id="quiz-label-v2" for="quiz-input-v2" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">V2 (Past Simple)</label>
-              <input id="quiz-input-v2" type="text" autocomplete="off" spellcheck="false" placeholder="Введите V2..." class="w-full px-4 py-3 rounded-xl font-mono text-base bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="quiz-input-v2" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Введите V2..." class="w-full px-4 py-3 rounded-xl font-mono text-base bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div id="quiz-v3-wrap">
               <label id="quiz-label-v3" for="quiz-input-v3" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">V3 (Past Participle)</label>
-              <input id="quiz-input-v3" type="text" autocomplete="off" spellcheck="false" placeholder="Введите V3..." class="w-full px-4 py-3 rounded-xl font-mono text-base bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="quiz-input-v3" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Введите V3..." class="w-full px-4 py-3 rounded-xl font-mono text-base bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
           </div>
 
@@ -1682,7 +1686,7 @@
         choiceBox.classList.add('hidden');
         document.getElementById('quiz-submit-btn').classList.remove('hidden');
         document.getElementById('quiz-hint-btn').classList.remove('hidden');
-        v2Input.focus();
+        if (window.matchMedia('(pointer: fine)').matches) v2Input.focus();
       } else if (currentDeck === 'phrasal') {
         document.getElementById('quiz-v1').textContent = `${quizVerb.base} ___`;
         document.getElementById('quiz-ru').textContent = quizVerb.ru;
@@ -1693,7 +1697,7 @@
         choiceBox.classList.add('hidden');
         document.getElementById('quiz-submit-btn').classList.remove('hidden');
         document.getElementById('quiz-hint-btn').classList.remove('hidden');
-        v2Input.focus();
+        if (window.matchMedia('(pointer: fine)').matches) v2Input.focus();
       } else {
         document.getElementById('quiz-v1').textContent = quizVerb.ru;
         document.getElementById('quiz-ru').textContent = `Буквально: «${quizVerb.literal}»`;
@@ -1704,7 +1708,7 @@
         choiceBox.classList.add('hidden');
         document.getElementById('quiz-submit-btn').classList.remove('hidden');
         document.getElementById('quiz-hint-btn').classList.remove('hidden');
-        v2Input.focus();
+        if (window.matchMedia('(pointer: fine)').matches) v2Input.focus();
       }
       updateQuizStatusUI();
     }
@@ -1770,7 +1774,9 @@
       fb.classList.remove('hidden');
       updateQuizStatusUI();
       document.getElementById('quiz-stars').textContent = renderStars(deck.mastery[key] || 0);
-      document.getElementById('quiz-next-btn').focus();
+      if (window.matchMedia('(pointer: fine)').matches) {
+        document.getElementById('quiz-next-btn').focus();
+      }
     }
 
     function giveQuizHint() {
