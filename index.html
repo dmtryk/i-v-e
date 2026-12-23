@@ -310,27 +310,23 @@
     .dm-pressable:active { transform: scale(0.93); }
   </style>
 </head>
-<body class="bg-cream text-charcoal min-h-screen">
-  <div class="app-shell shadow-2xl shadow-black/10">
+<body class="bg-cream text-charcoal min-h-screen antialiased">
+  <div class="app-shell">
 
     <!-- ===== ЭКРАН 1: ГЛАВНАЯ (HOME) ===== -->
     <main id="screen-home" class="flex-1 flex flex-col">
-      <!-- Лавандовый блок приветствия (высота из макета ~301px) -->
-      <section class="bg-lavender px-5 pb-9 safe-top flex flex-col justify-between min-h-[301px]">
-        <div class="flex items-center justify-end pt-3">
-          <div class="inline-flex items-center gap-1 text-[12px] font-bold text-cream">
-            <span>🔥</span>
-            <span id="home-streak-text">0 дней</span>
+      <!-- Лавандовый Hero-блок (высота из макета 301px) -->
+      <section class="bg-lavender px-5 pt-14 pb-10 min-h-[301px] flex flex-col justify-between text-cream shrink-0">
+        <div class="flex justify-end">
+          <div class="text-[12px] font-bold text-cream">
+            🔥 <span id="home-streak-text">0 дн.</span>
           </div>
         </div>
-
-        <div class="mt-auto pt-12">
-          <div class="font-display text-[48px] leading-[45.12px] font-medium tracking-[-0.02em] text-cream">
-            hello,
-          </div>
-          <div class="flex items-center gap-2 mt-[3px]">
-            <span class="w-[45px] h-[45px] rounded-full bg-orange shrink-0 inline-block"></span>
-            <span id="home-username" class="font-display text-[48px] leading-[45.12px] font-medium tracking-[-0.02em] text-cream truncate">username!</span>
+        <div class="mt-10">
+          <h1 class="font-display text-[48px] leading-[45.12px] font-medium tracking-[-0.02em]">hello,</h1>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="w-[45px] h-[45px] rounded-full bg-orange shrink-0"></span>
+            <span id="home-username" class="font-display text-[48px] leading-[45.12px] font-medium tracking-[-0.02em] truncate">username!</span>
           </div>
         </div>
       </section>
@@ -353,8 +349,8 @@
         </div>
       </section>
 
-      <!-- Оранжевый блок Daily Mix (высота из макета 312px+) -->
-      <section class="bg-orange px-5 pt-10 pb-6 text-cream flex-1 min-h-[312px] flex flex-col justify-between">
+      <!-- Оранжевый блок Daily Mix (высота из макета 312px+) — вся плитка кликабельна -->
+      <section id="home-daily-mix-tile" role="button" tabindex="0" aria-label="Открыть Daily Mix" class="bg-orange px-5 pt-10 pb-6 text-cream flex-1 min-h-[312px] flex flex-col justify-between cursor-pointer transition active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-cream/70">
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
             <h2 class="font-display text-[44px] leading-[41.8px] font-medium tracking-[-0.02em]">daily mix</h2>
@@ -382,10 +378,10 @@
             <div id="home-daily-bar" class="h-full bg-cream transition-all duration-300" style="width: 0%"></div>
           </div>
 
-          <button id="home-continue-btn" type="button" class="mt-5 inline-flex items-center gap-3 text-[15px] leading-[18px] font-bold hover:opacity-85 transition">
+          <div class="mt-5 inline-flex items-center gap-3 text-[15px] leading-[18px] font-bold">
             <span>Продолжить</span>
             <span class="thin-arrow"></span>
-          </button>
+          </div>
         </div>
       </section>
     </main>
@@ -2427,7 +2423,16 @@
 
     function bindEvents() {
       document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => showScreen(btn.dataset.nav)));
-      document.getElementById('home-continue-btn').addEventListener('click', () => openDailyMix());
+      const dmTile = document.getElementById('home-daily-mix-tile');
+      if (dmTile) {
+        dmTile.addEventListener('click', () => openDailyMix());
+        dmTile.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDailyMix();
+          }
+        });
+      }
       document.querySelectorAll('.learn-deck-card').forEach(btn => btn.addEventListener('click', () => openDeck(btn.dataset.openDeck, 'table')));
       document.getElementById('study-back-btn').addEventListener('click', () => showScreen('learn'));
       document.getElementById('profile-fav-btn').addEventListener('click', () => {
