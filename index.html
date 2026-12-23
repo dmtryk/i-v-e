@@ -126,6 +126,188 @@
       border-right: 1px solid currentColor;
       transform: rotate(45deg);
     }
+
+    /* ===== DAILY MIX (ПОЛНОЭКРАННЫЕ СВАЙП-КАРТОЧКИ) ===== */
+    .dm-overlay {
+      position: fixed;
+      inset: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--brand-forest);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .dm-overlay.hidden { display: none; }
+    .dm-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      touch-action: none;
+    }
+    .sheet-card {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      perspective: 1400px;
+      transform-origin: 50% 96%;
+      will-change: transform, opacity;
+      cursor: grab;
+    }
+    .sheet-card:active { cursor: grabbing; }
+    .sheet-card.is-active { z-index: 20; }
+    .sheet-card.is-next {
+      z-index: 10;
+      pointer-events: none;
+      transform: scale(0.94);
+    }
+    .sheet-card.animating {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+    .card-flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-flipper.is-flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(118px + env(safe-area-inset-top, 0px)) 24px calc(116px + env(safe-area-inset-bottom, 0px)) 24px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 20px 50px -10px rgba(8, 20, 10, 0.42);
+      transition: padding-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-face.buttons-hidden {
+      padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+    }
+    .card-face-back { transform: rotateY(180deg); }
+    .swipe-flash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 16;
+      transition: opacity 0.1s ease;
+    }
+    .swipe-flash.left {
+      background:
+        radial-gradient(circle at 0% 50%, rgba(235, 116, 50, 0.78) 0%, rgba(235, 116, 50, 0.46) 44%, rgba(235, 116, 50, 0.08) 85%),
+        linear-gradient(90deg, rgba(235, 116, 50, 0.72) 0%, rgba(235, 116, 50, 0.38) 54%, rgba(235, 116, 50, 0.05) 100%);
+    }
+    .swipe-flash.right {
+      background:
+        radial-gradient(circle at 100% 50%, rgba(16, 185, 129, 0.78) 0%, rgba(16, 185, 129, 0.46) 44%, rgba(16, 185, 129, 0.08) 85%),
+        linear-gradient(270deg, rgba(16, 185, 129, 0.72) 0%, rgba(16, 185, 129, 0.38) 54%, rgba(16, 185, 129, 0.05) 100%);
+    }
+    .swipe-flash.burst {
+      animation: swipeBurst 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes swipeBurst {
+      0% { opacity: 0.82; filter: brightness(1.12) saturate(1.1); }
+      45% { opacity: 0.7; filter: brightness(1.06) saturate(1.05); }
+      100% { opacity: 0; filter: brightness(1) saturate(1); }
+    }
+    .bg-swipe-word {
+      position: absolute;
+      top: 50%;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 72px;
+      font-weight: 500;
+      letter-spacing: -1.5px;
+      line-height: 1;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 15;
+      transition: opacity 0.08s linear;
+    }
+    .bg-swipe-word.left {
+      left: 16px;
+      transform: translateY(-50%) rotate(-90deg);
+      transform-origin: left center;
+      margin-left: 34px;
+    }
+    .bg-swipe-word.right {
+      right: 16px;
+      transform: translateY(-50%) rotate(90deg);
+      transform-origin: right center;
+      margin-right: 34px;
+    }
+    .dm-header {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 40;
+      padding-top: max(14px, env(safe-area-inset-top, 0px));
+      pointer-events: none;
+      transition: color 0.28s ease;
+    }
+    .dm-header button { pointer-events: auto; }
+    .dm-header.header-dark { color: #124A1D; }
+    .dm-header.header-dark .dm-track { background: rgba(18, 74, 29, 0.16); }
+    .dm-header.header-light { color: #F5F2E4; }
+    .dm-header.header-light .dm-track { background: rgba(245, 242, 228, 0.24); }
+    .dm-bottom-split {
+      height: calc(88px + env(safe-area-inset-bottom, 0px));
+      width: 100%;
+      display: flex;
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      z-index: 50;
+      transform: translateY(0);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    .dm-bottom-split.is-hidden {
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .dm-split-btn {
+      border: none;
+      height: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 20px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 27px;
+      font-weight: 500;
+      color: var(--bg-cream);
+      cursor: pointer;
+      transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .dm-split-btn.dragging { transition: none; }
+    .dm-split-btn:active { filter: brightness(0.95); }
+    .dm-split-repeat { background: var(--brand-orange); width: 50%; }
+    .dm-split-remember { background: var(--brand-forest); width: 50%; }
+    .dm-done-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      background: var(--brand-lime);
+    }
+    .dm-done-screen.hidden { display: none; }
+    .dm-pressable { transition: transform 0.14s ease, opacity 0.14s ease; }
+    .dm-pressable:active { transform: scale(0.93); }
   </style>
 </head>
 <body class="bg-cream text-charcoal min-h-screen">
@@ -594,6 +776,76 @@
 
   <!-- ===== ТОСТЫ ===== -->
   <div id="toast-container" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-max max-w-[90vw]"></div>
+
+  <!-- ===== ПОЛНОЭКРАННЫЙ DAILY MIX ===== -->
+  <section id="dm-overlay" class="dm-overlay hidden" aria-label="Daily Mix">
+    <header id="dm-header" class="dm-header header-dark">
+      <div class="px-5 pt-2 flex items-center gap-3.5">
+        <button id="dm-back-btn" type="button" class="dm-pressable flex items-center gap-1.5 text-[13px] font-bold shrink-0">
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
+            <path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="1" y1="7" x2="17" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>назад</span>
+        </button>
+        <div class="flex-1 h-1.5 rounded-full dm-track overflow-hidden">
+          <div id="dm-progress-bar" class="h-full rounded-full bg-orange transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <span id="dm-counter-text" class="text-[13px] font-bold min-w-[48px] text-right tabular-nums">1 / 12</span>
+      </div>
+      <div class="px-5 pt-4 flex items-center justify-center relative">
+        <span class="text-[12px] font-bold tracking-[0.14em] uppercase opacity-60">Daily Mix</span>
+        <button id="dm-undo-btn" type="button" class="dm-pressable hidden absolute right-5 text-[12px] font-bold opacity-75 hover:opacity-100 flex items-center gap-1">
+          <span>↺</span><span>отмена</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="dm-viewport" id="dm-viewport">
+      <div id="dm-flash-left" class="swipe-flash left"></div>
+      <div id="dm-flash-right" class="swipe-flash right"></div>
+      <div id="dm-bg-left" class="bg-swipe-word left">повторить</div>
+      <div id="dm-bg-right" class="bg-swipe-word right">помню</div>
+      <div id="dm-cards-layer" class="relative w-full h-full"></div>
+    </div>
+
+    <footer id="dm-bottom-split" class="dm-bottom-split">
+      <button id="dm-repeat-btn" type="button" class="dm-split-btn dm-split-repeat">повторить</button>
+      <button id="dm-remember-btn" type="button" class="dm-split-btn dm-split-remember">помню</button>
+    </footer>
+
+    <div id="dm-done-screen" class="dm-done-screen hidden">
+      <div class="flex-1 flex flex-col items-center justify-center px-6 pt-20 text-center text-forest">
+        <h2 class="font-display text-[64px] leading-none font-medium tracking-tight">done!</h2>
+        <p class="text-[15px] leading-snug opacity-80 mt-4 max-w-[260px]">
+          Отличная сессия!<br>Все карточки микса пройдены
+        </p>
+      </div>
+      <div class="bg-orchid px-4 py-9 grid grid-cols-3 text-center items-center shrink-0">
+        <div>
+          <div id="dm-stat-remember" class="font-display text-[42px] leading-none text-cream">0</div>
+          <div class="text-[11.5px] font-bold text-charcoal mt-2">помню</div>
+          <div id="dm-stat-remember-sub" class="text-[10.5px] text-charcoal/70 mt-0.5">из 12</div>
+        </div>
+        <div>
+          <div id="dm-stat-xp" class="font-display text-[42px] leading-none text-cream">+0</div>
+          <div class="text-[11.5px] font-bold text-charcoal mt-2">xp получено</div>
+          <div id="dm-stat-xp-total" class="text-[10.5px] text-charcoal/70 mt-0.5">всего: 0</div>
+        </div>
+        <div>
+          <div id="dm-stat-repeat" class="font-display text-[42px] leading-none text-cream">0</div>
+          <div class="text-[11.5px] font-bold text-charcoal mt-2">повторить</div>
+          <div class="text-[10.5px] text-charcoal/70 mt-0.5">ждут тебя</div>
+        </div>
+      </div>
+      <button id="dm-more-btn" type="button" class="w-full h-[78px] bg-lavender text-cream font-display text-[26px] font-medium flex items-center justify-center shrink-0 hover:brightness-95 transition">
+        пройти ещё
+      </button>
+      <button id="dm-retry-btn" type="button" class="w-full h-[88px] bg-orange text-cream font-display text-[26px] font-medium flex items-start justify-center pt-5 shrink-0 hover:brightness-95 transition">
+        повторить
+      </button>
+    </div>
+  </section>
 
   <!-- ===== FIREBASE ===== -->
   <script type="module">
@@ -2148,7 +2400,7 @@
 
     function bindEvents() {
       document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => showScreen(btn.dataset.nav)));
-      document.getElementById('home-continue-btn').addEventListener('click', () => showScreen('learn'));
+      document.getElementById('home-continue-btn').addEventListener('click', () => openDailyMix());
       document.querySelectorAll('.learn-deck-card').forEach(btn => btn.addEventListener('click', () => openDeck(btn.dataset.openDeck, 'table')));
       document.getElementById('study-back-btn').addEventListener('click', () => showScreen('learn'));
       document.getElementById('profile-fav-btn').addEventListener('click', () => {
@@ -2242,6 +2494,405 @@
         updateAllUI();
         document.getElementById('data-modal').classList.add('hidden');
         showToast('Прогресс сброшен', '🗑️', 'info');
+      });
+
+      bindDailyMixEvents();
+    }
+
+    // 10. DAILY MIX (ПОЛНОЭКРАННЫЕ СВАЙП-КАРТОЧКИ)
+    let dmOpen = false;
+    let dmDeck = [];
+    let dmIndex = 0;
+    let dmHistory = [];
+    let dmRemembered = [];
+    let dmToRepeat = [];
+    let dmAnimating = false;
+    let dmShowingAnswer = false;
+    let dmButtonsHidden = false;
+    let dmIdleTimer = null;
+    const DM_IDLE_MS = 4500;
+
+    function buildDailyMixCards(count = 12) {
+      const wrapVerb = (v) => ({
+        uid: `verbs:${v.v1}`,
+        deckType: 'verbs',
+        key: v.v1,
+        badge: `глагол • ${v.lvl}`,
+        bg: '#BAD27D', ink: '#124A1D',
+        subInk: 'rgba(18, 74, 29, 0.72)', divider: 'rgba(18, 74, 29, 0.16)', pillBg: 'rgba(18, 74, 29, 0.12)',
+        audioBg: '#124A1D', audioIcon: '#F5F2E4', isDark: false,
+        word: v.v1, prompt: 'V2 — V3?',
+        forms: `${v.v1} — ${v.v2} — ${v.v3}`,
+        translation: v.ru, example: v.ex, exampleRu: v.exRu,
+        priority: (state.mistakes?.[v.v1] ? 3 : 0) + (state.favorites?.[v.v1] ? 2 : 0) + ((state.mastery?.[v.v1] || 0) < 3 ? 1 : 0)
+      });
+      const wrapPhrasal = (p) => ({
+        uid: `phrasal:${p.id}`,
+        deckType: 'phrasal',
+        key: p.id,
+        badge: `фразовый • ${p.lvl}`,
+        bg: '#A59FF9', ink: '#F5F2E4',
+        subInk: 'rgba(245, 242, 228, 0.86)', divider: 'rgba(245, 242, 228, 0.26)', pillBg: 'rgba(29, 29, 29, 0.16)',
+        audioBg: '#1D1D1D', audioIcon: '#F5F2E4', isDark: true,
+        word: p.id, prompt: 'перевод и смысл?',
+        forms: `${p.base} + ${p.particle}`,
+        translation: p.ru, example: p.ex, exampleRu: p.exRu,
+        priority: (state.phrasalMistakes?.[p.id] ? 3 : 0) + (state.phrasalFavorites?.[p.id] ? 2 : 0) + ((state.phrasalMastery?.[p.id] || 0) < 3 ? 1 : 0)
+      });
+      const wrapIdiom = (i) => ({
+        uid: `idioms:${i.id}`,
+        deckType: 'idioms',
+        key: i.id,
+        badge: `идиома • ${i.lvl}`,
+        bg: '#124A1D', ink: '#BAD27D',
+        subInk: 'rgba(186, 210, 125, 0.82)', divider: 'rgba(186, 210, 125, 0.22)', pillBg: 'rgba(186, 210, 125, 0.18)',
+        audioBg: '#BAD27D', audioIcon: '#124A1D', isDark: true,
+        word: i.id, prompt: 'что значит?',
+        forms: i.literal,
+        translation: i.ru, example: i.ex, exampleRu: i.exRu,
+        priority: (state.idiomsMistakes?.[i.id] ? 3 : 0) + (state.idiomsFavorites?.[i.id] ? 2 : 0) + ((state.idiomsMastery?.[i.id] || 0) < 3 ? 1 : 0)
+      });
+
+      const all = [
+        ...VERBS.map(wrapVerb),
+        ...PHRASAL_VERBS.map(wrapPhrasal),
+        ...IDIOMS.map(wrapIdiom)
+      ];
+      all.sort((a, b) => (b.priority - a.priority) || (Math.random() - 0.5));
+      return all.slice(0, count).sort(() => Math.random() - 0.5);
+    }
+
+    function dmSetButtonsHidden(hidden) {
+      dmButtonsHidden = hidden;
+      document.getElementById('dm-bottom-split').classList.toggle('is-hidden', hidden);
+      document.querySelectorAll('#dm-cards-layer .card-face').forEach(face => {
+        face.classList.toggle('buttons-hidden', hidden);
+      });
+    }
+
+    function dmScheduleButtonsReturn() {
+      clearTimeout(dmIdleTimer);
+      dmIdleTimer = setTimeout(() => {
+        if (dmOpen && dmIndex < dmDeck.length) dmSetButtonsHidden(false);
+      }, DM_IDLE_MS);
+    }
+
+    function dmResetSplit() {
+      const rep = document.getElementById('dm-repeat-btn');
+      const rem = document.getElementById('dm-remember-btn');
+      rep.classList.remove('dragging'); rem.classList.remove('dragging');
+      rep.style.width = '50%'; rem.style.width = '50%';
+      rep.style.opacity = '1'; rem.style.opacity = '1';
+      document.getElementById('dm-bg-left').style.opacity = '0';
+      document.getElementById('dm-bg-right').style.opacity = '0';
+      const fl = document.getElementById('dm-flash-left');
+      const fr = document.getElementById('dm-flash-right');
+      fl.classList.remove('burst'); fr.classList.remove('burst');
+      fl.style.opacity = '0'; fr.style.opacity = '0';
+    }
+
+    function dmUpdateHeader(activeCard) {
+      const total = dmDeck.length;
+      const pct = total > 0 ? Math.min(100, (dmIndex / total) * 100) : 0;
+      document.getElementById('dm-progress-bar').style.width = `${pct}%`;
+      document.getElementById('dm-counter-text').textContent = dmIndex < total ? `${dmIndex + 1} / ${total}` : `${total} / ${total}`;
+      document.getElementById('dm-undo-btn').classList.toggle('hidden', !(dmHistory.length > 0 && dmIndex < total));
+      const hdr = document.getElementById('dm-header');
+      hdr.classList.toggle('header-light', !!(activeCard && activeCard.isDark));
+      hdr.classList.toggle('header-dark', !(activeCard && activeCard.isDark));
+    }
+
+    function dmBuildCardHTML(card) {
+      const cfg = getDeckConfig(card.deckType);
+      const isFav = !!cfg.favorites[card.key];
+      const wordSize = card.word.length > 14 ? 'text-[38px]' : (card.word.length > 8 ? 'text-[52px]' : 'text-[68px]');
+      const hiddenClass = dmButtonsHidden ? 'buttons-hidden' : '';
+      return `
+        <div class="card-flipper" data-role="flipper">
+          <div class="card-face card-face-front ${hiddenClass}" style="background:${card.bg};">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="px-3.5 h-7 rounded-full flex items-center text-[11.5px] font-bold" style="background:${card.pillBg};color:${card.ink};">${card.badge}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-action="fav" class="dm-pressable w-9 h-9 rounded-full flex items-center justify-center" style="background:rgba(245,242,228,0.85);">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
+                </button>
+                <button type="button" data-action="audio" class="dm-pressable w-9 h-9 rounded-full flex items-center justify-center" style="background:${card.audioBg};">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.audioIcon}"/><path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.audioIcon}" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="my-auto w-full flex flex-col items-center justify-center text-center px-2">
+              <div class="font-display ${wordSize} leading-[1.02] font-medium tracking-[-0.02em]" style="color:${card.ink};">${card.word}</div>
+              <div class="font-mono text-[15px] font-bold mt-4" style="color:${card.subInk};">${card.prompt}</div>
+            </div>
+            <div>
+              <div class="h-px w-full mb-4" style="background:${card.divider};"></div>
+              <div class="text-center text-[12.5px]" style="color:${card.subInk};">нажми на карточку, чтобы перевернуть</div>
+            </div>
+          </div>
+
+          <div class="card-face card-face-back ${hiddenClass}" style="background:${card.bg};">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="px-3.5 h-7 rounded-full flex items-center text-[11.5px] font-bold" style="background:${card.pillBg};color:${card.ink};">ответ</span>
+              <button type="button" data-action="audio" class="dm-pressable w-9 h-9 rounded-full flex items-center justify-center" style="background:${card.audioBg};">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.audioIcon}"/><path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.audioIcon}" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <div class="my-auto w-full flex flex-col items-center justify-center text-center px-2">
+              <div class="font-mono text-[18px] font-bold leading-snug" style="color:${card.ink};">${card.forms}</div>
+              <div class="h-px w-20 my-5" style="background:${card.divider};"></div>
+              <div class="font-display text-[28px] leading-tight font-medium" style="color:${card.ink};">${card.translation}</div>
+              <div class="mt-5 text-[14px] italic leading-relaxed opacity-90 max-w-[300px]" style="color:${card.ink};">«${card.example}»</div>
+              <div class="mt-1.5 text-[12px] opacity-75 max-w-[300px]" style="color:${card.ink};">${card.exampleRu}</div>
+            </div>
+            <div>
+              <div class="h-px w-full mb-4" style="background:${card.divider};"></div>
+              <div class="text-center text-[12.5px]" style="color:${card.subInk};">влево (повторить) • вправо (помню)</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function dmRenderDone() {
+      clearTimeout(dmIdleTimer);
+      dmSetButtonsHidden(false);
+      const gainedXP = dmRemembered.length * 5;
+      const hdr = document.getElementById('dm-header');
+      hdr.classList.remove('header-light'); hdr.classList.add('header-dark');
+      document.getElementById('dm-progress-bar').style.width = '100%';
+      document.getElementById('dm-counter-text').textContent = `${dmDeck.length} / ${dmDeck.length}`;
+      document.getElementById('dm-undo-btn').classList.add('hidden');
+
+      document.getElementById('dm-stat-remember').textContent = dmRemembered.length;
+      document.getElementById('dm-stat-remember-sub').textContent = `из ${dmDeck.length} карточек`;
+      document.getElementById('dm-stat-xp').textContent = `+${gainedXP}`;
+      document.getElementById('dm-stat-xp-total').textContent = `всего: ${state.xp.toLocaleString('ru-RU')}`;
+      document.getElementById('dm-stat-repeat').textContent = dmToRepeat.length;
+      document.getElementById('dm-more-btn').textContent = 'пройти ещё 12';
+      document.getElementById('dm-retry-btn').textContent = dmToRepeat.length > 0 ? `повторить (${dmToRepeat.length})` : 'на главную';
+      document.getElementById('dm-done-screen').classList.remove('hidden');
+      updateHeaderUI();
+    }
+
+    function dmRenderCards() {
+      const layer = document.getElementById('dm-cards-layer');
+      layer.innerHTML = '';
+      dmShowingAnswer = false;
+      dmResetSplit();
+      if (dmIndex >= dmDeck.length) { dmRenderDone(); return; }
+      document.getElementById('dm-done-screen').classList.add('hidden');
+
+      const activeCard = dmDeck[dmIndex];
+      const nextCard = dmDeck[dmIndex + 1];
+      dmUpdateHeader(activeCard);
+
+      const revealColor = nextCard && nextCard.isDark ? '#F5F2E4' : '#124A1D';
+      document.getElementById('dm-bg-left').style.color = revealColor;
+      document.getElementById('dm-bg-right').style.color = revealColor;
+
+      if (nextCard) {
+        const nextEl = document.createElement('div');
+        nextEl.className = 'sheet-card is-next';
+        nextEl.innerHTML = dmBuildCardHTML(nextCard);
+        layer.appendChild(nextEl);
+      } else {
+        const endEl = document.createElement('div');
+        endEl.className = 'sheet-card is-next flex items-center justify-center';
+        endEl.style.background = '#BAD27D';
+        endEl.innerHTML = `<div class="font-display text-[56px] text-forest opacity-65">done!</div>`;
+        layer.appendChild(endEl);
+      }
+
+      const activeEl = document.createElement('div');
+      activeEl.className = 'sheet-card is-active';
+      activeEl.innerHTML = dmBuildCardHTML(activeCard);
+      layer.appendChild(activeEl);
+      dmBindInteractions(activeEl, activeCard);
+    }
+
+    function dmToggleAnswer(cardEl) {
+      const flipper = cardEl.querySelector('[data-role="flipper"]');
+      if (!flipper) return;
+      dmShowingAnswer = !dmShowingAnswer;
+      flipper.classList.toggle('is-flipped', dmShowingAnswer);
+      dmScheduleButtonsReturn();
+    }
+
+    function dmBindInteractions(activeEl, card) {
+      const layer = document.getElementById('dm-cards-layer');
+      const nextEl = layer.querySelector('.sheet-card.is-next');
+      const repBtn = document.getElementById('dm-repeat-btn');
+      const remBtn = document.getElementById('dm-remember-btn');
+      const bgL = document.getElementById('dm-bg-left');
+      const bgR = document.getElementById('dm-bg-right');
+      const flL = document.getElementById('dm-flash-left');
+      const flR = document.getElementById('dm-flash-right');
+
+      activeEl.querySelectorAll('[data-action]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (btn.dataset.action === 'audio') {
+            speak(card.word);
+          } else if (btn.dataset.action === 'fav') {
+            const cfg = getDeckConfig(card.deckType);
+            if (cfg.favorites[card.key]) { delete cfg.favorites[card.key]; showToast('Убрано из избранного', '☆', 'info'); }
+            else { cfg.favorites[card.key] = true; showToast('Добавлено в избранное', '★', 'ok'); }
+            saveState();
+            updateHeaderUI();
+            activeEl.querySelectorAll('[data-action="fav"] svg').forEach(svg => {
+              svg.setAttribute('fill', cfg.favorites[card.key] ? '#EB7432' : 'none');
+            });
+          }
+        });
+      });
+
+      let startX = 0, startY = 0, dx = 0, isDragging = false, moved = false;
+      activeEl.addEventListener('pointerdown', (e) => {
+        if (dmAnimating || e.target.closest('[data-action]')) return;
+        isDragging = true; moved = false; startX = e.clientX; startY = e.clientY; dx = 0;
+        clearTimeout(dmIdleTimer);
+        activeEl.classList.remove('animating');
+        if (nextEl) nextEl.classList.remove('animating');
+        repBtn.classList.add('dragging'); remBtn.classList.add('dragging');
+        activeEl.setPointerCapture(e.pointerId);
+      });
+      activeEl.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+        const progress = Math.min(1, Math.abs(dx) / 140);
+        activeEl.style.transform = `translate(${dx}px, ${dy * 0.14}px) rotate(${dx * 0.068}deg)`;
+        if (nextEl) nextEl.style.transform = `scale(${0.94 + 0.06 * progress})`;
+        const shift = Math.min(12, Math.abs(dx) / 12);
+        const flashOp = Math.min(0.8, progress * 0.92).toFixed(3);
+        if (dx < 0) {
+          bgL.style.opacity = (progress * 0.34).toFixed(3); bgR.style.opacity = '0';
+          flL.style.opacity = flashOp; flR.style.opacity = '0';
+          repBtn.style.width = `${50 + shift}%`; remBtn.style.width = `${50 - shift}%`;
+          repBtn.style.opacity = '1'; remBtn.style.opacity = `${1 - progress * 0.3}`;
+        } else {
+          bgR.style.opacity = (progress * 0.34).toFixed(3); bgL.style.opacity = '0';
+          flR.style.opacity = flashOp; flL.style.opacity = '0';
+          remBtn.style.width = `${50 + shift}%`; repBtn.style.width = `${50 - shift}%`;
+          remBtn.style.opacity = '1'; repBtn.style.opacity = `${1 - progress * 0.3}`;
+        }
+      });
+      const onEnd = (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        try { activeEl.releasePointerCapture(e.pointerId); } catch (_) {}
+        if (!moved) { dmResetSplit(); dmToggleAnswer(activeEl); return; }
+        if (dx > 92) dmPeel('right', true);
+        else if (dx < -92) dmPeel('left', true);
+        else {
+          activeEl.classList.add('animating');
+          activeEl.style.transform = 'translate(0px,0px) rotate(0deg)';
+          if (nextEl) { nextEl.classList.add('animating'); nextEl.style.transform = 'scale(0.94)'; }
+          dmResetSplit(); dmScheduleButtonsReturn();
+        }
+      };
+      activeEl.addEventListener('pointerup', onEnd);
+      activeEl.addEventListener('pointercancel', onEnd);
+    }
+
+    function dmPeel(direction, fromSwipe = false) {
+      if (dmAnimating || dmIndex >= dmDeck.length) return;
+      const layer = document.getElementById('dm-cards-layer');
+      const activeEl = layer.querySelector('.sheet-card.is-active');
+      const nextEl = layer.querySelector('.sheet-card.is-next');
+      if (!activeEl) return;
+
+      dmAnimating = true;
+      const card = dmDeck[dmIndex];
+      const cfg = getDeckConfig(card.deckType);
+      if (fromSwipe) dmSetButtonsHidden(true);
+      dmScheduleButtonsReturn();
+
+      try { window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('light'); } catch {}
+
+      const repBtn = document.getElementById('dm-repeat-btn');
+      const remBtn = document.getElementById('dm-remember-btn');
+      repBtn.classList.remove('dragging'); remBtn.classList.remove('dragging');
+      if (direction === 'left') {
+        repBtn.style.width = '60%'; remBtn.style.width = '40%'; remBtn.style.opacity = '0.72';
+        document.getElementById('dm-bg-left').style.opacity = '0.26';
+        const fl = document.getElementById('dm-flash-left'); fl.classList.add('burst'); fl.style.opacity = '1';
+        cfg.mistakes[card.key] = true;
+        dmToRepeat.push(card);
+        saveState();
+      } else {
+        remBtn.style.width = '60%'; repBtn.style.width = '40%'; repBtn.style.opacity = '0.72';
+        document.getElementById('dm-bg-right').style.opacity = '0.26';
+        const fr = document.getElementById('dm-flash-right'); fr.classList.add('burst'); fr.style.opacity = '1';
+        const prev = cfg.mastery[card.key] || 0;
+        if (prev < 3) cfg.mastery[card.key] = prev + 1;
+        delete cfg.mistakes[card.key];
+        addXp(5, '');
+        recordDailyActivity();
+        if (card.deckType === 'verbs') checkMasteryAchievements();
+        dmRemembered.push(card);
+      }
+
+      const xOut = direction === 'right' ? 520 : -520;
+      const rotOut = direction === 'right' ? 24 : -24;
+      activeEl.classList.add('animating');
+      activeEl.style.transform = `translate(${xOut}px, -24px) rotate(${rotOut}deg)`;
+      activeEl.style.opacity = '0';
+      if (nextEl) { nextEl.classList.add('animating'); nextEl.style.transform = 'scale(1)'; }
+
+      dmHistory.push({ card, direction });
+      setTimeout(() => { dmIndex++; dmAnimating = false; dmRenderCards(); }, 310);
+    }
+
+    function dmUndo() {
+      if (dmAnimating || dmHistory.length === 0) return;
+      const last = dmHistory.pop();
+      dmIndex = Math.max(0, dmIndex - 1);
+      if (last.direction === 'right') dmRemembered.pop();
+      else dmToRepeat.pop();
+      dmRenderCards();
+      showToast('Карточка возвращена', '↺', 'info');
+    }
+
+    function openDailyMix(customCards = null) {
+      dmDeck = customCards ? [...customCards] : buildDailyMixCards(12);
+      dmIndex = 0; dmHistory = []; dmRemembered = []; dmToRepeat = [];
+      dmOpen = true;
+      clearTimeout(dmIdleTimer);
+      dmSetButtonsHidden(false);
+      document.getElementById('dm-overlay').classList.remove('hidden');
+      dmRenderCards();
+    }
+
+    function closeDailyMix() {
+      dmOpen = false;
+      clearTimeout(dmIdleTimer);
+      document.getElementById('dm-overlay').classList.add('hidden');
+      updateHeaderUI();
+    }
+
+    function bindDailyMixEvents() {
+      document.getElementById('dm-repeat-btn').addEventListener('click', () => dmPeel('left', false));
+      document.getElementById('dm-remember-btn').addEventListener('click', () => dmPeel('right', false));
+      document.getElementById('dm-undo-btn').addEventListener('click', dmUndo);
+      document.getElementById('dm-back-btn').addEventListener('click', closeDailyMix);
+      document.getElementById('dm-more-btn').addEventListener('click', () => openDailyMix());
+      document.getElementById('dm-retry-btn').addEventListener('click', () => {
+        if (dmToRepeat.length > 0) openDailyMix(dmToRepeat);
+        else closeDailyMix();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (!dmOpen || dmIndex >= dmDeck.length) return;
+        if (e.key === 'ArrowLeft') dmPeel('left', false);
+        else if (e.key === 'ArrowRight') dmPeel('right', false);
+        else if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          const activeEl = document.querySelector('#dm-cards-layer .sheet-card.is-active');
+          if (activeEl) dmToggleAnswer(activeEl);
+        } else if (e.key.toLowerCase() === 'z') dmUndo();
+        else if (e.key === 'Escape') closeDailyMix();
       });
     }
 
