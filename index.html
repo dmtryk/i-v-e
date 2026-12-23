@@ -131,11 +131,15 @@
     .dm-overlay {
       position: fixed;
       inset: 0;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
       margin: 0 auto;
       width: 100%;
       max-width: 480px;
-      height: 100vh;
-      height: 100dvh;
+      height: 100%;
+      min-height: 100dvh;
       background: var(--bg-cream);
       z-index: 60;
       display: flex;
@@ -312,8 +316,13 @@
     .dm-split-repeat { background: var(--brand-orange); width: 50%; }
     .dm-split-remember { background: var(--brand-forest); width: 50%; }
     .dm-done-screen {
-      position: absolute;
+      position: fixed;
       inset: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      min-height: 100dvh;
       z-index: 60;
       display: flex;
       flex-direction: column;
@@ -2746,6 +2755,11 @@
       document.getElementById('dm-more-btn').textContent = 'пройти ещё 12';
       document.getElementById('dm-retry-btn').textContent = dmToRepeat.length > 0 ? `повторить (${dmToRepeat.length})` : 'на главную';
       document.getElementById('dm-done-screen').classList.remove('hidden');
+      try {
+        document.documentElement.style.backgroundColor = '#BAD27D';
+        document.body.style.backgroundColor = '#BAD27D';
+        window.Telegram?.WebApp?.setHeaderColor?.('#BAD27D');
+      } catch {}
       updateHeaderUI();
     }
 
@@ -2944,6 +2958,11 @@
       dmOpen = false;
       clearTimeout(dmIdleTimer);
       document.getElementById('dm-overlay').classList.add('hidden');
+      try {
+        document.documentElement.style.backgroundColor = '#F5F2E4';
+        document.body.style.backgroundColor = '#F5F2E4';
+        window.Telegram?.WebApp?.setHeaderColor?.('#F5F2E4');
+      } catch {}
       updateHeaderUI();
     }
 
