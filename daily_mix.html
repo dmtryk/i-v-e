@@ -54,51 +54,30 @@
       max-width: 100%;
       background: var(--forest);
       border-radius: 44px;
-      box-shadow:
-        0 34px 95px -20px rgba(0, 0, 0, 0.78),
-        0 0 0 10px #1e2024,
-        0 0 0 12px #34373e;
       position: relative;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 32px 90px -20px rgba(0, 0, 0, 0.72), 0 0 0 10px #1e2024, 0 0 0 12px #34373e;
     }
 
-    @media (max-width: 430px) {
-      body {
-        padding: 0;
-        background: var(--lime);
-      }
-      .phone-frame {
-        width: 100vw;
-        height: 100dvh;
-        border-radius: 0;
-        box-shadow: none;
-      }
-      .desktop-hint {
-        display: none;
-      }
-    }
-
-    /* Область полноэкранных карточек над нижним сплитом */
+    /* Область полноэкранных карточек */
     .cards-viewport {
       position: relative;
       flex: 1;
       width: 100%;
+      height: 100%;
       overflow: hidden;
       touch-action: none;
     }
 
-    /* Полноэкранный лист-карточка */
+    /* Полноэкранный лист-карточка (внешний слой — только свайп и 3D-перспектива) */
     .sheet-card {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 204px 24px 36px 24px;
+      perspective: 1400px;
       transform-origin: 50% 96%;
       will-change: transform, opacity;
       cursor: grab;
@@ -110,7 +89,6 @@
 
     .sheet-card.is-active {
       z-index: 20;
-      box-shadow: 0 20px 50px -10px rgba(8, 20, 10, 0.42);
     }
 
     .sheet-card.is-next {
@@ -121,6 +99,70 @@
 
     .sheet-card.animating {
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+
+    /* Внутренний контейнер для 3D-вращения по нажатию */
+    .card-flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-flipper.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 204px 24px 124px 24px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 20px 50px -10px rgba(8, 20, 10, 0.42);
+      transition: padding-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-face.buttons-hidden {
+      padding-bottom: 44px;
+    }
+
+    .card-face-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Цветная вспышка за сдвигаемой карточкой */
+    .swipe-flash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 16;
+      transition: opacity 0.1s ease;
+    }
+    .swipe-flash.left {
+      background:
+        radial-gradient(circle at 0% 50%, rgba(235, 116, 50, 0.78) 0%, rgba(235, 116, 50, 0.46) 44%, rgba(235, 116, 50, 0.08) 85%),
+        linear-gradient(90deg, rgba(235, 116, 50, 0.72) 0%, rgba(235, 116, 50, 0.38) 54%, rgba(235, 116, 50, 0.05) 100%);
+    }
+    .swipe-flash.right {
+      background:
+        radial-gradient(circle at 100% 50%, rgba(16, 185, 129, 0.78) 0%, rgba(16, 185, 129, 0.46) 44%, rgba(16, 185, 129, 0.08) 85%),
+        linear-gradient(270deg, rgba(16, 185, 129, 0.72) 0%, rgba(16, 185, 129, 0.38) 54%, rgba(16, 185, 129, 0.05) 100%);
+    }
+    .swipe-flash.burst {
+      animation: swipeBurst 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes swipeBurst {
+      0% { opacity: 0.82; filter: brightness(1.12) saturate(1.1); }
+      45% { opacity: 0.7; filter: brightness(1.06) saturate(1.05); }
+      100% { opacity: 0; filter: brightness(1) saturate(1); }
     }
 
     /* Гигантская журнальная типографика на нижнем слое при свайпе */
@@ -206,14 +248,24 @@
       background: rgba(245, 242, 228, 0.24);
     }
 
-    /* Реактивный плоский сплит снизу */
+    /* Реактивный плоский сплит снизу (поверх карточек, плавно прячется при свайпах) */
     .bottom-split {
       height: 92px;
       width: 100%;
       display: flex;
-      position: relative;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 50;
-      flex-shrink: 0;
+      transform: translateY(0);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    .bottom-split.is-hidden {
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
     }
 
     .split-btn {
@@ -346,6 +398,10 @@
 
     <!-- 2. ПОЛНОЭКРАННАЯ ЗОНА СВАЙП-КАРТОЧЕК -->
     <section class="cards-viewport" id="cardsViewport">
+      <!-- Цветная вспышка за отрываемой карточкой -->
+      <div id="flashLeft" class="swipe-flash left"></div>
+      <div id="flashRight" class="swipe-flash right"></div>
+
       <!-- Гигантская полупрозрачная типографика при жесте -->
       <div id="bgWordLeft" class="bg-swipe-word left">повторить</div>
       <div id="bgWordRight" class="bg-swipe-word right">помню</div>
@@ -576,16 +632,23 @@
     let isAnimating = false;
     let showingAnswer = false;
     let totalXP = 1420;
+    let idleTimer = null;
+    const IDLE_REAPPEAR_MS = 4500;
 
     // Элементы DOM
+    const phoneFrame = document.getElementById('phoneFrame');
     const fixedHeader = document.getElementById('fixedHeader');
     const progressBar = document.getElementById('progressBar');
     const counterText = document.getElementById('counterText');
     const undoBtn = document.getElementById('undoBtn');
     const backBtn = document.getElementById('backBtn');
     const cardsLayer = document.getElementById('cardsLayer');
+    const swipeGlow = document.getElementById('swipeGlow');
     const bgWordLeft = document.getElementById('bgWordLeft');
     const bgWordRight = document.getElementById('bgWordRight');
+    const flashLeft = document.getElementById('flashLeft');
+    const flashRight = document.getElementById('flashRight');
+    const bottomSplit = document.getElementById('bottomSplit');
     const repeatBtn = document.getElementById('repeatBtn');
     const rememberBtn = document.getElementById('rememberBtn');
     const doneScreen = document.getElementById('doneScreen');
@@ -593,9 +656,28 @@
     const retryHardBtn = document.getElementById('retryHardBtn');
     const toast = document.getElementById('toast');
 
+    let buttonsHidden = false;
+
+    function setButtonsHidden(hidden) {
+      buttonsHidden = hidden;
+      bottomSplit.classList.toggle('is-hidden', hidden);
+      cardsLayer.querySelectorAll('.card-face').forEach(face => {
+        face.classList.toggle('buttons-hidden', hidden);
+      });
+    }
+
+    function scheduleButtonsReturn() {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        if (currentIndex < deck.length) {
+          setButtonsHidden(false);
+        }
+      }, IDLE_REAPPEAR_MS);
+    }
+
     let toastTimer = null;
-    function showToast(msg) {
-      toast.textContent = msg;
+    function showToast(text) {
+      toast.textContent = text;
       toast.classList.remove('opacity-0', '-translate-y-2');
       toast.classList.add('opacity-100', 'translate-y-0');
       clearTimeout(toastTimer);
@@ -629,6 +711,10 @@
       rememberBtn.style.opacity = '1';
       bgWordLeft.style.opacity = '0';
       bgWordRight.style.opacity = '0';
+      flashLeft.classList.remove('burst');
+      flashRight.classList.remove('burst');
+      flashLeft.style.opacity = '0';
+      flashRight.style.opacity = '0';
     }
 
     function updateHeader(activeCard) {
@@ -656,62 +742,89 @@
     function buildCardHTML(card) {
       const isFav = favorites.has(card.id);
       const wordSize = card.word.length > 8 ? 'text-[52px]' : 'text-[72px]';
+      const hiddenClass = buttonsHidden ? 'buttons-hidden' : '';
+
       return `
-        <!-- Мета-строка: бейдж + избранное + озвучка -->
-        <div class="flex items-center justify-between relative z-10">
-          <span class="px-3.5 h-7 rounded-full flex items-center text-[11.5px] font-bold"
-            style="background: ${card.pillBg}; color: ${card.ink};">
-            ${card.badge}
-          </span>
-          <div class="flex items-center gap-2">
-            <button type="button" data-action="fav" aria-label="В избранное"
-              class="pressable w-9 h-9 rounded-full flex items-center justify-center"
-              style="background: rgba(245, 242, 228, 0.85);">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2" stroke-linejoin="round">
-                <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/>
-              </svg>
-            </button>
-            <button type="button" data-action="audio" aria-label="Озвучить"
-              class="pressable w-9 h-9 rounded-full flex items-center justify-center"
-              style="background: ${card.audioBg};">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.audioIcon}"/>
-                <path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.audioIcon}" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </button>
-          </div>
-        </div>
+        <div class="card-flipper" data-role="flipper">
+          <!-- ЛИЦЕВАЯ СТОРОНА -->
+          <div class="card-face card-face-front ${hiddenClass}" style="background: ${card.bg};">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="px-3.5 h-7 rounded-full flex items-center text-[11.5px] font-bold"
+                style="background: ${card.pillBg}; color: ${card.ink};">
+                ${card.badge}
+              </span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-action="fav" aria-label="В избранное"
+                  class="pressable w-9 h-9 rounded-full flex items-center justify-center"
+                  style="background: rgba(245, 242, 228, 0.85);">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2" stroke-linejoin="round">
+                    <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/>
+                  </svg>
+                </button>
+                <button type="button" data-action="audio" aria-label="Озвучить"
+                  class="pressable w-9 h-9 rounded-full flex items-center justify-center"
+                  style="background: ${card.audioBg};">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.audioIcon}"/>
+                    <path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.audioIcon}" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
 
-        <!-- Центр карточки: вопрос / ответ с плавным fade-перетеканием -->
-        <div class="relative my-auto w-full min-h-[240px] flex items-center justify-center text-center">
-          <!-- Лицевая часть (вопрос) -->
-          <div class="content-layer content-visible w-full" data-role="prompt">
-            <div class="font-display ${wordSize} leading-[1.02] font-medium tracking-[-0.02em]" style="color: ${card.ink};">${card.word}</div>
-            <div class="font-mono-card text-[16px] font-bold mt-4" style="color: ${card.subInk};">${card.prompt}</div>
+            <div class="my-auto w-full flex flex-col items-center justify-center text-center">
+              <div class="font-display ${wordSize} leading-[1.02] font-medium tracking-[-0.02em]" style="color: ${card.ink};">${card.word}</div>
+              <div class="font-mono-card text-[16px] font-bold mt-4" style="color: ${card.subInk};">${card.prompt}</div>
+            </div>
+
+            <div>
+              <div class="h-px w-full mb-4" style="background: ${card.divider};"></div>
+              <div class="text-center text-[12.5px]" style="color: ${card.subInk};">
+                нажми на карточку, чтобы перевернуть
+              </div>
+            </div>
           </div>
 
-          <!-- Оборотная часть (ответ) -->
-          <div class="content-layer content-hidden w-full flex flex-col items-center justify-center" data-role="answer">
-            <div class="font-mono-card text-[19px] font-bold leading-snug" style="color: ${card.ink};">${card.forms}</div>
-            <div class="font-mono-card text-[12px] mt-1.5 opacity-75" style="color: ${card.ink};">${card.transcription}</div>
-            <div class="h-px w-20 my-5" style="background: ${card.divider};"></div>
-            <div class="font-display text-[30px] leading-tight font-medium px-2" style="color: ${card.ink};">${card.translation}</div>
-            <div class="mt-5 text-[14.5px] italic leading-relaxed opacity-92 max-w-[300px]" style="color: ${card.ink};">«${card.example}»</div>
-            <div class="mt-1.5 text-[12.5px] opacity-72 max-w-[300px]" style="color: ${card.ink};">${card.exampleRu}</div>
-          </div>
-        </div>
+          <!-- ОБОРОТНАЯ СТОРОНА (3D) -->
+          <div class="card-face card-face-back ${hiddenClass}" style="background: ${card.bg};">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="px-3.5 h-7 rounded-full flex items-center text-[11.5px] font-bold"
+                style="background: ${card.pillBg}; color: ${card.ink};">
+                ответ
+              </span>
+              <button type="button" data-action="audio" aria-label="Озвучить"
+                class="pressable w-9 h-9 rounded-full flex items-center justify-center"
+                style="background: ${card.audioBg};">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.audioIcon}"/>
+                  <path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.audioIcon}" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
 
-        <!-- Низ карточки: разделитель и подсказка -->
-        <div>
-          <div class="h-px w-full mb-4" style="background: ${card.divider};"></div>
-          <div class="text-center text-[12.5px]" data-role="hint" style="color: ${card.subInk};">
-            нажми на карточку, чтобы увидеть ответ
+            <div class="my-auto w-full flex flex-col items-center justify-center text-center">
+              <div class="font-mono-card text-[19px] font-bold leading-snug" style="color: ${card.ink};">${card.forms}</div>
+              <div class="font-mono-card text-[12px] mt-1.5 opacity-75" style="color: ${card.ink};">${card.transcription}</div>
+              <div class="h-px w-20 my-5" style="background: ${card.divider};"></div>
+              <div class="font-display text-[30px] leading-tight font-medium px-2" style="color: ${card.ink};">${card.translation}</div>
+              <div class="mt-5 text-[14.5px] italic leading-relaxed opacity-92 max-w-[300px]" style="color: ${card.ink};">«${card.example}»</div>
+              <div class="mt-1.5 text-[12.5px] opacity-72 max-w-[300px]" style="color: ${card.ink};">${card.exampleRu}</div>
+            </div>
+
+            <div>
+              <div class="h-px w-full mb-4" style="background: ${card.divider};"></div>
+              <div class="text-center text-[12.5px]" style="color: ${card.subInk};">
+                потяни влево (повторить) или вправо (помню)
+              </div>
+            </div>
           </div>
         </div>
       `;
     }
 
     function renderDoneScreen() {
+      clearTimeout(idleTimer);
+      setButtonsHidden(false);
       const gainedXP = remembered.length * 15;
       totalXP += gainedXP;
 
@@ -761,7 +874,6 @@
       if (nextCard) {
         const nextEl = document.createElement('div');
         nextEl.className = 'sheet-card is-next';
-        nextEl.style.background = nextCard.bg;
         nextEl.innerHTML = buildCardHTML(nextCard);
         cardsLayer.appendChild(nextEl);
       } else {
@@ -769,7 +881,6 @@
         const endPreview = document.createElement('div');
         endPreview.className = 'sheet-card is-next flex items-center justify-center';
         endPreview.style.background = '#BAD27D';
-        endPreview.style.paddingTop = '0';
         endPreview.innerHTML = `<div class="font-display text-[56px] text-[#124A1D] opacity-65">done!</div>`;
         cardsLayer.appendChild(endPreview);
       }
@@ -777,7 +888,6 @@
       // 2. Активная (верхняя) карточка
       const activeEl = document.createElement('div');
       activeEl.className = 'sheet-card is-active';
-      activeEl.style.background = activeCard.bg;
       activeEl.innerHTML = buildCardHTML(activeCard);
       cardsLayer.appendChild(activeEl);
 
@@ -785,25 +895,11 @@
     }
 
     function toggleAnswer(cardEl) {
-      const promptLayer = cardEl.querySelector('[data-role="prompt"]');
-      const answerLayer = cardEl.querySelector('[data-role="answer"]');
-      const hintEl = cardEl.querySelector('[data-role="hint"]');
-      if (!promptLayer || !answerLayer) return;
-
+      const flipper = cardEl.querySelector('[data-role="flipper"]');
+      if (!flipper) return;
       showingAnswer = !showingAnswer;
-      if (showingAnswer) {
-        promptLayer.classList.remove('content-visible');
-        promptLayer.classList.add('content-hidden');
-        answerLayer.classList.remove('content-hidden');
-        answerLayer.classList.add('content-visible');
-        if (hintEl) hintEl.textContent = 'потяни влево (повторить) или вправо (помню)';
-      } else {
-        answerLayer.classList.remove('content-visible');
-        answerLayer.classList.add('content-hidden');
-        promptLayer.classList.remove('content-hidden');
-        promptLayer.classList.add('content-visible');
-        if (hintEl) hintEl.textContent = 'нажми на карточку, чтобы увидеть ответ';
-      }
+      flipper.classList.toggle('is-flipped', showingAnswer);
+      scheduleButtonsReturn();
     }
 
     function bindSheetInteractions(activeEl, card) {
@@ -823,8 +919,9 @@
               favorites.add(card.id);
               showToast('Добавлено в избранное ★');
             }
-            const svg = btn.querySelector('svg');
-            svg.setAttribute('fill', favorites.has(card.id) ? '#EB7432' : 'none');
+            activeEl.querySelectorAll('[data-action="fav"] svg').forEach(svg => {
+              svg.setAttribute('fill', favorites.has(card.id) ? '#EB7432' : 'none');
+            });
           }
         });
       });
@@ -843,6 +940,7 @@
         startX = e.clientX;
         startY = e.clientY;
         dx = 0;
+        clearTimeout(idleTimer);
         activeEl.classList.remove('animating');
         if (nextEl) nextEl.classList.remove('animating');
         repeatBtn.classList.add('dragging');
@@ -867,18 +965,23 @@
           nextEl.style.transform = `scale(${scale})`;
         }
 
-        // Проявление гигантского слова на фоне и реакция нижнего сплита
+        // Проявление гигантского слова, цветной вспышки и реакция нижнего сплита
         const shiftPct = Math.min(12, Math.abs(dx) / 12);
+        const flashOpacity = Math.min(0.8, progress * 0.92).toFixed(3);
         if (dx < 0) {
-          bgWordLeft.style.opacity = (progress * 0.28).toFixed(3);
+          bgWordLeft.style.opacity = (progress * 0.34).toFixed(3);
           bgWordRight.style.opacity = '0';
+          flashLeft.style.opacity = flashOpacity;
+          flashRight.style.opacity = '0';
           repeatBtn.style.width = `${50 + shiftPct}%`;
           rememberBtn.style.width = `${50 - shiftPct}%`;
           repeatBtn.style.opacity = '1';
           rememberBtn.style.opacity = `${1 - progress * 0.3}`;
         } else {
-          bgWordRight.style.opacity = (progress * 0.28).toFixed(3);
+          bgWordRight.style.opacity = (progress * 0.34).toFixed(3);
           bgWordLeft.style.opacity = '0';
+          flashRight.style.opacity = flashOpacity;
+          flashLeft.style.opacity = '0';
           rememberBtn.style.width = `${50 + shiftPct}%`;
           repeatBtn.style.width = `${50 - shiftPct}%`;
           rememberBtn.style.opacity = '1';
@@ -898,9 +1001,9 @@
         }
 
         if (dx > 92) {
-          peelCard('right');
+          peelCard('right', true);
         } else if (dx < -92) {
-          peelCard('left');
+          peelCard('left', true);
         } else {
           // Возврат листа на место
           activeEl.classList.add('animating');
@@ -910,6 +1013,7 @@
             nextEl.style.transform = 'scale(0.94)';
           }
           resetBottomSplit();
+          scheduleButtonsReturn();
         }
       };
 
@@ -919,7 +1023,7 @@
       activeEl.addEventListener('pointercancel', onPointerUp);
     }
 
-    function peelCard(direction) {
+    function peelCard(direction, fromSwipe = false) {
       if (isAnimating || currentIndex >= deck.length) return;
       const activeEl = cardsLayer.querySelector('.sheet-card.is-active');
       const nextEl = cardsLayer.querySelector('.sheet-card.is-next');
@@ -928,7 +1032,13 @@
       isAnimating = true;
       const card = deck[currentIndex];
 
-      // Анимация нижнего сплита и гигантской типографики
+      // Если пользователь свайпает сам — прячем нижние кнопки и запускаем таймер возврата
+      if (fromSwipe) {
+        setButtonsHidden(true);
+      }
+      scheduleButtonsReturn();
+
+      // Короткая цветная вспышка при отрыве листа
       repeatBtn.classList.remove('dragging');
       rememberBtn.classList.remove('dragging');
       if (direction === 'left') {
@@ -936,11 +1046,15 @@
         rememberBtn.style.width = '40%';
         rememberBtn.style.opacity = '0.72';
         bgWordLeft.style.opacity = '0.26';
+        flashLeft.classList.add('burst');
+        flashLeft.style.opacity = '1';
       } else {
         rememberBtn.style.width = '60%';
         repeatBtn.style.width = '40%';
         repeatBtn.style.opacity = '0.72';
         bgWordRight.style.opacity = '0.26';
+        flashRight.classList.add('burst');
+        flashRight.style.opacity = '1';
       }
 
       const xOut = direction === 'right' ? 520 : -520;
@@ -987,12 +1101,14 @@
       history = [];
       remembered = [];
       toRepeat = [];
+      clearTimeout(idleTimer);
+      setButtonsHidden(false);
       renderCards();
     }
 
     // Привязка кнопок
-    repeatBtn.addEventListener('click', () => peelCard('left'));
-    rememberBtn.addEventListener('click', () => peelCard('right'));
+    repeatBtn.addEventListener('click', () => peelCard('left', false));
+    rememberBtn.addEventListener('click', () => peelCard('right', false));
     undoBtn.addEventListener('click', undoLast);
     backBtn.addEventListener('click', () => showToast('Выход на главную (прогресс сохранён)'));
 
