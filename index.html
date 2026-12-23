@@ -136,7 +136,7 @@
       max-width: 480px;
       height: 100vh;
       height: 100dvh;
-      background: var(--brand-forest);
+      background: var(--bg-cream);
       z-index: 60;
       display: flex;
       flex-direction: column;
@@ -190,8 +190,21 @@
       padding: calc(118px + env(safe-area-inset-top, 0px)) 24px calc(116px + env(safe-area-inset-bottom, 0px)) 24px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+      background-color: var(--card-bg, var(--brand-lime));
       box-shadow: 0 20px 50px -10px rgba(8, 20, 10, 0.42);
       transition: padding-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* Продлеваем фон карточки вверх и вниз на 320px, чтобы при наклоне не было видно краёв */
+    .card-face::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -320px;
+      bottom: -320px;
+      background: inherit;
+      z-index: -1;
+      pointer-events: none;
     }
     .card-face.buttons-hidden {
       padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
@@ -263,7 +276,7 @@
     .dm-header.header-light { color: #F5F2E4; }
     .dm-header.header-light .dm-track { background: rgba(245, 242, 228, 0.24); }
     .dm-bottom-split {
-      height: calc(88px + env(safe-area-inset-bottom, 0px));
+      height: calc(104px + env(safe-area-inset-bottom, 0px));
       width: 100%;
       display: flex;
       position: absolute;
@@ -285,8 +298,9 @@
       justify-content: center;
       padding-top: 20px;
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 27px;
-      font-weight: 500;
+      font-size: 24px;
+      line-height: 26.4px;
+      font-weight: 400;
       color: var(--bg-cream);
       cursor: pointer;
       transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
@@ -388,62 +402,62 @@
 
     <!-- ===== ЭКРАН 2: УЧИТЬ (ВЫБОР КОЛОДЫ) ===== -->
     <main id="screen-learn" class="hidden flex-1 flex-col">
-      <!-- Фразовые глаголы (Cream) -->
-      <button type="button" data-open-deck="phrasal" class="learn-deck-card flex-1 min-h-[240px] bg-cream text-forest px-6 py-8 flex flex-col justify-between text-left transition active:brightness-95">
-        <div class="flex items-center justify-between gap-4 pt-6">
+      <!-- Фразовые глаголы (Cream, высота из макета 304px) -->
+      <button type="button" data-open-deck="phrasal" class="learn-deck-card flex-1 min-h-[304px] bg-cream text-forest px-5 pt-24 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
+        <div class="flex items-center justify-between gap-4">
           <div>
-            <h2 class="font-display text-[36px] leading-[1.02] font-medium">фразовые<br>глаголы</h2>
-            <p class="text-sm mt-2 opacity-60 font-medium">get on</p>
+            <h2 class="font-display text-[32px] leading-[33.6px] font-medium">фразовые<br>глаголы</h2>
+            <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">get on</p>
           </div>
           <span class="thin-arrow opacity-80 shrink-0"></span>
         </div>
-        <div class="mt-6">
-          <div class="flex justify-between text-xs font-bold mb-2">
+        <div class="mt-8">
+          <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-phrasal-count">0 / 110</span>
           </div>
-          <div class="w-full h-2 rounded-full overflow-hidden" style="background: rgba(18, 74, 29, 0.14);">
-            <div id="learn-phrasal-bar" class="h-full bg-forest rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-2 overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
+            <div id="learn-phrasal-bar" class="h-full bg-forest transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
       </button>
 
-      <!-- Неправильные глаголы (Lime) -->
-      <button type="button" data-open-deck="verbs" class="learn-deck-card flex-1 min-h-[240px] bg-lime text-forest px-6 py-8 flex flex-col justify-between text-left transition active:brightness-95">
+      <!-- Неправильные глаголы (Lime, высота из макета 228px) -->
+      <button type="button" data-open-deck="verbs" class="learn-deck-card flex-1 min-h-[228px] bg-lime text-forest px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
         <div class="flex items-center justify-between gap-4">
           <div>
-            <h2 class="font-display text-[36px] leading-[1.02] font-medium">неправильные<br>глаголы</h2>
-            <p class="text-sm mt-2 opacity-65 font-medium">be - was/were - been</p>
+            <h2 class="font-display text-[32px] leading-[33.6px] font-medium">неправильные<br>глаголы</h2>
+            <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">be - was/were - been</p>
           </div>
           <span class="thin-arrow opacity-80 shrink-0"></span>
         </div>
-        <div class="mt-6">
-          <div class="flex justify-between text-xs font-bold mb-2">
+        <div class="mt-8">
+          <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-verbs-count">0 / 100</span>
           </div>
-          <div class="w-full h-2 rounded-full overflow-hidden" style="background: rgba(18, 74, 29, 0.16);">
-            <div id="learn-verbs-bar" class="h-full bg-forest rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-2 overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
+            <div id="learn-verbs-bar" class="h-full bg-forest transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
       </button>
 
-      <!-- Идиомы (Forest) -->
-      <button type="button" data-open-deck="idioms" class="learn-deck-card flex-1 min-h-[240px] bg-forest text-lime px-6 py-8 flex flex-col justify-between text-left transition active:brightness-110">
+      <!-- Идиомы (Forest, высота из макета 228px) -->
+      <button type="button" data-open-deck="idioms" class="learn-deck-card flex-1 min-h-[228px] bg-forest text-lime px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-110">
         <div class="flex items-center justify-between gap-4">
           <div>
-            <h2 class="font-display text-[36px] leading-[1.02] font-medium">идиомы</h2>
-            <p class="text-sm mt-2 opacity-70 font-medium">ring a bell</p>
+            <h2 class="font-display text-[32px] leading-[33.6px] font-medium">идиомы</h2>
+            <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">ring a bell</p>
           </div>
           <span class="thin-arrow opacity-80 shrink-0"></span>
         </div>
-        <div class="mt-6">
-          <div class="flex justify-between text-xs font-bold mb-2">
+        <div class="mt-8">
+          <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-idioms-count">0 / 100</span>
           </div>
-          <div class="w-full h-2 rounded-full overflow-hidden" style="background: rgba(186, 210, 125, 0.22);">
-            <div id="learn-idioms-bar" class="h-full bg-lime rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-2 overflow-hidden" style="background: rgba(255, 255, 255, 0.25);">
+            <div id="learn-idioms-bar" class="h-full bg-lime transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
       </button>
@@ -465,31 +479,31 @@
       </div>
 
       <!-- Полноширинный переключатель 4 режимов -->
-      <nav class="grid grid-cols-4 border-y border-charcoal/10 bg-cream/70">
-        <button data-mode="table" type="button" class="mode-tab py-3 text-xs font-bold transition">таблица</button>
-        <button data-mode="guess" type="button" class="mode-tab py-3 text-xs font-bold transition">угадай</button>
-        <button data-mode="quiz" type="button" class="mode-tab py-3 text-xs font-bold transition">квиз</button>
-        <button data-mode="sprint" type="button" class="mode-tab py-3 text-xs font-bold transition">спринт</button>
+      <nav class="grid grid-cols-4 h-[46px] bg-cream">
+        <button data-mode="table" type="button" class="mode-tab h-full flex items-center justify-center text-[13px] transition">таблица</button>
+        <button data-mode="guess" type="button" class="mode-tab h-full flex items-center justify-center text-[13px] transition">угадай</button>
+        <button data-mode="quiz" type="button" class="mode-tab h-full flex items-center justify-center text-[13px] transition">квиз</button>
+        <button data-mode="sprint" type="button" class="mode-tab h-full flex items-center justify-center text-[13px] transition">спринт</button>
       </nav>
 
       <!-- ===== РЕЖИМЫ ТАБЛИЦА И УГАДЫВАНИЕ ===== -->
       <section id="view-table" class="flex-1 flex flex-col">
-        <!-- Поиск и фильтры (Orchid) -->
-        <div class="bg-orchid px-5 py-4 space-y-3">
+        <!-- Поиск и фильтры (Orchid, высота из макета 105px) -->
+        <div class="bg-orchid px-5 py-3 min-h-[105px] flex flex-col justify-center gap-3">
           <div id="table-filters-row" class="space-y-3">
             <div class="relative">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-forest/60 text-sm">🔍</span>
-              <input id="search-input" type="text" placeholder="Поиск по слову или переводу..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl text-sm bg-cream text-charcoal placeholder:text-zinc-500 border-0 focus:outline-none focus:ring-2 focus:ring-forest/40" />
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-forest/70 text-sm">🔍</span>
+              <input id="search-input" type="text" placeholder="Поиск по слову или переводу…" class="w-full h-[42px] pl-10 pr-4 text-[13px] bg-cream text-charcoal placeholder:text-forest/40 border-0 focus:outline-none focus:ring-1 focus:ring-forest/40" />
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <div id="pattern-filter-row" class="flex flex-wrap items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="pattern-filter-row" class="flex flex-wrap items-center gap-2">
                 <button data-pattern="all" type="button" class="pattern-btn">Все</button>
                 <button data-pattern="AAA" type="button" class="pattern-btn">AAA</button>
                 <button data-pattern="ABB" type="button" class="pattern-btn">ABB</button>
                 <button data-pattern="ABA" type="button" class="pattern-btn">ABA</button>
                 <button data-pattern="ABC" type="button" class="pattern-btn">ABC</button>
               </div>
-              <button id="fav-filter-pill" type="button" class="px-3 py-1 rounded-xl text-xs font-bold transition bg-white/30 text-cream hover:bg-white/45" title="Только избранное">★</button>
+              <button id="fav-filter-pill" type="button" class="h-[29px] px-3 rounded-[8px] border border-forest text-[12px] font-bold transition bg-transparent text-forest" title="Только избранное">★</button>
               <select id="level-filter" class="hidden">
                 <option value="all">all</option>
                 <option value="A1">A1</option>
@@ -504,7 +518,7 @@
             </div>
           </div>
 
-          <div id="guess-controls" class="hidden flex-wrap items-center gap-1.5">
+          <div id="guess-controls" class="hidden flex-wrap items-center gap-2">
             <button data-hide="v1" type="button" class="hide-col-btn">V1</button>
             <button data-hide="base" type="button" class="hide-col-btn hidden">Основа</button>
             <button data-hide="v2" type="button" class="hide-col-btn">V2</button>
@@ -524,44 +538,50 @@
       <!-- ===== РЕЖИМ КВИЗ ===== -->
       <section id="view-quiz" class="hidden flex-1 flex-col">
         <div id="quiz-card" class="flex-1 flex flex-col">
-          <!-- Верхняя лаймовая половина -->
-          <div class="bg-lime text-forest px-5 pt-5 pb-8 flex flex-col justify-between min-h-[220px]">
+          <!-- Верхняя лаймовая половина (195px из макета) -->
+          <div class="bg-lime text-forest px-5 pt-5 pb-6 flex flex-col justify-between min-h-[195px]">
             <div class="flex items-center justify-between">
-              <span id="quiz-level-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-forest/10 text-forest">A1</span>
+              <span id="quiz-level-badge" class="h-6 px-2.5 flex items-center text-[11px] font-bold bg-forest/15 text-forest">A1</span>
               <span id="quiz-stars" class="hidden">☆☆☆</span>
-              <div id="quiz-streak-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-forest/10 text-forest">
+              <div id="quiz-streak-badge" class="h-6 px-3 flex items-center text-[11px] font-bold bg-forest/15 text-forest">
                 🔥 0 серия • x1
               </div>
             </div>
 
-            <div class="flex items-center justify-between gap-3 mt-8">
+            <div class="flex items-center justify-between gap-3 mt-4">
               <div class="min-w-0">
-                <h2 id="quiz-v1" class="font-display text-[56px] leading-none font-medium tracking-tight text-forest break-words">break</h2>
-                <p id="quiz-ru" class="text-forest/80 mt-2.5 text-base font-medium">ломать, разбивать</p>
+                <h2 id="quiz-v1" class="font-display text-[52px] leading-none font-normal tracking-tight text-forest break-words">break</h2>
+                <p id="quiz-ru" class="text-forest/80 mt-2 text-[15px] font-normal">ломать, разбивать</p>
               </div>
-              <button id="quiz-speak-btn" type="button" class="w-12 h-12 rounded-full bg-forest/10 hover:bg-forest/20 transition flex items-center justify-center text-xl shrink-0" title="Озвучить">🔊</button>
+              <button id="quiz-speak-btn" type="button" class="w-10 h-10 hover:opacity-75 transition flex items-center justify-center shrink-0" title="Озвучить">
+                <svg width="24" height="22" viewBox="0 0 24 22" fill="none">
+                  <path d="M2 7H6L12 2V20L6 15H2V7Z" fill="#124A1D"/>
+                  <path d="M16 7.5a5 5 0 0 1 0 7" stroke="#124A1D" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M19.5 4.5a9.5 9.5 0 0 1 0 13" stroke="#124A1D" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
             </div>
           </div>
 
           <!-- Нижняя тёмно-зелёная половина -->
-          <form id="quiz-form" class="bg-forest text-cream px-5 pt-7 pb-10 flex-1 flex flex-col gap-5">
+          <form id="quiz-form" class="bg-forest text-cream px-5 pt-5 pb-10 flex-1 flex flex-col gap-5">
             <div id="quiz-inputs-grid" class="grid grid-cols-1 gap-4">
               <div id="quiz-v2-wrap">
-                <label id="quiz-label-v2" for="quiz-input-v2" class="block text-xs font-semibold text-lime/90 mb-1.5">Yesterday I ...</label>
-                <input id="quiz-input-v2" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="введи форму..." class="w-full px-4 py-3.5 rounded-2xl font-mono text-base bg-cream text-charcoal placeholder:text-zinc-400 border-2 border-transparent focus:outline-none focus:border-lavender" />
+                <label id="quiz-label-v2" for="quiz-input-v2" class="block text-[11px] font-bold text-lime mb-1.5">Yesterday I ...</label>
+                <input id="quiz-input-v2" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V2" class="w-full h-[56px] px-4 font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender" />
               </div>
               <div id="quiz-v3-wrap">
-                <label id="quiz-label-v3" for="quiz-input-v3" class="block text-xs font-semibold text-lime/90 mb-1.5">I have already ...</label>
-                <input id="quiz-input-v3" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="введи форму..." class="w-full px-4 py-3.5 rounded-2xl font-mono text-base bg-cream text-charcoal placeholder:text-zinc-400 border-2 border-transparent focus:outline-none focus:border-lavender" />
+                <label id="quiz-label-v3" for="quiz-input-v3" class="block text-[11px] font-bold text-lime mb-1.5">I have already ...</label>
+                <input id="quiz-input-v3" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V3" class="w-full h-[56px] px-4 font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender" />
               </div>
             </div>
 
-            <div id="quiz-feedback" class="hidden rounded-2xl p-3.5 text-sm font-medium"></div>
+            <div id="quiz-feedback" class="hidden p-3.5 text-sm font-medium"></div>
 
-            <div class="flex items-center gap-3 mt-1">
-              <button id="quiz-submit-btn" type="submit" class="flex-1 py-3.5 px-5 rounded-2xl font-bold text-sm bg-charcoal hover:opacity-90 text-cream transition">Проверить</button>
-              <button id="quiz-hint-btn" type="button" class="py-3.5 px-5 rounded-2xl font-bold text-sm bg-white/10 hover:bg-white/15 text-lime transition">Подсказка</button>
-              <button id="quiz-next-btn" type="button" class="hidden flex-1 py-3.5 px-5 rounded-2xl font-bold text-sm bg-lime hover:opacity-95 text-forest transition">Следующее →</button>
+            <div class="flex items-center gap-2.5 mt-1">
+              <button id="quiz-submit-btn" type="submit" class="flex-1 h-[54px] px-5 font-bold text-[15px] bg-charcoal hover:opacity-90 text-cream transition">Проверить</button>
+              <button id="quiz-hint-btn" type="button" class="w-[108px] h-[54px] px-3 font-bold text-[13px] border border-lime bg-transparent hover:bg-lime/10 text-lime transition shrink-0">Подсказка</button>
+              <button id="quiz-next-btn" type="button" class="hidden flex-1 h-[54px] px-5 font-bold text-[15px] bg-lime hover:opacity-95 text-forest transition">Следующее →</button>
             </div>
           </form>
         </div>
@@ -584,24 +604,26 @@
         </div>
 
         <div id="sprint-game" class="hidden flex-1 flex flex-col">
-          <!-- Оранжевый верх с таймером -->
-          <div class="bg-orange text-cream px-5 pt-5 pb-9">
-            <div class="flex items-center justify-between text-sm font-bold mb-2.5">
-              <span class="inline-flex items-center gap-1.5">⏱ <span id="sprint-time">60</span>с</span>
-              <span class="inline-flex items-center gap-1.5">✓ <span id="sprint-score">0</span></span>
+          <!-- Оранжевый верх с таймером (высота из макета 208px) -->
+          <div class="bg-orange text-cream px-5 pt-5 pb-6 min-h-[208px] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[13px] font-bold mb-2">
+                <span class="inline-flex items-center gap-1.5">⏱ <span id="sprint-time">60</span>с</span>
+                <span class="inline-flex items-center gap-1.5">✓ <span id="sprint-score">0</span></span>
+              </div>
+              <div class="w-full h-2 overflow-hidden" style="background: rgba(245, 242, 228, 0.28);">
+                <div id="sprint-time-bar" class="h-full bg-cream transition-all duration-1000 linear" style="width: 100%"></div>
+              </div>
             </div>
-            <div class="w-full h-2 rounded-full overflow-hidden" style="background: rgba(245, 242, 228, 0.28);">
-              <div id="sprint-time-bar" class="h-full bg-cream rounded-full transition-all duration-1000 linear" style="width: 100%"></div>
-            </div>
-            <div class="text-center mt-8">
-              <h3 id="sprint-v1" class="font-display text-[56px] leading-none font-medium">become</h3>
-              <p id="sprint-ru" class="text-cream/90 mt-2.5 text-base font-medium">становиться</p>
+            <div class="text-center mt-6">
+              <h3 id="sprint-v1" class="font-display text-[56px] leading-none font-normal">become</h3>
+              <p id="sprint-ru" class="text-cream/90 mt-2.5 text-[16px] font-normal">становиться</p>
             </div>
           </div>
 
           <!-- Лавандовый низ с вариантами -->
-          <div class="bg-lavender px-5 py-7 flex-1 flex flex-col justify-center">
-            <div id="sprint-options" class="grid grid-cols-1 gap-3"></div>
+          <div class="bg-lavender px-5 py-8 flex-1 flex flex-col justify-start">
+            <div id="sprint-options" class="grid grid-cols-1 gap-2.5"></div>
           </div>
         </div>
 
@@ -782,20 +804,22 @@
   <section id="dm-overlay" class="dm-overlay hidden" aria-label="Daily Mix">
     <header id="dm-header" class="dm-header header-dark">
       <div class="px-5 pt-2 flex items-center gap-3.5">
-        <button id="dm-back-btn" type="button" class="dm-pressable flex items-center gap-1.5 text-[13px] font-bold shrink-0">
+        <button id="dm-back-btn" type="button" class="dm-pressable flex items-center gap-1.5 text-[12px] leading-[15px] font-bold shrink-0">
           <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
             <path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             <line x1="1" y1="7" x2="17" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
           <span>назад</span>
         </button>
-        <div class="flex-1 h-1.5 rounded-full dm-track overflow-hidden">
-          <div id="dm-progress-bar" class="h-full rounded-full bg-orange transition-all duration-300" style="width: 0%;"></div>
+        <div class="flex-1 h-2 dm-track overflow-hidden">
+          <div id="dm-progress-bar" class="h-full bg-orange transition-all duration-300" style="width: 0%;"></div>
         </div>
-        <span id="dm-counter-text" class="text-[13px] font-bold min-w-[48px] text-right tabular-nums">1 / 12</span>
+        <span id="dm-counter-text" class="text-[12px] leading-[15px] font-bold min-w-[48px] text-right tabular-nums">1 / 12</span>
       </div>
-      <div class="px-5 pt-4 flex items-center justify-center relative">
-        <span class="text-[12px] font-bold tracking-[0.14em] uppercase opacity-60">Daily Mix</span>
+        <span id="dm-counter-text" class="text-[12px] font-bold leading-[15px] min-w-[48px] text-right tabular-nums">1 / 12</span>
+      </div>
+      <div class="px-5 pt-5 flex items-center justify-center relative">
+        <span class="text-[12px] font-bold tracking-[0.12em] uppercase">DAILY MIX</span>
         <button id="dm-undo-btn" type="button" class="dm-pressable hidden absolute right-5 text-[12px] font-bold opacity-75 hover:opacity-100 flex items-center gap-1">
           <span>↺</span><span>отмена</span>
         </button>
@@ -816,33 +840,39 @@
     </footer>
 
     <div id="dm-done-screen" class="dm-done-screen hidden">
-      <div class="flex-1 flex flex-col items-center justify-center px-6 pt-20 text-center text-forest">
-        <h2 class="font-display text-[64px] leading-none font-medium tracking-tight">done!</h2>
-        <p class="text-[15px] leading-snug opacity-80 mt-4 max-w-[260px]">
+      <div class="flex-1 min-h-[380px] flex flex-col items-center justify-center px-6 pt-20 text-center text-forest">
+        <h2 class="font-display text-[48px] leading-[45.12px] font-medium tracking-tight">done!</h2>
+        <p class="text-[14px] leading-[1.35] mt-8 max-w-[260px]">
           Отличная сессия!<br>Все карточки микса пройдены
         </p>
       </div>
-      <div class="bg-orchid px-4 py-9 grid grid-cols-3 text-center items-center shrink-0">
-        <div>
-          <div id="dm-stat-remember" class="font-display text-[42px] leading-none text-cream">0</div>
-          <div class="text-[11.5px] font-bold text-charcoal mt-2">помню</div>
-          <div id="dm-stat-remember-sub" class="text-[10.5px] text-charcoal/70 mt-0.5">из 12</div>
+      <div class="bg-orchid h-[156px] px-8 flex items-center justify-between gap-4 text-center shrink-0">
+        <div class="flex-1 flex flex-col items-center gap-3">
+          <div id="dm-stat-remember" class="font-display text-[48px] leading-[45.12px] font-medium text-cream">0</div>
+          <div class="flex flex-col items-center">
+            <div class="text-[11px] font-bold text-cream">помню</div>
+            <div id="dm-stat-remember-sub" class="text-[10px] text-cream">из 12 карточек</div>
+          </div>
         </div>
-        <div>
-          <div id="dm-stat-xp" class="font-display text-[42px] leading-none text-cream">+0</div>
-          <div class="text-[11.5px] font-bold text-charcoal mt-2">xp получено</div>
-          <div id="dm-stat-xp-total" class="text-[10.5px] text-charcoal/70 mt-0.5">всего: 0</div>
+        <div class="flex-1 flex flex-col items-center gap-3">
+          <div id="dm-stat-xp" class="font-display text-[48px] leading-[45.12px] font-medium text-cream">+0</div>
+          <div class="flex flex-col items-center">
+            <div class="text-[11px] font-bold text-cream">xp получено</div>
+            <div id="dm-stat-xp-total" class="text-[10px] text-cream">всего: 0</div>
+          </div>
         </div>
-        <div>
-          <div id="dm-stat-repeat" class="font-display text-[42px] leading-none text-cream">0</div>
-          <div class="text-[11.5px] font-bold text-charcoal mt-2">повторить</div>
-          <div class="text-[10.5px] text-charcoal/70 mt-0.5">ждут тебя</div>
+        <div class="flex-1 flex flex-col items-center gap-3">
+          <div id="dm-stat-repeat" class="font-display text-[48px] leading-[45.12px] font-medium text-cream">0</div>
+          <div class="flex flex-col items-center">
+            <div class="text-[11px] font-bold text-cream">повторить</div>
+            <div class="text-[10px] text-cream">ждут тебя</div>
+          </div>
         </div>
       </div>
-      <button id="dm-more-btn" type="button" class="w-full h-[78px] bg-lavender text-cream font-display text-[26px] font-medium flex items-center justify-center shrink-0 hover:brightness-95 transition">
-        пройти ещё
+      <button id="dm-more-btn" type="button" class="w-full h-[106px] bg-lavender text-cream font-display text-[24px] leading-[26.4px] font-normal flex items-center justify-center shrink-0 hover:brightness-95 transition">
+        пройти ещё 12
       </button>
-      <button id="dm-retry-btn" type="button" class="w-full h-[88px] bg-orange text-cream font-display text-[26px] font-medium flex items-start justify-center pt-5 shrink-0 hover:brightness-95 transition">
+      <button id="dm-retry-btn" type="button" class="w-full h-[114px] bg-orange text-cream font-display text-[24px] leading-[26.4px] font-normal flex items-center justify-center pb-[env(safe-area-inset-bottom,0px)] shrink-0 hover:brightness-95 transition">
         повторить
       </button>
     </div>
@@ -1867,17 +1897,17 @@
 
     function updateFilterButtons() {
       const tabColors = {
-        table: 'bg-lavender text-forest',
-        guess: 'bg-lime text-forest',
-        quiz: 'bg-orchid text-forest',
-        sprint: 'bg-lime text-forest'
+        table: 'bg-lavender text-charcoal font-bold',
+        guess: 'bg-lime text-charcoal font-bold',
+        quiz: 'bg-orchid text-charcoal font-bold',
+        sprint: 'bg-lime text-charcoal font-bold'
       };
       document.querySelectorAll('.mode-tab').forEach(btn => {
         const active = btn.dataset.mode === currentMode;
-        btn.className = `mode-tab py-3 text-xs font-bold transition ${
+        btn.className = `mode-tab h-full flex items-center justify-center text-[13px] transition ${
           active
-            ? (tabColors[btn.dataset.mode] || 'bg-lavender text-forest')
-            : 'text-forest/70 hover:text-forest'
+            ? (tabColors[btn.dataset.mode] || 'bg-lavender text-charcoal font-bold')
+            : 'text-forest/70 font-normal hover:text-forest'
         }`;
       });
 
@@ -1888,18 +1918,18 @@
 
       document.querySelectorAll('.pattern-btn').forEach(btn => {
         const active = btn.dataset.pattern === currentPattern;
-        btn.className = `pattern-btn px-3 py-1 rounded-xl text-xs font-bold transition ${
+        btn.className = `pattern-btn h-[29px] px-3 rounded-[8px] border border-forest text-[12px] leading-[15px] font-bold transition ${
           active
-            ? 'bg-forest text-lime'
-            : 'bg-white/30 text-cream hover:bg-white/45'
+            ? 'bg-forest text-cream'
+            : 'bg-transparent text-forest hover:bg-forest/10'
         }`;
       });
 
       const favPill = document.getElementById('fav-filter-pill');
       if (favPill) {
         const favActive = currentStatus === 'fav';
-        favPill.className = `px-3 py-1 rounded-xl text-xs font-bold transition ${
-          favActive ? 'bg-orange text-cream' : 'bg-white/30 text-cream hover:bg-white/45'
+        favPill.className = `h-[29px] px-3 rounded-[8px] border border-forest text-[12px] leading-[15px] font-bold transition ${
+          favActive ? 'bg-forest text-cream' : 'bg-transparent text-forest hover:bg-forest/10'
         }`;
       }
 
@@ -1919,10 +1949,10 @@
         btn.classList.remove('hidden');
         btn.textContent = label;
         const active = !!hiddenCols[key];
-        btn.className = `hide-col-btn px-3 py-1 rounded-xl text-xs font-bold transition ${
+        btn.className = `hide-col-btn h-[29px] px-3 rounded-[8px] border border-forest text-[12px] leading-[15px] font-bold transition ${
           active
-            ? 'bg-forest text-lime'
-            : 'bg-white/30 text-cream hover:bg-white/45'
+            ? 'bg-forest text-cream'
+            : 'bg-transparent text-forest hover:bg-forest/10'
         }`;
       });
     }
@@ -1987,7 +2017,7 @@
           const isMastered = stars >= 3;
           const isFav = !!deck.favorites[key];
           const isExpanded = expandedRows.has(key);
-          const cardBg = isExpanded ? 'bg-lime' : 'bg-cream';
+          const cardBg = isExpanded ? 'bg-[#BAD27D]/32' : 'bg-cream';
           const blurCls = (h) => h ? 'blur-cell inline-block px-1.5 py-0.5 rounded bg-charcoal/10' : '';
           const blurEvt = (h) => h ? ' onclick="event.stopPropagation(); this.classList.add(\'revealed\')"' : '';
           const speakAction = currentDeck === 'verbs' ? `window.speakVerbSequence('${v.v1}','${v.v2}','${v.v3}')` : `window.speakText('${safeKey}')`;
@@ -1996,41 +2026,41 @@
           let subHtml = '';
           if (currentDeck === 'verbs') {
             titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.v1}</span> <span class="text-charcoal/50">—</span> <span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV2)}"${blurEvt(hideV2)}>${v.v2}</span> <span class="text-charcoal/50">—</span> <span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV3)}"${blurEvt(hideV3)}>${v.v3}</span>`;
-            subHtml = `<span class="text-xs ${isExpanded ? 'font-bold text-forest' : 'text-forest/70'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
+            subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
           } else if (currentDeck === 'phrasal') {
             titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV1 || hideBase)}"${blurEvt(hideV1 || hideBase)}>${v.base}</span> <span class="font-mono font-bold text-[15px] text-forest ${blurCls(hideV1 || hideV2)}"${blurEvt(hideV1 || hideV2)}>${v.particle}</span>`;
-            subHtml = `<span class="text-xs ${isExpanded ? 'font-bold text-forest' : 'text-forest/70'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
+            subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
           } else {
             titleHtml = `<span class="font-bold text-[15px] text-charcoal ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.id}</span>`;
-            subHtml = `<div class="text-xs ${isExpanded ? 'font-bold text-forest' : 'text-forest/80'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</div><div class="text-[11px] italic text-forest/60 ${blurCls(hideV2)}"${blurEvt(hideV2)}>буквально: ${v.literal}</div>`;
+            subHtml = `<div class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/80'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</div><div class="text-[11px] italic text-forest/60 ${blurCls(hideV2)}"${blurEvt(hideV2)}>буквально: ${v.literal}</div>`;
           }
 
           const checkHtml = isMastered
-            ? `<span class="w-4 h-4 rounded-full bg-forest text-cream text-[10px] font-bold flex items-center justify-center shrink-0">✓</span>`
-            : `<span class="w-4 h-4 rounded-full border border-forest/35 shrink-0"></span>`;
+            ? `<span class="w-3.5 h-3.5 rounded-full bg-forest text-cream text-[9px] font-bold flex items-center justify-center shrink-0">✓</span>`
+            : `<span class="w-3.5 h-3.5 rounded-full border border-forest/70 shrink-0"></span>`;
 
           return `
           <div class="px-5 py-3.5 ${cardBg} transition-colors cursor-pointer" onclick="window.toggleExpand('${safeKey}')">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0 leading-snug">${titleHtml}</div>
-              <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
+              <div class="flex items-center gap-1.5 shrink-0 pt-1">
                 ${isFav ? `<span class="text-orange text-xs leading-none">★</span>` : ''}
                 ${checkHtml}
               </div>
             </div>
             <div class="flex items-center justify-between gap-2 mt-1">
               <div class="min-w-0">${subHtml}</div>
-              ${!isExpanded ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-forest/10 text-forest shrink-0">${v.lvl}</span>` : ''}
+              ${!isExpanded ? `<span class="w-[28px] h-[18px] rounded-[8px] border border-forest text-[10px] font-bold text-forest flex items-center justify-center shrink-0">${v.lvl}</span>` : ''}
             </div>
             ${isExpanded ? `
             <div class="mt-2.5 flex items-end justify-between gap-3" onclick="event.stopPropagation()">
-              <div class="text-xs text-forest/85 italic min-w-0">
+              <div class="text-[12px] text-forest/60 min-w-0">
                 «${v.ex}»
-                <div class="not-italic text-forest/65 mt-0.5">${v.exRu}</div>
+                <div class="text-forest/55 mt-0.5">${v.exRu}</div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="window.toggleFavorite('${safeKey}')" class="w-9 h-9 rounded-full bg-cream border border-forest/15 flex items-center justify-center text-base leading-none ${isFav ? 'text-orange' : 'text-orange/60'}">${isFav ? '★' : '☆'}</button>
-                <button type="button" onclick="${speakAction}" class="w-9 h-9 rounded-full bg-forest text-cream flex items-center justify-center text-sm leading-none">🔊</button>
+                <button type="button" onclick="window.toggleFavorite('${safeKey}')" class="w-8 h-8 rounded-full border border-forest bg-transparent flex items-center justify-center text-sm leading-none ${isFav ? 'text-orange' : 'text-orange/80'}">${isFav ? '★' : '☆'}</button>
+                <button type="button" onclick="${speakAction}" class="w-8 h-8 rounded-full border border-forest bg-transparent text-forest flex items-center justify-center text-xs leading-none">🔊</button>
               </div>
             </div>` : ''}
           </div>`;
@@ -2172,7 +2202,7 @@
       const v3Wrap = document.getElementById('quiz-v3-wrap');
       const v2Input = document.getElementById('quiz-input-v2');
       const v3Input = document.getElementById('quiz-input-v3');
-      const baseInputCls = 'w-full px-4 py-3.5 rounded-2xl font-mono text-base bg-cream text-charcoal placeholder:text-zinc-400 border-2 border-transparent focus:outline-none focus:border-lavender';
+      const baseInputCls = 'w-full h-[56px] px-4 font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender';
       v2Input.value = ''; v3Input.value = '';
       v2Input.disabled = false; v3Input.disabled = false;
       v2Input.className = baseInputCls; v3Input.className = baseInputCls;
@@ -2184,7 +2214,8 @@
         document.getElementById('quiz-ru').textContent = quizVerb.ru;
         document.getElementById('quiz-label-v2').textContent = 'Yesterday I ...';
         document.getElementById('quiz-label-v3').textContent = 'I have already ...';
-        v2Input.placeholder = 'введи форму...';
+        v2Input.placeholder = 'V2';
+        v3Input.placeholder = 'V3';
         inputsGrid.className = 'grid grid-cols-1 gap-4';
         v3Wrap.classList.remove('hidden');
         document.getElementById('quiz-submit-btn').classList.remove('hidden');
@@ -2368,7 +2399,7 @@
         document.getElementById('sprint-ru').textContent = currentDeck === 'idioms' ? `Буквально: «${sprintCurrentVerb.literal}»` : 'Выбери перевод';
       }
       const box = document.getElementById('sprint-options');
-      box.innerHTML = options.map(opt => `<button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" class="sprint-opt-btn py-4 px-5 rounded-2xl ${currentDeck === 'verbs' ? 'font-mono' : ''} text-base font-bold bg-cream text-charcoal hover:brightness-95 transition shadow-sm">${opt}</button>`).join('');
+      box.innerHTML = options.map(opt => `<button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" class="sprint-opt-btn h-[54px] px-5 bg-white text-charcoal border-[1.4px] border-forest/15 ${currentDeck === 'verbs' ? 'font-mono' : ''} text-[16px] font-bold hover:brightness-95 transition">${opt}</button>`).join('');
       box.querySelectorAll('.sprint-opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           if (sprintLocked) return;
@@ -2652,43 +2683,45 @@
         <div class="card-flipper" data-role="flipper">
           <div class="card-face card-face-front ${hiddenClass}" style="background:${card.bg};">
             <div class="flex items-center justify-between relative z-10">
-              <span class="px-3.5 h-7 rounded-full flex items-center text-[11.5px] font-bold" style="background:${card.pillBg};color:${card.ink};">${card.badge}</span>
-              <div class="flex items-center gap-2">
-                <button type="button" data-action="fav" class="dm-pressable w-9 h-9 rounded-full flex items-center justify-center" style="background:rgba(245,242,228,0.85);">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
+              <span class="px-3 h-[28px] flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-action="fav" class="dm-pressable w-[28px] h-[28px] flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
                 </button>
-                <button type="button" data-action="audio" class="dm-pressable w-9 h-9 rounded-full flex items-center justify-center" style="background:${card.audioBg};">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.audioIcon}"/><path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.audioIcon}" stroke-width="2" stroke-linecap="round"/></svg>
+                <button type="button" data-action="audio" class="dm-pressable w-[28px] h-[28px] flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.ink}"/><path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/></svg>
                 </button>
               </div>
             </div>
             <div class="my-auto w-full flex flex-col items-center justify-center text-center px-2">
-              <div class="font-display ${wordSize} leading-[1.02] font-medium tracking-[-0.02em]" style="color:${card.ink};">${card.word}</div>
-              <div class="font-mono text-[15px] font-bold mt-4" style="color:${card.subInk};">${card.prompt}</div>
+              <div class="font-display ${wordSize} leading-[1.02] font-normal tracking-[-0.02em]" style="color:${card.ink};">${card.word}</div>
+              <div class="font-mono text-[16px] font-bold mt-4" style="color:${card.ink};">${card.prompt}</div>
             </div>
             <div>
-              <div class="h-px w-full mb-4" style="background:${card.divider};"></div>
-              <div class="text-center text-[12.5px]" style="color:${card.subInk};">нажми на карточку, чтобы перевернуть</div>
+              <div class="text-center text-[12.5px]" style="color:${card.ink};opacity:0.45;">нажми на карточку, чтобы перевернуть</div>
             </div>
           </div>
 
           <div class="card-face card-face-back ${hiddenClass}" style="background:${card.bg};">
             <div class="flex items-center justify-between relative z-10">
-              <span class="px-3.5 h-7 rounded-full flex items-center text-[11.5px] font-bold" style="background:${card.pillBg};color:${card.ink};">ответ</span>
-              <button type="button" data-action="audio" class="dm-pressable w-9 h-9 rounded-full flex items-center justify-center" style="background:${card.audioBg};">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.audioIcon}"/><path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.audioIcon}" stroke-width="2" stroke-linecap="round"/></svg>
-              </button>
+              <span class="px-3 h-[28px] flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-action="fav" class="dm-pressable w-[28px] h-[28px] flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
+                </button>
+                <button type="button" data-action="audio" class="dm-pressable w-[28px] h-[28px] flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.ink}"/><path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </button>
+              </div>
             </div>
             <div class="my-auto w-full flex flex-col items-center justify-center text-center px-2">
-              <div class="font-mono text-[18px] font-bold leading-snug" style="color:${card.ink};">${card.forms}</div>
-              <div class="h-px w-20 my-5" style="background:${card.divider};"></div>
-              <div class="font-display text-[28px] leading-tight font-medium" style="color:${card.ink};">${card.translation}</div>
-              <div class="mt-5 text-[14px] italic leading-relaxed opacity-90 max-w-[300px]" style="color:${card.ink};">«${card.example}»</div>
-              <div class="mt-1.5 text-[12px] opacity-75 max-w-[300px]" style="color:${card.ink};">${card.exampleRu}</div>
+              <div class="font-mono text-[18px] leading-[21.6px] font-bold" style="color:${card.ink};">${card.translation}</div>
+              <div class="font-display text-[32px] leading-[33.6px] font-medium mt-6" style="color:${card.ink};">${card.forms}</div>
+              <div class="mt-7 text-[14px] leading-relaxed opacity-75 max-w-[300px]" style="color:${card.ink};">«${card.example}»</div>
+              <div class="mt-1.5 text-[12.5px] opacity-75 max-w-[300px]" style="color:${card.ink};">${card.exampleRu}</div>
             </div>
             <div>
-              <div class="h-px w-full mb-4" style="background:${card.divider};"></div>
-              <div class="text-center text-[12.5px]" style="color:${card.subInk};">влево (повторить) • вправо (помню)</div>
+              <div class="text-center text-[12.5px]" style="color:${card.ink};opacity:0.45;">нажми на карточку, чтобы перевернуть</div>
             </div>
           </div>
         </div>
