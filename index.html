@@ -315,81 +315,74 @@
 
     <!-- ===== ЭКРАН 1: ГЛАВНАЯ (HOME) ===== -->
     <main id="screen-home" class="flex-1 flex flex-col">
-      <!-- Лавандовый блок приветствия -->
-      <section class="bg-lavender px-5 pb-9 safe-top flex flex-col justify-between min-h-[270px]">
-        <div class="flex items-center justify-end">
-          <div class="inline-flex items-center gap-1.5 text-sm font-bold text-cream bg-white/20 px-3 py-1 rounded-full">
+      <!-- Лавандовый блок приветствия (высота из макета ~301px) -->
+      <section class="bg-lavender px-5 pb-9 safe-top flex flex-col justify-between min-h-[301px]">
+        <div class="flex items-center justify-end pt-3">
+          <div class="inline-flex items-center gap-1 text-[12px] font-bold text-cream">
             <span>🔥</span>
             <span id="home-streak-text">0 дней</span>
           </div>
         </div>
 
-        <div class="mt-10">
-          <div class="font-display text-[48px] leading-[0.94] font-medium tracking-[-0.02em] text-cream">
+        <div class="mt-auto pt-12">
+          <div class="font-display text-[48px] leading-[45.12px] font-medium tracking-[-0.02em] text-cream">
             hello,
           </div>
-          <div class="flex items-center gap-3 mt-1.5">
-            <span class="w-11 h-11 rounded-full bg-orange shrink-0 inline-block"></span>
-            <span id="home-username" class="font-display text-[44px] leading-[0.95] font-medium tracking-[-0.02em] text-cream truncate">username!</span>
+          <div class="flex items-center gap-2 mt-[3px]">
+            <span class="w-[45px] h-[45px] rounded-full bg-orange shrink-0 inline-block"></span>
+            <span id="home-username" class="font-display text-[48px] leading-[45.12px] font-medium tracking-[-0.02em] text-cream truncate">username!</span>
           </div>
         </div>
       </section>
 
-      <!-- Лаймовый блок уровня и XP -->
-      <section class="bg-lime px-5 py-5 text-forest">
-        <div class="flex items-center justify-between gap-2 mb-2.5">
-          <div class="flex items-center gap-2.5">
-            <span id="home-level-num" class="w-8 h-8 rounded-full bg-orange text-cream font-bold text-sm flex items-center justify-center shrink-0">1</span>
-            <span id="home-level-name" class="text-[17px] font-bold tracking-tight">Новичок</span>
+      <!-- Лаймовый блок уровня и XP (высота из макета 147px) -->
+      <section class="bg-lime px-5 h-[147px] flex flex-col justify-center text-forest shrink-0">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span id="home-level-num" class="w-6 h-6 rounded-full bg-orange text-cream font-bold text-[11px] flex items-center justify-center shrink-0">1</span>
+            <span id="home-level-name" class="text-[15px] font-bold tracking-tight">Новичок</span>
           </div>
-          <span id="home-xp-next" class="text-xs font-semibold opacity-80">до 2 ур.: 100 XP</span>
+          <span id="home-xp-next" class="text-[12px] font-normal">до 2 ур.: 100 XP</span>
         </div>
-        <div class="w-full h-2.5 rounded-full overflow-hidden" style="background: rgba(18, 74, 29, 0.16);">
-          <div id="home-xp-bar" class="h-full bg-forest rounded-full transition-all duration-300" style="width: 0%"></div>
+        <div class="w-full h-2 overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
+          <div id="home-xp-bar" class="h-full bg-forest transition-all duration-300" style="width: 0%"></div>
         </div>
-        <div class="flex items-center justify-between text-xs font-medium mt-2 opacity-85">
+        <div class="flex items-center justify-between text-[11px] font-normal mt-2">
           <span id="home-xp-total">0 XP всего</span>
           <span id="home-mastered-total">Освоено: 0 / 310</span>
         </div>
       </section>
 
-      <!-- Оранжевый блок Daily Mix -->
-      <section class="bg-orange px-5 pt-9 pb-8 text-cream flex-1 flex flex-col justify-between">
-        <div class="flex items-center justify-between gap-3">
+      <!-- Оранжевый блок Daily Mix (высота из макета 312px+) -->
+      <section class="bg-orange px-5 pt-10 pb-6 text-cream flex-1 min-h-[312px] flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
-            <h2 class="font-display text-[44px] leading-[0.95] font-medium tracking-[-0.02em]">daily mix</h2>
-            <p class="text-sm leading-snug mt-3 opacity-90 max-w-[190px]">
-              50 смешанных карточек — свайпай и закрепляй
+            <h2 class="font-display text-[44px] leading-[41.8px] font-medium tracking-[-0.02em]">daily mix</h2>
+            <p class="text-[14px] leading-[18.9px] mt-3 max-w-[200px]">
+              50 смешанных карточек<br>свайпай и закрепляй
             </p>
           </div>
-          <!-- Веер карточек (декор из макета) -->
-          <div class="relative w-[124px] h-[148px] shrink-0 select-none" aria-hidden="true">
-            <div class="absolute inset-0 bg-orchid rounded-2xl transform rotate-[10deg] translate-x-2 translate-y-1 opacity-95"></div>
-            <div class="absolute inset-0 bg-forest rounded-2xl transform -rotate-[8deg] -translate-x-1 translate-y-2"></div>
-            <div class="absolute inset-0 bg-lime rounded-2xl p-2.5 flex flex-col justify-between text-forest shadow-lg transform -rotate-[2deg]">
-              <div class="flex items-center justify-between text-[7px] font-bold">
-                <span class="px-1.5 py-0.5 rounded-full bg-forest/10">глагол • A2</span>
-                <span>★ 🔊</span>
-              </div>
-              <div class="text-center my-auto">
-                <div class="font-display text-[22px] leading-none font-medium">break</div>
-                <div class="text-[9px] font-mono mt-1 opacity-75">V2 — V3?</div>
-              </div>
-              <div class="text-[6.5px] leading-tight text-center opacity-65">нажми на карточку,<br>чтобы перевернуть</div>
+          <!-- Веер карточек (точные размеры 89x121px и углы из макета) -->
+          <div class="relative w-[124px] h-[136px] shrink-0 select-none -mt-3" aria-hidden="true">
+            <div class="w-[89px] h-[121px] absolute top-0 left-[22px] bg-orchid rounded-[5px] origin-top-left rotate-[18deg]"></div>
+            <div class="w-[89px] h-[121px] absolute top-[9px] left-[4px] bg-forest rounded-[5px] origin-top-left rotate-[2deg]"></div>
+            <div class="w-[89px] h-[121px] absolute top-[4px] left-[14px] bg-lime rounded-[5px] origin-top-left rotate-[10deg] flex flex-col items-center justify-center text-forest shadow-md">
+              <div class="font-display text-[21.44px] leading-none font-normal">break</div>
+              <div class="text-[7.26px] font-mono font-bold mt-1.5 opacity-80">V2 — V3?</div>
             </div>
           </div>
         </div>
 
-        <div class="mt-8">
-          <div class="flex items-center justify-between text-xs font-bold mb-2">
+        <div class="mt-auto pt-8">
+          <div class="flex items-center justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>Цель дня</span>
             <span id="home-daily-text">0 / 10</span>
           </div>
-          <div class="w-full h-2 rounded-full overflow-hidden" style="background: rgba(245, 242, 228, 0.24);">
-            <div id="home-daily-bar" class="h-full bg-cream rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-2 overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
+            <div id="home-daily-bar" class="h-full bg-cream transition-all duration-300" style="width: 0%"></div>
           </div>
 
-          <button id="home-continue-btn" type="button" class="mt-6 inline-flex items-center gap-3 text-[15px] font-bold hover:opacity-85 transition">
+          <button id="home-continue-btn" type="button" class="mt-5 inline-flex items-center gap-3 text-[15px] leading-[18px] font-bold hover:opacity-85 transition">
             <span>Продолжить</span>
             <span class="thin-arrow"></span>
           </button>
