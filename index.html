@@ -595,6 +595,215 @@
   <!-- ===== ТОСТЫ ===== -->
   <div id="toast-container" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-max max-w-[90vw]"></div>
 
+  <!-- ===== FIREBASE ===== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithCustomToken, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const AUTH_WORKER_URL = "https://ive-auth.givemecookie3.workers.dev";
+    const TG_BOT_USERNAME = "ive_eng_bot";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB4W5IONx0Or283TZggdrfQ7V2GiNcxwRM",
+      authDomain: "irregular-verb-english.firebaseapp.com",
+      projectId: "irregular-verb-english",
+      storageBucket: "irregular-verb-english.firebasestorage.app",
+      messagingSenderId: "203383087570",
+      appId: "1:203383087570:web:8237731244ea1b30bd680b",
+      measurementId: "G-3ZPDH7PXLY"
+    };
+
+    const appId = 'irregular-verb-english';
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let activeStorageUid = null;
+    let linkedTgId = null;
+    let unsubSnapshot = null;
+    let syncTimeoutId = null;
+
+    const tgWebApp = window.Telegram?.WebApp;
+    const tgUser = tgWebApp?.initDataUnsafe?.user || null;
+
+    if (tgWebApp) {
+      tgWebApp.ready();
+      tgWebApp.expand();
+    }
+
+    function getActiveUserId() {
+      if (activeStorageUid) return activeStorageUid;
+      if (currentUser?.uid) return currentUser.uid;
+      if (tgUser?.id) return `tg_${tgUser.id}`;
+      return null;
+    }
+
+    function getActiveUserName() {
+      if (tgUser) return tgUser.first_name || tgUser.username || 'Telegram';
+      if (currentUser?.uid?.startsWith('tg_')) return currentUser.displayName || 'Telegram';
+      return currentUser?.displayName?.split(' ')[0] || 'В сети';
+    }
+
+    function setSyncStatus(mode, text) {
+      const dot = document.getElementById('sync-dot');
+      const authBtn = document.getElementById('auth-btn');
+      const googleIcon = document.getElementById('auth-google-icon');
+      const label = document.getElementById('auth-label');
+      const hint = document.getElementById('auth-action-hint');
+      const badge = document.getElementById('auth-provider-badge');
+      const tgWrap = document.getElementById('tg-login-wrap');
+      if (!dot || !label) return;
+      const colors = {
+        ok: 'bg-emerald-500',
+        sync: 'bg-amber-400 animate-pulse',
+        err: 'bg-rose-500',
+        off: 'bg-slate-400'
+      };
+      dot.className = `w-2.5 h-2.5 rounded-full ${colors[mode] || colors.off}`;
+      label.textContent = text;
+      const isTgAuth = !!(tgUser || currentUser?.uid?.startsWith('tg_'));
+      const isLoggedIn = isTgAuth || !!currentUser;
+
+      if (authBtn) {
+        if (isLoggedIn) {
+          authBtn.className = 'w-full px-3 py-2 rounded-2xl text-xs font-semibold bg-cream border border-charcoal/10 hover:border-forest transition flex items-center justify-between gap-2 focus:outline-none';
+        } else {
+          authBtn.className = 'w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-rose-500/15 text-rose-600 border border-rose-500/30 hover:bg-rose-500/25 transition flex items-center justify-between gap-2 focus:outline-none';
+        }
+      }
+      if (googleIcon) {
+        googleIcon.classList.toggle('hidden', isLoggedIn);
+      }
+
+      if (badge) {
+        if (isTgAuth) {
+          badge.textContent = 'TG';
+          badge.className = 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-600 shrink-0';
+        } else if (currentUser && linkedTgId) {
+          badge.textContent = 'G + TG';
+          badge.className = 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-600 shrink-0';
+        } else {
+          badge.textContent = '';
+          badge.className = 'hidden';
+        }
+      }
+      if (hint) {
+        if (isTgAuth) {
+          hint.textContent = 'Telegram';
+          hint.className = 'text-[11px] font-bold text-sky-500 shrink-0';
+        } else if (currentUser) {
+          hint.textContent = 'Выйти';
+          hint.className = 'text-[11px] font-bold text-rose-500 shrink-0';
+        } else {
+          hint.textContent = '→';
+          hint.className = 'text-rose-500 shrink-0';
+        }
+      }
+      if (tgWrap) {
+        const shouldShowWidget = !isTgAuth && (!currentUser || !linkedTgId);
+        tgWrap.style.display = shouldShowWidget ? 'flex' : 'none';
+      }
+    }
+
+    async function resolveCanonicalUid(rawUid) {
+      if (!rawUid || !rawUid.startsWith('tg_')) return rawUid;
+      try {
+        const linkRef = doc(db, 'artifacts', appId, 'tgLinks', rawUid);
+        const linkSnap = await getDoc(linkRef);
+        if (linkSnap.exists() && linkSnap.data()?.uid) {
+          return linkSnap.data().uid;
+        }
+      } catch (e) {
+        console.warn('tgLinks lookup failed:', e);
+      }
+      return rawUid;
+    }
+
+    function mountTelegramLoginWidget() {
+      if (tgUser) return;
+      const container = document.getElementById('tg-login-container');
+      if (!container || container.hasChildNodes()) return;
+
+      window.__onTelegramAuth = async function(widgetData) {
+        setSyncStatus('sync', 'Проверка Telegram...');
+        try {
+          const res = await fetch(AUTH_WORKER_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ widgetData })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.token) {
+            throw new Error(data.error || 'Ошибка авторизации Telegram');
+          }
+
+          if (currentUser && !currentUser.uid.startsWith('tg_')) {
+            const tgUid = data.uid;
+            const googleUid = currentUser.uid;
+            try {
+              const oldTgSnap = await getDoc(doc(db, 'artifacts', appId, 'users', tgUid, 'data', 'progress'));
+              if (oldTgSnap.exists() && window.__onCloudData) {
+                window.__onCloudData(oldTgSnap.data());
+              }
+            } catch (e) {
+              console.warn('Merge old TG data skipped:', e);
+            }
+            await setDoc(doc(db, 'artifacts', appId, 'tgLinks', tgUid), {
+              uid: googleUid,
+              tgId: data.user?.id || null,
+              linkedAt: Date.now()
+            }, { merge: true });
+            await setDoc(doc(db, 'artifacts', appId, 'users', googleUid, 'data', 'progress'), {
+              linkedTgId: tgUid
+            }, { merge: true });
+
+            linkedTgId = tgUid;
+            activeStorageUid = googleUid;
+            setSyncStatus('ok', getActiveUserName());
+            if (window.__toast) window.__toast(`Telegram (${data.user?.first_name || 'OK'}) привязан к Google!`, '🔗', 'ok');
+            return;
+          }
+
+          await signInWithCustomToken(auth, data.token);
+          const canonicalUid = await resolveCanonicalUid(data.uid);
+          activeStorageUid = canonicalUid;
+          attachSnapshot(canonicalUid, data.user?.first_name || 'Telegram');
+          if (window.__toast) window.__toast(`Вы вошли через Telegram (${data.user?.first_name || 'OK'})`, '✈️', 'ok');
+        } catch (e) {
+          console.error('TG widget auth error:', e);
+          setSyncStatus('err', 'Ошибка входа TG');
+          if (window.__toast) window.__toast('Не удалось войти через Telegram: ' + e.message, '⚠️', 'err');
+        }
+      };
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://telegram.org/js/telegram-widget.js?22';
+      script.setAttribute('data-telegram-login', TG_BOT_USERNAME);
+      script.setAttribute('data-size', 'medium');
+      script.setAttribute('data-radius', '10');
+      script.setAttribute('data-onauth', '__onTelegramAuth(user)');
+      script.setAttribute('data-request-access', 'write');
+      container.appendChild(script);
+    }
+
+    function attachSnapshot(uid, displayName) {
+      if (unsubSnapshot) unsubSnapshot();
+      activeStorageUid = uid;
+      const dbg = document.getElementById('debug-uid-label');
+      if (dbg) {
+        dbg.textContent = `UID: ${uid}`;
+        dbg.classList.remove('hidden');
+      }
+      setSyncStatus('sync', 'Синхронизация...');
+      if (syncTimeoutId) clearTimeout(syncTimeoutId);
+      syncTimeoutId = setTimeout(() => {
+        if (getActiveUserId()) setSyncStatus('ok', displayName);
+      }, 5000);
+
       const ref = doc(db, 'artifacts', appId, 'users', uid, 'data', 'progress');
       unsubSnapshot = onSnapshot(ref, (snap) => {
         if (syncTimeoutId) clearTimeout(syncTimeoutId);
