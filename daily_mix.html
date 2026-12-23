@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Daily Mix — Полноэкранный интерактив</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F5F2E4;
+      --charcoal: #1D1D1D;
+      --orange: #EB7432;
+      --lavender: #A59FF9;
+      --lime: #BAD27D;
+      --forest: #124A1D;
+      --orchid: #DBA5DF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #23262e 0%, #14151a 60%, #0d0e11 100%);
+      color: var(--charcoal);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-mono-card {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Корпус смартфона 390x844 */
+    .phone-frame {
+      width: 390px;
+      height: 844px;
+      max-width: 100%;
+      background: var(--forest);
+      border-radius: 44px;
+      box-shadow:
+        0 34px 95px -20px rgba(0, 0, 0, 0.78),
+        0 0 0 10px #1e2024,
+        0 0 0 12px #34373e;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 430px) {
+      body {
+        padding: 0;
+        background: var(--lime);
+      }
+      .phone-frame {
+        width: 100vw;
+        height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .desktop-hint {
+        display: none;
+      }
+    }
+
+    /* Область полноэкранных карточек над нижним сплитом */
+    .cards-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    /* Полноэкранный лист-карточка */
+    .sheet-card {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 204px 24px 36px 24px;
+      transform-origin: 50% 96%;
+      will-change: transform, opacity;
+      cursor: grab;
+    }
+
+    .sheet-card:active {
+      cursor: grabbing;
+    }
+
+    .sheet-card.is-active {
+      z-index: 20;
+      box-shadow: 0 20px 50px -10px rgba(8, 20, 10, 0.42);
+    }
+
+    .sheet-card.is-next {
+      z-index: 10;
+      pointer-events: none;
+      transform: scale(0.94);
+    }
+
+    .sheet-card.animating {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+
+    /* Гигантская журнальная типографика на нижнем слое при свайпе */
+    .bg-swipe-word {
+      position: absolute;
+      top: 50%;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 76px;
+      font-weight: 500;
+      letter-spacing: -1.5px;
+      line-height: 1;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 15;
+      transition: opacity 0.08s linear;
+    }
+    .bg-swipe-word.left {
+      left: 16px;
+      transform: translateY(-50%) rotate(-90deg);
+      transform-origin: left center;
+      margin-left: 34px;
+    }
+    .bg-swipe-word.right {
+      right: 16px;
+      transform: translateY(-50%) rotate(90deg);
+      transform-origin: right center;
+      margin-right: 34px;
+    }
+
+    /* Плавный журнальный переход ответа (fade + vertical slide) */
+    .content-layer {
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .content-hidden {
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+    .content-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      position: relative;
+    }
+
+    /* Зафиксированная шапка поверх стопки с авто-контрастом */
+    .fixed-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      pointer-events: none;
+      transition: color 0.28s ease;
+    }
+    .fixed-header button {
+      pointer-events: auto;
+    }
+    .header-dark {
+      color: #124A1D;
+    }
+    .header-dark .status-ink {
+      color: #1D1D1D;
+      fill: #1D1D1D;
+      stroke: #1D1D1D;
+    }
+    .header-dark .progress-track {
+      background: rgba(18, 74, 29, 0.16);
+    }
+
+    .header-light {
+      color: #F5F2E4;
+    }
+    .header-light .status-ink {
+      color: #F5F2E4;
+      fill: #F5F2E4;
+      stroke: #F5F2E4;
+    }
+    .header-light .progress-track {
+      background: rgba(245, 242, 228, 0.24);
+    }
+
+    /* Реактивный плоский сплит снизу */
+    .bottom-split {
+      height: 92px;
+      width: 100%;
+      display: flex;
+      position: relative;
+      z-index: 50;
+      flex-shrink: 0;
+    }
+
+    .split-btn {
+      border: none;
+      height: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 20px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 27px;
+      font-weight: 500;
+      color: var(--cream);
+      cursor: pointer;
+      transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, font-size 0.2s ease;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .split-btn.dragging {
+      transition: none;
+    }
+    .split-btn:active {
+      filter: brightness(0.95);
+    }
+
+    .split-repeat {
+      background: var(--orange);
+      width: 50%;
+    }
+    .split-remember {
+      background: var(--forest);
+      width: 50%;
+    }
+
+    /* Прогресс-бар */
+    .progress-fill {
+      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Финальный экран (done!) в стиле daily mix_4.svg */
+    .done-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      background: var(--lime);
+    }
+    .done-screen.hidden {
+      display: none;
+    }
+
+    /* Тост внутри экрана */
+    .toast-msg {
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pressable {
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .pressable:active {
+      transform: scale(0.93);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Подсказка для десктопа -->
+  <div class="desktop-hint mb-3 text-xs text-zinc-400 flex flex-wrap items-center justify-center gap-3">
+    <span>Тяни весь экран-карточку влево / вправо</span>
+    <span>•</span>
+    <span>Тап — плавный ответ</span>
+    <span>•</span>
+    <span>Клавиши <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-200">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-200">→</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-200">Space</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-200">Z</kbd></span>
+  </div>
+
+  <!-- Основной корпус 390x844 -->
+  <main class="phone-frame" id="phoneFrame">
+
+    <!-- 1. ЗАФИКСИРОВАННАЯ ШАПКА ПОВЕРХ СТОПКИ -->
+    <header class="fixed-header header-dark" id="fixedHeader">
+      <!-- Статус-бар iOS -->
+      <div class="px-8 pt-3.5 pb-1 flex items-center justify-between status-ink">
+        <span class="text-[14px] font-bold tracking-tight">9:41</span>
+        <div class="w-[118px] h-[30px] rounded-full bg-[#1D1D1D] hidden sm:block"></div>
+        <div class="flex items-center gap-1.5">
+          <svg class="w-4 h-3" viewBox="0 0 17 11" fill="currentColor">
+            <rect x="0" y="6" width="3" height="5" rx="1"/>
+            <rect x="4.5" y="4" width="3" height="7" rx="1"/>
+            <rect x="9" y="2" width="3" height="9" rx="1"/>
+            <rect x="13.5" y="0" width="3" height="11" rx="1"/>
+          </svg>
+          <svg class="w-4 h-3.5" viewBox="0 0 16 12" fill="currentColor">
+            <path d="M8 9.2a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zm-3.1-2a4.6 4.6 0 0 1 6.2 0l-1 1.1a3 3 0 0 0-4.2 0l-1-1.1zm-2.6-2.5a8.2 8.2 0 0 1 11.4 0l-1 1.1a6.6 6.6 0 0 0-9.4 0l-1-1.1z"/>
+          </svg>
+          <div class="w-[22px] h-[11px] border border-current rounded-[3px] p-[1.5px] relative flex items-center">
+            <div class="w-4 h-full bg-current rounded-[1.2px]"></div>
+            <div class="w-[2px] h-[4px] bg-current opacity-70 rounded-r-sm absolute -right-[3.5px]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Навигация «← назад» + полоса прогресса + счётчик -->
+      <div class="px-5 pt-3.5 flex items-center gap-3.5">
+        <button id="backBtn" type="button" class="pressable flex items-center gap-1.5 text-[13px] font-bold shrink-0">
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
+            <path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="1" y1="7" x2="17" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>назад</span>
+        </button>
+
+        <div class="flex-1 h-1.5 rounded-full progress-track overflow-hidden">
+          <div id="progressBar" class="progress-fill h-full rounded-full bg-[#EB7432]" style="width: 0%;"></div>
+        </div>
+
+        <span id="counterText" class="text-[13px] font-bold min-w-[44px] text-right tabular-nums">1 / 8</span>
+      </div>
+
+      <!-- Подзаголовок режима + компактная отмена последнего свайпа -->
+      <div class="px-5 pt-6 flex items-center justify-center relative">
+        <span class="text-[12px] font-bold tracking-[0.14em] uppercase opacity-60">Daily Mix</span>
+        <button id="undoBtn" type="button" aria-label="Отменить последний свайп"
+          class="pressable hidden absolute right-5 text-[12px] font-bold opacity-75 hover:opacity-100 flex items-center gap-1">
+          <span>↺</span>
+          <span>отмена</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. ПОЛНОЭКРАННАЯ ЗОНА СВАЙП-КАРТОЧЕК -->
+    <section class="cards-viewport" id="cardsViewport">
+      <!-- Гигантская полупрозрачная типографика при жесте -->
+      <div id="bgWordLeft" class="bg-swipe-word left">повторить</div>
+      <div id="bgWordRight" class="bg-swipe-word right">помню</div>
+
+      <!-- Сюда рендерятся текущая и следующая карточки -->
+      <div id="cardsLayer" class="relative w-full h-full"></div>
+    </section>
+
+    <!-- 3. РЕАКТИВНЫЙ ПЛОСКИЙ СПЛИТ СНИЗУ (повторить / помню) -->
+    <footer class="bottom-split" id="bottomSplit">
+      <button id="repeatBtn" type="button" class="split-btn split-repeat">повторить</button>
+      <button id="rememberBtn" type="button" class="split-btn split-remember">помню</button>
+      <!-- Home Indicator (с аккуратным отступом снизу) -->
+      <div class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 w-[128px] h-[4.5px] rounded-full bg-[#F5F2E4]/40"></div>
+    </footer>
+
+    <!-- 4. ФИНАЛЬНЫЙ ЭКРАН «done!» (в стиле daily mix_4.svg) -->
+    <section id="doneScreen" class="done-screen hidden">
+      <!-- Верхний лаймовый блок -->
+      <div class="flex-1 flex flex-col items-center justify-center px-6 pt-28 text-center text-[#124A1D]">
+        <h2 class="font-display text-[64px] leading-none font-medium tracking-tight">done!</h2>
+        <p class="text-[15px] leading-snug opacity-80 mt-4 max-w-[260px]">
+          Отличная сессия!<br>Все карточки микса пройдены
+        </p>
+      </div>
+
+      <!-- Орхидейный блок статистики сессии -->
+      <div class="bg-[#DBA5DF] px-4 py-9 grid grid-cols-3 text-center items-center shrink-0">
+        <div>
+          <div id="statRemember" class="font-display text-[42px] leading-none text-[#F5F2E4]">0</div>
+          <div class="text-[11.5px] font-bold text-[#1D1D1D] mt-2">помню</div>
+          <div id="statRememberSub" class="text-[10.5px] text-[#1D1D1D]/70 mt-0.5">из 8 карточек</div>
+        </div>
+        <div>
+          <div id="statXP" class="font-display text-[42px] leading-none text-[#F5F2E4]">+0</div>
+          <div class="text-[11.5px] font-bold text-[#1D1D1D] mt-2">xp получено</div>
+          <div id="statXPTotal" class="text-[10.5px] text-[#1D1D1D]/70 mt-0.5">всего: 1 420</div>
+        </div>
+        <div>
+          <div id="statRepeat" class="font-display text-[42px] leading-none text-[#F5F2E4]">0</div>
+          <div class="text-[11.5px] font-bold text-[#1D1D1D] mt-2">повторить</div>
+          <div class="text-[10.5px] text-[#1D1D1D]/70 mt-0.5">ждут тебя</div>
+        </div>
+      </div>
+
+      <!-- Нижние полноширинные кнопки -->
+      <button id="moreBtn" type="button"
+        class="w-full h-[82px] bg-[#A59FF9] text-[#F5F2E4] font-display text-[28px] font-medium flex items-center justify-center shrink-0 hover:brightness-95 transition">
+        пройти ещё 8
+      </button>
+      <button id="retryHardBtn" type="button"
+        class="w-full h-[92px] bg-[#EB7432] text-[#F5F2E4] font-display text-[28px] font-medium flex items-start justify-center pt-5 shrink-0 hover:brightness-95 transition">
+        повторить
+      </button>
+      <div class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 w-[128px] h-[4.5px] rounded-full bg-[#1D1D1D]/25"></div>
+    </section>
+
+    <!-- Лёгкий тост -->
+    <div id="toast"
+      class="toast-msg pointer-events-none opacity-0 -translate-y-2 absolute top-[128px] left-1/2 -translate-x-1/2 bg-[#1D1D1D]/92 text-[#F5F2E4] text-[12px] font-semibold px-4 py-2 rounded-full shadow-lg z-[80] whitespace-nowrap">
+    </div>
+  </main>
+
+  <script>
+    // Набор карточек Daily Mix с фирменными цветами и флагом контраста шапки
+    const INITIAL_DECK = [
+      {
+        id: 1,
+        badge: 'глагол • A2',
+        bg: '#BAD27D',
+        ink: '#124A1D',
+        subInk: 'rgba(18, 74, 29, 0.72)',
+        divider: 'rgba(18, 74, 29, 0.16)',
+        pillBg: 'rgba(18, 74, 29, 0.12)',
+        audioBg: '#124A1D',
+        audioIcon: '#F5F2E4',
+        isDark: false,
+        word: 'break',
+        prompt: 'V2 — V3?',
+        forms: 'break — broke — broken',
+        transcription: '/breɪk/ — /brəʊk/ — /ˈbrəʊkən/',
+        translation: 'ломать, разбивать',
+        example: 'He broke the cup by accident.',
+        exampleRu: 'Он случайно разбил чашку.'
+      },
+      {
+        id: 2,
+        badge: 'идиома • B1',
+        bg: '#124A1D',
+        ink: '#BAD27D',
+        subInk: 'rgba(186, 210, 125, 0.82)',
+        divider: 'rgba(186, 210, 125, 0.22)',
+        pillBg: 'rgba(186, 210, 125, 0.18)',
+        audioBg: '#BAD27D',
+        audioIcon: '#124A1D',
+        isDark: true,
+        word: 'ring a bell',
+        prompt: 'что значит?',
+        forms: 'to ring a bell',
+        transcription: '/rɪŋ ə bel/',
+        translation: 'казаться знакомым, напоминать о чём-то',
+        example: 'His name rings a bell, but I forget where we met.',
+        exampleRu: 'Его имя кажется знакомым, но не помню, где мы встречались.'
+      },
+      {
+        id: 3,
+        badge: 'фразовый • B1',
+        bg: '#A59FF9',
+        ink: '#F5F2E4',
+        subInk: 'rgba(245, 242, 228, 0.86)',
+        divider: 'rgba(245, 242, 228, 0.26)',
+        pillBg: 'rgba(29, 29, 29, 0.16)',
+        audioBg: '#1D1D1D',
+        audioIcon: '#F5F2E4',
+        isDark: true,
+        word: 'get on',
+        prompt: 'перевод и смысл?',
+        forms: 'get on (with someone)',
+        transcription: '/ɡet ɒn/',
+        translation: 'ладить, хорошо общаться; садиться в транспорт',
+        example: 'Do you get on well with your neighbors?',
+        exampleRu: 'Ты хорошо ладишь с соседями?'
+      },
+      {
+        id: 4,
+        badge: 'глагол • A2',
+        bg: '#BAD27D',
+        ink: '#124A1D',
+        subInk: 'rgba(18, 74, 29, 0.72)',
+        divider: 'rgba(18, 74, 29, 0.16)',
+        pillBg: 'rgba(18, 74, 29, 0.12)',
+        audioBg: '#124A1D',
+        audioIcon: '#F5F2E4',
+        isDark: false,
+        word: 'choose',
+        prompt: 'V2 — V3?',
+        forms: 'choose — chose — chosen',
+        transcription: '/tʃuːz/ — /tʃəʊz/ — /ˈtʃəʊzən/',
+        translation: 'выбирать',
+        example: 'She chose the green jacket.',
+        exampleRu: 'Она выбрала зелёную куртку.'
+      },
+      {
+        id: 5,
+        badge: 'идиома • B2',
+        bg: '#124A1D',
+        ink: '#BAD27D',
+        subInk: 'rgba(186, 210, 125, 0.82)',
+        divider: 'rgba(186, 210, 125, 0.22)',
+        pillBg: 'rgba(186, 210, 125, 0.18)',
+        audioBg: '#BAD27D',
+        audioIcon: '#124A1D',
+        isDark: true,
+        word: 'on the ball',
+        prompt: 'что значит?',
+        forms: 'to be on the ball',
+        transcription: '/ɒn ðə bɔːl/',
+        translation: 'быть внимательным, быстро соображать',
+        example: 'You are really on the ball today!',
+        exampleRu: 'Ты сегодня просто на высоте!'
+      },
+      {
+        id: 6,
+        badge: 'фразовый • A2',
+        bg: '#A59FF9',
+        ink: '#F5F2E4',
+        subInk: 'rgba(245, 242, 228, 0.86)',
+        divider: 'rgba(245, 242, 228, 0.26)',
+        pillBg: 'rgba(29, 29, 29, 0.16)',
+        audioBg: '#1D1D1D',
+        audioIcon: '#F5F2E4',
+        isDark: true,
+        word: 'give up',
+        prompt: 'перевод и смысл?',
+        forms: 'give up (doing sth)',
+        transcription: '/ɡɪv ʌp/',
+        translation: 'сдаваться, бросать (привычку)',
+        example: 'Never give up on your goals.',
+        exampleRu: 'Никогда не отказывайся от своих целей.'
+      },
+      {
+        id: 7,
+        badge: 'глагол • A2',
+        bg: '#BAD27D',
+        ink: '#124A1D',
+        subInk: 'rgba(18, 74, 29, 0.72)',
+        divider: 'rgba(18, 74, 29, 0.16)',
+        pillBg: 'rgba(18, 74, 29, 0.12)',
+        audioBg: '#124A1D',
+        audioIcon: '#F5F2E4',
+        isDark: false,
+        word: 'forget',
+        prompt: 'V2 — V3?',
+        forms: 'forget — forgot — forgotten',
+        transcription: '/fəˈɡet/ — /fəˈɡɒt/ — /fəˈɡɒtən/',
+        translation: 'забывать',
+        example: 'I forgot to lock the door.',
+        exampleRu: 'Я забыл запереть дверь.'
+      },
+      {
+        id: 8,
+        badge: 'фразовый • B1',
+        bg: '#A59FF9',
+        ink: '#F5F2E4',
+        subInk: 'rgba(245, 242, 228, 0.86)',
+        divider: 'rgba(245, 242, 228, 0.26)',
+        pillBg: 'rgba(29, 29, 29, 0.16)',
+        audioBg: '#1D1D1D',
+        audioIcon: '#F5F2E4',
+        isDark: true,
+        word: 'figure out',
+        prompt: 'что значит?',
+        forms: 'figure out (a problem)',
+        transcription: '/ˈfɪɡər aʊt/',
+        translation: 'разобраться, понять, придумать решение',
+        example: 'We will figure it out together.',
+        exampleRu: 'Мы разберёмся с этим вместе.'
+      }
+    ];
+
+    // Состояние
+    let deck = [...INITIAL_DECK];
+    let currentIndex = 0;
+    let history = [];
+    let remembered = [];
+    let toRepeat = [];
+    let favorites = new Set();
+    let isAnimating = false;
+    let showingAnswer = false;
+    let totalXP = 1420;
+
+    // Элементы DOM
+    const fixedHeader = document.getElementById('fixedHeader');
+    const progressBar = document.getElementById('progressBar');
+    const counterText = document.getElementById('counterText');
+    const undoBtn = document.getElementById('undoBtn');
+    const backBtn = document.getElementById('backBtn');
+    const cardsLayer = document.getElementById('cardsLayer');
+    const bgWordLeft = document.getElementById('bgWordLeft');
+    const bgWordRight = document.getElementById('bgWordRight');
+    const repeatBtn = document.getElementById('repeatBtn');
+    const rememberBtn = document.getElementById('rememberBtn');
+    const doneScreen = document.getElementById('doneScreen');
+    const moreBtn = document.getElementById('moreBtn');
+    const retryHardBtn = document.getElementById('retryHardBtn');
+    const toast = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 1700);
+    }
+
+    function speakWord(word) {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(word);
+          utter.lang = 'en-US';
+          utter.rate = 0.92;
+          window.speechSynthesis.speak(utter);
+        }
+        showToast(`Озвучка: «${word}»`);
+      } catch (e) {
+        showToast(`Озвучка: «${word}»`);
+      }
+    }
+
+    function resetBottomSplit() {
+      repeatBtn.classList.remove('dragging');
+      rememberBtn.classList.remove('dragging');
+      repeatBtn.style.width = '50%';
+      rememberBtn.style.width = '50%';
+      repeatBtn.style.opacity = '1';
+      rememberBtn.style.opacity = '1';
+      bgWordLeft.style.opacity = '0';
+      bgWordRight.style.opacity = '0';
+    }
+
+    function updateHeader(activeCard) {
+      const total = deck.length;
+      const pct = total > 0 ? Math.min(100, (currentIndex / total) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+      counterText.textContent = currentIndex < total ? `${currentIndex + 1} / ${total}` : `${total} / ${total}`;
+
+      if (history.length > 0 && currentIndex < total) {
+        undoBtn.classList.remove('hidden');
+      } else {
+        undoBtn.classList.add('hidden');
+      }
+
+      // Авто-переключение контраста шапки под цвет текущей карточки
+      if (activeCard && activeCard.isDark) {
+        fixedHeader.classList.remove('header-dark');
+        fixedHeader.classList.add('header-light');
+      } else {
+        fixedHeader.classList.remove('header-light');
+        fixedHeader.classList.add('header-dark');
+      }
+    }
+
+    function buildCardHTML(card) {
+      const isFav = favorites.has(card.id);
+      const wordSize = card.word.length > 8 ? 'text-[52px]' : 'text-[72px]';
+      return `
+        <!-- Мета-строка: бейдж + избранное + озвучка -->
+        <div class="flex items-center justify-between relative z-10">
+          <span class="px-3.5 h-7 rounded-full flex items-center text-[11.5px] font-bold"
+            style="background: ${card.pillBg}; color: ${card.ink};">
+            ${card.badge}
+          </span>
+          <div class="flex items-center gap-2">
+            <button type="button" data-action="fav" aria-label="В избранное"
+              class="pressable w-9 h-9 rounded-full flex items-center justify-center"
+              style="background: rgba(245, 242, 228, 0.85);">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2" stroke-linejoin="round">
+                <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/>
+              </svg>
+            </button>
+            <button type="button" data-action="audio" aria-label="Озвучить"
+              class="pressable w-9 h-9 rounded-full flex items-center justify-center"
+              style="background: ${card.audioBg};">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.audioIcon}"/>
+                <path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.audioIcon}" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Центр карточки: вопрос / ответ с плавным fade-перетеканием -->
+        <div class="relative my-auto w-full min-h-[240px] flex items-center justify-center text-center">
+          <!-- Лицевая часть (вопрос) -->
+          <div class="content-layer content-visible w-full" data-role="prompt">
+            <div class="font-display ${wordSize} leading-[1.02] font-medium tracking-[-0.02em]" style="color: ${card.ink};">${card.word}</div>
+            <div class="font-mono-card text-[16px] font-bold mt-4" style="color: ${card.subInk};">${card.prompt}</div>
+          </div>
+
+          <!-- Оборотная часть (ответ) -->
+          <div class="content-layer content-hidden w-full flex flex-col items-center justify-center" data-role="answer">
+            <div class="font-mono-card text-[19px] font-bold leading-snug" style="color: ${card.ink};">${card.forms}</div>
+            <div class="font-mono-card text-[12px] mt-1.5 opacity-75" style="color: ${card.ink};">${card.transcription}</div>
+            <div class="h-px w-20 my-5" style="background: ${card.divider};"></div>
+            <div class="font-display text-[30px] leading-tight font-medium px-2" style="color: ${card.ink};">${card.translation}</div>
+            <div class="mt-5 text-[14.5px] italic leading-relaxed opacity-92 max-w-[300px]" style="color: ${card.ink};">«${card.example}»</div>
+            <div class="mt-1.5 text-[12.5px] opacity-72 max-w-[300px]" style="color: ${card.ink};">${card.exampleRu}</div>
+          </div>
+        </div>
+
+        <!-- Низ карточки: разделитель и подсказка -->
+        <div>
+          <div class="h-px w-full mb-4" style="background: ${card.divider};"></div>
+          <div class="text-center text-[12.5px]" data-role="hint" style="color: ${card.subInk};">
+            нажми на карточку, чтобы увидеть ответ
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDoneScreen() {
+      const gainedXP = remembered.length * 15;
+      totalXP += gainedXP;
+
+      fixedHeader.classList.remove('header-light');
+      fixedHeader.classList.add('header-dark');
+      progressBar.style.width = '100%';
+      counterText.textContent = `${deck.length} / ${deck.length}`;
+      undoBtn.classList.add('hidden');
+
+      document.getElementById('statRemember').textContent = remembered.length;
+      document.getElementById('statRememberSub').textContent = `из ${deck.length} карточек`;
+      document.getElementById('statXP').textContent = `+${gainedXP}`;
+      document.getElementById('statXPTotal').textContent = `всего: ${totalXP.toLocaleString('ru-RU')}`;
+      document.getElementById('statRepeat').textContent = toRepeat.length;
+
+      moreBtn.textContent = `пройти ещё ${INITIAL_DECK.length}`;
+      if (toRepeat.length > 0) {
+        retryHardBtn.textContent = `повторить (${toRepeat.length})`;
+      } else {
+        retryHardBtn.textContent = 'на главную';
+      }
+
+      doneScreen.classList.remove('hidden');
+    }
+
+    function renderCards() {
+      cardsLayer.innerHTML = '';
+      showingAnswer = false;
+      resetBottomSplit();
+
+      if (currentIndex >= deck.length) {
+        renderDoneScreen();
+        return;
+      }
+
+      doneScreen.classList.add('hidden');
+      const activeCard = deck[currentIndex];
+      const nextCard = deck[currentIndex + 1];
+      updateHeader(activeCard);
+
+      // Цвет гигантской типографики под цвет следующей карточки
+      const revealTextColor = nextCard && nextCard.isDark ? '#F5F2E4' : '#124A1D';
+      bgWordLeft.style.color = revealTextColor;
+      bgWordRight.style.color = revealTextColor;
+
+      // 1. Нижняя (следующая) карточка с эффектом параллакса
+      if (nextCard) {
+        const nextEl = document.createElement('div');
+        nextEl.className = 'sheet-card is-next';
+        nextEl.style.background = nextCard.bg;
+        nextEl.innerHTML = buildCardHTML(nextCard);
+        cardsLayer.appendChild(nextEl);
+      } else {
+        // Если карточка последняя — под ней проглядывает лаймовый финал
+        const endPreview = document.createElement('div');
+        endPreview.className = 'sheet-card is-next flex items-center justify-center';
+        endPreview.style.background = '#BAD27D';
+        endPreview.style.paddingTop = '0';
+        endPreview.innerHTML = `<div class="font-display text-[56px] text-[#124A1D] opacity-65">done!</div>`;
+        cardsLayer.appendChild(endPreview);
+      }
+
+      // 2. Активная (верхняя) карточка
+      const activeEl = document.createElement('div');
+      activeEl.className = 'sheet-card is-active';
+      activeEl.style.background = activeCard.bg;
+      activeEl.innerHTML = buildCardHTML(activeCard);
+      cardsLayer.appendChild(activeEl);
+
+      bindSheetInteractions(activeEl, activeCard);
+    }
+
+    function toggleAnswer(cardEl) {
+      const promptLayer = cardEl.querySelector('[data-role="prompt"]');
+      const answerLayer = cardEl.querySelector('[data-role="answer"]');
+      const hintEl = cardEl.querySelector('[data-role="hint"]');
+      if (!promptLayer || !answerLayer) return;
+
+      showingAnswer = !showingAnswer;
+      if (showingAnswer) {
+        promptLayer.classList.remove('content-visible');
+        promptLayer.classList.add('content-hidden');
+        answerLayer.classList.remove('content-hidden');
+        answerLayer.classList.add('content-visible');
+        if (hintEl) hintEl.textContent = 'потяни влево (повторить) или вправо (помню)';
+      } else {
+        answerLayer.classList.remove('content-visible');
+        answerLayer.classList.add('content-hidden');
+        promptLayer.classList.remove('content-hidden');
+        promptLayer.classList.add('content-visible');
+        if (hintEl) hintEl.textContent = 'нажми на карточку, чтобы увидеть ответ';
+      }
+    }
+
+    function bindSheetInteractions(activeEl, card) {
+      const nextEl = cardsLayer.querySelector('.sheet-card.is-next');
+
+      // Кнопки внутри карточки (избранное и озвучка)
+      activeEl.querySelectorAll('[data-action]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (btn.dataset.action === 'audio') {
+            speakWord(card.word);
+          } else if (btn.dataset.action === 'fav') {
+            if (favorites.has(card.id)) {
+              favorites.delete(card.id);
+              showToast('Убрано из избранного');
+            } else {
+              favorites.add(card.id);
+              showToast('Добавлено в избранное ★');
+            }
+            const svg = btn.querySelector('svg');
+            svg.setAttribute('fill', favorites.has(card.id) ? '#EB7432' : 'none');
+          }
+        });
+      });
+
+      let startX = 0;
+      let startY = 0;
+      let dx = 0;
+      let isDragging = false;
+      let moved = false;
+
+      const onPointerDown = (e) => {
+        if (isAnimating) return;
+        if (e.target.closest('[data-action]')) return;
+        isDragging = true;
+        moved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        dx = 0;
+        activeEl.classList.remove('animating');
+        if (nextEl) nextEl.classList.remove('animating');
+        repeatBtn.classList.add('dragging');
+        rememberBtn.classList.add('dragging');
+        activeEl.setPointerCapture(e.pointerId);
+      };
+
+      const onPointerMove = (e) => {
+        if (!isDragging) return;
+        dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+
+        // «Сдирание» верхнего листа с мягким поворотом
+        const progress = Math.min(1, Math.abs(dx) / 140);
+        const rotate = dx * 0.068;
+        activeEl.style.transform = `translate(${dx}px, ${dy * 0.14}px) rotate(${rotate}deg)`;
+
+        // Параллакс следующей карточки (0.94 -> 1.0)
+        if (nextEl) {
+          const scale = 0.94 + 0.06 * progress;
+          nextEl.style.transform = `scale(${scale})`;
+        }
+
+        // Проявление гигантского слова на фоне и реакция нижнего сплита
+        const shiftPct = Math.min(12, Math.abs(dx) / 12);
+        if (dx < 0) {
+          bgWordLeft.style.opacity = (progress * 0.28).toFixed(3);
+          bgWordRight.style.opacity = '0';
+          repeatBtn.style.width = `${50 + shiftPct}%`;
+          rememberBtn.style.width = `${50 - shiftPct}%`;
+          repeatBtn.style.opacity = '1';
+          rememberBtn.style.opacity = `${1 - progress * 0.3}`;
+        } else {
+          bgWordRight.style.opacity = (progress * 0.28).toFixed(3);
+          bgWordLeft.style.opacity = '0';
+          rememberBtn.style.width = `${50 + shiftPct}%`;
+          repeatBtn.style.width = `${50 - shiftPct}%`;
+          rememberBtn.style.opacity = '1';
+          repeatBtn.style.opacity = `${1 - progress * 0.3}`;
+        }
+      };
+
+      const onPointerUp = (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        try { activeEl.releasePointerCapture(e.pointerId); } catch (_) {}
+
+        if (!moved) {
+          resetBottomSplit();
+          toggleAnswer(activeEl);
+          return;
+        }
+
+        if (dx > 92) {
+          peelCard('right');
+        } else if (dx < -92) {
+          peelCard('left');
+        } else {
+          // Возврат листа на место
+          activeEl.classList.add('animating');
+          activeEl.style.transform = 'translate(0px, 0px) rotate(0deg)';
+          if (nextEl) {
+            nextEl.classList.add('animating');
+            nextEl.style.transform = 'scale(0.94)';
+          }
+          resetBottomSplit();
+        }
+      };
+
+      activeEl.addEventListener('pointerdown', onPointerDown);
+      activeEl.addEventListener('pointermove', onPointerMove);
+      activeEl.addEventListener('pointerup', onPointerUp);
+      activeEl.addEventListener('pointercancel', onPointerUp);
+    }
+
+    function peelCard(direction) {
+      if (isAnimating || currentIndex >= deck.length) return;
+      const activeEl = cardsLayer.querySelector('.sheet-card.is-active');
+      const nextEl = cardsLayer.querySelector('.sheet-card.is-next');
+      if (!activeEl) return;
+
+      isAnimating = true;
+      const card = deck[currentIndex];
+
+      // Анимация нижнего сплита и гигантской типографики
+      repeatBtn.classList.remove('dragging');
+      rememberBtn.classList.remove('dragging');
+      if (direction === 'left') {
+        repeatBtn.style.width = '60%';
+        rememberBtn.style.width = '40%';
+        rememberBtn.style.opacity = '0.72';
+        bgWordLeft.style.opacity = '0.26';
+      } else {
+        rememberBtn.style.width = '60%';
+        repeatBtn.style.width = '40%';
+        repeatBtn.style.opacity = '0.72';
+        bgWordRight.style.opacity = '0.26';
+      }
+
+      const xOut = direction === 'right' ? 520 : -520;
+      const rotOut = direction === 'right' ? 24 : -24;
+      activeEl.classList.add('animating');
+      activeEl.style.transform = `translate(${xOut}px, -24px) rotate(${rotOut}deg)`;
+      activeEl.style.opacity = '0';
+
+      if (nextEl) {
+        nextEl.classList.add('animating');
+        nextEl.style.transform = 'scale(1)';
+      }
+
+      history.push({ card, direction });
+      if (direction === 'right') {
+        remembered.push(card);
+      } else {
+        toRepeat.push(card);
+      }
+
+      setTimeout(() => {
+        currentIndex++;
+        isAnimating = false;
+        renderCards();
+      }, 310);
+    }
+
+    function undoLast() {
+      if (isAnimating || history.length === 0) return;
+      const last = history.pop();
+      currentIndex = Math.max(0, currentIndex - 1);
+      if (last.direction === 'right') {
+        remembered.pop();
+      } else {
+        toRepeat.pop();
+      }
+      renderCards();
+      showToast('Карточка возвращена');
+    }
+
+    function startSession(cards) {
+      deck = [...cards];
+      currentIndex = 0;
+      history = [];
+      remembered = [];
+      toRepeat = [];
+      renderCards();
+    }
+
+    // Привязка кнопок
+    repeatBtn.addEventListener('click', () => peelCard('left'));
+    rememberBtn.addEventListener('click', () => peelCard('right'));
+    undoBtn.addEventListener('click', undoLast);
+    backBtn.addEventListener('click', () => showToast('Выход на главную (прогресс сохранён)'));
+
+    moreBtn.addEventListener('click', () => startSession(INITIAL_DECK));
+    retryHardBtn.addEventListener('click', () => {
+      if (toRepeat.length > 0) {
+        startSession(toRepeat);
+      } else {
+        showToast('Переход на главную');
+      }
+    });
+
+    // Управление с клавиатуры
+    window.addEventListener('keydown', (e) => {
+      if (currentIndex >= deck.length) return;
+      if (e.key === 'ArrowLeft') {
+        peelCard('left');
+      } else if (e.key === 'ArrowRight') {
+        peelCard('right');
+      } else if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        const activeEl = cardsLayer.querySelector('.sheet-card.is-active');
+        if (activeEl) toggleAnswer(activeEl);
+      } else if (e.key.toLowerCase() === 'z') {
+        undoLast();
+      }
+    });
+
+    // Старт
+    renderCards();
+  </script>
+</body>
+</html>
