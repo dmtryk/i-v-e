@@ -52,6 +52,12 @@
       overflow-x: hidden;
       overscroll-behavior: none;
     }
+    button, [role="button"], a {
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:focus:not(:focus-visible), [role="button"]:focus:not(:focus-visible) {
+      outline: none;
+    }
     .font-display { font-family: 'Playfair Display', Georgia, serif; }
     .app-shell {
       width: 100%;
@@ -305,8 +311,8 @@
       align-items: center;
       z-index: 40;
     }
-    .nav-btn { color: var(--brand-orchid); opacity: 0.72; transition: color 0.18s ease, opacity 0.18s ease, transform 0.12s ease; }
-    .nav-btn.active { color: var(--brand-orange); opacity: 1; }
+    .nav-btn { color: var(--brand-orchid); transition: color 0.18s ease, transform 0.12s ease; }
+    .nav-btn.active { color: var(--brand-orange); }
     .nav-btn:active { transform: scale(0.92); }
     .thin-arrow { display: inline-block; width: 28px; height: 1px; background: currentColor; position: relative; vertical-align: middle; }
     .thin-arrow::after {
@@ -2171,7 +2177,7 @@
       const wrapPhrasal = (p) => ({
         uid: `phrasal:${p.id}`, deckType: 'phrasal', key: p.id, badge: `фразовый • ${p.lvl}`,
         bg: '#A59FF9', ink: '#F5F2E4', isDark: true, word: p.id, prompt: 'перевод и смысл?',
-        forms: `${p.base} + ${p.particle}`, translation: p.ru, example: p.ex, exampleRu: p.exRu,
+        forms: p.ru, translation: `${p.base} + ${p.particle}`, example: p.ex, exampleRu: p.exRu,
         isMastered: (state.phrasalMastery?.[p.id] || 0) >= 3,
         priority: (state.phrasalMistakes?.[p.id] ? 3 : 0) + (state.phrasalFavorites?.[p.id] ? 2 : 0) + ((state.phrasalMastery?.[p.id] || 0) < 3 ? 1 : 0)
       });
