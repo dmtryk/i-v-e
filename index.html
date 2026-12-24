@@ -880,6 +880,14 @@
       const applyTgSafeArea = () => {
         if (!tgWebApp.initData) return;
         document.documentElement.classList.add('is-tg-app');
+        const p = tgWebApp.platform;
+        const isMobileTg = p === 'ios' || p === 'android';
+        if (!isMobileTg) {
+          document.documentElement.classList.add('is-tg-desktop');
+          document.documentElement.style.setProperty('--tg-top-inset', '0px');
+          return;
+        }
+        document.documentElement.classList.add('is-tg-mobile');
         const contentTop = tgWebApp.contentSafeAreaInset?.top || 0;
         const baseInset = contentTop > 0 ? contentTop : (tgWebApp.isFullscreen ? 48 : 0);
         const vh = tgWebApp.viewportHeight || window.innerHeight || 844;
