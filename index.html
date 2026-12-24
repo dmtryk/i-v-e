@@ -1723,12 +1723,11 @@
           subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
         } else if (currentDeck === 'phrasal') {
           titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV1 || hideBase)}"${blurEvt(hideV1 || hideBase)}>${v.base}</span> <span class="font-mono font-bold text-[15px] text-forest ${blurCls(hideV1 || hideV2)}"${blurEvt(hideV1 || hideV2)}>${v.particle}</span>`;
-      const xOut = direction === 'right' ? '150%' : '-150%', rotOut = direction === 'right' ? 24 : -24;
-      activeEl.classList.add('animating'); activeEl.style.transform = `translate(${xOut}, -24px) rotate(${rotOut}deg)`;
-      if (nextEl) { nextEl.classList.add('animating'); nextEl.style.transform = 'scale(1)'; }
-      dmHistory.push({ card, direction });
-      setTimeout(() => { dmIndex++; dmAnimating = false; dmRenderCards(); }, 500);
-    }
+          subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
+        } else {
+          titleHtml = `<span class="font-bold text-[15px] text-charcoal ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.id}</span>`;
+          subHtml = `<div class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/80'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</div><div class="text-[11px] italic text-forest/60 ${blurCls(hideV2)}"${blurEvt(hideV2)}>буквально: ${v.literal}</div>`;
+        }
 
         const checkHtml = isMastered
           ? `<span class="w-3.5 h-3.5 rounded-full bg-forest/30 text-cream text-[9px] font-bold flex items-center justify-center shrink-0">✓</span>`
