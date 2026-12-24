@@ -88,7 +88,7 @@
       transform: scale(0.84);
     }
     .sheet-card.animating { transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease; }
-    .sheet-card.is-next.animating { transition: transform 0.31s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.31s ease; }
+    .sheet-card.is-next.animating { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; }
     @keyframes dmSwipeHint {
       0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
       22% { transform: translate(-24px, 4px) rotate(-3deg); }
@@ -1564,7 +1564,7 @@
       document.getElementById('home-xp-total').textContent = `${state.xp} XP всего`;
       document.getElementById('home-mastered-total').textContent = `Освоено: ${allMastered} / ${totalItems}`;
 
-      const today = getTodayStr(), dCount = state.dailyDate === today ? (state.dailyCount || 0) : 0, dGoal = state.dailyGoal || 50;
+      const today = getTodayStr(), dCount = state.dailyDate === today ? (state.dailyCount || 0) : 0, dGoal = 50;
       document.getElementById('home-daily-text').textContent = `${dCount} / ${dGoal}`;
       document.getElementById('home-daily-bar').style.width = `${Math.min(100, (dCount / dGoal) * 100)}%`;
 
@@ -1746,7 +1746,9 @@
       guessControls.classList.toggle('flex', currentMode === 'guess');
       document.getElementById('view-table').classList.toggle('hidden', !(currentMode === 'table' || currentMode === 'guess'));
       document.getElementById('view-quiz').classList.toggle('hidden', currentMode !== 'quiz');
+      document.getElementById('view-quiz').classList.toggle('flex', currentMode === 'quiz');
       document.getElementById('view-sprint').classList.toggle('hidden', currentMode !== 'sprint');
+      document.getElementById('view-sprint').classList.toggle('flex', currentMode === 'sprint');
       if (currentMode === 'table' || currentMode === 'guess') renderTable();
     }
 
@@ -1873,7 +1875,9 @@
       sprintScore = 0; sprintWrong = 0; sprintTimeLeft = 60; sprintLocked = false;
       document.getElementById('sprint-intro').classList.add('hidden');
       document.getElementById('sprint-result').classList.add('hidden');
-      document.getElementById('sprint-game').classList.remove('hidden');
+      const sg = document.getElementById('sprint-game');
+      sg.classList.remove('hidden');
+      sg.classList.add('flex');
       document.getElementById('sprint-time').textContent = sprintTimeLeft;
       document.getElementById('sprint-score').textContent = sprintScore;
       document.getElementById('sprint-time-bar').style.width = '100%';
@@ -2265,7 +2269,7 @@
       activeEl.classList.add('animating'); activeEl.style.transform = `translate(${xOut}px, -24px) rotate(${rotOut}deg)`; activeEl.style.opacity = '0';
       if (nextEl) { nextEl.classList.add('animating'); nextEl.style.transform = 'scale(1)'; }
       dmHistory.push({ card, direction });
-      setTimeout(() => { dmIndex++; dmAnimating = false; dmRenderCards(); }, 310);
+      setTimeout(() => { dmIndex++; dmAnimating = false; dmRenderCards(); }, 350);
     }
     function openDailyMix(customCards = null) {
       dmDeck = customCards ? [...customCards] : buildDailyMixCards(DM_SESSION_SIZE);
