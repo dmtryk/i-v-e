@@ -2705,11 +2705,13 @@
       const isFav = !!cfg.favorites[card.key];
       const wordSize = card.word.length > 14 ? 'text-[38px]' : (card.word.length > 8 ? 'text-[52px]' : 'text-[68px]');
       const hiddenClass = dmButtonsHidden ? 'buttons-hidden' : '';
+      const hintColor = card.isDark ? card.ink : '#1D1D1D';
+      const hintOpacity = card.isDark ? '0.35' : '0.15';
       return `
         <div class="card-flipper" data-role="flipper">
           <div class="card-face card-face-front ${hiddenClass}" style="background:${card.bg};">
             <div class="flex items-center justify-between relative z-10">
-              <span class="px-3 h-[28px] flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
+              <span class="px-5 h-[28px] rounded-full flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
               <div class="flex items-center gap-1">
                 <button type="button" data-action="fav" class="dm-pressable w-[28px] h-[28px] flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
@@ -2721,16 +2723,16 @@
             </div>
             <div class="my-auto w-full flex flex-col items-center justify-center text-center px-2">
               <div class="font-display ${wordSize} leading-[1.02] font-normal tracking-[-0.02em]" style="color:${card.ink};">${card.word}</div>
-              <div class="font-mono text-[16px] font-bold mt-4" style="color:${card.ink};">${card.prompt}</div>
+              <div class="text-[15px] leading-[20.25px] font-bold mt-4" style="color:${card.ink};">${card.prompt}</div>
             </div>
             <div>
-              <div class="text-center text-[12.5px]" style="color:${card.ink};opacity:0.45;">нажми на карточку, чтобы перевернуть</div>
+              <div class="text-center text-[12.5px]" style="color:${hintColor};opacity:${hintOpacity};">нажми на карточку, чтобы перевернуть</div>
             </div>
           </div>
 
           <div class="card-face card-face-back ${hiddenClass}" style="background:${card.bg};">
             <div class="flex items-center justify-between relative z-10">
-              <span class="px-3 h-[28px] flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
+              <span class="px-5 h-[28px] rounded-full flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
               <div class="flex items-center gap-1">
                 <button type="button" data-action="fav" class="dm-pressable w-[28px] h-[28px] flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
@@ -2743,11 +2745,11 @@
             <div class="my-auto w-full flex flex-col items-center justify-center text-center px-2">
               <div class="font-mono text-[18px] leading-[21.6px] font-bold" style="color:${card.ink};">${card.translation}</div>
               <div class="font-display text-[32px] leading-[33.6px] font-medium mt-6" style="color:${card.ink};">${card.forms}</div>
-              <div class="mt-7 text-[14px] leading-relaxed opacity-75 max-w-[300px]" style="color:${card.ink};">«${card.example}»</div>
-              <div class="mt-1.5 text-[12.5px] opacity-75 max-w-[300px]" style="color:${card.ink};">${card.exampleRu}</div>
+              <div class="mt-8 text-[14px] leading-[18.9px] opacity-[0.76] max-w-[300px]" style="color:${card.ink};">«${card.example}»</div>
+              <div class="mt-1.5 text-[11px] leading-[13.75px] opacity-[0.76] max-w-[300px]" style="color:${card.ink};">${card.exampleRu}</div>
             </div>
             <div>
-              <div class="text-center text-[12.5px]" style="color:${card.ink};opacity:0.45;">нажми на карточку, чтобы перевернуть</div>
+              <div class="text-center text-[12.5px]" style="color:${hintColor};opacity:${hintOpacity};">нажми на карточку, чтобы перевернуть</div>
             </div>
           </div>
         </div>
