@@ -116,7 +116,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: calc(118px + env(safe-area-inset-top, 0px) + var(--tg-top-inset)) 24px calc(116px + env(safe-area-inset-bottom, 0px)) 24px;
+      padding: calc(56px + env(safe-area-inset-top, 0px) + var(--tg-top-inset)) 24px calc(158px + env(safe-area-inset-bottom, 0px)) 24px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       background-color: var(--card-bg, var(--brand-lime));
@@ -136,7 +136,7 @@
       pointer-events: none;
     }
     .card-face.buttons-hidden {
-      padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
     }
     .card-face-back { transform: rotateY(180deg); }
     .dm-card-center {
@@ -151,10 +151,37 @@
       pointer-events: none;
     }
     .dm-card-center-front {
-      top: 39.1%;
+      top: calc(39.1% + var(--tg-top-inset) * 0.48);
     }
     .dm-card-center-back {
-      top: 35.5%;
+      top: calc(35.4% + var(--tg-top-inset) * 0.48);
+    }
+    .dm-flip-hint {
+      width: 246px;
+      max-width: 100%;
+      padding-top: 6px;
+      border-top: 1px solid currentColor;
+      font-size: 12.5px;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .card-face-back { transform: rotateY(180deg); }
+    .dm-card-center {
+      position: absolute;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+    .dm-card-center-front {
+      top: calc(39.1% + var(--tg-top-inset) * 0.48);
+    }
+    .dm-card-center-back {
+      top: calc(35.5% + var(--tg-top-inset) * 0.48);
     }
     .swipe-flash {
       position: absolute;
@@ -218,9 +245,25 @@
     }
     .dm-header button { pointer-events: auto; }
     .dm-header.header-dark { color: #124A1D; }
-    .dm-header.header-dark .dm-track { background: rgba(18, 74, 29, 0.16); }
     .dm-header.header-light { color: #F5F2E4; }
-    .dm-header.header-light .dm-track { background: rgba(245, 242, 228, 0.24); }
+    .dm-footer-nav {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+      z-index: 55;
+      padding: 0 20px 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease;
+    }
+    .dm-footer-nav.buttons-hidden {
+      transform: translateY(104px);
+    }
+    .dm-footer-nav.nav-dark { color: #124A1D; }
+    .dm-footer-nav.nav-dark .dm-track { background: rgba(29, 29, 29, 0.15); }
+    .dm-footer-nav.nav-light { color: #F5F2E4; }
+    .dm-footer-nav.nav-light .dm-track { background: rgba(245, 242, 228, 0.24); }
     .dm-bottom-split {
       height: calc(104px + env(safe-area-inset-bottom, 0px));
       width: 100%;
@@ -834,24 +877,8 @@
   <!-- ===== ПОЛНОЭКРАННЫЙ DAILY MIX ===== -->
   <section id="dm-overlay" class="dm-overlay hidden" aria-label="Daily Mix">
     <header id="dm-header" class="dm-header header-dark">
-      <div class="px-5 pt-2 flex items-center gap-3.5">
-        <button id="dm-back-btn" type="button" class="dm-pressable flex items-center gap-1.5 text-[12px] leading-[15px] font-bold shrink-0">
-          <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
-            <path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="1" y1="7" x2="17" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-          <span>назад</span>
-        </button>
-        <div class="flex-1 h-2 dm-track overflow-hidden">
-          <div id="dm-progress-bar" class="h-full bg-orange transition-all duration-300" style="width: 0%;"></div>
-        </div>
-        <span id="dm-counter-text" class="text-[12px] leading-[15px] font-bold min-w-[48px] text-right tabular-nums">1 / 50</span>
-      </div>
-      <div class="px-5 pt-5 flex items-center justify-center relative">
+      <div class="px-5 pt-2 flex items-center justify-center relative">
         <span class="text-[12px] font-bold tracking-[0.12em] uppercase">DAILY MIX</span>
-        <button id="dm-undo-btn" type="button" class="dm-pressable hidden absolute right-5 text-[12px] font-bold opacity-75 hover:opacity-100 flex items-center gap-1">
-          <span>↺</span><span>отмена</span>
-        </button>
       </div>
     </header>
 
@@ -861,6 +888,20 @@
       <div id="dm-bg-left" class="bg-swipe-word left">повторить</div>
       <div id="dm-bg-right" class="bg-swipe-word right">помню</div>
       <div id="dm-cards-layer" class="relative w-full h-full"></div>
+    </div>
+
+    <div id="dm-footer-nav" class="dm-footer-nav nav-dark">
+      <button id="dm-back-btn" type="button" class="dm-pressable flex items-center gap-1.5 text-[12px] leading-[15px] font-bold shrink-0">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
+          <path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="1" y1="7" x2="17" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>назад</span>
+      </button>
+      <div class="flex-1 h-2 dm-track rounded-[4px] overflow-hidden">
+        <div id="dm-progress-bar" class="h-full bg-orange rounded-[4px] transition-all duration-300" style="width: 0%;"></div>
+      </div>
+      <span id="dm-counter-text" class="text-[12px] leading-[15px] font-bold min-w-[48px] text-right tabular-nums">1 / 50</span>
     </div>
 
     <footer id="dm-bottom-split" class="dm-bottom-split">
@@ -2680,6 +2721,7 @@
     function dmSetButtonsHidden(hidden) {
       dmButtonsHidden = hidden;
       document.getElementById('dm-bottom-split').classList.toggle('is-hidden', hidden);
+      document.getElementById('dm-footer-nav')?.classList.toggle('buttons-hidden', hidden);
       document.querySelectorAll('#dm-cards-layer .card-face').forEach(face => {
         face.classList.toggle('buttons-hidden', hidden);
       });
@@ -2711,10 +2753,15 @@
       const pct = total > 0 ? Math.min(100, (dmIndex / total) * 100) : 0;
       document.getElementById('dm-progress-bar').style.width = `${pct}%`;
       document.getElementById('dm-counter-text').textContent = dmIndex < total ? `${dmIndex + 1} / ${total}` : `${total} / ${total}`;
-      document.getElementById('dm-undo-btn').classList.toggle('hidden', !(dmHistory.length > 0 && dmIndex < total));
+      const isDark = !!(activeCard && activeCard.isDark);
       const hdr = document.getElementById('dm-header');
-      hdr.classList.toggle('header-light', !!(activeCard && activeCard.isDark));
-      hdr.classList.toggle('header-dark', !(activeCard && activeCard.isDark));
+      hdr.classList.toggle('header-light', isDark);
+      hdr.classList.toggle('header-dark', !isDark);
+      const fnav = document.getElementById('dm-footer-nav');
+      if (fnav) {
+        fnav.classList.toggle('nav-light', isDark);
+        fnav.classList.toggle('nav-dark', !isDark);
+      }
     }
 
     function dmBuildCardHTML(card) {
@@ -2729,11 +2776,11 @@
           <div class="card-face card-face-front ${hiddenClass}" style="background:${card.bg};">
             <div class="flex items-center justify-between relative z-10 shrink-0 h-[28px]">
               <span class="px-5 h-[28px] rounded-full flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
-              <div class="flex items-center gap-1">
-                <button type="button" data-action="fav" class="dm-pressable w-[28px] h-[28px] flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-action="fav" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
                 </button>
-                <button type="button" data-action="audio" class="dm-pressable w-[28px] h-[28px] flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
+                <button type="button" data-action="audio" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.ink}"/><path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/></svg>
                 </button>
               </div>
@@ -2741,20 +2788,18 @@
             <div class="dm-card-center dm-card-center-front">
               <div class="font-display ${wordSize} leading-[1.02] font-normal tracking-[-0.02em]" style="color:${card.ink};">${card.word}</div>
               <div class="text-[15px] leading-[20.25px] font-bold mt-4" style="color:${card.ink};">${card.prompt}</div>
-            </div>
-            <div class="shrink-0 h-[18px] flex items-center justify-center">
-              <div class="text-center text-[12.5px] leading-none" style="color:${hintColor};opacity:${hintOpacity};">нажми на карточку, чтобы перевернуть</div>
+              <div class="dm-flip-hint mt-14" style="color:${hintColor};opacity:${hintOpacity};">нажми на карточку, чтобы перевернуть</div>
             </div>
           </div>
 
           <div class="card-face card-face-back ${hiddenClass}" style="background:${card.bg};">
             <div class="flex items-center justify-between relative z-10 shrink-0 h-[28px]">
               <span class="px-5 h-[28px] rounded-full flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
-              <div class="flex items-center gap-1">
-                <button type="button" data-action="fav" class="dm-pressable w-[28px] h-[28px] flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-action="fav" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
                 </button>
-                <button type="button" data-action="audio" class="dm-pressable w-[28px] h-[28px] flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
+                <button type="button" data-action="audio" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.ink}"/><path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/></svg>
                 </button>
               </div>
@@ -2764,9 +2809,7 @@
               <div class="font-display text-[32px] leading-[33.6px] font-medium mt-6" style="color:${card.ink};">${card.forms}</div>
               <div class="mt-8 text-[14px] leading-[18.9px] opacity-[0.76] max-w-[300px]" style="color:${card.ink};">«${card.example}»</div>
               <div class="mt-1.5 text-[11px] leading-[13.75px] opacity-[0.76] max-w-[300px]" style="color:${card.ink};">${card.exampleRu}</div>
-            </div>
-            <div class="shrink-0 h-[18px] flex items-center justify-center">
-              <div class="text-center text-[12.5px] leading-none" style="color:${hintColor};opacity:${hintOpacity};">нажми на карточку, чтобы перевернуть</div>
+              <div class="dm-flip-hint mt-14" style="color:${hintColor};opacity:${hintOpacity};">нажми на карточку, чтобы перевернуть</div>
             </div>
           </div>
         </div>
@@ -2781,7 +2824,6 @@
       hdr.classList.remove('header-light'); hdr.classList.add('header-dark');
       document.getElementById('dm-progress-bar').style.width = '100%';
       document.getElementById('dm-counter-text').textContent = `${dmDeck.length} / ${dmDeck.length}`;
-      document.getElementById('dm-undo-btn').classList.add('hidden');
 
       document.getElementById('dm-stat-remember').textContent = dmRemembered.length;
       document.getElementById('dm-stat-remember-sub').textContent = `из ${dmDeck.length} карточек`;
@@ -3005,7 +3047,6 @@
     function bindDailyMixEvents() {
       document.getElementById('dm-repeat-btn').addEventListener('click', () => dmPeel('left', false));
       document.getElementById('dm-remember-btn').addEventListener('click', () => dmPeel('right', false));
-      document.getElementById('dm-undo-btn').addEventListener('click', dmUndo);
       document.getElementById('dm-back-btn').addEventListener('click', closeDailyMix);
       document.getElementById('dm-more-btn').addEventListener('click', () => openDailyMix());
       document.getElementById('dm-retry-btn').addEventListener('click', () => {
@@ -3020,8 +3061,7 @@
           e.preventDefault();
           const activeEl = document.querySelector('#dm-cards-layer .sheet-card.is-active');
           if (activeEl) dmToggleAnswer(activeEl);
-        } else if (e.key.toLowerCase() === 'z') dmUndo();
-        else if (e.key === 'Escape') closeDailyMix();
+        } else if (e.key === 'Escape') closeDailyMix();
       });
     }
 
