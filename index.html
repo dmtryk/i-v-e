@@ -94,7 +94,8 @@
     .sheet-card.is-next {
       z-index: 10;
       pointer-events: none;
-      transform: scale(0.94);
+      transform-origin: 50% 52%;
+      transform: scale(0.84);
     }
     .sheet-card.animating {
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
@@ -122,8 +123,8 @@
       box-shadow: none;
       transition: padding-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    /* Продлеваем фон карточки вверх и вниз на 320px, чтобы при наклоне не было видно краёв */
-    .card-face::before {
+    /* Продлеваем фон вверх и вниз только у активной карточки, чтобы следующая была видна в формате стопки */
+    .sheet-card.is-active .card-face::before {
       content: '';
       position: absolute;
       left: 0;
@@ -2867,7 +2868,7 @@
         if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
         const progress = Math.min(1, Math.abs(dx) / 140);
         activeEl.style.transform = `translate(${dx}px, ${dy * 0.14}px) rotate(${dx * 0.068}deg)`;
-        if (nextEl) nextEl.style.transform = `scale(${0.94 + 0.06 * progress})`;
+        if (nextEl) nextEl.style.transform = `scale(${0.84 + 0.16 * progress})`;
         const shift = Math.min(12, Math.abs(dx) / 12);
         const flashOp = Math.min(0.8, progress * 0.92).toFixed(3);
         if (dx < 0) {
@@ -2892,7 +2893,7 @@
         else {
           activeEl.classList.add('animating');
           activeEl.style.transform = 'translate(0px,0px) rotate(0deg)';
-          if (nextEl) { nextEl.classList.add('animating'); nextEl.style.transform = 'scale(0.94)'; }
+          if (nextEl) { nextEl.classList.add('animating'); nextEl.style.transform = 'scale(0.84)'; }
           dmResetSplit(); dmScheduleButtonsReturn();
         }
       };
