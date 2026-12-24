@@ -332,8 +332,8 @@
 
     <!-- ===== ЭКРАН 1: ГЛАВНАЯ (HOME) ===== -->
     <main id="screen-home" class="flex-1 min-h-0 flex flex-col overflow-hidden">
-      <!-- Лавандовый Hero-блок (пропорция из макета 301) -->
-      <section class="bg-lavender px-5 pt-6 pb-6 flex-[301] min-h-0 flex flex-col justify-between text-cream overflow-hidden">
+      <!-- Лавандовый Hero-блок — единственный гибкий блок (flex-1), забирает всё свободное место -->
+      <section class="bg-lavender px-5 pt-5 pb-5 flex-1 min-h-[150px] flex flex-col justify-between text-cream overflow-hidden">
         <div class="flex justify-end">
           <div class="text-[12px] font-bold text-cream">
             🔥 <span id="home-streak-text">0 дн.</span>
@@ -348,9 +348,9 @@
         </div>
       </section>
 
-      <!-- Лаймовый блок уровня и XP (пропорция из макета 147) -->
-      <section class="bg-lime px-5 py-4 flex-[147] min-h-0 flex flex-col justify-center text-forest overflow-hidden">
-        <div class="flex items-center justify-between gap-2 mb-3">
+      <!-- Лаймовый блок уровня и XP — фиксированная комфортная высота (shrink-0) -->
+      <section class="bg-lime px-5 py-4 shrink-0 flex flex-col justify-center text-forest">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
           <div class="flex items-center gap-2">
             <span id="home-level-num" class="w-6 h-6 rounded-full bg-orange text-cream font-bold text-[11px] flex items-center justify-center shrink-0">1</span>
             <span id="home-level-name" class="text-[15px] font-bold tracking-tight">Новичок</span>
@@ -366,17 +366,17 @@
         </div>
       </section>
 
-      <!-- Оранжевый блок Daily Mix (пропорция из макета 312) — вся плитка кликабельна -->
-      <section id="home-daily-mix-tile" role="button" tabindex="0" aria-label="Открыть Daily Mix" class="bg-orange px-5 pt-6 pb-5 text-cream flex-[312] min-h-0 flex flex-col justify-between cursor-pointer transition active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-cream/70 overflow-hidden">
+      <!-- Оранжевый блок Daily Mix — не сжимается и не обрезается (shrink-0) -->
+      <section id="home-daily-mix-tile" role="button" tabindex="0" aria-label="Открыть Daily Mix" class="bg-orange px-5 pt-5 pb-5 shrink-0 text-cream flex flex-col justify-between cursor-pointer transition active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-cream/70">
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
             <h2 class="font-display text-[44px] leading-[41.8px] font-medium tracking-[-0.02em]">daily mix</h2>
-            <p class="text-[14px] leading-[18.9px] mt-2.5 max-w-[200px]">
+            <p class="text-[14px] leading-[18.9px] mt-2 max-w-[200px]">
               50 смешанных карточек<br>свайпай и закрепляй
             </p>
           </div>
           <!-- Веер карточек (точные размеры 89x121px и углы из макета) -->
-          <div class="relative w-[124px] h-[136px] shrink-0 select-none -mt-2" aria-hidden="true">
+          <div class="relative w-[124px] h-[128px] shrink-0 select-none -mt-1" aria-hidden="true">
             <div class="w-[89px] h-[121px] absolute top-0 left-[22px] bg-orchid rounded-[5px] origin-top-left rotate-[18deg]"></div>
             <div class="w-[89px] h-[121px] absolute top-[9px] left-[4px] bg-forest rounded-[5px] origin-top-left rotate-[2deg]"></div>
             <div class="w-[89px] h-[121px] absolute top-[4px] left-[14px] bg-lime rounded-[5px] origin-top-left rotate-[10deg] flex flex-col items-center justify-center text-forest shadow-md">
@@ -386,7 +386,7 @@
           </div>
         </div>
 
-        <div class="mt-auto pt-4">
+        <div class="mt-4">
           <div class="flex items-center justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>Цель дня</span>
             <span id="home-daily-text">0 / 10</span>
