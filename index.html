@@ -821,7 +821,7 @@
         <div class="flex-1 h-2 dm-track overflow-hidden">
           <div id="dm-progress-bar" class="h-full bg-orange transition-all duration-300" style="width: 0%;"></div>
         </div>
-        <span id="dm-counter-text" class="text-[12px] leading-[15px] font-bold min-w-[48px] text-right tabular-nums">1 / 12</span>
+        <span id="dm-counter-text" class="text-[12px] leading-[15px] font-bold min-w-[48px] text-right tabular-nums">1 / 50</span>
       </div>
       <div class="px-5 pt-5 flex items-center justify-center relative">
         <span class="text-[12px] font-bold tracking-[0.12em] uppercase">DAILY MIX</span>
@@ -856,7 +856,7 @@
           <div id="dm-stat-remember" class="font-display text-[48px] leading-[45.12px] font-medium text-cream">0</div>
           <div class="flex flex-col items-center">
             <div class="text-[11px] font-bold text-cream">помню</div>
-            <div id="dm-stat-remember-sub" class="text-[10px] text-cream">из 12 карточек</div>
+            <div id="dm-stat-remember-sub" class="text-[10px] text-cream">из 50 карточек</div>
           </div>
         </div>
         <div class="flex-1 flex flex-col items-center gap-3">
@@ -875,7 +875,7 @@
         </div>
       </div>
       <button id="dm-more-btn" type="button" class="w-full h-[106px] bg-lavender text-cream font-display text-[24px] leading-[26.4px] font-normal flex items-center justify-center shrink-0 hover:brightness-95 transition">
-        пройти ещё 12
+        пройти ещё 50
       </button>
       <button id="dm-retry-btn" type="button" class="w-full h-[114px] bg-orange text-cream font-display text-[24px] leading-[26.4px] font-normal flex items-center justify-center pb-[env(safe-area-inset-bottom,0px)] shrink-0 hover:brightness-95 transition">
         повторить
@@ -2583,8 +2583,9 @@
     let dmButtonsHidden = false;
     let dmIdleTimer = null;
     const DM_IDLE_MS = 4500;
+    const DM_SESSION_SIZE = 50;
 
-    function buildDailyMixCards(count = 12) {
+    function buildDailyMixCards(count = DM_SESSION_SIZE) {
       const wrapVerb = (v) => ({
         uid: `verbs:${v.v1}`,
         deckType: 'verbs',
@@ -2596,6 +2597,7 @@
         word: v.v1, prompt: 'V2 — V3?',
         forms: `${v.v1} — ${v.v2} — ${v.v3}`,
         translation: v.ru, example: v.ex, exampleRu: v.exRu,
+        isMastered: (state.mastery?.[v.v1] || 0) >= 3,
         priority: (state.mistakes?.[v.v1] ? 3 : 0) + (state.favorites?.[v.v1] ? 2 : 0) + ((state.mastery?.[v.v1] || 0) < 3 ? 1 : 0)
       });
       const wrapPhrasal = (p) => ({
@@ -2609,6 +2611,7 @@
         word: p.id, prompt: 'перевод и смысл?',
         forms: `${p.base} + ${p.particle}`,
         translation: p.ru, example: p.ex, exampleRu: p.exRu,
+        isMastered: (state.phrasalMastery?.[p.id] || 0) >= 3,
         priority: (state.phrasalMistakes?.[p.id] ? 3 : 0) + (state.phrasalFavorites?.[p.id] ? 2 : 0) + ((state.phrasalMastery?.[p.id] || 0) < 3 ? 1 : 0)
       });
       const wrapIdiom = (i) => ({
@@ -2622,6 +2625,7 @@
         word: i.id, prompt: 'что значит?',
         forms: i.literal,
         translation: i.ru, example: i.ex, exampleRu: i.exRu,
+        isMastered: (state.idiomsMastery?.[i.id] || 0) >= 3,
         priority: (state.idiomsMistakes?.[i.id] ? 3 : 0) + (state.idiomsFavorites?.[i.id] ? 2 : 0) + ((state.idiomsMastery?.[i.id] || 0) < 3 ? 1 : 0)
       });
 
@@ -2630,8 +2634,23 @@
         ...PHRASAL_VERBS.map(wrapPhrasal),
         ...IDIOMS.map(wrapIdiom)
       ];
-      all.sort((a, b) => (b.priority - a.priority) || (Math.random() - 0.5));
-      return all.slice(0, count).sort(() => Math.random() - 0.5);
+
+      // Делим на ещё не освоенные (включая ошибки/избранное) и уже освоенные (3★)
+      const activePool = all.filter(c => !c.isMastered);
+      const masteredPool = all.filter(c => c.isMastered);
+
+      activePool.sort((a, b) => (b.priority - a.priority) || (Math.random() - 0.5));
+      masteredPool.sort(() => Math.random() - 0.5);
+
+      // ~10% микса (до 5 карточек из 50) оставляем под редкое повторение освоенных
+      const masteredTarget = Math.min(masteredPool.length, Math.max(0, Math.round(count * 0.1)));
+      const activeTarget = Math.min(activePool.length, count - masteredTarget);
+      const chosen = [
+        ...activePool.slice(0, activeTarget),
+        ...masteredPool.slice(0, count - activeTarget)
+      ];
+
+      return chosen.sort(() => Math.random() - 0.5);
     }
 
     function dmSetButtonsHidden(hidden) {
@@ -2743,7 +2762,7 @@
       document.getElementById('dm-stat-xp').textContent = `+${gainedXP}`;
       document.getElementById('dm-stat-xp-total').textContent = `всего: ${state.xp.toLocaleString('ru-RU')}`;
       document.getElementById('dm-stat-repeat').textContent = dmToRepeat.length;
-      document.getElementById('dm-more-btn').textContent = 'пройти ещё 12';
+      document.getElementById('dm-more-btn').textContent = `пройти ещё ${DM_SESSION_SIZE}`;
       document.getElementById('dm-retry-btn').textContent = dmToRepeat.length > 0 ? `повторить (${dmToRepeat.length})` : 'на главную';
       document.getElementById('dm-done-screen').classList.remove('hidden');
       try {
@@ -2936,7 +2955,7 @@
     }
 
     function openDailyMix(customCards = null) {
-      dmDeck = customCards ? [...customCards] : buildDailyMixCards(12);
+      dmDeck = customCards ? [...customCards] : buildDailyMixCards(DM_SESSION_SIZE);
       dmIndex = 0; dmHistory = []; dmRemembered = []; dmToRepeat = [];
       dmOpen = true;
       clearTimeout(dmIdleTimer);
