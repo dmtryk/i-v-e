@@ -52,9 +52,7 @@
       overflow-x: hidden;
       overscroll-behavior: none;
     }
-    .font-display {
-      font-family: 'Playfair Display', Georgia, serif;
-    }
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
     .app-shell {
       width: 100%;
       max-width: 480px;
@@ -68,17 +66,9 @@
       overscroll-behavior: none;
       padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
     }
-    .app-shell.is-home-locked {
-      height: 100dvh;
-      min-height: 100dvh;
-      overflow: hidden;
-    }
-    body.is-home-locked {
-      overflow: hidden;
-    }
-    .safe-top {
-      padding-top: max(18px, calc(env(safe-area-inset-top, 0px) + var(--tg-top-inset))) !important;
-    }
+    .app-shell.is-home-locked { height: 100dvh; min-height: 100dvh; overflow: hidden; }
+    body.is-home-locked { overflow: hidden; }
+    .safe-top { padding-top: max(18px, calc(env(safe-area-inset-top, 0px) + var(--tg-top-inset))) !important; }
     .sheet-card {
       position: absolute;
       inset: 0;
@@ -97,12 +87,15 @@
       transform-origin: 50% 50%;
       transform: scale(0.84);
     }
-    .sheet-card.animating {
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    .sheet-card.animating { transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease; }
+    .sheet-card.is-next.animating { transition: transform 0.31s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.31s ease; }
+    @keyframes dmSwipeHint {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      22% { transform: translate(-24px, 4px) rotate(-3deg); }
+      52% { transform: translate(24px, 4px) rotate(3deg); }
+      78% { transform: translate(-10px, 2px) rotate(-1.2deg); }
     }
-    .sheet-card.is-next.animating {
-      transition: transform 0.31s cubic-bezier(0.42, 0, 0.25, 1);
-    }
+    .sheet-card.is-hinting { animation: dmSwipeHint 1.4s ease-in-out; }
     .card-flipper {
       position: relative;
       width: 100%;
@@ -126,7 +119,6 @@
       box-shadow: none;
       transition: padding-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    /* Продлеваем фон вверх и вниз только у активной карточки, чтобы следующая была видна в формате стопки */
     .sheet-card.is-active .card-face::before {
       content: '';
       position: absolute;
@@ -138,20 +130,8 @@
       z-index: -1;
       pointer-events: none;
     }
-    .card-face.buttons-hidden {
-      padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
-    }
+    .card-face.buttons-hidden { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
     .card-face-back { transform: rotateY(180deg); }
-    @keyframes dmSwipeHint {
-      0% { transform: translateX(0) rotate(0deg); }
-      25% { transform: translateX(-26px) rotate(-4deg); }
-      55% { transform: translateX(26px) rotate(4deg); }
-      80% { transform: translateX(-8px) rotate(-1.2deg); }
-      100% { transform: translateX(0) rotate(0deg); }
-    }
-    .sheet-card.is-hinting {
-      animation: dmSwipeHint 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.35s 1 both;
-    }
     .dm-card-center {
       position: absolute;
       left: 0;
@@ -163,12 +143,8 @@
       padding: 0 24px;
       pointer-events: none;
     }
-    .dm-card-center-front {
-      top: calc(39.1% + var(--tg-top-inset) * 0.48);
-    }
-    .dm-card-center-back {
-      top: calc(35.4% + var(--tg-top-inset) * 0.48);
-    }
+    .dm-card-center-front { top: calc(39.1% + var(--tg-top-inset) * 0.48); }
+    .dm-card-center-back { top: calc(35.5% + var(--tg-top-inset) * 0.48); }
     .dm-flip-hint {
       width: 246px;
       max-width: 100%;
@@ -178,14 +154,7 @@
       line-height: 1.25;
       text-align: center;
     }
-    .swipe-flash {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      z-index: 16;
-      transition: opacity 0.1s ease;
-    }
+    .swipe-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 16; transition: opacity 0.1s ease; }
     .swipe-flash.left {
       background:
         radial-gradient(circle at 0% 50%, rgba(235, 116, 50, 0.78) 0%, rgba(235, 116, 50, 0.46) 44%, rgba(235, 116, 50, 0.08) 85%),
@@ -196,9 +165,7 @@
         radial-gradient(circle at 100% 50%, rgba(16, 185, 129, 0.78) 0%, rgba(16, 185, 129, 0.46) 44%, rgba(16, 185, 129, 0.08) 85%),
         linear-gradient(270deg, rgba(16, 185, 129, 0.72) 0%, rgba(16, 185, 129, 0.38) 54%, rgba(16, 185, 129, 0.05) 100%);
     }
-    .swipe-flash.burst {
-      animation: swipeBurst 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .swipe-flash.burst { animation: swipeBurst 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes swipeBurst {
       0% { opacity: 0.82; filter: brightness(1.12) saturate(1.1); }
       45% { opacity: 0.7; filter: brightness(1.06) saturate(1.05); }
@@ -218,18 +185,8 @@
       z-index: 15;
       transition: opacity 0.08s linear;
     }
-    .bg-swipe-word.left {
-      left: 16px;
-      transform: translateY(-50%) rotate(-90deg);
-      transform-origin: left center;
-      margin-left: 34px;
-    }
-    .bg-swipe-word.right {
-      right: 16px;
-      transform: translateY(-50%) rotate(90deg);
-      transform-origin: right center;
-      margin-right: 34px;
-    }
+    .bg-swipe-word.left { left: 16px; transform: translateY(-50%) rotate(-90deg); transform-origin: left center; margin-left: 34px; }
+    .bg-swipe-word.right { right: 16px; transform: translateY(-50%) rotate(90deg); transform-origin: right center; margin-right: 34px; }
     .dm-header {
       position: absolute;
       top: 0; left: 0; right: 0;
@@ -252,9 +209,7 @@
       gap: 14px;
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease;
     }
-    .dm-footer-nav.buttons-hidden {
-      transform: translateY(104px);
-    }
+    .dm-footer-nav.buttons-hidden { transform: translateY(104px); }
     .dm-footer-nav.nav-dark { color: #124A1D; }
     .dm-footer-nav.nav-dark .dm-track { background: rgba(29, 29, 29, 0.15); }
     .dm-footer-nav.nav-light { color: #F5F2E4; }
@@ -269,11 +224,7 @@
       transform: translateY(0);
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
     }
-    .dm-bottom-split.is-hidden {
-      transform: translateY(100%);
-      opacity: 0;
-      pointer-events: none;
-    }
+    .dm-bottom-split.is-hidden { transform: translateY(100%); opacity: 0; pointer-events: none; }
     .dm-split-btn {
       border: none;
       height: 100%;
@@ -323,13 +274,7 @@
       overflow: hidden;
     }
     .dm-overlay.hidden { display: none; }
-    .dm-viewport {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      touch-action: none;
-    }
+    .dm-viewport { position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: none; }
     .bottom-tab-bar {
       position: fixed;
       bottom: 0;
@@ -346,24 +291,10 @@
       align-items: center;
       z-index: 40;
     }
-    .nav-btn {
-      color: var(--brand-orchid);
-      opacity: 0.72;
-      transition: color 0.18s ease, opacity 0.18s ease, transform 0.12s ease;
-    }
-    .nav-btn.active {
-      color: var(--brand-orange);
-      opacity: 1;
-    }
+    .nav-btn { color: var(--brand-orchid); opacity: 0.72; transition: color 0.18s ease, opacity 0.18s ease, transform 0.12s ease; }
+    .nav-btn.active { color: var(--brand-orange); opacity: 1; }
     .nav-btn:active { transform: scale(0.92); }
-    .thin-arrow {
-      display: inline-block;
-      width: 28px;
-      height: 1px;
-      background: currentColor;
-      position: relative;
-      vertical-align: middle;
-    }
+    .thin-arrow { display: inline-block; width: 28px; height: 1px; background: currentColor; position: relative; vertical-align: middle; }
     .thin-arrow::after {
       content: '';
       position: absolute;
@@ -375,12 +306,7 @@
       border-right: 1px solid currentColor;
       transform: rotate(45deg);
     }
-    .blur-cell {
-      filter: blur(6px);
-      user-select: none;
-      cursor: pointer;
-      transition: filter 0.2s ease;
-    }
+    .blur-cell { filter: blur(6px); user-select: none; cursor: pointer; transition: filter 0.2s ease; }
     .blur-cell.revealed { filter: none; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -392,15 +318,11 @@
 </head>
 <body class="bg-cream text-charcoal min-h-screen antialiased">
   <div class="app-shell">
-
     <!-- ===== ЭКРАН 1: ГЛАВНАЯ (HOME) ===== -->
     <main id="screen-home" class="flex-1 min-h-0 flex flex-col overflow-hidden">
-      <!-- Лавандовый Hero-блок — единственный гибкий блок (flex-1), забирает всё свободное место -->
       <section class="bg-lavender px-5 pb-6 flex-1 min-h-[160px] flex flex-col justify-between text-cream overflow-hidden safe-top">
         <div class="flex justify-end">
-          <div class="text-[12px] font-bold text-cream">
-            🔥 <span id="home-streak-text">0 дн.</span>
-          </div>
+          <div class="text-[12px] font-bold text-cream">🔥 <span id="home-streak-text">0 дн.</span></div>
         </div>
         <div class="mt-auto">
           <h1 class="font-display text-[48px] leading-[45.12px] font-medium tracking-[-0.02em]">hello,</h1>
@@ -411,7 +333,6 @@
         </div>
       </section>
 
-      <!-- Лаймовый блок уровня и XP — фиксированная комфортная высота с воздухом (shrink-0) -->
       <section class="bg-lime px-5 py-6 shrink-0 flex flex-col justify-center text-forest">
         <div class="flex items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2">
@@ -429,16 +350,12 @@
         </div>
       </section>
 
-      <!-- Оранжевый блок Daily Mix — не сжимается и сохраняет воздух (shrink-0) -->
       <section id="home-daily-mix-tile" role="button" tabindex="0" aria-label="Открыть Daily Mix" class="bg-orange px-5 pt-8 pb-7 shrink-0 text-cream flex flex-col justify-between cursor-pointer transition active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-cream/70">
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
             <h2 class="font-display text-[44px] leading-[41.8px] font-medium tracking-[-0.02em]">daily mix</h2>
-            <p class="text-[14px] leading-[18.9px] mt-2.5 max-w-[200px]">
-              50 смешанных карточек<br>свайпай и закрепляй
-            </p>
+            <p class="text-[14px] leading-[18.9px] mt-2.5 max-w-[200px]">50 смешанных карточек<br>свайпай и закрепляй</p>
           </div>
-          <!-- Веер карточек (точные размеры 89x121px и углы из макета) -->
           <div class="relative w-[124px] h-[128px] shrink-0 select-none -mt-2" aria-hidden="true">
             <div class="w-[89px] h-[121px] absolute top-0 left-[22px] bg-orchid rounded-[5px] origin-top-left rotate-[18deg]"></div>
             <div class="w-[89px] h-[121px] absolute top-[9px] left-[4px] bg-forest rounded-[5px] origin-top-left rotate-[2deg]"></div>
@@ -448,7 +365,6 @@
             </div>
           </div>
         </div>
-
         <div class="mt-8">
           <div class="flex items-center justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>Цель дня</span>
@@ -457,7 +373,6 @@
           <div class="w-full h-2 overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
             <div id="home-daily-bar" class="h-full bg-cream transition-all duration-300" style="width: 0%"></div>
           </div>
-
           <div class="mt-5 inline-flex items-center gap-3 text-[15px] leading-[18px] font-bold">
             <span>Продолжить</span>
             <span class="thin-arrow"></span>
@@ -468,7 +383,6 @@
 
     <!-- ===== ЭКРАН 2: УЧИТЬ (ВЫБОР КОЛОДЫ) ===== -->
     <main id="screen-learn" class="hidden flex-1 flex-col">
-      <!-- Фразовые глаголы (Cream, высота из макета 304px) -->
       <button type="button" data-open-deck="phrasal" class="learn-deck-card flex-1 min-h-[304px] bg-cream text-forest px-5 pb-5 flex flex-col justify-between text-left transition active:brightness-95" style="padding-top: calc(max(18px, env(safe-area-inset-top, 0px)) + var(--tg-top-inset) + 48px);">
         <div class="flex items-center justify-between gap-4">
           <div>
@@ -488,7 +402,6 @@
         </div>
       </button>
 
-      <!-- Неправильные глаголы (Lime, высота из макета 228px) -->
       <button type="button" data-open-deck="verbs" class="learn-deck-card flex-1 min-h-[228px] bg-lime text-forest px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
         <div class="flex items-center justify-between gap-4">
           <div>
@@ -508,7 +421,6 @@
         </div>
       </button>
 
-      <!-- Идиомы (Forest, высота из макета 228px) -->
       <button type="button" data-open-deck="idioms" class="learn-deck-card flex-1 min-h-[228px] bg-forest text-lime px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-110">
         <div class="flex items-center justify-between gap-4">
           <div>
@@ -529,37 +441,35 @@
       </button>
     </main>
 
-    <!-- ===== ЭКРАН 2.1: РАБОЧАЯ ОБЛАСТЬ КОЛОДЫ (ТАБЛИЦА / УГАДАЙ / КВИЗ / СПРИНТ) ===== -->
+    <!-- ===== ЭКРАН 2.1: РАБОЧАЯ ОБЛАСТЬ КОЛОДЫ ===== -->
     <main id="screen-study" class="hidden flex-1 flex-col bg-cream">
-      <!-- Кремовая шапка колоды -->
       <div class="bg-cream px-5 pb-4 safe-top">
         <div class="flex items-center justify-between text-xs font-bold text-forest mb-3">
           <button id="study-back-btn" type="button" class="inline-flex items-center gap-1.5 hover:opacity-75 transition">
             <span>←</span> <span>назад</span>
           </button>
-          <div class="tabular-nums">
-            <span id="mastered-count">0</span>/<span id="mastered-total">100</span>
-          </div>
+          <div class="tabular-nums"><span id="mastered-count">0</span>/<span id="mastered-total">100</span></div>
         </div>
         <h2 id="study-deck-title" class="font-display text-[32px] leading-tight font-medium text-forest tracking-tight">неправильные глаголы</h2>
       </div>
 
-      <!-- Полноширинный переключатель 4 режимов -->
-      <nav class="grid grid-cols-4 h-[46px] bg-cream">
+      <nav class="grid grid-cols-4 h-[46px] bg-cream border-t border-forest/10">
         <button data-mode="table" type="button" class="mode-tab h-full flex items-center justify-center text-[13px] transition">таблица</button>
         <button data-mode="guess" type="button" class="mode-tab h-full flex items-center justify-center text-[13px] transition">угадай</button>
         <button data-mode="quiz" type="button" class="mode-tab h-full flex items-center justify-center text-[13px] transition">квиз</button>
         <button data-mode="sprint" type="button" class="mode-tab h-full flex items-center justify-center text-[13px] transition">спринт</button>
       </nav>
 
-      <!-- ===== РЕЖИМЫ ТАБЛИЦА И УГАДЫВАНИЕ ===== -->
+      <!-- ТАБЛИЦА / УГАДАЙ -->
       <section id="view-table" class="flex-1 flex flex-col">
-        <!-- Поиск и фильтры (Orchid, высота из макета 105px) -->
         <div class="bg-orchid px-5 py-3 min-h-[105px] flex flex-col justify-center gap-3">
           <div id="table-filters-row" class="space-y-3">
             <div class="relative">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-forest/70 text-sm">🔍</span>
-              <input id="search-input" type="text" placeholder="Поиск по слову или переводу…" class="w-full h-[42px] pl-10 pr-4 text-[13px] bg-cream text-charcoal placeholder:text-forest/40 rounded-[14px] border-0 focus:outline-none focus:ring-1 focus:ring-forest/40" />
+              <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-forest pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+              </svg>
+              <input id="search-input" type="text" placeholder="Поиск по слову или переводу…" class="w-full h-[42px] pl-10 pr-4 rounded-[14px] text-[13px] bg-cream text-charcoal placeholder:text-forest/35 border-0 focus:outline-none focus:ring-1 focus:ring-forest/40" />
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div id="pattern-filter-row" class="flex flex-wrap items-center gap-2">
@@ -570,17 +480,8 @@
                 <button data-pattern="ABC" type="button" class="pattern-btn">ABC</button>
               </div>
               <button id="fav-filter-pill" type="button" class="h-[29px] px-3 rounded-[8px] border border-forest text-[12px] font-bold transition bg-transparent text-forest" title="Только избранное">★</button>
-              <select id="level-filter" class="hidden">
-                <option value="all">all</option>
-                <option value="A1">A1</option>
-                <option value="A2">A2</option>
-                <option value="B1">B1</option>
-                <option value="B2">B2</option>
-              </select>
-              <select id="status-filter" class="hidden">
-                <option value="all">all</option>
-                <option value="fav">fav</option>
-              </select>
+              <select id="level-filter" class="hidden"><option value="all">all</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option></select>
+              <select id="status-filter" class="hidden"><option value="all">all</option><option value="fav">fav</option></select>
             </div>
           </div>
 
@@ -595,25 +496,19 @@
 
         <div class="bg-cream flex-1">
           <div id="mobile-cards-list" class="divide-y divide-charcoal/10"></div>
-          <div id="empty-state" class="hidden py-12 text-center text-sm text-zinc-500 px-5">
-            Ничего не найдено. Попробуйте сбросить фильтры.
-          </div>
+          <div id="empty-state" class="hidden py-12 text-center text-sm text-zinc-500 px-5">Ничего не найдено. Попробуйте сбросить фильтры.</div>
         </div>
       </section>
 
-      <!-- ===== РЕЖИМ КВИЗ ===== -->
+      <!-- КВИЗ -->
       <section id="view-quiz" class="hidden flex-1 flex-col">
         <div id="quiz-card" class="flex-1 flex flex-col">
-          <!-- Верхняя лаймовая половина (195px из макета) -->
           <div class="bg-lime text-forest px-5 pt-5 pb-6 flex flex-col justify-between min-h-[195px]">
             <div class="flex items-center justify-between">
-              <span id="quiz-level-badge" class="h-6 px-2.5 flex items-center text-[10px] font-bold rounded-[12px] border border-forest text-forest">A1</span>
+              <span id="quiz-level-badge" class="h-6 px-2.5 rounded-[12px] border border-forest flex items-center text-[10px] font-bold text-forest">A1</span>
               <span id="quiz-stars" class="hidden">☆☆☆</span>
-              <div id="quiz-streak-badge" class="h-6 px-3 flex items-center text-[10px] font-bold rounded-[12px] border border-forest text-forest">
-                🔥 0 серия • x1
-              </div>
+              <div id="quiz-streak-badge" class="h-6 px-3 rounded-[12px] border border-forest flex items-center text-[10px] font-bold text-forest">🔥 0 серия • x1</div>
             </div>
-
             <div class="flex items-center justify-between gap-3 mt-4">
               <div class="min-w-0">
                 <h2 id="quiz-v1" class="font-display text-[52px] leading-none font-normal tracking-tight text-forest break-words">break</h2>
@@ -629,7 +524,6 @@
             </div>
           </div>
 
-          <!-- Нижняя тёмно-зелёная половина -->
           <form id="quiz-form" class="bg-forest text-cream px-5 pt-5 pb-10 flex-1 flex flex-col gap-5">
             <div id="quiz-inputs-grid" class="grid grid-cols-1 gap-4">
               <div id="quiz-v2-wrap">
@@ -641,9 +535,7 @@
                 <input id="quiz-input-v3" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V3" class="w-full h-[56px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender" />
               </div>
             </div>
-
             <div id="quiz-feedback" class="hidden p-3.5 text-sm font-medium"></div>
-
             <div class="flex items-center gap-2.5 mt-1">
               <button id="quiz-submit-btn" type="submit" class="flex-1 h-[54px] px-5 rounded-[14px] font-bold text-[15px] bg-charcoal hover:opacity-90 text-cream transition">Проверить</button>
               <button id="quiz-hint-btn" type="button" class="w-[108px] h-[54px] px-3 rounded-[14px] font-bold text-[13px] border border-lime bg-transparent hover:bg-lime/10 text-lime transition shrink-0">Подсказка</button>
@@ -653,24 +545,19 @@
         </div>
       </section>
 
-      <!-- ===== РЕЖИМ СПРИНТ 60с ===== -->
+      <!-- СПРИНТ 60с -->
       <section id="view-sprint" class="hidden flex-1 flex-col">
         <div id="sprint-intro" class="flex-1 flex flex-col justify-between bg-orange text-cream px-5 py-10 text-center">
           <div class="my-auto space-y-4">
             <div class="text-5xl">⚡</div>
             <h2 class="font-display text-4xl font-medium">спринт 60с</h2>
-            <p class="text-sm text-cream/90 max-w-xs mx-auto">
-              Усложнённый режим без подсказок паттерна и с правдоподобными ловушками. Ответь на максимум вопросов за минуту!
-            </p>
+            <p class="text-sm text-cream/90 max-w-xs mx-auto">Усложнённый режим без подсказок паттерна и с правдоподобными ловушками. Ответь на максимум вопросов за минуту!</p>
             <p class="text-xs font-bold bg-white/20 inline-block px-3 py-1 rounded-full">Лучший результат: <span id="sprint-best-score">0</span></p>
           </div>
-          <button id="sprint-start-btn" type="button" class="w-full py-4 rounded-2xl font-bold text-base bg-charcoal text-cream hover:opacity-90 transition">
-            Начать спринт
-          </button>
+          <button id="sprint-start-btn" type="button" class="w-full py-4 rounded-2xl font-bold text-base bg-charcoal text-cream hover:opacity-90 transition">Начать спринт</button>
         </div>
 
         <div id="sprint-game" class="hidden flex-1 flex flex-col">
-          <!-- Оранжевый верх с таймером (высота из макета 208px) -->
           <div class="bg-orange text-cream px-5 pt-5 pb-6 min-h-[208px] flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between text-[13px] font-bold mb-2">
@@ -686,8 +573,6 @@
               <p id="sprint-ru" class="text-cream/90 mt-2.5 text-[16px] font-normal">становиться</p>
             </div>
           </div>
-
-          <!-- Лавандовый низ с вариантами -->
           <div class="bg-lavender px-5 py-8 flex-1 flex flex-col justify-start">
             <div id="sprint-options" class="grid grid-cols-1 gap-2.5"></div>
           </div>
@@ -707,14 +592,12 @@
 
     <!-- ===== ЭКРАН 3: ПРОФИЛЬ (ЛК) ===== -->
     <main id="screen-profile" class="hidden flex-1 flex-col">
-      <!-- Лавандовый верх профиля -->
       <section class="bg-lavender px-5 pb-7 safe-top text-cream">
         <div class="flex items-center justify-end">
           <div class="relative" id="settings-menu-wrap">
             <button id="settings-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition" title="Настройки и вход">
               <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
             </button>
-
             <div id="settings-dropdown" class="hidden absolute right-0 mt-2 w-72 bg-white text-charcoal border border-charcoal/10 rounded-3xl shadow-2xl p-3.5 z-50 space-y-2.5">
               <button id="auth-btn" type="button" class="w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-rose-500/15 text-rose-600 border border-rose-500/30 hover:bg-rose-500/25 transition flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
@@ -725,7 +608,6 @@
                 <span id="auth-action-hint" class="text-rose-500 shrink-0">→</span>
               </button>
               <div id="debug-uid-label" class="hidden text-[10px] font-mono text-zinc-400 text-center select-all"></div>
-
               <div id="tg-login-wrap" class="relative w-full h-[38px] rounded-2xl overflow-hidden bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-600 transition flex items-center justify-between px-3.5 cursor-pointer">
                 <div class="flex items-center gap-2 text-xs font-bold pointer-events-none">
                   <span class="w-4 h-4 rounded-full bg-sky-500 text-white flex items-center justify-center shrink-0">
@@ -736,9 +618,7 @@
                 <span class="text-xs font-bold text-sky-500 pointer-events-none">→</span>
                 <div id="tg-login-container" class="absolute inset-0 flex items-center justify-center opacity-[0.01] scale-[1.8]"></div>
               </div>
-
               <div class="h-px bg-charcoal/10"></div>
-
               <div class="grid grid-cols-2 gap-2">
                 <button id="sfx-btn" type="button" class="py-2 px-2 rounded-2xl bg-cream border border-charcoal/10 hover:border-forest transition flex flex-col items-center gap-0.5 text-sm">
                   <span id="sfx-icon">🔊</span>
@@ -752,7 +632,6 @@
             </div>
           </div>
         </div>
-
         <div class="flex items-center gap-4 mt-8">
           <div class="w-16 h-16 rounded-full bg-orange shrink-0"></div>
           <div class="min-w-0">
@@ -760,7 +639,6 @@
             <p id="profile-level-label" class="text-xs font-bold mt-2 opacity-90">1 ур. • Новичок</p>
           </div>
         </div>
-
         <div class="mt-6">
           <div class="w-full h-2.5 rounded-full overflow-hidden" style="background: rgba(245, 242, 228, 0.28);">
             <div id="profile-xp-bar" class="h-full bg-cream rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -772,7 +650,6 @@
         </div>
       </section>
 
-      <!-- Лаймовая строка статистики -->
       <section class="bg-lime px-4 py-8 text-forest grid grid-cols-3 gap-2 text-center">
         <div>
           <div id="profile-streak-val" class="font-display text-[40px] leading-none font-medium">0</div>
@@ -791,7 +668,6 @@
         </div>
       </section>
 
-      <!-- Кремовая строка Избранное -->
       <button id="profile-fav-btn" type="button" class="bg-cream px-5 py-7 flex items-center justify-between text-orange hover:bg-cream/80 transition">
         <div class="flex items-center gap-3">
           <span class="text-lg">★</span>
@@ -801,7 +677,6 @@
         <span class="thin-arrow"></span>
       </button>
 
-      <!-- Орхидея: Достижения -->
       <section class="bg-orchid px-5 py-7 text-cream flex-1">
         <div class="flex items-baseline justify-between mb-5">
           <h3 class="font-display text-[32px] leading-none font-medium">достижения</h3>
@@ -813,7 +688,7 @@
       </section>
     </main>
 
-    <!-- ===== НИЖНЯЯ НАВИГАЦИЯ (3 ВКЛАДКИ) ===== -->
+    <!-- ===== НИЖНЯЯ НАВИГАЦИЯ ===== -->
     <nav class="bottom-tab-bar" aria-label="Основная навигация">
       <button type="button" data-nav="home" class="nav-btn active h-full flex items-center justify-center" title="Главная">
         <svg class="tab-dot w-[26px] h-[26px]" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
@@ -836,7 +711,7 @@
     </nav>
   </div>
 
-  <!-- ===== МОДАЛКА ДОСТИЖЕНИЙ ===== -->
+  <!-- МОДАЛКА ДОСТИЖЕНИЙ -->
   <div id="achievements-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-cream text-charcoal border border-charcoal/10 rounded-3xl max-w-md w-full p-6 max-h-[85vh] overflow-y-auto shadow-2xl">
       <div class="flex items-center justify-between mb-4">
@@ -847,7 +722,7 @@
     </div>
   </div>
 
-  <!-- ===== МОДАЛКА ЭКСПОРТ / ИМПОРТ ===== -->
+  <!-- МОДАЛКА ЭКСПОРТ / ИМПОРТ -->
   <div id="data-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-cream text-charcoal border border-charcoal/10 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -866,10 +741,10 @@
     </div>
   </div>
 
-  <!-- ===== ТОСТЫ ===== -->
+  <!-- ТОСТЫ -->
   <div id="toast-container" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-max max-w-[90vw]"></div>
 
-  <!-- ===== ПОЛНОЭКРАННЫЙ DAILY MIX ===== -->
+  <!-- ПОЛНОЭКРАННЫЙ DAILY MIX -->
   <section id="dm-overlay" class="dm-overlay hidden" aria-label="Daily Mix">
     <header id="dm-header" class="dm-header header-dark">
       <div class="px-5 pt-2 flex items-center justify-center relative">
@@ -907,9 +782,7 @@
     <div id="dm-done-screen" class="dm-done-screen hidden">
       <div class="flex-1 min-h-[380px] flex flex-col items-center justify-center px-6 text-center text-forest" style="padding-top: calc(max(18px, env(safe-area-inset-top, 0px)) + var(--tg-top-inset) + 48px);">
         <h2 class="font-display text-[48px] leading-[45.12px] font-medium tracking-tight">done!</h2>
-        <p class="text-[14px] leading-[1.35] mt-8 max-w-[260px]">
-          Отличная сессия!<br>Все карточки микса пройдены
-        </p>
+        <p class="text-[14px] leading-[1.35] mt-8 max-w-[260px]">Отличная сессия!<br>Все карточки микса пройдены</p>
       </div>
       <div class="bg-orchid h-[156px] px-8 flex items-center justify-between gap-4 text-center shrink-0">
         <div class="flex-1 flex flex-col items-center gap-3">
@@ -934,12 +807,8 @@
           </div>
         </div>
       </div>
-      <button id="dm-more-btn" type="button" class="w-full h-[106px] bg-lavender text-cream font-display text-[24px] leading-[26.4px] font-normal flex items-center justify-center shrink-0 hover:brightness-95 transition">
-        пройти ещё 50
-      </button>
-      <button id="dm-retry-btn" type="button" class="w-full h-[114px] bg-orange text-cream font-display text-[24px] leading-[26.4px] font-normal flex items-center justify-center pb-[env(safe-area-inset-bottom,0px)] shrink-0 hover:brightness-95 transition">
-        повторить
-      </button>
+      <button id="dm-more-btn" type="button" class="w-full h-[106px] bg-lavender text-cream font-display text-[24px] leading-[26.4px] font-normal flex items-center justify-center shrink-0 hover:brightness-95 transition">пройти ещё 50</button>
+      <button id="dm-retry-btn" type="button" class="w-full h-[114px] bg-orange text-cream font-display text-[24px] leading-[26.4px] font-normal flex items-center justify-center pb-[env(safe-area-inset-bottom,0px)] shrink-0 hover:brightness-95 transition">повторить</button>
     </div>
   </section>
 
@@ -951,7 +820,6 @@
 
     const AUTH_WORKER_URL = "https://ive-auth.givemecookie3.workers.dev";
     const TG_BOT_USERNAME = "ive_eng_bot";
-
     const firebaseConfig = {
       apiKey: "AIzaSyB4W5IONx0Or283TZggdrfQ7V2GiNcxwRM",
       authDomain: "irregular-verb-english.firebaseapp.com",
@@ -1018,69 +886,37 @@
       const badge = document.getElementById('auth-provider-badge');
       const tgWrap = document.getElementById('tg-login-wrap');
       if (!dot || !label) return;
-      const colors = {
-        ok: 'bg-emerald-500',
-        sync: 'bg-amber-400 animate-pulse',
-        err: 'bg-rose-500',
-        off: 'bg-slate-400'
-      };
+      const colors = { ok: 'bg-emerald-500', sync: 'bg-amber-400 animate-pulse', err: 'bg-rose-500', off: 'bg-slate-400' };
       dot.className = `w-2.5 h-2.5 rounded-full ${colors[mode] || colors.off}`;
       label.textContent = text;
       const isTgAuth = !!(tgUser || currentUser?.uid?.startsWith('tg_'));
       const isLoggedIn = isTgAuth || !!currentUser;
 
       if (authBtn) {
-        if (isLoggedIn) {
-          authBtn.className = 'w-full px-3 py-2 rounded-2xl text-xs font-semibold bg-cream border border-charcoal/10 hover:border-forest transition flex items-center justify-between gap-2 focus:outline-none';
-        } else {
-          authBtn.className = 'w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-rose-500/15 text-rose-600 border border-rose-500/30 hover:bg-rose-500/25 transition flex items-center justify-between gap-2 focus:outline-none';
-        }
+        authBtn.className = isLoggedIn
+          ? 'w-full px-3 py-2 rounded-2xl text-xs font-semibold bg-cream border border-charcoal/10 hover:border-forest transition flex items-center justify-between gap-2 focus:outline-none'
+          : 'w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-rose-500/15 text-rose-600 border border-rose-500/30 hover:bg-rose-500/25 transition flex items-center justify-between gap-2 focus:outline-none';
       }
-      if (googleIcon) {
-        googleIcon.classList.toggle('hidden', isLoggedIn);
-      }
-
+      if (googleIcon) googleIcon.classList.toggle('hidden', isLoggedIn);
       if (badge) {
-        if (isTgAuth) {
-          badge.textContent = 'TG';
-          badge.className = 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-600 shrink-0';
-        } else if (currentUser && linkedTgId) {
-          badge.textContent = 'G + TG';
-          badge.className = 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-600 shrink-0';
-        } else {
-          badge.textContent = '';
-          badge.className = 'hidden';
-        }
+        if (isTgAuth) { badge.textContent = 'TG'; badge.className = 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-600 shrink-0'; }
+        else if (currentUser && linkedTgId) { badge.textContent = 'G + TG'; badge.className = 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-600 shrink-0'; }
+        else { badge.textContent = ''; badge.className = 'hidden'; }
       }
       if (hint) {
-        if (isTgAuth) {
-          hint.textContent = 'Telegram';
-          hint.className = 'text-[11px] font-bold text-sky-500 shrink-0';
-        } else if (currentUser) {
-          hint.textContent = 'Выйти';
-          hint.className = 'text-[11px] font-bold text-rose-500 shrink-0';
-        } else {
-          hint.textContent = '→';
-          hint.className = 'text-rose-500 shrink-0';
-        }
+        if (isTgAuth) { hint.textContent = 'Telegram'; hint.className = 'text-[11px] font-bold text-sky-500 shrink-0'; }
+        else if (currentUser) { hint.textContent = 'Выйти'; hint.className = 'text-[11px] font-bold text-rose-500 shrink-0'; }
+        else { hint.textContent = '→'; hint.className = 'text-rose-500 shrink-0'; }
       }
-      if (tgWrap) {
-        const shouldShowWidget = !isTgAuth && (!currentUser || !linkedTgId);
-        tgWrap.style.display = shouldShowWidget ? 'flex' : 'none';
-      }
+      if (tgWrap) tgWrap.style.display = (!isTgAuth && (!currentUser || !linkedTgId)) ? 'flex' : 'none';
     }
 
     async function resolveCanonicalUid(rawUid) {
       if (!rawUid || !rawUid.startsWith('tg_')) return rawUid;
       try {
-        const linkRef = doc(db, 'artifacts', appId, 'tgLinks', rawUid);
-        const linkSnap = await getDoc(linkRef);
-        if (linkSnap.exists() && linkSnap.data()?.uid) {
-          return linkSnap.data().uid;
-        }
-      } catch (e) {
-        console.warn('tgLinks lookup failed:', e);
-      }
+        const linkSnap = await getDoc(doc(db, 'artifacts', appId, 'tgLinks', rawUid));
+        if (linkSnap.exists() && linkSnap.data()?.uid) return linkSnap.data().uid;
+      } catch (e) { console.warn('tgLinks lookup failed:', e); }
       return rawUid;
     }
 
@@ -1088,59 +924,35 @@
       if (tgUser) return;
       const container = document.getElementById('tg-login-container');
       if (!container || container.hasChildNodes()) return;
-
       window.__onTelegramAuth = async function(widgetData) {
         setSyncStatus('sync', 'Проверка Telegram...');
         try {
-          const res = await fetch(AUTH_WORKER_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ widgetData })
-          });
+          const res = await fetch(AUTH_WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ widgetData }) });
           const data = await res.json();
-          if (!res.ok || !data.token) {
-            throw new Error(data.error || 'Ошибка авторизации Telegram');
-          }
-
+          if (!res.ok || !data.token) throw new Error(data.error || 'Ошибка авторизации Telegram');
           if (currentUser && !currentUser.uid.startsWith('tg_')) {
-            const tgUid = data.uid;
-            const googleUid = currentUser.uid;
+            const tgUid = data.uid, googleUid = currentUser.uid;
             try {
               const oldTgSnap = await getDoc(doc(db, 'artifacts', appId, 'users', tgUid, 'data', 'progress'));
-              if (oldTgSnap.exists() && window.__onCloudData) {
-                window.__onCloudData(oldTgSnap.data());
-              }
-            } catch (e) {
-              console.warn('Merge old TG data skipped:', e);
-            }
-            await setDoc(doc(db, 'artifacts', appId, 'tgLinks', tgUid), {
-              uid: googleUid,
-              tgId: data.user?.id || null,
-              linkedAt: Date.now()
-            }, { merge: true });
-            await setDoc(doc(db, 'artifacts', appId, 'users', googleUid, 'data', 'progress'), {
-              linkedTgId: tgUid
-            }, { merge: true });
-
-            linkedTgId = tgUid;
-            activeStorageUid = googleUid;
+              if (oldTgSnap.exists() && window.__onCloudData) window.__onCloudData(oldTgSnap.data());
+            } catch (e) { console.warn('Merge old TG data skipped:', e); }
+            await setDoc(doc(db, 'artifacts', appId, 'tgLinks', tgUid), { uid: googleUid, tgId: data.user?.id || null, linkedAt: Date.now() }, { merge: true });
+            await setDoc(doc(db, 'artifacts', appId, 'users', googleUid, 'data', 'progress'), { linkedTgId: tgUid }, { merge: true });
+            linkedTgId = tgUid; activeStorageUid = googleUid;
             setSyncStatus('ok', getActiveUserName());
             if (window.__toast) window.__toast(`Telegram (${data.user?.first_name || 'OK'}) привязан к Google!`, '🔗', 'ok');
             return;
           }
-
           await signInWithCustomToken(auth, data.token);
           const canonicalUid = await resolveCanonicalUid(data.uid);
           activeStorageUid = canonicalUid;
           attachSnapshot(canonicalUid, data.user?.first_name || 'Telegram');
           if (window.__toast) window.__toast(`Вы вошли через Telegram (${data.user?.first_name || 'OK'})`, '✈️', 'ok');
         } catch (e) {
-          console.error('TG widget auth error:', e);
           setSyncStatus('err', 'Ошибка входа TG');
           if (window.__toast) window.__toast('Не удалось войти через Telegram: ' + e.message, '⚠️', 'err');
         }
       };
-
       const script = document.createElement('script');
       script.async = true;
       script.src = 'https://telegram.org/js/telegram-widget.js?22';
@@ -1156,18 +968,11 @@
       if (unsubSnapshot) unsubSnapshot();
       activeStorageUid = uid;
       const dbg = document.getElementById('debug-uid-label');
-      if (dbg) {
-        dbg.textContent = `UID: ${uid}`;
-        dbg.classList.remove('hidden');
-      }
+      if (dbg) { dbg.textContent = `UID: ${uid}`; dbg.classList.remove('hidden'); }
       setSyncStatus('sync', 'Синхронизация...');
       if (syncTimeoutId) clearTimeout(syncTimeoutId);
-      syncTimeoutId = setTimeout(() => {
-        if (getActiveUserId()) setSyncStatus('ok', displayName);
-      }, 5000);
-
-      const ref = doc(db, 'artifacts', appId, 'users', uid, 'data', 'progress');
-      unsubSnapshot = onSnapshot(ref, (snap) => {
+      syncTimeoutId = setTimeout(() => { if (getActiveUserId()) setSyncStatus('ok', displayName); }, 5000);
+      unsubSnapshot = onSnapshot(doc(db, 'artifacts', appId, 'users', uid, 'data', 'progress'), (snap) => {
         if (syncTimeoutId) clearTimeout(syncTimeoutId);
         if (snap.exists()) {
           const remote = snap.data();
@@ -1184,27 +989,15 @@
     window.__cloudPush = async function(data) {
       const uid = getActiveUserId();
       if (!uid) return;
-      try {
-        const ref = doc(db, 'artifacts', appId, 'users', uid, 'data', 'progress');
-        await setDoc(ref, data, { merge: true });
-      } catch (e) {
-        console.warn('Cloud push failed:', e);
-      }
+      try { await setDoc(doc(db, 'artifacts', appId, 'users', uid, 'data', 'progress'), data, { merge: true }); }
+      catch (e) { console.warn('Cloud push failed:', e); }
     };
 
     window.__toggleAuth = async function() {
-      if (tgUser) {
-        if (window.__toast) window.__toast(`Вы вошли через Telegram (${getActiveUserName()})`, '✈️', 'info');
-        return;
-      }
-      if (currentUser) {
-        await signOut(auth);
-        if (window.__toast) window.__toast('Вы вышли из аккаунта', '👋', 'info');
-        return;
-      }
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (e) {
+      if (tgUser) { if (window.__toast) window.__toast(`Вы вошли через Telegram (${getActiveUserName()})`, '✈️', 'info'); return; }
+      if (currentUser) { await signOut(auth); if (window.__toast) window.__toast('Вы вышли из аккаунта', '👋', 'info'); return; }
+      try { await signInWithPopup(auth, provider); }
+      catch (e) {
         if (e.code === 'auth/unauthorized-domain' || e.code === 'auth/operation-not-allowed') {
           if (window.__toast) window.__toast('Вход через Google отключён для этого домена. Используйте Экспорт/Импорт JSON', '⚠️', 'err');
         } else if (e.code !== 'auth/popup-closed-by-user') {
@@ -1216,11 +1009,7 @@
     async function initMiniAppAuth() {
       setSyncStatus('sync', 'Вход через Telegram...');
       try {
-        const res = await fetch(AUTH_WORKER_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ initData: tgWebApp.initData })
-        });
+        const res = await fetch(AUTH_WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData: tgWebApp.initData }) });
         const data = await res.json();
         if (res.ok && data.token) {
           await signInWithCustomToken(auth, data.token);
@@ -1230,40 +1019,24 @@
         }
         throw new Error(data.error || 'No custom token');
       } catch (e) {
-        console.warn('Custom token fallback to anonymous:', e);
-        if (window.__toast) window.__toast('TG Auth ошибка: ' + (e.message || e), '⚠️', 'err');
         const fallbackUid = await resolveCanonicalUid(`tg_${tgUser.id}`);
-        signInAnonymously(auth)
-          .then(() => attachSnapshot(fallbackUid, getActiveUserName()))
-          .catch(() => {
-            setSyncStatus('err', 'Оффлайн-кэш');
-            attachSnapshot(fallbackUid, getActiveUserName());
-          });
+        signInAnonymously(auth).then(() => attachSnapshot(fallbackUid, getActiveUserName())).catch(() => { setSyncStatus('err', 'Оффлайн-кэш'); attachSnapshot(fallbackUid, getActiveUserName()); });
       }
     }
 
-    if (tgUser && tgWebApp?.initData) {
-      initMiniAppAuth();
-    } else {
+    if (tgUser && tgWebApp?.initData) initMiniAppAuth();
+    else {
       mountTelegramLoginWidget();
       onAuthStateChanged(auth, async (user) => {
-        currentUser = user;
-        linkedTgId = null;
-        if (user) {
-          const canonicalUid = await resolveCanonicalUid(user.uid);
-          attachSnapshot(canonicalUid, getActiveUserName());
-        } else {
-          activeStorageUid = null;
-          if (unsubSnapshot) unsubSnapshot();
-          setSyncStatus('off', 'Войти через Google');
-        }
+        currentUser = user; linkedTgId = null;
+        if (user) attachSnapshot(await resolveCanonicalUid(user.uid), getActiveUserName());
+        else { activeStorageUid = null; if (unsubSnapshot) unsubSnapshot(); setSyncStatus('off', 'Войти через Google'); }
       });
     }
   </script>
 
   <!-- ===== ОСНОВНОЙ СКРИПТ ===== -->
   <script>
-    // 1. БАЗА НЕПРАВИЛЬНЫХ ГЛАГОЛОВ (100)
     const VERBS = [
       { v1: "bet", v2: "bet", v3: "bet", ru: "ставить (пари)", p: "AAA", lvl: "B1", ex: "I bet you can't finish this in an hour.", exRu: "Спорю, ты не закончишь это за час." },
       { v1: "cost", v2: "cost", v3: "cost", ru: "стоить", p: "AAA", lvl: "A1", ex: "The repairs cost a lot of money.", exRu: "Ремонт стоил много денег." },
@@ -1367,7 +1140,6 @@
       { v1: "undo", v2: "undid", v3: "undone", ru: "отменять, расстегивать", p: "ABC", lvl: "B1", ex: "I accidentally undid the last change.", exRu: "Я случайно отменил последнее изменение." }
     ];
 
-    // 1.1. БАЗА ФРАЗОВЫХ ГЛАГОЛОВ (110)
     const PHRASAL_VERBS = [
       { id: 'give up', base: 'give', particle: 'up', ru: 'сдаваться, бросать', lvl: 'A2', ex: 'Never give up on your dreams.', exRu: 'Никогда не отказывайся от своей мечты.' },
       { id: 'look after', base: 'look', particle: 'after', ru: 'присматривать за', lvl: 'A2', ex: 'Can you look after my dog tonight?', exRu: 'Можешь присмотреть за моей собакой сегодня вечером?' },
@@ -1482,7 +1254,6 @@
       { id: 'head home', base: 'head', particle: 'home', ru: 'направляться домой', lvl: 'A2', ex: 'It is late, time to head home.', exRu: 'Уже поздно, пора идти домой.' }
     ];
 
-    // 1.2. БАЗА ИДИОМ (100)
     const IDIOMS = [
       { id: 'take it with a grain of salt', literal: 'воспринять с крупинкой соли', ru: 'отнестись скептически', lvl: 'B2', ex: 'Take his rumors with a grain of salt.', exRu: 'Относись к его слухам скептически.' },
       { id: 'when pigs fly', literal: 'когда свиньи полетят', ru: 'когда рак на горе свистнет', lvl: 'B1', ex: 'He will clean his room when pigs fly.', exRu: 'Он уберётся в комнате, когда рак на горе свистнет.' },
@@ -1586,7 +1357,6 @@
       { id: 'see eye to eye', literal: 'видеть глаз к глазу', ru: 'быть полностью согласным', lvl: 'B2', ex: 'We do not always see eye to eye.', exRu: 'Мы не всегда сходимся во взглядах.' }
     ];
 
-    // 2. СБАЛАНСИРОВАННЫЕ УРОВНИ И ДОСТИЖЕНИЯ
     const LEVELS = [
       { lvl: 1, name: 'Новичок', minXp: 0 },
       { lvl: 2, name: 'Ученик', minXp: 100 },
@@ -1611,107 +1381,41 @@
       { id: 'xp_1000', icon: '💎', title: 'Тысячник', desc: 'Набрать 1000 XP' }
     ];
 
-    // 3. СОСТОЯНИЕ И ЛОКАЛЬНОЕ ХРАНИЛИЩЕ
     const STORAGE_KEY = 'irregular_verbs_trainer_v2';
-
-    function getTodayStr() {
-      return new Date().toISOString().slice(0, 10);
-    }
-
+    function getTodayStr() { return new Date().toISOString().slice(0, 10); }
     function getDefaultState() {
       return {
-        xp: 0,
-        streak: 0,
-        lastActiveDate: null,
-        dailyGoal: 10,
-        dailyDate: getTodayStr(),
-        dailyCount: 0,
-        dailyBonusClaimed: false,
-        bestSprint: 0,
-        mastery: {},
-        mistakes: {},
-        favorites: {},
-        phrasalMastery: {},
-        phrasalMistakes: {},
-        phrasalFavorites: {},
-        idiomsMastery: {},
-        idiomsMistakes: {},
-        idiomsFavorites: {},
-        achievements: {},
-        settings: { theme: 'dark', accent: 'en-US', sfx: true },
-        updatedAt: 0
+        xp: 0, streak: 0, lastActiveDate: null, dailyGoal: 10, dailyDate: getTodayStr(), dailyCount: 0, dailyBonusClaimed: false,
+        bestSprint: 0, mastery: {}, mistakes: {}, favorites: {}, phrasalMastery: {}, phrasalMistakes: {}, phrasalFavorites: {},
+        idiomsMastery: {}, idiomsMistakes: {}, idiomsFavorites: {}, achievements: {},
+        settings: { theme: 'dark', accent: 'en-US', sfx: true }, updatedAt: 0
       };
     }
-
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return getDefaultState();
         const parsed = JSON.parse(raw);
         return { ...getDefaultState(), ...parsed, settings: { ...getDefaultState().settings, ...(parsed.settings || {}) } };
-      } catch {
-        return getDefaultState();
-      }
+      } catch { return getDefaultState(); }
     }
 
     let state = loadLocalState();
-    let currentScreen = 'home';
-    let currentDeck = 'verbs';
-    let currentMode = 'table';
-    let currentPattern = 'all';
-    let currentLevel = 'all';
-    let currentStatus = 'all';
-    let searchQuery = '';
+    let currentScreen = 'home', currentDeck = 'verbs', currentMode = 'table', currentPattern = 'all', currentLevel = 'all', currentStatus = 'all', searchQuery = '';
     let expandedRows = new Set();
     let hiddenCols = { v1: false, base: false, v2: true, v3: true, ru: false };
-
-    let quizVerb = null;
-    let quizStreak = 0;
-    let quizHintUsed = false;
-    let quizAnswered = false;
-
-    let sprintTimerId = null;
-    let sprintTimeLeft = 60;
-    let sprintScore = 0;
-    let sprintWrong = 0;
-    let sprintCurrentVerb = null;
-    let sprintLocked = false;
+    let quizVerb = null, quizStreak = 0, quizHintUsed = false, quizAnswered = false;
+    let sprintTimerId = null, sprintTimeLeft = 60, sprintScore = 0, sprintWrong = 0, sprintCurrentVerb = null, sprintLocked = false;
 
     function getDeckConfig(deck = currentDeck) {
-      if (deck === 'phrasal') {
-        return {
-          items: PHRASAL_VERBS,
-          keyOf: (x) => x.id,
-          mastery: state.phrasalMastery || (state.phrasalMastery = {}),
-          mistakes: state.phrasalMistakes || (state.phrasalMistakes = {}),
-          favorites: state.phrasalFavorites || (state.phrasalFavorites = {})
-        };
-      }
-      if (deck === 'idioms') {
-        return {
-          items: IDIOMS,
-          keyOf: (x) => x.id,
-          mastery: state.idiomsMastery || (state.idiomsMastery = {}),
-          mistakes: state.idiomsMistakes || (state.idiomsMistakes = {}),
-          favorites: state.idiomsFavorites || (state.idiomsFavorites = {})
-        };
-      }
-      return {
-        items: VERBS,
-        keyOf: (x) => x.v1,
-        mastery: state.mastery || (state.mastery = {}),
-        mistakes: state.mistakes || (state.mistakes = {}),
-        favorites: state.favorites || (state.favorites = {})
-      };
+      if (deck === 'phrasal') return { items: PHRASAL_VERBS, keyOf: (x) => x.id, mastery: state.phrasalMastery || (state.phrasalMastery = {}), mistakes: state.phrasalMistakes || (state.phrasalMistakes = {}), favorites: state.phrasalFavorites || (state.phrasalFavorites = {}) };
+      if (deck === 'idioms') return { items: IDIOMS, keyOf: (x) => x.id, mastery: state.idiomsMastery || (state.idiomsMastery = {}), mistakes: state.idiomsMistakes || (state.idiomsMistakes = {}), favorites: state.idiomsFavorites || (state.idiomsFavorites = {}) };
+      return { items: VERBS, keyOf: (x) => x.v1, mastery: state.mastery || (state.mastery = {}), mistakes: state.mistakes || (state.mistakes = {}), favorites: state.favorites || (state.favorites = {}) };
     }
 
     function saveState() {
       state.updatedAt = Date.now();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('localStorage save error', e);
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.warn('localStorage save error', e); }
       if (window.__cloudPush) window.__cloudPush(state);
     }
 
@@ -1722,84 +1426,57 @@
       merged.bestSprint = Math.max(local.bestSprint || 0, remote.bestSprint || 0);
       merged.streak = Math.max(local.streak || 0, remote.streak || 0);
       if ((remote.lastActiveDate || '') > (local.lastActiveDate || '')) merged.lastActiveDate = remote.lastActiveDate;
-
       const today = getTodayStr();
-      const lCount = local.dailyDate === today ? (local.dailyCount || 0) : 0;
-      const rCount = remote.dailyDate === today ? (remote.dailyCount || 0) : 0;
       merged.dailyDate = today;
-      merged.dailyCount = Math.max(lCount, rCount);
+      merged.dailyCount = Math.max(local.dailyDate === today ? (local.dailyCount || 0) : 0, remote.dailyDate === today ? (remote.dailyCount || 0) : 0);
       merged.dailyBonusClaimed = (local.dailyDate === today && local.dailyBonusClaimed) || (remote.dailyDate === today && remote.dailyBonusClaimed);
-
       const newest = (remote.updatedAt || 0) >= (local.updatedAt || 0) ? remote : local;
       merged.dailyGoal = newest.dailyGoal || 10;
-
       ['', 'phrasal', 'idioms'].forEach(prefix => {
         const mKey = prefix ? `${prefix}Mastery` : 'mastery';
         const eKey = prefix ? `${prefix}Mistakes` : 'mistakes';
         const fKey = prefix ? `${prefix}Favorites` : 'favorites';
         const keys = new Set([...Object.keys(local[mKey] || {}), ...Object.keys(remote[mKey] || {})]);
         merged[mKey] = {};
-        keys.forEach(k => {
-          merged[mKey][k] = Math.max(local[mKey]?.[k] || 0, remote[mKey]?.[k] || 0);
-        });
+        keys.forEach(k => { merged[mKey][k] = Math.max(local[mKey]?.[k] || 0, remote[mKey]?.[k] || 0); });
         merged[eKey] = { ...(newest[eKey] || {}) };
         merged[fKey] = { ...(local[fKey] || {}), ...(remote[fKey] || {}) };
       });
-
       merged.achievements = { ...(local.achievements || {}), ...(remote.achievements || {}) };
       merged.settings = { ...getDefaultState().settings, ...(newest.settings || {}) };
       merged.updatedAt = Math.max(local.updatedAt || 0, remote.updatedAt || 0);
       return merged;
     }
 
-    window.__onCloudData = function(remote) {
-      state = mergeStates(state, remote);
-      applyTheme();
-      updateAllUI();
-    };
+    window.__onCloudData = function(remote) { state = mergeStates(state, remote); applyTheme(); updateAllUI(); };
 
-    // 4. ЗВУКИ, ОЗВУЧКА И ТОСТЫ
     let audioCtx = null;
     function playTone(freq, dur, type = 'sine') {
       if (!state.settings.sfx) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.value = freq;
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = type; osc.frequency.value = freq;
         gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + dur);
       } catch {}
     }
     function sfxSuccess() { playTone(587.33, 0.12); setTimeout(() => playTone(880, 0.18), 80); }
     function sfxError() { playTone(220, 0.18, 'triangle'); }
-
     function speak(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US';
-      u.rate = 0.92;
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.92;
       window.speechSynthesis.speak(u);
     }
     window.speakText = speak;
-    window.speakVerbSequence = function(v1, v2, v3) {
-      speak(`${v1}. ${v2.replace('/', ' or ')}. ${v3.replace('/', ' or ')}.`);
-    };
+    window.speakVerbSequence = function(v1, v2, v3) { speak(`${v1}. ${v2.replace('/', ' or ')}. ${v3.replace('/', ' or ')}.`); };
 
     function showToast(msg, icon = '✨', type = 'ok') {
       const box = document.getElementById('toast-container');
       const el = document.createElement('div');
-      const cls = type === 'err'
-        ? 'bg-rose-600 text-white'
-        : type === 'info'
-          ? 'bg-slate-800 text-white'
-          : 'bg-emerald-600 text-white';
+      const cls = type === 'err' ? 'bg-rose-600 text-white' : type === 'info' ? 'bg-slate-800 text-white' : 'bg-emerald-600 text-white';
       el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl text-xs font-bold shadow-xl flex items-center gap-2 ${cls}`;
       el.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
       box.appendChild(el);
@@ -1807,19 +1484,13 @@
     }
     window.__toast = showToast;
 
-    // 5. XP, УРОВНИ И ДОСТИЖЕНИЯ
     function getCurrentLevelInfo() {
-      let current = LEVELS[0];
-      let next = LEVELS[1];
+      let current = LEVELS[0], next = LEVELS[1];
       for (let i = 0; i < LEVELS.length; i++) {
-        if (state.xp >= LEVELS[i].minXp) {
-          current = LEVELS[i];
-          next = LEVELS[i + 1] || null;
-        }
+        if (state.xp >= LEVELS[i].minXp) { current = LEVELS[i]; next = LEVELS[i + 1] || null; }
       }
       return { current, next };
     }
-
     function addXp(amount, label = '') {
       if (amount <= 0) return;
       const prevLvl = getCurrentLevelInfo().current.lvl;
@@ -1827,22 +1498,13 @@
       const newLvl = getCurrentLevelInfo().current.lvl;
       unlockAchievement('first_xp');
       if (state.xp >= 1000) unlockAchievement('xp_1000');
-      if (newLvl > prevLvl) {
-        showToast(`Новый уровень: ${newLvl} (${getCurrentLevelInfo().current.name})!`, '🎉', 'ok');
-      } else if (label) {
-        showToast(`+${amount} XP • ${label}`, '✨', 'ok');
-      }
-      saveState();
-      updateHeaderUI();
+      if (newLvl > prevLvl) showToast(`Новый уровень: ${newLvl} (${getCurrentLevelInfo().current.name})!`, '🎉', 'ok');
+      else if (label) showToast(`+${amount} XP • ${label}`, '✨', 'ok');
+      saveState(); updateHeaderUI();
     }
-
     function recordDailyActivity() {
       const today = getTodayStr();
-      if (state.dailyDate !== today) {
-        state.dailyDate = today;
-        state.dailyCount = 0;
-        state.dailyBonusClaimed = false;
-      }
+      if (state.dailyDate !== today) { state.dailyDate = today; state.dailyCount = 0; state.dailyBonusClaimed = false; }
       if (state.lastActiveDate !== today) {
         const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
         state.streak = state.lastActiveDate === yest ? (state.streak || 0) + 1 : 1;
@@ -1851,24 +1513,14 @@
       }
       state.dailyCount += 1;
       if (state.dailyCount >= (state.dailyGoal || 10) && !state.dailyBonusClaimed) {
-        state.dailyBonusClaimed = true;
-        unlockAchievement('daily_done');
-        addXp(25, 'Цель дня выполнена!');
-      } else {
-        saveState();
-        updateHeaderUI();
-      }
+        state.dailyBonusClaimed = true; unlockAchievement('daily_done'); addXp(25, 'Цель дня выполнена!');
+      } else { saveState(); updateHeaderUI(); }
     }
-
     function unlockAchievement(id) {
       if (state.achievements[id]) return;
-      const a = ACHIEVEMENTS.find(x => x.id === id);
-      if (!a) return;
-      state.achievements[id] = true;
-      showToast(`Ачивка: ${a.title}`, a.icon, 'ok');
-      saveState();
+      const a = ACHIEVEMENTS.find(x => x.id === id); if (!a) return;
+      state.achievements[id] = true; showToast(`Ачивка: ${a.title}`, a.icon, 'ok'); saveState();
     }
-
     function checkMasteryAchievements() {
       const count = Object.values(state.mastery || {}).filter(s => s >= 3).length;
       if (count >= 10) unlockAchievement('master_10');
@@ -1876,25 +1528,16 @@
       if (count >= VERBS.length) unlockAchievement('master_80');
     }
 
-    // 6. РЕНДЕРИНГ UI
-    function renderStars(n) {
-      return '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
-    }
-
+    function renderStars(n) { return '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n)); }
     function applyTheme() {
       document.documentElement.classList.remove('dark');
       const sfxIcon = document.getElementById('sfx-icon');
       if (sfxIcon) sfxIcon.textContent = state.settings.sfx ? '🔊' : '🔇';
     }
-
     function getUserDisplayName() {
       const label = document.getElementById('auth-label')?.textContent || '';
-      if (label && !label.includes('Войти') && !label.includes('Синхронизация') && !label.includes('Проверка')) {
-        return label;
-      }
-      const tgFirst = window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name;
-      if (tgFirst) return tgFirst;
-      return 'username';
+      if (label && !label.includes('Войти') && !label.includes('Синхронизация') && !label.includes('Проверка')) return label;
+      return window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name || 'username';
     }
 
     function updateHeaderUI() {
@@ -1904,22 +1547,13 @@
       const pMastered = Object.values(state.phrasalMastery || {}).filter(s => s >= 3).length;
       const iMastered = Object.values(state.idiomsMastery || {}).filter(s => s >= 3).length;
       const allMastered = vMastered + pMastered + iMastered;
-      const allFavs =
-        Object.keys(state.favorites || {}).length +
-        Object.keys(state.phrasalFavorites || {}).length +
-        Object.keys(state.idiomsFavorites || {}).length;
-
-      const xpPct = next
-        ? Math.min(100, Math.max(0, ((state.xp - current.minXp) / (next.minXp - current.minXp)) * 100))
-        : 100;
+      const allFavs = Object.keys(state.favorites || {}).length + Object.keys(state.phrasalFavorites || {}).length + Object.keys(state.idiomsFavorites || {}).length;
+      const xpPct = next ? Math.min(100, Math.max(0, ((state.xp - current.minXp) / (next.minXp - current.minXp)) * 100)) : 100;
       const nextText = next ? `до ${next.lvl} ур.: ${next.minXp - state.xp} XP` : 'Максимум!';
       const uname = getUserDisplayName();
 
-      // Home
-      const homeU = document.getElementById('home-username');
-      if (homeU) homeU.textContent = `${uname}!`;
-      const homeStreak = document.getElementById('home-streak-text');
-      if (homeStreak) homeStreak.textContent = `${state.streak || 0} дн.`;
+      document.getElementById('home-username').textContent = `${uname}!`;
+      document.getElementById('home-streak-text').textContent = `${state.streak || 0} дн.`;
       document.getElementById('home-level-num').textContent = current.lvl;
       document.getElementById('home-level-name').textContent = current.name;
       document.getElementById('home-xp-next').textContent = nextText;
@@ -1927,13 +1561,10 @@
       document.getElementById('home-xp-total').textContent = `${state.xp} XP всего`;
       document.getElementById('home-mastered-total').textContent = `Освоено: ${allMastered} / ${totalItems}`;
 
-      const today = getTodayStr();
-      const dCount = state.dailyDate === today ? (state.dailyCount || 0) : 0;
-      const dGoal = state.dailyGoal || 10;
+      const today = getTodayStr(), dCount = state.dailyDate === today ? (state.dailyCount || 0) : 0, dGoal = state.dailyGoal || 10;
       document.getElementById('home-daily-text').textContent = `${dCount} / ${dGoal}`;
       document.getElementById('home-daily-bar').style.width = `${Math.min(100, (dCount / dGoal) * 100)}%`;
 
-      // Learn cards
       document.getElementById('learn-phrasal-count').textContent = `${pMastered} / ${PHRASAL_VERBS.length}`;
       document.getElementById('learn-phrasal-bar').style.width = `${Math.min(100, (pMastered / PHRASAL_VERBS.length) * 100)}%`;
       document.getElementById('learn-verbs-count').textContent = `${vMastered} / ${VERBS.length}`;
@@ -1941,9 +1572,7 @@
       document.getElementById('learn-idioms-count').textContent = `${iMastered} / ${IDIOMS.length}`;
       document.getElementById('learn-idioms-bar').style.width = `${Math.min(100, (iMastered / IDIOMS.length) * 100)}%`;
 
-      // Profile
-      const profU = document.getElementById('profile-username');
-      if (profU) profU.textContent = uname;
+      document.getElementById('profile-username').textContent = uname;
       document.getElementById('profile-level-label').textContent = `${current.lvl} ур. • ${current.name}`;
       document.getElementById('profile-xp-bar').style.width = `${xpPct}%`;
       document.getElementById('profile-xp-total').textContent = `${state.xp} XP всего`;
@@ -1954,23 +1583,17 @@
       document.getElementById('profile-fav-count').textContent = `${allFavs} слов`;
       document.getElementById('achievements-count').textContent = `${Object.keys(state.achievements || {}).length} / ${ACHIEVEMENTS.length}`;
 
-      const achRow = document.getElementById('profile-ach-row');
-      if (achRow) {
-        achRow.innerHTML = ACHIEVEMENTS.slice(0, 4).map(a => {
-          const ok = !!state.achievements[a.id];
-          return `<div class="aspect-square rounded-2xl flex items-center justify-center text-xl ${ok ? 'bg-cream text-forest shadow-sm' : 'bg-white/25 text-cream/70'}" title="${a.title}">${a.icon}</div>`;
-        }).join('');
-      }
+      document.getElementById('profile-ach-row').innerHTML = ACHIEVEMENTS.slice(0, 4).map(a => {
+        const ok = !!state.achievements[a.id];
+        return `<div class="aspect-square rounded-2xl flex items-center justify-center text-xl ${ok ? 'bg-cream text-forest shadow-sm' : 'bg-white/25 text-cream/70'}" title="${a.title}">${a.icon}</div>`;
+      }).join('');
 
-      // Study header
       const deck = getDeckConfig();
-      const mastered = Object.values(deck.mastery).filter(s => s >= 3).length;
-      document.getElementById('mastered-count').textContent = mastered;
+      document.getElementById('mastered-count').textContent = Object.values(deck.mastery).filter(s => s >= 3).length;
       document.getElementById('mastered-total').textContent = deck.items.length;
       document.getElementById('sprint-best-score').textContent = state.bestSprint || 0;
       const deckTitles = { verbs: 'неправильные глаголы', phrasal: 'фразовые глаголы', idioms: 'идиомы' };
-      const st = document.getElementById('study-deck-title');
-      if (st) st.textContent = deckTitles[currentDeck] || 'колода';
+      document.getElementById('study-deck-title').textContent = deckTitles[currentDeck] || 'колода';
     }
 
     function updateFilterButtons() {
@@ -1982,56 +1605,23 @@
       };
       document.querySelectorAll('.mode-tab').forEach(btn => {
         const active = btn.dataset.mode === currentMode;
-        btn.className = `mode-tab h-full flex items-center justify-center text-[13px] transition ${
-          active
-            ? (tabColors[btn.dataset.mode] || 'bg-lavender text-charcoal font-bold')
-            : 'text-forest/70 font-normal hover:text-forest'
-        }`;
+        btn.className = `mode-tab h-full flex items-center justify-center text-[13px] transition ${active ? (tabColors[btn.dataset.mode] || 'bg-lavender text-charcoal font-bold') : 'text-forest/70 font-normal hover:text-forest'}`;
       });
-
-      const isVerbs = currentDeck === 'verbs';
-      const isGuess = currentMode === 'guess';
+      const isVerbs = currentDeck === 'verbs', isGuess = currentMode === 'guess';
       document.getElementById('table-filters-row').classList.toggle('hidden', isGuess);
       document.getElementById('pattern-filter-row').classList.toggle('hidden', !isVerbs || isGuess);
-
       document.querySelectorAll('.pattern-btn').forEach(btn => {
         const active = btn.dataset.pattern === currentPattern;
-        btn.className = `pattern-btn h-[29px] px-3 rounded-[8px] border border-forest text-[12px] leading-[15px] font-bold transition ${
-          active
-            ? 'bg-forest text-cream'
-            : 'bg-transparent text-forest hover:bg-forest/10'
-        }`;
+        btn.className = `pattern-btn h-[29px] px-3 rounded-[8px] border border-forest text-[12px] leading-[15px] font-bold transition ${active ? 'bg-forest text-cream' : 'bg-transparent text-forest hover:bg-forest/10'}`;
       });
-
       const favPill = document.getElementById('fav-filter-pill');
-      if (favPill) {
-        const favActive = currentStatus === 'fav';
-        favPill.className = `h-[29px] px-3 rounded-[8px] border border-forest text-[12px] leading-[15px] font-bold transition ${
-          favActive ? 'bg-forest text-cream' : 'bg-transparent text-forest hover:bg-forest/10'
-        }`;
-      }
-
-      const hideLabels = currentDeck === 'phrasal'
-        ? { v1: 'Глагол', base: 'Основа', v2: 'Предлог', v3: null, ru: 'Перевод' }
-        : currentDeck === 'idioms'
-          ? { v1: 'Идиома', base: null, v2: 'Буквально', v3: null, ru: 'Смысл' }
-          : { v1: 'V1', base: null, v2: 'V2', v3: 'V3', ru: 'Перевод' };
-
+      if (favPill) favPill.className = `h-[29px] px-3 rounded-[8px] border border-forest text-[12px] leading-[15px] font-bold transition ${currentStatus === 'fav' ? 'bg-forest text-cream' : 'bg-transparent text-forest hover:bg-forest/10'}`;
+      const hideLabels = currentDeck === 'phrasal' ? { v1: 'Глагол', base: 'Основа', v2: 'Предлог', v3: null, ru: 'Перевод' } : currentDeck === 'idioms' ? { v1: 'Идиома', base: null, v2: 'Буквально', v3: null, ru: 'Смысл' } : { v1: 'V1', base: null, v2: 'V2', v3: 'V3', ru: 'Перевод' };
       document.querySelectorAll('.hide-col-btn').forEach(btn => {
-        const key = btn.dataset.hide;
-        const label = hideLabels[key];
-        if (!label) {
-          btn.classList.add('hidden');
-          return;
-        }
-        btn.classList.remove('hidden');
-        btn.textContent = label;
-        const active = !!hiddenCols[key];
-        btn.className = `hide-col-btn h-[29px] px-3 rounded-[8px] border border-forest text-[12px] leading-[15px] font-bold transition ${
-          active
-            ? 'bg-forest text-cream'
-            : 'bg-transparent text-forest hover:bg-forest/10'
-        }`;
+        const key = btn.dataset.hide, label = hideLabels[key];
+        if (!label) { btn.classList.add('hidden'); return; }
+        btn.classList.remove('hidden'); btn.textContent = label;
+        btn.className = `hide-col-btn h-[29px] px-3 rounded-[8px] border border-forest text-[12px] leading-[15px] font-bold transition ${hiddenCols[key] ? 'bg-forest text-cream' : 'bg-transparent text-forest hover:bg-forest/10'}`;
       });
     }
 
@@ -2042,14 +1632,8 @@
       return deck.items.filter(v => {
         if (currentDeck === 'verbs' && currentPattern !== 'all' && v.p !== currentPattern) return false;
         if (currentLevel !== 'all' && v.lvl !== currentLevel) return false;
-        const key = deck.keyOf(v);
-        const stars = deck.mastery[key] || 0;
-        const hasMistake = !!deck.mistakes[key];
-        const isFav = !!deck.favorites[key];
+        const key = deck.keyOf(v), stars = deck.mastery[key] || 0, hasMistake = !!deck.mistakes[key], isFav = !!deck.favorites[key];
         if (currentStatus === 'fav' && !isFav) return false;
-        if (currentStatus === 'new' && stars > 0) return false;
-        if (currentStatus === 'learning' && !(hasMistake || (stars > 0 && stars < 3))) return false;
-        if (currentStatus === 'mastered' && stars < 3) return false;
         if (q) {
           if (currentDeck === 'verbs') return v.v1.includes(q) || v.v2.includes(q) || v.v3.includes(q) || v.ru.toLowerCase().includes(q);
           if (currentDeck === 'phrasal') return v.id.toLowerCase().includes(q) || v.ru.toLowerCase().includes(q);
@@ -2060,127 +1644,98 @@
     }
 
     function renderTable() {
-      const mobileList = document.getElementById('mobile-cards-list');
-      const empty = document.getElementById('empty-state');
-      const deck = getDeckConfig();
-      const list = getFilteredItems();
-
-      if (!list.length) {
-        if (mobileList) mobileList.innerHTML = '';
-        empty.classList.remove('hidden');
-        return;
-      }
+      const mobileList = document.getElementById('mobile-cards-list'), empty = document.getElementById('empty-state');
+      const deck = getDeckConfig(), list = getFilteredItems();
+      if (!list.length) { if (mobileList) mobileList.innerHTML = ''; empty.classList.remove('hidden'); return; }
       empty.classList.add('hidden');
-
       const isGuess = currentMode === 'guess';
-      const hideV1 = isGuess && hiddenCols.v1;
-      const hideBase = isGuess && hiddenCols.base;
-      const hideV2 = isGuess && hiddenCols.v2;
-      const hideV3 = isGuess && hiddenCols.v3;
-      const hideRu = isGuess && hiddenCols.ru;
+      const hideV1 = isGuess && hiddenCols.v1, hideBase = isGuess && hiddenCols.base, hideV2 = isGuess && hiddenCols.v2, hideV3 = isGuess && hiddenCols.v3, hideRu = isGuess && hiddenCols.ru;
       const escAttr = (s) => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
-      if (mobileList) {
-        mobileList.innerHTML = list.map(v => {
-          const key = deck.keyOf(v);
-          const safeKey = escAttr(key);
-          const stars = deck.mastery[key] || 0;
-          const isMastered = stars >= 3;
-          const isFav = !!deck.favorites[key];
-          const isExpanded = expandedRows.has(key);
-          const cardBg = isExpanded ? 'bg-[#BAD27D]/32' : 'bg-cream';
-          const blurCls = (h) => h ? 'blur-cell inline-block px-1.5 py-0.5 rounded bg-charcoal/10' : '';
-          const blurEvt = (h) => h ? ' onclick="event.stopPropagation(); this.classList.add(\'revealed\')"' : '';
-          const speakAction = currentDeck === 'verbs' ? `window.speakVerbSequence('${v.v1}','${v.v2}','${v.v3}')` : `window.speakText('${safeKey}')`;
+      mobileList.innerHTML = list.map(v => {
+        const key = deck.keyOf(v), safeKey = escAttr(key), isMastered = (deck.mastery[key] || 0) >= 3, isFav = !!deck.favorites[key], isExpanded = expandedRows.has(key);
+        const cardBg = isExpanded ? 'bg-[#BAD27D]/32' : 'bg-cream';
+        const blurCls = (h) => h ? 'blur-cell inline-block px-1.5 py-0.5 rounded bg-charcoal/10' : '';
+        const blurEvt = (h) => h ? ' onclick="event.stopPropagation(); this.classList.add(\'revealed\')"' : '';
+        const speakAction = currentDeck === 'verbs' ? `window.speakVerbSequence('${v.v1}','${v.v2}','${v.v3}')` : `window.speakText('${safeKey}')`;
 
-          let titleHtml = '';
-          let subHtml = '';
-          if (currentDeck === 'verbs') {
-            titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.v1}</span> <span class="text-charcoal/50">—</span> <span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV2)}"${blurEvt(hideV2)}>${v.v2}</span> <span class="text-charcoal/50">—</span> <span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV3)}"${blurEvt(hideV3)}>${v.v3}</span>`;
-            subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
-          } else if (currentDeck === 'phrasal') {
-            titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV1 || hideBase)}"${blurEvt(hideV1 || hideBase)}>${v.base}</span> <span class="font-mono font-bold text-[15px] text-forest ${blurCls(hideV1 || hideV2)}"${blurEvt(hideV1 || hideV2)}>${v.particle}</span>`;
-            subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
-          } else {
-            titleHtml = `<span class="font-bold text-[15px] text-charcoal ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.id}</span>`;
-            subHtml = `<div class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/80'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</div><div class="text-[11px] italic text-forest/60 ${blurCls(hideV2)}"${blurEvt(hideV2)}>буквально: ${v.literal}</div>`;
-          }
+        let titleHtml = '', subHtml = '';
+        if (currentDeck === 'verbs') {
+          titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.v1}</span> <span class="text-charcoal/50">—</span> <span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV2)}"${blurEvt(hideV2)}>${v.v2}</span> <span class="text-charcoal/50">—</span> <span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV3)}"${blurEvt(hideV3)}>${v.v3}</span>`;
+          subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
+        } else if (currentDeck === 'phrasal') {
+          titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV1 || hideBase)}"${blurEvt(hideV1 || hideBase)}>${v.base}</span> <span class="font-mono font-bold text-[15px] text-forest ${blurCls(hideV1 || hideV2)}"${blurEvt(hideV1 || hideV2)}>${v.particle}</span>`;
+          subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
+        } else {
+          titleHtml = `<span class="font-bold text-[15px] text-charcoal ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.id}</span>`;
+          subHtml = `<div class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/80'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</div><div class="text-[11px] italic text-forest/60 ${blurCls(hideV2)}"${blurEvt(hideV2)}>буквально: ${v.literal}</div>`;
+        }
 
-          const checkHtml = isMastered
-            ? `<span class="w-3.5 h-3.5 rounded-full bg-forest text-cream text-[9px] font-bold flex items-center justify-center shrink-0">✓</span>`
-            : `<span class="w-3.5 h-3.5 rounded-full border border-forest/70 shrink-0"></span>`;
+        const checkHtml = isMastered
+          ? `<span class="w-3.5 h-3.5 rounded-full bg-forest/30 text-cream text-[9px] font-bold flex items-center justify-center shrink-0">✓</span>`
+          : `<span class="w-3.5 h-3.5 rounded-full border border-forest/25 shrink-0"></span>`;
 
-          return `
-          <div class="px-5 py-3.5 ${cardBg} transition-colors cursor-pointer" onclick="window.toggleExpand('${safeKey}')">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0 leading-snug">${titleHtml}</div>
-              <div class="flex items-center gap-1.5 shrink-0 pt-1">
-                ${isFav ? `<span class="text-orange text-xs leading-none">★</span>` : ''}
-                ${checkHtml}
-              </div>
+        return `
+        <div class="px-5 py-3.5 ${cardBg} transition-colors cursor-pointer" onclick="window.toggleExpand('${safeKey}')">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 leading-snug">${titleHtml}</div>
+            <div class="flex items-center gap-1.5 shrink-0 pt-1">
+              ${isFav ? `<span class="text-orange text-xs leading-none">★</span>` : ''}
+              ${checkHtml}
             </div>
-            <div class="flex items-center justify-between gap-2 mt-1">
-              <div class="min-w-0">${subHtml}</div>
-              ${!isExpanded ? `<span class="w-[28px] h-[18px] rounded-[8px] border border-forest text-[10px] font-bold text-forest flex items-center justify-center shrink-0">${v.lvl}</span>` : ''}
+          </div>
+          <div class="flex items-center justify-between gap-2 mt-1">
+            <div class="min-w-0">${subHtml}</div>
+            ${!isExpanded ? `<span class="w-[28px] h-[18px] rounded-[8px] border border-forest/25 text-[10px] font-bold text-forest/35 flex items-center justify-center shrink-0">${v.lvl}</span>` : ''}
+          </div>
+          ${isExpanded ? `
+          <div class="mt-2.5 flex items-end justify-between gap-3" onclick="event.stopPropagation()">
+            <div class="text-[12px] text-forest/60 min-w-0">
+              «${v.ex}»
+              <div class="text-forest/55 mt-0.5">${v.exRu}</div>
             </div>
-            ${isExpanded ? `
-            <div class="mt-2.5 flex items-end justify-between gap-3" onclick="event.stopPropagation()">
-              <div class="text-[12px] text-forest/60 min-w-0">
-                «${v.ex}»
-                <div class="text-forest/55 mt-0.5">${v.exRu}</div>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="window.toggleFavorite('${safeKey}')" class="w-8 h-8 rounded-full border border-forest bg-transparent flex items-center justify-center text-sm leading-none ${isFav ? 'text-orange' : 'text-orange/80'}">${isFav ? '★' : '☆'}</button>
-                <button type="button" onclick="${speakAction}" class="w-8 h-8 rounded-full border border-forest bg-transparent text-forest flex items-center justify-center text-xs leading-none">🔊</button>
-              </div>
-            </div>` : ''}
-          </div>`;
-        }).join('');
-      }
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="window.toggleFavorite('${safeKey}')" class="w-8 h-8 rounded-full border border-forest bg-transparent flex items-center justify-center text-sm leading-none ${isFav ? 'text-orange' : 'text-orange/80'}">${isFav ? '★' : '☆'}</button>
+              <button type="button" onclick="${speakAction}" class="w-8 h-8 rounded-full border border-forest bg-transparent text-forest flex items-center justify-center leading-none" aria-label="Озвучить">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 9H9L14 4V20L9 15H5V9Z" fill="currentColor"/>
+                  <path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>` : ''}
+        </div>`;
+      }).join('');
     }
 
     function showScreen(screen) {
       currentScreen = screen;
-      document.getElementById('screen-home').classList.toggle('hidden', screen !== 'home');
-      document.getElementById('screen-home').classList.toggle('flex', screen === 'home');
-      document.getElementById('screen-learn').classList.toggle('hidden', screen !== 'learn');
-      document.getElementById('screen-learn').classList.toggle('flex', screen === 'learn');
-      document.getElementById('screen-study').classList.toggle('hidden', screen !== 'study');
-      document.getElementById('screen-study').classList.toggle('flex', screen === 'study');
-      document.getElementById('screen-profile').classList.toggle('hidden', screen !== 'profile');
-      document.getElementById('screen-profile').classList.toggle('flex', screen === 'profile');
-
+      ['home', 'learn', 'study', 'profile'].forEach(s => {
+        const el = document.getElementById(`screen-${s}`);
+        el.classList.toggle('hidden', s !== screen);
+        el.classList.toggle('flex', s === screen);
+      });
       const isHome = screen === 'home';
       document.querySelector('.app-shell')?.classList.toggle('is-home-locked', isHome);
       document.body.classList.toggle('is-home-locked', isHome);
-
       const navTarget = screen === 'study' ? 'learn' : screen;
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.nav === navTarget);
-      });
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === navTarget));
       window.scrollTo({ top: 0, behavior: 'instant' });
       updateHeaderUI();
     }
 
     function openDeck(deck, mode = 'table') {
-      currentDeck = deck;
-      currentMode = mode;
-      currentPattern = 'all';
-      expandedRows.clear();
-      quizVerb = null;
-      quizStreak = 0;
+      currentDeck = deck; currentMode = mode; currentPattern = 'all'; expandedRows.clear(); quizVerb = null; quizStreak = 0;
       if (sprintTimerId) { clearInterval(sprintTimerId); sprintTimerId = null; }
       document.getElementById('sprint-game').classList.add('hidden');
       document.getElementById('sprint-result').classList.add('hidden');
       document.getElementById('sprint-intro').classList.remove('hidden');
-      showScreen('study');
-      updateAllUI();
+      showScreen('study'); updateAllUI();
       if (mode === 'quiz') nextQuizQuestion();
     }
 
     function updateAllUI() {
-      updateHeaderUI();
-      updateFilterButtons();
+      updateHeaderUI(); updateFilterButtons();
       const guessControls = document.getElementById('guess-controls');
       guessControls.classList.toggle('hidden', currentMode !== 'guess');
       guessControls.classList.toggle('flex', currentMode === 'guess');
@@ -2190,220 +1745,116 @@
       if (currentMode === 'table' || currentMode === 'guess') renderTable();
     }
 
-    function switchMode(mode) {
-      currentMode = mode;
-      updateAllUI();
-      if (mode === 'quiz') nextQuizQuestion();
-    }
+    function switchMode(mode) { currentMode = mode; updateAllUI(); if (mode === 'quiz') nextQuizQuestion(); }
+    window.toggleFavorite = function(key) { const deck = getDeckConfig(); if (deck.favorites[key]) delete deck.favorites[key]; else deck.favorites[key] = true; saveState(); renderTable(); };
+    window.toggleExpand = function(key) { if (expandedRows.has(key)) expandedRows.delete(key); else expandedRows.add(key); renderTable(); };
 
-    window.toggleFavorite = function(key) {
-      const deck = getDeckConfig();
-      if (deck.favorites[key]) delete deck.favorites[key];
-      else deck.favorites[key] = true;
-      saveState();
-      renderTable();
-    };
-
-    window.toggleExpand = function(key) {
-      if (expandedRows.has(key)) expandedRows.delete(key);
-      else expandedRows.add(key);
-      renderTable();
-    };
-
-    // 7. КВИЗ
-    function getQuizMultiplier(streak) {
-      if (streak >= 8) return 2;
-      if (streak >= 5) return 1.5;
-      if (streak >= 3) return 1.2;
-      return 1;
-    }
-
-    function updateQuizStatusUI() {
-      const mult = getQuizMultiplier(quizStreak);
-      document.getElementById('quiz-streak-badge').textContent = `🔥 ${quizStreak} серия • x${mult}`;
-    }
-
+    // КВИЗ
+    function getQuizMultiplier(streak) { return streak >= 8 ? 2 : streak >= 5 ? 1.5 : streak >= 3 ? 1.2 : 1; }
+    function updateQuizStatusUI() { document.getElementById('quiz-streak-badge').textContent = `🔥 ${quizStreak} серия • x${getQuizMultiplier(quizStreak)}`; }
     function isFormMatch(input, target) {
       const clean = (s) => s.trim().toLowerCase().replace(/\s+/g, ' ');
       const user = clean(input);
-      if (!user) return false;
-      return target.toLowerCase().split('/').map(clean).includes(user);
+      return !!user && target.toLowerCase().split('/').map(clean).includes(user);
     }
-
     function isPhraseMatch(input, target) {
-      const clean = (s) => s
-        .trim()
-        .toLowerCase()
-        .replace(/[’']/g, "'")
-        .replace(/[.,!?;:"()]/g, '')
-        .replace(/\s+/g, ' ');
-      const user = clean(input);
-      if (!user) return false;
-      return user === clean(target);
+      const clean = (s) => s.trim().toLowerCase().replace(/[’']/g, "'").replace(/[.,!?;:"()]/g, '').replace(/\s+/g, ' ');
+      return !!clean(input) && clean(input) === clean(target);
     }
-
     function nextQuizQuestion() {
       const deck = getDeckConfig();
       const pool = deck.items.filter(v => !quizVerb || deck.keyOf(v) !== deck.keyOf(quizVerb));
-      const priority = pool.filter(v => {
-        const k = deck.keyOf(v);
-        return deck.favorites[k] || deck.mistakes[k] || (deck.mastery[k] || 0) < 3;
-      });
+      const priority = pool.filter(v => { const k = deck.keyOf(v); return deck.favorites[k] || deck.mistakes[k] || (deck.mastery[k] || 0) < 3; });
       const source = priority.length && Math.random() < 0.78 ? priority : pool;
       quizVerb = source[Math.floor(Math.random() * source.length)];
-      quizHintUsed = false;
-      quizAnswered = false;
+      quizHintUsed = false; quizAnswered = false;
       const key = deck.keyOf(quizVerb);
-
       document.getElementById('quiz-level-badge').textContent = quizVerb.lvl;
       document.getElementById('quiz-stars').textContent = renderStars(deck.mastery[key] || 0);
-
-      const inputsGrid = document.getElementById('quiz-inputs-grid');
-      const v3Wrap = document.getElementById('quiz-v3-wrap');
-      const v2Input = document.getElementById('quiz-input-v2');
-      const v3Input = document.getElementById('quiz-input-v3');
+      const v3Wrap = document.getElementById('quiz-v3-wrap'), v2Input = document.getElementById('quiz-input-v2'), v3Input = document.getElementById('quiz-input-v3');
       const baseInputCls = 'w-full h-[56px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender';
-      v2Input.value = ''; v3Input.value = '';
-      v2Input.disabled = false; v3Input.disabled = false;
+      v2Input.value = ''; v3Input.value = ''; v2Input.disabled = false; v3Input.disabled = false;
       v2Input.className = baseInputCls; v3Input.className = baseInputCls;
       document.getElementById('quiz-feedback').classList.add('hidden');
       document.getElementById('quiz-next-btn').classList.add('hidden');
+      document.getElementById('quiz-submit-btn').classList.remove('hidden');
+      document.getElementById('quiz-hint-btn').classList.remove('hidden');
 
       if (currentDeck === 'verbs') {
         document.getElementById('quiz-v1').textContent = quizVerb.v1;
         document.getElementById('quiz-ru').textContent = quizVerb.ru;
         document.getElementById('quiz-label-v2').textContent = 'Yesterday I ...';
         document.getElementById('quiz-label-v3').textContent = 'I have already ...';
-        v2Input.placeholder = 'V2';
-        v3Input.placeholder = 'V3';
-        inputsGrid.className = 'grid grid-cols-1 gap-4';
-        v3Wrap.classList.remove('hidden');
-        document.getElementById('quiz-submit-btn').classList.remove('hidden');
-        document.getElementById('quiz-hint-btn').classList.remove('hidden');
-        if (window.matchMedia('(pointer: fine)').matches) v2Input.focus();
+        v2Input.placeholder = 'V2'; v3Input.placeholder = 'V3'; v3Wrap.classList.remove('hidden');
       } else if (currentDeck === 'phrasal') {
         document.getElementById('quiz-v1').textContent = `${quizVerb.base} ___`;
         document.getElementById('quiz-ru').textContent = quizVerb.ru;
         document.getElementById('quiz-label-v2').textContent = 'Предлог / частица';
-        v2Input.placeholder = 'Например: up, off, out of...';
-        inputsGrid.className = 'grid grid-cols-1 gap-4';
-        v3Wrap.classList.add('hidden');
-        document.getElementById('quiz-submit-btn').classList.remove('hidden');
-        document.getElementById('quiz-hint-btn').classList.remove('hidden');
-        if (window.matchMedia('(pointer: fine)').matches) v2Input.focus();
+        v2Input.placeholder = 'Например: up, off, out of...'; v3Wrap.classList.add('hidden');
       } else {
         document.getElementById('quiz-v1').textContent = quizVerb.ru;
         document.getElementById('quiz-ru').textContent = `Буквально: «${quizVerb.literal}»`;
         document.getElementById('quiz-label-v2').textContent = 'Идиома на английском';
-        v2Input.placeholder = 'Введите фразу целиком...';
-        inputsGrid.className = 'grid grid-cols-1 gap-4';
-        v3Wrap.classList.add('hidden');
-        document.getElementById('quiz-submit-btn').classList.remove('hidden');
-        document.getElementById('quiz-hint-btn').classList.remove('hidden');
-        if (window.matchMedia('(pointer: fine)').matches) v2Input.focus();
+        v2Input.placeholder = 'Введите фразу целиком...'; v3Wrap.classList.add('hidden');
       }
+      if (window.matchMedia('(pointer: fine)').matches) v2Input.focus();
       updateQuizStatusUI();
     }
-
     function checkQuizAnswer(e) {
       if (e) e.preventDefault();
       if (!quizVerb || quizAnswered) return;
-      const deck = getDeckConfig();
-      const key = deck.keyOf(quizVerb);
-      const v2Input = document.getElementById('quiz-input-v2');
-      const v3Input = document.getElementById('quiz-input-v3');
-      const okV2 = currentDeck === 'phrasal'
-        ? isFormMatch(v2Input.value, quizVerb.particle)
-        : currentDeck === 'idioms'
-          ? isPhraseMatch(v2Input.value, quizVerb.id)
-          : isFormMatch(v2Input.value, quizVerb.v2);
+      const deck = getDeckConfig(), key = deck.keyOf(quizVerb);
+      const v2Input = document.getElementById('quiz-input-v2'), v3Input = document.getElementById('quiz-input-v3');
+      const okV2 = currentDeck === 'phrasal' ? isFormMatch(v2Input.value, quizVerb.particle) : currentDeck === 'idioms' ? isPhraseMatch(v2Input.value, quizVerb.id) : isFormMatch(v2Input.value, quizVerb.v2);
       const okV3 = currentDeck === 'verbs' ? isFormMatch(v3Input.value, quizVerb.v3) : true;
-      const fb = document.getElementById('quiz-feedback');
-      const card = document.getElementById('quiz-card');
-
-      quizAnswered = true;
-      v2Input.disabled = true; v3Input.disabled = true;
+      const fb = document.getElementById('quiz-feedback'), card = document.getElementById('quiz-card');
+      quizAnswered = true; v2Input.disabled = true; v3Input.disabled = true;
       document.getElementById('quiz-submit-btn').classList.add('hidden');
       document.getElementById('quiz-hint-btn').classList.add('hidden');
       document.getElementById('quiz-next-btn').classList.remove('hidden');
 
       if (okV2 && okV3) {
         quizStreak += 1;
-        const prev = deck.mastery[key] || 0;
-        const next = Math.min(3, prev + 1);
-        deck.mastery[key] = next;
-        delete deck.mistakes[key];
-        const base = prev >= 3 ? 2 : 10;
-        const mult = (quizHintUsed || prev >= 3) ? 1 : getQuizMultiplier(quizStreak);
-        const gained = Math.round(base * mult);
-        fb.className = 'rounded-xl p-3.5 text-sm font-medium bg-emerald-500/15 text-emerald-700 border border-emerald-500/30';
-        fb.innerHTML = currentDeck === 'phrasal' || currentDeck === 'idioms'
-          ? `✅ Верно! <strong>${quizVerb.id}</strong> (+${gained} XP)`
-          : `✅ Верно! <strong>${quizVerb.v1} — ${quizVerb.v2} — ${quizVerb.v3}</strong> (+${gained} XP${mult > 1 ? `, комбо x${mult}` : ''})`;
-        v2Input.classList.add('border-emerald-500');
-        v3Input.classList.add('border-emerald-500');
-        sfxSuccess();
-        addXp(gained, '');
-        if (prev < 3 && next === 3) addXp(15, `Освоено «${key}»!`);
+        const prev = deck.mastery[key] || 0, next = Math.min(3, prev + 1);
+        deck.mastery[key] = next; delete deck.mistakes[key];
+        const gained = Math.round((prev >= 3 ? 2 : 10) * ((quizHintUsed || prev >= 3) ? 1 : getQuizMultiplier(quizStreak)));
+        fb.className = 'rounded-[14px] p-3.5 text-sm font-medium bg-emerald-500/15 text-lime border border-lime/40';
+        fb.innerHTML = currentDeck === 'verbs' ? `✅ Верно! <strong>${quizVerb.v1} — ${quizVerb.v2} — ${quizVerb.v3}</strong> (+${gained} XP)` : `✅ Верно! <strong>${quizVerb.id}</strong> (+${gained} XP)`;
+        v2Input.classList.add('border-emerald-500'); v3Input.classList.add('border-emerald-500');
+        sfxSuccess(); addXp(gained, ''); if (prev < 3 && next === 3) addXp(15, `Освоено «${key}»!`);
         if (quizStreak >= 5) unlockAchievement('quiz_streak_5');
-        recordDailyActivity();
-        if (currentDeck === 'verbs') checkMasteryAchievements();
+        recordDailyActivity(); if (currentDeck === 'verbs') checkMasteryAchievements();
       } else {
         quizStreak = 0;
-        const prev = deck.mastery[key] || 0;
-        if (prev > 0) deck.mastery[key] = prev - 1;
+        const prev = deck.mastery[key] || 0; if (prev > 0) deck.mastery[key] = prev - 1;
         deck.mistakes[key] = true;
-        fb.className = 'rounded-xl p-3.5 text-sm font-medium bg-rose-500/15 text-rose-700 border border-rose-500/30';
-        fb.innerHTML = currentDeck === 'phrasal' || currentDeck === 'idioms'
-          ? `❌ Правильный ответ: <strong class="font-mono">${quizVerb.id}</strong>`
-          : `❌ Правильный ответ: <strong class="font-mono">${quizVerb.v2} — ${quizVerb.v3}</strong>`;
-        if (!okV2) v2Input.classList.add('border-rose-500');
-        if (!okV3) v3Input.classList.add('border-rose-500');
+        fb.className = 'rounded-[14px] p-3.5 text-sm font-medium bg-rose-500/20 text-cream border border-rose-400/50';
+        fb.innerHTML = currentDeck === 'verbs' ? `❌ Правильный ответ: <strong class="font-mono">${quizVerb.v2} — ${quizVerb.v3}</strong>` : `❌ Правильный ответ: <strong class="font-mono">${quizVerb.id}</strong>`;
+        if (!okV2) v2Input.classList.add('border-rose-500'); if (!okV3) v3Input.classList.add('border-rose-500');
         card.classList.remove('animate-shake'); void card.offsetWidth; card.classList.add('animate-shake');
-        sfxError();
-        saveState();
+        sfxError(); saveState();
       }
-      fb.classList.remove('hidden');
-      updateQuizStatusUI();
+      fb.classList.remove('hidden'); updateQuizStatusUI();
       document.getElementById('quiz-stars').textContent = renderStars(deck.mastery[key] || 0);
-      if (window.matchMedia('(pointer: fine)').matches) {
-        document.getElementById('quiz-next-btn').focus();
-      }
     }
-
     function giveQuizHint() {
       if (!quizVerb || quizAnswered) return;
       quizHintUsed = true;
-      const v2Input = document.getElementById('quiz-input-v2');
-      const v3Input = document.getElementById('quiz-input-v3');
-      if (currentDeck === 'phrasal') {
-        if (!v2Input.value) v2Input.value = quizVerb.particle.slice(0, 1);
-      } else if (currentDeck === 'idioms') {
-        const firstWord = quizVerb.id.split(' ')[0];
-        if (!v2Input.value) v2Input.value = firstWord + ' ';
-      } else {
-        if (!v2Input.value) v2Input.value = quizVerb.v2.slice(0, 1);
-        if (!v3Input.value) v3Input.value = quizVerb.v3.slice(0, 1);
-      }
-      showToast('Подсказка открыта (без бонуса комбо)', '💡', 'info');
-      v2Input.focus();
+      const v2Input = document.getElementById('quiz-input-v2'), v3Input = document.getElementById('quiz-input-v3');
+      if (currentDeck === 'phrasal') { if (!v2Input.value) v2Input.value = quizVerb.particle.slice(0, 1); }
+      else if (currentDeck === 'idioms') { if (!v2Input.value) v2Input.value = quizVerb.id.split(' ')[0] + ' '; }
+      else { if (!v2Input.value) v2Input.value = quizVerb.v2.slice(0, 1); if (!v3Input.value) v3Input.value = quizVerb.v3.slice(0, 1); }
+      showToast('Подсказка открыта (без бонуса комбо)', '💡', 'info'); v2Input.focus();
     }
 
-    // 8. СПРИНТ 60с
+    // СПРИНТ 60с
     function generateTrickyDistractors(verb) {
-      const correct = `${verb.v2} — ${verb.v3}`;
-      const candidates = new Set();
+      const correct = `${verb.v2} — ${verb.v3}`, candidates = new Set();
       if (verb.v2 !== verb.v3) candidates.add(`${verb.v3} — ${verb.v2}`);
-      candidates.add(`${verb.v2} — ${verb.v2}`);
-      candidates.add(`${verb.v3} — ${verb.v3}`);
+      candidates.add(`${verb.v2} — ${verb.v2}`); candidates.add(`${verb.v3} — ${verb.v3}`);
       const fakeEd = verb.v1.endsWith('e') ? `${verb.v1}d` : `${verb.v1}ed`;
-      candidates.add(`${fakeEd} — ${fakeEd}`);
-      if (verb.v2.includes('ought')) candidates.add(`${verb.v2.replace('ought', 'aught')} — ${verb.v3.replace('ought', 'aught')}`);
-      if (verb.v2.includes('aught')) candidates.add(`${verb.v2.replace('aught', 'ought')} — ${verb.v3.replace('aught', 'ought')}`);
-      candidates.delete(correct);
-
-      const pool = Array.from(candidates);
-      const validVerbs = VERBS.filter(v => v && v.v1 && v.v2 && v.v3);
+      candidates.add(`${fakeEd} — ${fakeEd}`); candidates.delete(correct);
+      const pool = Array.from(candidates), validVerbs = VERBS.filter(v => v && v.v1 && v.v2 && v.v3);
       let guard = 0;
       while (pool.length < 3 && validVerbs.length > 0 && guard < 30) {
         guard++;
@@ -2413,7 +1864,6 @@
       }
       return [correct, ...pool.sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
     }
-
     function startSprint() {
       sprintScore = 0; sprintWrong = 0; sprintTimeLeft = 60; sprintLocked = false;
       document.getElementById('sprint-intro').classList.add('hidden');
@@ -2421,29 +1871,20 @@
       document.getElementById('sprint-game').classList.remove('hidden');
       document.getElementById('sprint-time').textContent = sprintTimeLeft;
       document.getElementById('sprint-score').textContent = sprintScore;
-      const tBar = document.getElementById('sprint-time-bar');
-      if (tBar) tBar.style.width = '100%';
+      document.getElementById('sprint-time-bar').style.width = '100%';
       nextSprintQuestion();
       if (sprintTimerId) clearInterval(sprintTimerId);
       sprintTimerId = setInterval(() => {
         sprintTimeLeft -= 1;
         document.getElementById('sprint-time').textContent = sprintTimeLeft;
-        if (tBar) tBar.style.width = `${Math.max(0, (sprintTimeLeft / 60) * 100)}%`;
+        document.getElementById('sprint-time-bar').style.width = `${Math.max(0, (sprintTimeLeft / 60) * 100)}%`;
         if (sprintTimeLeft <= 0) finishSprint();
       }, 1000);
     }
-
     function nextSprintQuestion() {
       sprintLocked = false;
       const deck = getDeckConfig();
-      const validItems = currentDeck === 'verbs'
-        ? deck.items.filter(v => v && v.v1 && v.v2 && v.v3)
-        : deck.items;
-      if (!validItems.length) {
-        showToast('В разделе нет доступных слов для спринта', '⚠️', 'err');
-        finishSprint();
-        return;
-      }
+      const validItems = deck.items;
       sprintCurrentVerb = validItems[Math.floor(Math.random() * validItems.length)];
       let correct = '', options = [];
       if (currentDeck === 'verbs') {
@@ -2462,30 +1903,24 @@
       box.innerHTML = options.map(opt => `<button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" class="sprint-opt-btn h-[54px] px-5 rounded-[14px] bg-white text-charcoal border-[1.4px] border-forest/15 ${currentDeck === 'verbs' ? 'font-mono' : ''} text-[16px] font-bold hover:brightness-95 transition">${opt}</button>`).join('');
       box.querySelectorAll('.sprint-opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          if (sprintLocked) return;
-          sprintLocked = true;
+          if (sprintLocked) return; sprintLocked = true;
           const key = deck.keyOf(sprintCurrentVerb);
           if (btn.dataset.opt === correct) {
-            sprintScore += 1;
-            addXp((deck.mastery[key] || 0) >= 3 ? 1 : 3, '');
-            btn.classList.add('!bg-emerald-600', '!text-white', '!border-emerald-500');
-            sfxSuccess();
+            sprintScore += 1; addXp((deck.mastery[key] || 0) >= 3 ? 1 : 3, '');
+            btn.classList.add('!bg-emerald-600', '!text-white', '!border-emerald-500'); sfxSuccess();
           } else {
             sprintWrong += 1;
-            const prev = deck.mastery[key] || 0;
-            if (prev > 0) deck.mastery[key] = prev - 1;
+            const prev = deck.mastery[key] || 0; if (prev > 0) deck.mastery[key] = prev - 1;
             deck.mistakes[key] = true;
             btn.classList.add('!bg-rose-600', '!text-white', '!border-rose-500');
             box.querySelectorAll('.sprint-opt-btn').forEach(b => { if (b.dataset.opt === correct) b.classList.add('!border-emerald-500', '!bg-emerald-500/20'); });
-            sfxError();
-            saveState();
+            sfxError(); saveState();
           }
           document.getElementById('sprint-score').textContent = sprintScore;
-          setTimeout(nextSprintQuestion, 1200);
+          setTimeout(nextSprintQuestion, 900);
         });
       });
     }
-
     function finishSprint() {
       if (sprintTimerId) { clearInterval(sprintTimerId); sprintTimerId = null; }
       document.getElementById('sprint-game').classList.add('hidden');
@@ -2495,325 +1930,180 @@
       if (sprintScore > (state.bestSprint || 0)) state.bestSprint = sprintScore;
       if (sprintScore >= 10) unlockAchievement('sprint_10');
       if (sprintScore >= 20) unlockAchievement('sprint_20');
-      recordDailyActivity();
-      saveState();
-      updateHeaderUI();
+      recordDailyActivity(); saveState(); updateHeaderUI();
     }
 
-    // 9. СОБЫТИЯ И ЗАПУСК
     function renderAchievementsModal() {
-      const list = document.getElementById('achievements-list');
-      list.innerHTML = ACHIEVEMENTS.map(a => {
+      document.getElementById('achievements-list').innerHTML = ACHIEVEMENTS.map(a => {
         const ok = !!state.achievements[a.id];
-        return `<div class="p-3.5 rounded-2xl border flex items-start gap-3 ${ok ? 'bg-lime/40 border-forest/20' : 'bg-white border-charcoal/10 opacity-55'}">
-          <div class="text-2xl">${a.icon}</div>
-          <div><div class="text-sm font-bold text-forest">${a.title}</div><div class="text-xs text-zinc-600">${a.desc}</div></div>
-        </div>`;
+        return `<div class="p-3.5 rounded-2xl border flex items-start gap-3 ${ok ? 'bg-lime/40 border-forest/20' : 'bg-white border-charcoal/10 opacity-55'}"><div class="text-2xl">${a.icon}</div><div><div class="text-sm font-bold text-forest">${a.title}</div><div class="text-xs text-zinc-600">${a.desc}</div></div></div>`;
       }).join('');
     }
 
     function bindEvents() {
       document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => showScreen(btn.dataset.nav)));
       const dmTile = document.getElementById('home-daily-mix-tile');
-      if (dmTile) {
-        dmTile.addEventListener('click', () => openDailyMix());
-        dmTile.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openDailyMix();
-          }
-        });
-      }
+      dmTile.addEventListener('click', () => openDailyMix());
+      dmTile.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDailyMix(); } });
       document.querySelectorAll('.learn-deck-card').forEach(btn => btn.addEventListener('click', () => openDeck(btn.dataset.openDeck, 'table')));
       document.getElementById('study-back-btn').addEventListener('click', () => showScreen('learn'));
-      document.getElementById('profile-fav-btn').addEventListener('click', () => {
-        currentStatus = 'fav';
-        document.getElementById('status-filter').value = 'fav';
-        openDeck(currentDeck, 'table');
-      });
-
+      document.getElementById('profile-fav-btn').addEventListener('click', () => { currentStatus = 'fav'; document.getElementById('status-filter').value = 'fav'; openDeck(currentDeck, 'table'); });
       document.querySelectorAll('.mode-tab').forEach(btn => btn.addEventListener('click', () => switchMode(btn.dataset.mode)));
       document.querySelectorAll('.pattern-btn').forEach(btn => btn.addEventListener('click', () => { currentPattern = btn.dataset.pattern; updateFilterButtons(); renderTable(); }));
-      const favPillEl = document.getElementById('fav-filter-pill');
-      if (favPillEl) {
-        favPillEl.addEventListener('click', () => {
-          currentStatus = currentStatus === 'fav' ? 'all' : 'fav';
-          document.getElementById('status-filter').value = currentStatus;
-          updateFilterButtons();
-          renderTable();
-        });
-      }
+      document.getElementById('fav-filter-pill').addEventListener('click', () => { currentStatus = currentStatus === 'fav' ? 'all' : 'fav'; document.getElementById('status-filter').value = currentStatus; updateFilterButtons(); renderTable(); });
       document.getElementById('search-input').addEventListener('input', e => { searchQuery = e.target.value; renderTable(); });
       document.getElementById('level-filter').addEventListener('change', e => { currentLevel = e.target.value; renderTable(); });
       document.getElementById('status-filter').addEventListener('change', e => { currentStatus = e.target.value; renderTable(); });
-      document.querySelectorAll('.hide-col-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const col = btn.dataset.hide;
-          hiddenCols[col] = !hiddenCols[col];
-          updateFilterButtons();
-          renderTable();
-        });
-      });
-
+      document.querySelectorAll('.hide-col-btn').forEach(btn => btn.addEventListener('click', () => { hiddenCols[btn.dataset.hide] = !hiddenCols[btn.dataset.hide]; updateFilterButtons(); renderTable(); }));
       document.getElementById('sfx-btn').addEventListener('click', () => { state.settings.sfx = !state.settings.sfx; saveState(); applyTheme(); });
       document.getElementById('auth-btn').addEventListener('click', () => { if (window.__toggleAuth) window.__toggleAuth(); });
-
-      const settingsBtn = document.getElementById('settings-toggle-btn');
-      const settingsDropdown = document.getElementById('settings-dropdown');
-      const settingsWrap = document.getElementById('settings-menu-wrap');
-      settingsBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        settingsDropdown.classList.toggle('hidden');
-      });
-      document.addEventListener('click', (e) => {
-        if (!settingsWrap.contains(e.target)) settingsDropdown.classList.add('hidden');
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') settingsDropdown.classList.add('hidden');
-      });
-
+      const settingsBtn = document.getElementById('settings-toggle-btn'), settingsDropdown = document.getElementById('settings-dropdown'), settingsWrap = document.getElementById('settings-menu-wrap');
+      settingsBtn.addEventListener('click', (e) => { e.stopPropagation(); settingsDropdown.classList.toggle('hidden'); });
+      document.addEventListener('click', (e) => { if (!settingsWrap.contains(e.target)) settingsDropdown.classList.add('hidden'); });
       document.getElementById('quiz-form').addEventListener('submit', checkQuizAnswer);
       document.getElementById('quiz-hint-btn').addEventListener('click', giveQuizHint);
       document.getElementById('quiz-next-btn').addEventListener('click', nextQuizQuestion);
       document.getElementById('quiz-speak-btn').addEventListener('click', () => { if (quizVerb) speak(currentDeck === 'verbs' ? quizVerb.v1 : quizVerb.id); });
-
       document.getElementById('sprint-start-btn').addEventListener('click', startSprint);
       document.getElementById('sprint-retry-btn').addEventListener('click', startSprint);
-
-      document.getElementById('data-btn').addEventListener('click', () => {
-        settingsDropdown.classList.add('hidden');
-        document.getElementById('data-modal').classList.remove('hidden');
-      });
+      document.getElementById('data-btn').addEventListener('click', () => { settingsDropdown.classList.add('hidden'); document.getElementById('data-modal').classList.remove('hidden'); });
       document.getElementById('close-data-btn').addEventListener('click', () => document.getElementById('data-modal').classList.add('hidden'));
-      document.getElementById('achievements-btn').addEventListener('click', () => {
-        settingsDropdown.classList.add('hidden');
-        renderAchievementsModal();
-        document.getElementById('achievements-modal').classList.remove('hidden');
-      });
+      document.getElementById('achievements-btn').addEventListener('click', () => { settingsDropdown.classList.add('hidden'); renderAchievementsModal(); document.getElementById('achievements-modal').classList.remove('hidden'); });
       document.getElementById('close-ach-btn').addEventListener('click', () => document.getElementById('achievements-modal').classList.add('hidden'));
       document.getElementById('export-btn').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `english-trainer-backup-${getTodayStr()}.json`;
-        a.click();
-        URL.revokeObjectURL(a.href);
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `english-trainer-backup-${getTodayStr()}.json`; a.click(); URL.revokeObjectURL(a.href);
         showToast('Резервная копия скачана', '💾', 'ok');
       });
       document.getElementById('import-input').addEventListener('change', e => {
-        const file = e.target.files?.[0];
-        if (!file) return;
+        const file = e.target.files?.[0]; if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result));
-            state = mergeStates(getDefaultState(), parsed);
-            saveState();
-            applyTheme();
-            updateAllUI();
-            showToast('Прогресс успешно загружен!', '✅', 'ok');
-          } catch {
-            showToast('Ошибка чтения JSON файла', '⚠️', 'err');
-          }
+          try { state = mergeStates(getDefaultState(), JSON.parse(String(reader.result))); saveState(); applyTheme(); updateAllUI(); showToast('Прогресс успешно загружен!', '✅', 'ok'); }
+          catch { showToast('Ошибка чтения JSON файла', '⚠️', 'err'); }
         };
-        reader.readAsText(file);
-        e.target.value = '';
+        reader.readAsText(file); e.target.value = '';
       });
       document.getElementById('reset-btn').addEventListener('click', () => {
-        state = getDefaultState();
-        saveState();
-        applyTheme();
-        updateAllUI();
-        document.getElementById('data-modal').classList.add('hidden');
-        showToast('Прогресс сброшен', '🗑️', 'info');
+        state = getDefaultState(); saveState(); applyTheme(); updateAllUI(); document.getElementById('data-modal').classList.add('hidden'); showToast('Прогресс сброшен', '🗑️', 'info');
       });
-
       bindDailyMixEvents();
     }
 
-    // 10. DAILY MIX (ПОЛНОЭКРАННЫЕ СВАЙП-КАРТОЧКИ)
-    let dmOpen = false;
-    let dmDeck = [];
-    let dmIndex = 0;
-    let dmHistory = [];
-    let dmRemembered = [];
-    let dmToRepeat = [];
-    let dmAnimating = false;
-    let dmShowingAnswer = false;
-    let dmButtonsHidden = false;
-    let dmIdleTimer = null;
+    // DAILY MIX
+    let dmOpen = false, dmDeck = [], dmIndex = 0, dmHistory = [], dmRemembered = [], dmToRepeat = [];
+    let dmAnimating = false, dmShowingAnswer = false, dmButtonsHidden = false, dmIdleTimer = null, dmHintTimer = null;
     let dmSwipeStreakWithoutButtons = 0;
-    let dmHasShownHint = false;
-    const DM_IDLE_MS = 4500;
-    const DM_SESSION_SIZE = 50;
+    const DM_IDLE_MS = 4500, DM_HINT_IDLE_MS = 5000, DM_SESSION_SIZE = 50;
 
     function buildDailyMixCards(count = DM_SESSION_SIZE) {
       const wrapVerb = (v) => ({
-        uid: `verbs:${v.v1}`,
-        deckType: 'verbs',
-        key: v.v1,
-        badge: `глагол • ${v.lvl}`,
-        bg: '#BAD27D', ink: '#124A1D',
-        subInk: 'rgba(18, 74, 29, 0.72)', divider: 'rgba(18, 74, 29, 0.16)', pillBg: 'rgba(18, 74, 29, 0.12)',
-        audioBg: '#124A1D', audioIcon: '#F5F2E4', isDark: false,
-        word: v.v1, prompt: 'V2 — V3?',
-        forms: `${v.v1} — ${v.v2} — ${v.v3}`,
-        translation: v.ru, example: v.ex, exampleRu: v.exRu,
+        uid: `verbs:${v.v1}`, deckType: 'verbs', key: v.v1, badge: `глагол • ${v.lvl}`,
+        bg: '#BAD27D', ink: '#124A1D', isDark: false, word: v.v1, prompt: 'V2 — V3?',
+        forms: `${v.v1} — ${v.v2} — ${v.v3}`, translation: v.ru, example: v.ex, exampleRu: v.exRu,
         isMastered: (state.mastery?.[v.v1] || 0) >= 3,
         priority: (state.mistakes?.[v.v1] ? 3 : 0) + (state.favorites?.[v.v1] ? 2 : 0) + ((state.mastery?.[v.v1] || 0) < 3 ? 1 : 0)
       });
       const wrapPhrasal = (p) => ({
-        uid: `phrasal:${p.id}`,
-        deckType: 'phrasal',
-        key: p.id,
-        badge: `фразовый • ${p.lvl}`,
-        bg: '#A59FF9', ink: '#F5F2E4',
-        subInk: 'rgba(245, 242, 228, 0.86)', divider: 'rgba(245, 242, 228, 0.26)', pillBg: 'rgba(29, 29, 29, 0.16)',
-        audioBg: '#1D1D1D', audioIcon: '#F5F2E4', isDark: true,
-        word: p.id, prompt: 'перевод и смысл?',
-        forms: `${p.base} + ${p.particle}`,
-        translation: p.ru, example: p.ex, exampleRu: p.exRu,
+        uid: `phrasal:${p.id}`, deckType: 'phrasal', key: p.id, badge: `фразовый • ${p.lvl}`,
+        bg: '#A59FF9', ink: '#F5F2E4', isDark: true, word: p.id, prompt: 'перевод и смысл?',
+        forms: `${p.base} + ${p.particle}`, translation: p.ru, example: p.ex, exampleRu: p.exRu,
         isMastered: (state.phrasalMastery?.[p.id] || 0) >= 3,
         priority: (state.phrasalMistakes?.[p.id] ? 3 : 0) + (state.phrasalFavorites?.[p.id] ? 2 : 0) + ((state.phrasalMastery?.[p.id] || 0) < 3 ? 1 : 0)
       });
       const wrapIdiom = (i) => ({
-        uid: `idioms:${i.id}`,
-        deckType: 'idioms',
-        key: i.id,
-        badge: `идиома • ${i.lvl}`,
-        bg: '#124A1D', ink: '#BAD27D',
-        subInk: 'rgba(186, 210, 125, 0.82)', divider: 'rgba(186, 210, 125, 0.22)', pillBg: 'rgba(186, 210, 125, 0.18)',
-        audioBg: '#BAD27D', audioIcon: '#124A1D', isDark: true,
-        word: i.id, prompt: 'что значит?',
-        forms: i.literal,
-        translation: i.ru, example: i.ex, exampleRu: i.exRu,
+        uid: `idioms:${i.id}`, deckType: 'idioms', key: i.id, badge: `идиома • ${i.lvl}`,
+        bg: '#124A1D', ink: '#BAD27D', isDark: true, word: i.id, prompt: 'что значит?',
+        forms: i.literal, translation: i.ru, example: i.ex, exampleRu: i.exRu,
         isMastered: (state.idiomsMastery?.[i.id] || 0) >= 3,
         priority: (state.idiomsMistakes?.[i.id] ? 3 : 0) + (state.idiomsFavorites?.[i.id] ? 2 : 0) + ((state.idiomsMastery?.[i.id] || 0) < 3 ? 1 : 0)
       });
-
-      const all = [
-        ...VERBS.map(wrapVerb),
-        ...PHRASAL_VERBS.map(wrapPhrasal),
-        ...IDIOMS.map(wrapIdiom)
-      ];
-
-      // Делим на ещё не освоенные (включая ошибки/избранное) и уже освоенные (3★)
-      const activePool = all.filter(c => !c.isMastered);
-      const masteredPool = all.filter(c => c.isMastered);
-
-      activePool.sort((a, b) => (b.priority - a.priority) || (Math.random() - 0.5));
-      masteredPool.sort(() => Math.random() - 0.5);
-
-      // ~10% микса (до 5 карточек из 50) оставляем под редкое повторение освоенных
+      const all = [...VERBS.map(wrapVerb), ...PHRASAL_VERBS.map(wrapPhrasal), ...IDIOMS.map(wrapIdiom)];
+      const activePool = all.filter(c => !c.isMastered).sort((a, b) => (b.priority - a.priority) || (Math.random() - 0.5));
+      const masteredPool = all.filter(c => c.isMastered).sort(() => Math.random() - 0.5);
       const masteredTarget = Math.min(masteredPool.length, Math.max(0, Math.round(count * 0.1)));
       const activeTarget = Math.min(activePool.length, count - masteredTarget);
-      const chosen = [
-        ...activePool.slice(0, activeTarget),
-        ...masteredPool.slice(0, count - activeTarget)
-      ];
+      const pool = [...activePool.slice(0, activeTarget), ...masteredPool.slice(0, count - activeTarget)].sort(() => Math.random() - 0.5);
 
-      // Жадная раскладка без повторения цвета подряд (при нехватке одного из пулов — лучший доступный вариант)
-      const remaining = chosen.sort(() => Math.random() - 0.5);
-      const arranged = [];
-      while (remaining.length > 0) {
-        const lastBg = arranged.length > 0 ? arranged[arranged.length - 1].bg : null;
-        const candidates = remaining.filter(c => c.bg !== lastBg);
-        const pool = candidates.length > 0 ? candidates : remaining;
-        const pickIdx = Math.floor(Math.random() * pool.length);
-        const picked = pool[pickIdx];
-        arranged.push(picked);
-        remaining.splice(remaining.indexOf(picked), 1);
+      const ordered = [];
+      while (pool.length) {
+        const lastBg = ordered.length ? ordered[ordered.length - 1].bg : null;
+        const idx = pool.findIndex(c => c.bg !== lastBg);
+        ordered.push(pool.splice(idx >= 0 ? idx : 0, 1)[0]);
       }
-
-      return arranged;
+      return ordered;
     }
 
     function dmSetButtonsHidden(hidden) {
       dmButtonsHidden = hidden;
       document.getElementById('dm-bottom-split').classList.toggle('is-hidden', hidden);
       document.getElementById('dm-footer-nav')?.classList.toggle('buttons-hidden', hidden);
-      document.querySelectorAll('#dm-cards-layer .card-face').forEach(face => {
-        face.classList.toggle('buttons-hidden', hidden);
-      });
+      document.querySelectorAll('#dm-cards-layer .card-face').forEach(face => face.classList.toggle('buttons-hidden', hidden));
     }
-
     function dmScheduleButtonsReturn() {
       clearTimeout(dmIdleTimer);
-      dmIdleTimer = setTimeout(() => {
-        if (dmOpen && dmIndex < dmDeck.length) dmSetButtonsHidden(false);
-      }, DM_IDLE_MS);
+      dmIdleTimer = setTimeout(() => { if (dmOpen && dmIndex < dmDeck.length) dmSetButtonsHidden(false); }, DM_IDLE_MS);
     }
-
+    function dmScheduleIdleHint() {
+      clearTimeout(dmHintTimer);
+      if (!dmOpen || dmIndex >= dmDeck.length) return;
+      dmHintTimer = setTimeout(() => {
+        if (!dmOpen || dmAnimating || dmIndex >= dmDeck.length) return;
+        const activeEl = document.querySelector('#dm-cards-layer .sheet-card.is-active');
+        if (activeEl) {
+          activeEl.classList.remove('is-hinting');
+          void activeEl.offsetWidth;
+          activeEl.classList.add('is-hinting');
+          setTimeout(() => activeEl.classList.remove('is-hinting'), 1450);
+        }
+        dmScheduleIdleHint();
+      }, DM_HINT_IDLE_MS);
+    }
     function dmResetSplit() {
-      const rep = document.getElementById('dm-repeat-btn');
-      const rem = document.getElementById('dm-remember-btn');
+      const rep = document.getElementById('dm-repeat-btn'), rem = document.getElementById('dm-remember-btn');
       rep.classList.remove('dragging'); rem.classList.remove('dragging');
-      rep.style.width = '50%'; rem.style.width = '50%';
-      rep.style.opacity = '1'; rem.style.opacity = '1';
-      document.getElementById('dm-bg-left').style.opacity = '0';
-      document.getElementById('dm-bg-right').style.opacity = '0';
-      const fl = document.getElementById('dm-flash-left');
-      const fr = document.getElementById('dm-flash-right');
-      fl.classList.remove('burst'); fr.classList.remove('burst');
-      fl.style.opacity = '0'; fr.style.opacity = '0';
+      rep.style.width = '50%'; rem.style.width = '50%'; rep.style.opacity = '1'; rem.style.opacity = '1';
+      document.getElementById('dm-bg-left').style.opacity = '0'; document.getElementById('dm-bg-right').style.opacity = '0';
+      const fl = document.getElementById('dm-flash-left'), fr = document.getElementById('dm-flash-right');
+      fl.classList.remove('burst'); fr.classList.remove('burst'); fl.style.opacity = '0'; fr.style.opacity = '0';
     }
-
     function dmUpdateHeader(activeCard) {
       const total = dmDeck.length;
-      const pct = total > 0 ? Math.min(100, (dmIndex / total) * 100) : 0;
-      document.getElementById('dm-progress-bar').style.width = `${pct}%`;
+      document.getElementById('dm-progress-bar').style.width = `${total > 0 ? Math.min(100, (dmIndex / total) * 100) : 0}%`;
       document.getElementById('dm-counter-text').textContent = dmIndex < total ? `${dmIndex + 1} / ${total}` : `${total} / ${total}`;
       const isDark = !!(activeCard && activeCard.isDark);
-      const hdr = document.getElementById('dm-header');
-      hdr.classList.toggle('header-light', isDark);
-      hdr.classList.toggle('header-dark', !isDark);
-      const fnav = document.getElementById('dm-footer-nav');
-      if (fnav) {
-        fnav.classList.toggle('nav-light', isDark);
-        fnav.classList.toggle('nav-dark', !isDark);
-      }
+      const hdr = document.getElementById('dm-header'); hdr.classList.toggle('header-light', isDark); hdr.classList.toggle('header-dark', !isDark);
+      const fnav = document.getElementById('dm-footer-nav'); if (fnav) { fnav.classList.toggle('nav-light', isDark); fnav.classList.toggle('nav-dark', !isDark); }
     }
-
     function dmBuildCardHTML(card) {
-      const cfg = getDeckConfig(card.deckType);
-      const isFav = !!cfg.favorites[card.key];
+      const cfg = getDeckConfig(card.deckType), isFav = !!cfg.favorites[card.key];
       const wordSize = card.word.length > 14 ? 'text-[38px]' : (card.word.length > 8 ? 'text-[52px]' : 'text-[68px]');
       const hiddenClass = dmButtonsHidden ? 'buttons-hidden' : '';
-      const hintColor = card.isDark ? card.ink : '#1D1D1D';
-      const hintOpacity = card.isDark ? '0.35' : '0.15';
+      const hintColor = card.isDark ? card.ink : '#1D1D1D', hintOpacity = card.isDark ? '0.35' : '0.15';
+      const actions = `
+        <div class="flex items-center justify-between relative z-10 shrink-0 h-[28px]">
+          <span class="px-5 h-[28px] rounded-full flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-action="fav" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
+            </button>
+            <button type="button" data-action="audio" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.ink}"/><path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>`;
       return `
         <div class="card-flipper" data-role="flipper">
           <div class="card-face card-face-front ${hiddenClass}" style="background:${card.bg};">
-            <div class="flex items-center justify-between relative z-10 shrink-0 h-[28px]">
-              <span class="px-5 h-[28px] rounded-full flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
-              <div class="flex items-center gap-1.5">
-                <button type="button" data-action="fav" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
-                </button>
-                <button type="button" data-action="audio" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.ink}"/><path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/></svg>
-                </button>
-              </div>
-            </div>
+            ${actions}
             <div class="dm-card-center dm-card-center-front">
               <div class="font-display ${wordSize} leading-[1.02] font-normal tracking-[-0.02em]" style="color:${card.ink};">${card.word}</div>
               <div class="text-[15px] leading-[20.25px] font-bold mt-4" style="color:${card.ink};">${card.prompt}</div>
               <div class="dm-flip-hint mt-14" style="color:${hintColor};opacity:${hintOpacity};">нажми на карточку, чтобы перевернуть</div>
             </div>
           </div>
-
           <div class="card-face card-face-back ${hiddenClass}" style="background:${card.bg};">
-            <div class="flex items-center justify-between relative z-10 shrink-0 h-[28px]">
-              <span class="px-5 h-[28px] rounded-full flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
-              <div class="flex items-center gap-1.5">
-                <button type="button" data-action="fav" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
-                </button>
-                <button type="button" data-action="audio" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.ink}"/><path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/></svg>
-                </button>
-              </div>
-            </div>
+            ${actions}
             <div class="dm-card-center dm-card-center-back">
               <div class="font-mono text-[18px] leading-[21.6px] font-bold" style="color:${card.ink};">${card.translation}</div>
               <div class="font-display text-[32px] leading-[33.6px] font-medium mt-6" style="color:${card.ink};">${card.forms}</div>
@@ -2822,19 +2112,15 @@
               <div class="dm-flip-hint mt-14" style="color:${hintColor};opacity:${hintOpacity};">нажми на карточку, чтобы перевернуть</div>
             </div>
           </div>
-        </div>
-      `;
+        </div>`;
     }
-
     function dmRenderDone() {
-      clearTimeout(dmIdleTimer);
+      clearTimeout(dmIdleTimer); clearTimeout(dmHintTimer);
       dmSetButtonsHidden(false);
       const gainedXP = dmRemembered.length * 5;
-      const hdr = document.getElementById('dm-header');
-      hdr.classList.remove('header-light'); hdr.classList.add('header-dark');
+      const hdr = document.getElementById('dm-header'); hdr.classList.remove('header-light'); hdr.classList.add('header-dark');
       document.getElementById('dm-progress-bar').style.width = '100%';
       document.getElementById('dm-counter-text').textContent = `${dmDeck.length} / ${dmDeck.length}`;
-
       document.getElementById('dm-stat-remember').textContent = dmRemembered.length;
       document.getElementById('dm-stat-remember-sub').textContent = `из ${dmDeck.length} карточек`;
       document.getElementById('dm-stat-xp').textContent = `+${gainedXP}`;
@@ -2843,87 +2129,48 @@
       document.getElementById('dm-more-btn').textContent = `пройти ещё ${DM_SESSION_SIZE}`;
       document.getElementById('dm-retry-btn').textContent = dmToRepeat.length > 0 ? `повторить (${dmToRepeat.length})` : 'на главную';
       document.getElementById('dm-done-screen').classList.remove('hidden');
-      try {
-        document.documentElement.style.backgroundColor = '#BAD27D';
-        document.body.style.backgroundColor = '#BAD27D';
-        window.Telegram?.WebApp?.setHeaderColor?.('#BAD27D');
-      } catch {}
+      try { document.documentElement.style.backgroundColor = '#BAD27D'; document.body.style.backgroundColor = '#BAD27D'; window.Telegram?.WebApp?.setHeaderColor?.('#BAD27D'); } catch {}
       updateHeaderUI();
     }
-
     function dmRenderCards() {
       const layer = document.getElementById('dm-cards-layer');
-      layer.innerHTML = '';
-      dmShowingAnswer = false;
-      dmResetSplit();
+      layer.innerHTML = ''; dmShowingAnswer = false; dmResetSplit();
       if (dmIndex >= dmDeck.length) { dmRenderDone(); return; }
       document.getElementById('dm-done-screen').classList.add('hidden');
-
-      const activeCard = dmDeck[dmIndex];
-      const nextCard = dmDeck[dmIndex + 1];
+      const activeCard = dmDeck[dmIndex], nextCard = dmDeck[dmIndex + 1];
       dmUpdateHeader(activeCard);
-
       const revealColor = nextCard && nextCard.isDark ? '#F5F2E4' : '#124A1D';
-      document.getElementById('dm-bg-left').style.color = revealColor;
-      document.getElementById('dm-bg-right').style.color = revealColor;
-
+      document.getElementById('dm-bg-left').style.color = revealColor; document.getElementById('dm-bg-right').style.color = revealColor;
       if (nextCard) {
-        const nextEl = document.createElement('div');
-        nextEl.className = 'sheet-card is-next';
-        nextEl.innerHTML = dmBuildCardHTML(nextCard);
-        layer.appendChild(nextEl);
+        const nextEl = document.createElement('div'); nextEl.className = 'sheet-card is-next'; nextEl.innerHTML = dmBuildCardHTML(nextCard); layer.appendChild(nextEl);
       } else {
-        const endEl = document.createElement('div');
-        endEl.className = 'sheet-card is-next flex items-center justify-center';
-        endEl.style.background = '#BAD27D';
-        endEl.innerHTML = `<div class="font-display text-[56px] text-forest opacity-65">done!</div>`;
-        layer.appendChild(endEl);
+        const endEl = document.createElement('div'); endEl.className = 'sheet-card is-next flex items-center justify-center'; endEl.style.background = '#BAD27D';
+        endEl.innerHTML = `<div class="font-display text-[56px] text-forest opacity-65">done!</div>`; layer.appendChild(endEl);
       }
-
-      const activeEl = document.createElement('div');
-      activeEl.className = 'sheet-card is-active';
-      if (dmIndex === 0 && !dmHasShownHint) {
-        dmHasShownHint = true;
-        activeEl.classList.add('is-hinting');
-        activeEl.addEventListener('animationend', () => activeEl.classList.remove('is-hinting'), { once: true });
-      }
-      activeEl.innerHTML = dmBuildCardHTML(activeCard);
-      layer.appendChild(activeEl);
+      const activeEl = document.createElement('div'); activeEl.className = 'sheet-card is-active'; activeEl.innerHTML = dmBuildCardHTML(activeCard); layer.appendChild(activeEl);
       dmBindInteractions(activeEl, activeCard);
+      dmScheduleIdleHint();
     }
-
     function dmToggleAnswer(cardEl) {
-      const flipper = cardEl.querySelector('[data-role="flipper"]');
-      if (!flipper) return;
-      dmShowingAnswer = !dmShowingAnswer;
-      flipper.classList.toggle('is-flipped', dmShowingAnswer);
-      dmScheduleButtonsReturn();
+      const flipper = cardEl.querySelector('[data-role="flipper"]'); if (!flipper) return;
+      dmShowingAnswer = !dmShowingAnswer; flipper.classList.toggle('is-flipped', dmShowingAnswer);
+      dmScheduleButtonsReturn(); dmScheduleIdleHint();
     }
-
     function dmBindInteractions(activeEl, card) {
-      const layer = document.getElementById('dm-cards-layer');
-      const nextEl = layer.querySelector('.sheet-card.is-next');
-      const repBtn = document.getElementById('dm-repeat-btn');
-      const remBtn = document.getElementById('dm-remember-btn');
-      const bgL = document.getElementById('dm-bg-left');
-      const bgR = document.getElementById('dm-bg-right');
-      const flL = document.getElementById('dm-flash-left');
-      const flR = document.getElementById('dm-flash-right');
+      const layer = document.getElementById('dm-cards-layer'), nextEl = layer.querySelector('.sheet-card.is-next');
+      const repBtn = document.getElementById('dm-repeat-btn'), remBtn = document.getElementById('dm-remember-btn');
+      const bgL = document.getElementById('dm-bg-left'), bgR = document.getElementById('dm-bg-right'), flL = document.getElementById('dm-flash-left'), flR = document.getElementById('dm-flash-right');
 
       activeEl.querySelectorAll('[data-action]').forEach(btn => {
         btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (btn.dataset.action === 'audio') {
-            speak(card.word);
-          } else if (btn.dataset.action === 'fav') {
+          e.stopPropagation(); dmScheduleIdleHint();
+          if (btn.dataset.action === 'audio') speak(card.word);
+          else if (btn.dataset.action === 'fav') {
             const cfg = getDeckConfig(card.deckType);
             if (cfg.favorites[card.key]) { delete cfg.favorites[card.key]; showToast('Убрано из избранного', '☆', 'info'); }
             else { cfg.favorites[card.key] = true; showToast('Добавлено в избранное', '★', 'ok'); }
-            saveState();
-            updateHeaderUI();
-            activeEl.querySelectorAll('[data-action="fav"] svg').forEach(svg => {
-              svg.setAttribute('fill', cfg.favorites[card.key] ? '#EB7432' : 'none');
-            });
+            saveState(); updateHeaderUI();
+            activeEl.querySelectorAll('[data-action="fav"] svg').forEach(svg => svg.setAttribute('fill', cfg.favorites[card.key] ? '#EB7432' : 'none'));
           }
         });
       });
@@ -2931,10 +2178,9 @@
       let startX = 0, startY = 0, dx = 0, isDragging = false, moved = false;
       activeEl.addEventListener('pointerdown', (e) => {
         if (dmAnimating || e.target.closest('[data-action]')) return;
-        activeEl.classList.remove('is-hinting');
         isDragging = true; moved = false; startX = e.clientX; startY = e.clientY; dx = 0;
-        clearTimeout(dmIdleTimer);
-        activeEl.classList.remove('animating');
+        clearTimeout(dmIdleTimer); clearTimeout(dmHintTimer);
+        activeEl.classList.remove('animating', 'is-hinting');
         if (nextEl) nextEl.classList.remove('animating');
         repBtn.classList.add('dragging'); remBtn.classList.add('dragging');
         activeEl.setPointerCapture(e.pointerId);
@@ -2945,21 +2191,17 @@
         const dy = e.clientY - startY;
         if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
         const progress = Math.min(1, Math.abs(dx) / 140);
-        const easedProgress = progress * progress;
         activeEl.style.transform = `translate(${dx}px, ${dy * 0.14}px) rotate(${dx * 0.068}deg)`;
-        if (nextEl) nextEl.style.transform = `scale(${0.84 + 0.16 * easedProgress})`;
-        const shift = Math.min(34, progress * 34);
-        const flashOp = Math.min(0.8, progress * 0.92).toFixed(3);
+        if (nextEl) nextEl.style.transform = `scale(${0.84 + 0.16 * progress * progress})`;
+        const shift = Math.min(34, Math.abs(dx) / 4.2), flashOp = Math.min(0.8, progress * 0.92).toFixed(3);
         if (dx < 0) {
-          bgL.style.opacity = (progress * 0.34).toFixed(3); bgR.style.opacity = '0';
-          flL.style.opacity = flashOp; flR.style.opacity = '0';
+          bgL.style.opacity = (progress * 0.34).toFixed(3); bgR.style.opacity = '0'; flL.style.opacity = flashOp; flR.style.opacity = '0';
           repBtn.style.width = `${50 + shift}%`; remBtn.style.width = `${50 - shift}%`;
-          repBtn.style.opacity = '1'; remBtn.style.opacity = `${Math.max(0.25, 1 - progress * 0.65)}`;
+          repBtn.style.opacity = '1'; remBtn.style.opacity = `${1 - progress * 0.5}`;
         } else {
-          bgR.style.opacity = (progress * 0.34).toFixed(3); bgL.style.opacity = '0';
-          flR.style.opacity = flashOp; flL.style.opacity = '0';
+          bgR.style.opacity = (progress * 0.34).toFixed(3); bgL.style.opacity = '0'; flR.style.opacity = flashOp; flL.style.opacity = '0';
           remBtn.style.width = `${50 + shift}%`; repBtn.style.width = `${50 - shift}%`;
-          remBtn.style.opacity = '1'; repBtn.style.opacity = `${Math.max(0.25, 1 - progress * 0.65)}`;
+          remBtn.style.opacity = '1'; repBtn.style.opacity = `${1 - progress * 0.5}`;
         }
       });
       const onEnd = (e) => {
@@ -2970,113 +2212,73 @@
         if (dx > 92) dmPeel('right', true);
         else if (dx < -92) dmPeel('left', true);
         else {
-          activeEl.classList.add('animating');
-          activeEl.style.transform = 'translate(0px,0px) rotate(0deg)';
+          activeEl.classList.add('animating'); activeEl.style.transform = 'translate(0px,0px) rotate(0deg)';
           if (nextEl) { nextEl.classList.add('animating'); nextEl.style.transform = 'scale(0.84)'; }
-          dmResetSplit(); dmScheduleButtonsReturn();
+          dmResetSplit(); dmScheduleButtonsReturn(); dmScheduleIdleHint();
         }
       };
       activeEl.addEventListener('pointerup', onEnd);
       activeEl.addEventListener('pointercancel', onEnd);
     }
-
     function dmPeel(direction, fromSwipe = false) {
       if (dmAnimating || dmIndex >= dmDeck.length) return;
       const layer = document.getElementById('dm-cards-layer');
-      const activeEl = layer.querySelector('.sheet-card.is-active');
-      const nextEl = layer.querySelector('.sheet-card.is-next');
+      const activeEl = layer.querySelector('.sheet-card.is-active'), nextEl = layer.querySelector('.sheet-card.is-next');
       if (!activeEl) return;
-
-      dmAnimating = true;
-      const card = dmDeck[dmIndex];
-      const cfg = getDeckConfig(card.deckType);
+      dmAnimating = true; clearTimeout(dmHintTimer);
+      const card = dmDeck[dmIndex], cfg = getDeckConfig(card.deckType);
       if (fromSwipe) {
         dmSwipeStreakWithoutButtons += 1;
         if (dmSwipeStreakWithoutButtons >= 2) dmSetButtonsHidden(true);
       } else {
-        dmSwipeStreakWithoutButtons = 0;
+        dmSwipeStreakWithoutButtons = 0; dmSetButtonsHidden(false);
       }
       dmScheduleButtonsReturn();
-
       try { window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('light'); } catch {}
 
-      const repBtn = document.getElementById('dm-repeat-btn');
-      const remBtn = document.getElementById('dm-remember-btn');
+      const repBtn = document.getElementById('dm-repeat-btn'), remBtn = document.getElementById('dm-remember-btn');
       repBtn.classList.remove('dragging'); remBtn.classList.remove('dragging');
       if (direction === 'left') {
-        repBtn.style.width = '78%'; remBtn.style.width = '22%'; remBtn.style.opacity = '0.35';
+        repBtn.style.width = '78%'; remBtn.style.width = '22%'; remBtn.style.opacity = '0.55';
         document.getElementById('dm-bg-left').style.opacity = '0.26';
         const fl = document.getElementById('dm-flash-left'); fl.classList.add('burst'); fl.style.opacity = '1';
-        cfg.mistakes[card.key] = true;
-        dmToRepeat.push(card);
-        saveState();
+        cfg.mistakes[card.key] = true; dmToRepeat.push(card); saveState();
       } else {
-        remBtn.style.width = '78%'; repBtn.style.width = '22%'; repBtn.style.opacity = '0.35';
+        remBtn.style.width = '78%'; repBtn.style.width = '22%'; repBtn.style.opacity = '0.55';
         document.getElementById('dm-bg-right').style.opacity = '0.26';
         const fr = document.getElementById('dm-flash-right'); fr.classList.add('burst'); fr.style.opacity = '1';
-        const prev = cfg.mastery[card.key] || 0;
-        if (prev < 3) cfg.mastery[card.key] = prev + 1;
-        delete cfg.mistakes[card.key];
-        addXp(5, '');
-        recordDailyActivity();
+        const prev = cfg.mastery[card.key] || 0; if (prev < 3) cfg.mastery[card.key] = prev + 1;
+        delete cfg.mistakes[card.key]; addXp(5, ''); recordDailyActivity();
         if (card.deckType === 'verbs') checkMasteryAchievements();
         dmRemembered.push(card);
       }
-
-      const xOut = direction === 'right' ? 520 : -520;
-      const rotOut = direction === 'right' ? 24 : -24;
-      activeEl.classList.add('animating');
-      activeEl.style.transform = `translate(${xOut}px, -24px) rotate(${rotOut}deg)`;
-      activeEl.style.opacity = '0';
+      const xOut = direction === 'right' ? 520 : -520, rotOut = direction === 'right' ? 24 : -24;
+      activeEl.classList.add('animating'); activeEl.style.transform = `translate(${xOut}px, -24px) rotate(${rotOut}deg)`; activeEl.style.opacity = '0';
       if (nextEl) { nextEl.classList.add('animating'); nextEl.style.transform = 'scale(1)'; }
-
       dmHistory.push({ card, direction });
       setTimeout(() => { dmIndex++; dmAnimating = false; dmRenderCards(); }, 310);
     }
-
-    function dmUndo() {
-      if (dmAnimating || dmHistory.length === 0) return;
-      const last = dmHistory.pop();
-      dmIndex = Math.max(0, dmIndex - 1);
-      if (last.direction === 'right') dmRemembered.pop();
-      else dmToRepeat.pop();
-      dmRenderCards();
-      showToast('Карточка возвращена', '↺', 'info');
-    }
-
     function openDailyMix(customCards = null) {
       dmDeck = customCards ? [...customCards] : buildDailyMixCards(DM_SESSION_SIZE);
       dmIndex = 0; dmHistory = []; dmRemembered = []; dmToRepeat = [];
-      dmSwipeStreakWithoutButtons = 0;
-      dmHasShownHint = false;
-      dmOpen = true;
-      clearTimeout(dmIdleTimer);
+      dmSwipeStreakWithoutButtons = 0; dmOpen = true;
+      clearTimeout(dmIdleTimer); clearTimeout(dmHintTimer);
       dmSetButtonsHidden(false);
       document.getElementById('dm-overlay').classList.remove('hidden');
       dmRenderCards();
     }
-
     function closeDailyMix() {
-      dmOpen = false;
-      clearTimeout(dmIdleTimer);
+      dmOpen = false; clearTimeout(dmIdleTimer); clearTimeout(dmHintTimer);
       document.getElementById('dm-overlay').classList.add('hidden');
-      try {
-        document.documentElement.style.backgroundColor = '#F5F2E4';
-        document.body.style.backgroundColor = '#F5F2E4';
-        window.Telegram?.WebApp?.setHeaderColor?.('#F5F2E4');
-      } catch {}
+      try { document.documentElement.style.backgroundColor = '#F5F2E4'; document.body.style.backgroundColor = '#F5F2E4'; window.Telegram?.WebApp?.setHeaderColor?.('#F5F2E4'); } catch {}
       updateHeaderUI();
     }
-
     function bindDailyMixEvents() {
       document.getElementById('dm-repeat-btn').addEventListener('click', () => dmPeel('left', false));
       document.getElementById('dm-remember-btn').addEventListener('click', () => dmPeel('right', false));
       document.getElementById('dm-back-btn').addEventListener('click', closeDailyMix);
       document.getElementById('dm-more-btn').addEventListener('click', () => openDailyMix());
-      document.getElementById('dm-retry-btn').addEventListener('click', () => {
-        if (dmToRepeat.length > 0) openDailyMix(dmToRepeat);
-        else closeDailyMix();
-      });
+      document.getElementById('dm-retry-btn').addEventListener('click', () => { if (dmToRepeat.length > 0) openDailyMix(dmToRepeat); else closeDailyMix(); });
       window.addEventListener('keydown', (e) => {
         if (!dmOpen || dmIndex >= dmDeck.length) return;
         if (e.key === 'ArrowLeft') dmPeel('left', false);
@@ -3089,18 +2291,9 @@
       });
     }
 
-    function init() {
-      applyTheme();
-      bindEvents();
-      showScreen('home');
-      updateAllUI();
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
-    }
+    function init() { applyTheme(); bindEvents(); showScreen('home'); updateAllUI(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
   </script>
 </body>
 </html>
