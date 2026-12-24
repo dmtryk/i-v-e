@@ -87,8 +87,8 @@
       transform-origin: 50% 50%;
       transform: scale(0.84);
     }
-    .sheet-card.animating { transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease; }
-    .sheet-card.is-next.animating { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; }
+    .sheet-card.animating { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .sheet-card.is-next.animating { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease; }
     @keyframes dmSwipeHint {
       0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
       22% { transform: translate(-24px, 4px) rotate(-3deg); }
@@ -96,6 +96,18 @@
       78% { transform: translate(-10px, 2px) rotate(-1.2deg); }
     }
     .sheet-card.is-hinting { animation: dmSwipeHint 1.4s ease-in-out; }
+    @keyframes dmFlyLeft {
+      0% { transform: translate(0px, 0px) rotate(0deg); }
+      18% { transform: translate(12px, -4px) rotate(2deg); }
+      100% { transform: translate(-145%, -36px) rotate(-24deg); }
+    }
+    @keyframes dmFlyRight {
+      0% { transform: translate(0px, 0px) rotate(0deg); }
+      18% { transform: translate(-12px, -4px) rotate(-2deg); }
+      100% { transform: translate(145%, -36px) rotate(24deg); }
+    }
+    .sheet-card.fly-left { animation: dmFlyLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .sheet-card.fly-right { animation: dmFlyRight 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .card-flipper {
       position: relative;
       width: 100%;
@@ -173,20 +185,22 @@
     }
     .bg-swipe-word {
       position: absolute;
-      top: 50%;
+      top: calc(22% + var(--tg-top-inset) * 0.48);
+      left: 50%;
+      transform: translateX(-50%);
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 72px;
+      font-size: 56px;
       font-weight: 500;
-      letter-spacing: -1.5px;
+      letter-spacing: -1px;
       line-height: 1;
       white-space: nowrap;
       pointer-events: none;
       opacity: 0;
-      z-index: 15;
-      transition: opacity 0.08s linear;
+      z-index: 25;
+      transition: opacity 0.14s ease;
     }
-    .bg-swipe-word.left { left: 16px; transform: translateY(-50%) rotate(-90deg); transform-origin: left center; margin-left: 34px; }
-    .bg-swipe-word.right { right: 16px; transform: translateY(-50%) rotate(90deg); transform-origin: right center; margin-right: 34px; }
+    .bg-swipe-word.left { left: 50%; transform: translateX(-50%); }
+    .bg-swipe-word.right { left: 50%; transform: translateX(-50%); }
     .dm-header {
       position: absolute;
       top: 0; left: 0; right: 0;
@@ -583,7 +597,7 @@
           <h3 class="font-display text-5xl font-medium">done!</h3>
           <div class="flex justify-center gap-8 text-base font-bold">
             <div>Верно: <span id="sprint-res-ok">0</span></div>
-            <div class="text-orange">Ошибок: <span id="sprint-res-err">0</span></div>
+            <div class="text-cream">Ошибок: <span id="sprint-res-err">0</span></div>
           </div>
           <button id="sprint-retry-btn" type="button" class="mt-2 py-3.5 px-8 rounded-2xl font-bold text-sm bg-charcoal text-cream transition">Ещё раз</button>
         </div>
@@ -1650,8 +1664,9 @@
         btn.className = `mode-tab h-full flex items-center justify-center text-[13px] transition ${active ? (tabColors[btn.dataset.mode] || 'bg-lavender text-charcoal font-bold') : 'text-forest/70 font-normal hover:text-forest'}`;
       });
       const isVerbs = currentDeck === 'verbs', isGuess = currentMode === 'guess';
-      document.getElementById('table-filters-row').classList.toggle('hidden', isGuess);
+      document.getElementById('table-filters-row').classList.remove('hidden');
       document.getElementById('pattern-filter-row').classList.toggle('hidden', !isVerbs || isGuess);
+      document.getElementById('fav-filter-pill').classList.toggle('hidden', isGuess);
       document.querySelectorAll('.pattern-btn').forEach(btn => {
         const active = btn.dataset.pattern === currentPattern;
         btn.className = `pattern-btn h-[29px] px-3 rounded-[8px] border border-forest text-[12px] leading-[15px] font-bold transition ${active ? 'bg-forest text-cream' : 'bg-transparent text-forest hover:bg-forest/10'}`;
@@ -1669,13 +1684,14 @@
 
     function getFilteredItems() {
       const deck = getDeckConfig();
-      if (currentMode === 'guess') return deck.items;
       const q = searchQuery.trim().toLowerCase();
       return deck.items.filter(v => {
-        if (currentDeck === 'verbs' && currentPattern !== 'all' && v.p !== currentPattern) return false;
-        if (currentLevel !== 'all' && v.lvl !== currentLevel) return false;
-        const key = deck.keyOf(v), isFav = !!deck.favorites[key];
-        if (currentStatus === 'fav' && !isFav) return false;
+        if (currentMode !== 'guess') {
+          if (currentDeck === 'verbs' && currentPattern !== 'all' && v.p !== currentPattern) return false;
+          if (currentLevel !== 'all' && v.lvl !== currentLevel) return false;
+          const key = deck.keyOf(v), isFav = !!deck.favorites[key];
+          if (currentStatus === 'fav' && !isFav) return false;
+        }
         if (q) {
           if (currentDeck === 'verbs') return v.v1.includes(q) || v.v2.includes(q) || v.v3.includes(q) || v.ru.toLowerCase().includes(q);
           if (currentDeck === 'phrasal') return v.id.toLowerCase().includes(q) || v.ru.toLowerCase().includes(q);
@@ -1707,11 +1723,12 @@
           subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
         } else if (currentDeck === 'phrasal') {
           titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV1 || hideBase)}"${blurEvt(hideV1 || hideBase)}>${v.base}</span> <span class="font-mono font-bold text-[15px] text-forest ${blurCls(hideV1 || hideV2)}"${blurEvt(hideV1 || hideV2)}>${v.particle}</span>`;
-          subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
-        } else {
-          titleHtml = `<span class="font-bold text-[15px] text-charcoal ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.id}</span>`;
-          subHtml = `<div class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/80'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</div><div class="text-[11px] italic text-forest/60 ${blurCls(hideV2)}"${blurEvt(hideV2)}>буквально: ${v.literal}</div>`;
-        }
+      const xOut = direction === 'right' ? '150%' : '-150%', rotOut = direction === 'right' ? 24 : -24;
+      activeEl.classList.add('animating'); activeEl.style.transform = `translate(${xOut}, -24px) rotate(${rotOut}deg)`;
+      if (nextEl) { nextEl.classList.add('animating'); nextEl.style.transform = 'scale(1)'; }
+      dmHistory.push({ card, direction });
+      setTimeout(() => { dmIndex++; dmAnimating = false; dmRenderCards(); }, 500);
+    }
 
         const checkHtml = isMastered
           ? `<span class="w-3.5 h-3.5 rounded-full bg-forest/30 text-cream text-[9px] font-bold flex items-center justify-center shrink-0">✓</span>`
@@ -2033,7 +2050,7 @@
         document.getElementById('sprint-ru').textContent = currentDeck === 'idioms' ? `Буквально: «${sprintCurrentVerb.literal}»` : 'Выбери перевод';
       }
       const box = document.getElementById('sprint-options');
-      box.innerHTML = options.map(opt => `<button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" class="sprint-opt-btn h-[54px] px-5 rounded-[14px] bg-white text-charcoal border-[1.4px] border-forest/15 ${currentDeck === 'verbs' ? 'font-mono' : ''} text-[16px] font-bold hover:brightness-95 transition">${opt}</button>`).join('');
+      box.innerHTML = options.map(opt => `<button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" class="sprint-opt-btn h-[54px] px-5 rounded-[14px] bg-cream text-charcoal border-[1.4px] border-forest/15 ${currentDeck === 'verbs' ? 'font-mono' : ''} text-[16px] font-bold hover:brightness-95 transition">${opt}</button>`).join('');
       box.querySelectorAll('.sprint-opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           if (sprintLocked) return; sprintLocked = true;
@@ -2400,10 +2417,17 @@
         dmRemembered.push(card);
       }
       const xOut = direction === 'right' ? 520 : -520, rotOut = direction === 'right' ? 24 : -24;
-      activeEl.classList.add('animating'); activeEl.style.transform = `translate(${xOut}px, -24px) rotate(${rotOut}deg)`; activeEl.style.opacity = '0';
+      activeEl.classList.remove('is-hinting', 'animating', 'fly-left', 'fly-right');
+      void activeEl.offsetWidth;
+      if (fromSwipe) {
+        activeEl.classList.add('animating');
+        activeEl.style.transform = `translate(${xOut}px, -24px) rotate(${rotOut}deg)`;
+      } else {
+        activeEl.classList.add(direction === 'right' ? 'fly-right' : 'fly-left');
+      }
       if (nextEl) { nextEl.classList.add('animating'); nextEl.style.transform = 'scale(1)'; }
       dmHistory.push({ card, direction });
-      setTimeout(() => { dmIndex++; dmAnimating = false; dmRenderCards(); }, 350);
+      setTimeout(() => { dmIndex++; dmAnimating = false; dmRenderCards(); }, 500);
     }
     function openDailyMix(customCards = null) {
       dmDeck = customCards ? [...customCards] : buildDailyMixCards(DM_SESSION_SIZE);
