@@ -922,12 +922,15 @@
         document.documentElement.classList.add('is-tg-app');
         const contentTop = tgWebApp.contentSafeAreaInset?.top || 0;
         const baseInset = contentTop > 0 ? contentTop : (tgWebApp.isFullscreen ? 48 : 0);
-        const inset = baseInset > 0 ? baseInset + 40 : 0;
+        const vh = tgWebApp.viewportHeight || window.innerHeight || 844;
+        const proportionalGap = Math.round(vh * (40 / 844));
+        const inset = baseInset > 0 ? baseInset + proportionalGap : 0;
         document.documentElement.style.setProperty('--tg-top-inset', `${inset}px`);
       };
       applyTgSafeArea();
       tgWebApp.onEvent?.('contentSafeAreaChanged', applyTgSafeArea);
       tgWebApp.onEvent?.('fullscreenChanged', applyTgSafeArea);
+      tgWebApp.onEvent?.('viewportChanged', applyTgSafeArea);
     }
 
     function getActiveUserId() {
