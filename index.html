@@ -141,7 +141,17 @@
     .card-face.buttons-hidden {
       padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
     }
-    .card-face-back { transform: rotateX(180deg); }
+    .card-face-back { transform: rotateY(180deg); }
+    @keyframes dmSwipeHint {
+      0% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-26px) rotate(-4deg); }
+      55% { transform: translateX(26px) rotate(4deg); }
+      80% { transform: translateX(-8px) rotate(-1.2deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+    .sheet-card.is-hinting {
+      animation: dmSwipeHint 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.35s 1 both;
+    }
     .dm-card-center {
       position: absolute;
       left: 0;
@@ -549,7 +559,7 @@
           <div id="table-filters-row" class="space-y-3">
             <div class="relative">
               <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-forest/70 text-sm">🔍</span>
-              <input id="search-input" type="text" placeholder="Поиск по слову или переводу…" class="w-full h-[42px] pl-10 pr-4 text-[13px] bg-cream text-charcoal placeholder:text-forest/40 border-0 focus:outline-none focus:ring-1 focus:ring-forest/40" />
+              <input id="search-input" type="text" placeholder="Поиск по слову или переводу…" class="w-full h-[42px] pl-10 pr-4 text-[13px] bg-cream text-charcoal placeholder:text-forest/40 rounded-[14px] border-0 focus:outline-none focus:ring-1 focus:ring-forest/40" />
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div id="pattern-filter-row" class="flex flex-wrap items-center gap-2">
@@ -597,9 +607,9 @@
           <!-- Верхняя лаймовая половина (195px из макета) -->
           <div class="bg-lime text-forest px-5 pt-5 pb-6 flex flex-col justify-between min-h-[195px]">
             <div class="flex items-center justify-between">
-              <span id="quiz-level-badge" class="h-6 px-2.5 flex items-center text-[11px] font-bold bg-forest/15 text-forest">A1</span>
+              <span id="quiz-level-badge" class="h-6 px-2.5 flex items-center text-[10px] font-bold rounded-[12px] border border-forest text-forest">A1</span>
               <span id="quiz-stars" class="hidden">☆☆☆</span>
-              <div id="quiz-streak-badge" class="h-6 px-3 flex items-center text-[11px] font-bold bg-forest/15 text-forest">
+              <div id="quiz-streak-badge" class="h-6 px-3 flex items-center text-[10px] font-bold rounded-[12px] border border-forest text-forest">
                 🔥 0 серия • x1
               </div>
             </div>
@@ -624,20 +634,20 @@
             <div id="quiz-inputs-grid" class="grid grid-cols-1 gap-4">
               <div id="quiz-v2-wrap">
                 <label id="quiz-label-v2" for="quiz-input-v2" class="block text-[11px] font-bold text-lime mb-1.5">Yesterday I ...</label>
-                <input id="quiz-input-v2" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V2" class="w-full h-[56px] px-4 font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender" />
+                <input id="quiz-input-v2" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V2" class="w-full h-[56px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender" />
               </div>
               <div id="quiz-v3-wrap">
                 <label id="quiz-label-v3" for="quiz-input-v3" class="block text-[11px] font-bold text-lime mb-1.5">I have already ...</label>
-                <input id="quiz-input-v3" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V3" class="w-full h-[56px] px-4 font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender" />
+                <input id="quiz-input-v3" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V3" class="w-full h-[56px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender" />
               </div>
             </div>
 
             <div id="quiz-feedback" class="hidden p-3.5 text-sm font-medium"></div>
 
             <div class="flex items-center gap-2.5 mt-1">
-              <button id="quiz-submit-btn" type="submit" class="flex-1 h-[54px] px-5 font-bold text-[15px] bg-charcoal hover:opacity-90 text-cream transition">Проверить</button>
-              <button id="quiz-hint-btn" type="button" class="w-[108px] h-[54px] px-3 font-bold text-[13px] border border-lime bg-transparent hover:bg-lime/10 text-lime transition shrink-0">Подсказка</button>
-              <button id="quiz-next-btn" type="button" class="hidden flex-1 h-[54px] px-5 font-bold text-[15px] bg-lime hover:opacity-95 text-forest transition">Следующее →</button>
+              <button id="quiz-submit-btn" type="submit" class="flex-1 h-[54px] px-5 rounded-[14px] font-bold text-[15px] bg-charcoal hover:opacity-90 text-cream transition">Проверить</button>
+              <button id="quiz-hint-btn" type="button" class="w-[108px] h-[54px] px-3 rounded-[14px] font-bold text-[13px] border border-lime bg-transparent hover:bg-lime/10 text-lime transition shrink-0">Подсказка</button>
+              <button id="quiz-next-btn" type="button" class="hidden flex-1 h-[54px] px-5 rounded-[14px] font-bold text-[15px] bg-lime hover:opacity-95 text-forest transition">Следующее →</button>
             </div>
           </form>
         </div>
@@ -2252,7 +2262,7 @@
       const v3Wrap = document.getElementById('quiz-v3-wrap');
       const v2Input = document.getElementById('quiz-input-v2');
       const v3Input = document.getElementById('quiz-input-v3');
-      const baseInputCls = 'w-full h-[56px] px-4 font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender';
+      const baseInputCls = 'w-full h-[56px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender';
       v2Input.value = ''; v3Input.value = '';
       v2Input.disabled = false; v3Input.disabled = false;
       v2Input.className = baseInputCls; v3Input.className = baseInputCls;
@@ -2449,7 +2459,7 @@
         document.getElementById('sprint-ru').textContent = currentDeck === 'idioms' ? `Буквально: «${sprintCurrentVerb.literal}»` : 'Выбери перевод';
       }
       const box = document.getElementById('sprint-options');
-      box.innerHTML = options.map(opt => `<button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" class="sprint-opt-btn h-[54px] px-5 bg-white text-charcoal border-[1.4px] border-forest/15 ${currentDeck === 'verbs' ? 'font-mono' : ''} text-[16px] font-bold hover:brightness-95 transition">${opt}</button>`).join('');
+      box.innerHTML = options.map(opt => `<button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" class="sprint-opt-btn h-[54px] px-5 rounded-[14px] bg-white text-charcoal border-[1.4px] border-forest/15 ${currentDeck === 'verbs' ? 'font-mono' : ''} text-[16px] font-bold hover:brightness-95 transition">${opt}</button>`).join('');
       box.querySelectorAll('.sprint-opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           if (sprintLocked) return;
@@ -2632,6 +2642,8 @@
     let dmShowingAnswer = false;
     let dmButtonsHidden = false;
     let dmIdleTimer = null;
+    let dmSwipeStreakWithoutButtons = 0;
+    let dmHasShownHint = false;
     const DM_IDLE_MS = 4500;
     const DM_SESSION_SIZE = 50;
 
@@ -2870,6 +2882,11 @@
 
       const activeEl = document.createElement('div');
       activeEl.className = 'sheet-card is-active';
+      if (dmIndex === 0 && !dmHasShownHint) {
+        dmHasShownHint = true;
+        activeEl.classList.add('is-hinting');
+        activeEl.addEventListener('animationend', () => activeEl.classList.remove('is-hinting'), { once: true });
+      }
       activeEl.innerHTML = dmBuildCardHTML(activeCard);
       layer.appendChild(activeEl);
       dmBindInteractions(activeEl, activeCard);
@@ -2914,6 +2931,7 @@
       let startX = 0, startY = 0, dx = 0, isDragging = false, moved = false;
       activeEl.addEventListener('pointerdown', (e) => {
         if (dmAnimating || e.target.closest('[data-action]')) return;
+        activeEl.classList.remove('is-hinting');
         isDragging = true; moved = false; startX = e.clientX; startY = e.clientY; dx = 0;
         clearTimeout(dmIdleTimer);
         activeEl.classList.remove('animating');
@@ -2930,18 +2948,18 @@
         const easedProgress = progress * progress;
         activeEl.style.transform = `translate(${dx}px, ${dy * 0.14}px) rotate(${dx * 0.068}deg)`;
         if (nextEl) nextEl.style.transform = `scale(${0.84 + 0.16 * easedProgress})`;
-        const shift = Math.min(12, Math.abs(dx) / 12);
+        const shift = Math.min(34, progress * 34);
         const flashOp = Math.min(0.8, progress * 0.92).toFixed(3);
         if (dx < 0) {
           bgL.style.opacity = (progress * 0.34).toFixed(3); bgR.style.opacity = '0';
           flL.style.opacity = flashOp; flR.style.opacity = '0';
           repBtn.style.width = `${50 + shift}%`; remBtn.style.width = `${50 - shift}%`;
-          repBtn.style.opacity = '1'; remBtn.style.opacity = `${1 - progress * 0.3}`;
+          repBtn.style.opacity = '1'; remBtn.style.opacity = `${Math.max(0.25, 1 - progress * 0.65)}`;
         } else {
           bgR.style.opacity = (progress * 0.34).toFixed(3); bgL.style.opacity = '0';
           flR.style.opacity = flashOp; flL.style.opacity = '0';
           remBtn.style.width = `${50 + shift}%`; repBtn.style.width = `${50 - shift}%`;
-          remBtn.style.opacity = '1'; repBtn.style.opacity = `${1 - progress * 0.3}`;
+          remBtn.style.opacity = '1'; repBtn.style.opacity = `${Math.max(0.25, 1 - progress * 0.65)}`;
         }
       });
       const onEnd = (e) => {
@@ -2972,7 +2990,12 @@
       dmAnimating = true;
       const card = dmDeck[dmIndex];
       const cfg = getDeckConfig(card.deckType);
-      if (fromSwipe) dmSetButtonsHidden(true);
+      if (fromSwipe) {
+        dmSwipeStreakWithoutButtons += 1;
+        if (dmSwipeStreakWithoutButtons >= 2) dmSetButtonsHidden(true);
+      } else {
+        dmSwipeStreakWithoutButtons = 0;
+      }
       dmScheduleButtonsReturn();
 
       try { window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('light'); } catch {}
@@ -2981,14 +3004,14 @@
       const remBtn = document.getElementById('dm-remember-btn');
       repBtn.classList.remove('dragging'); remBtn.classList.remove('dragging');
       if (direction === 'left') {
-        repBtn.style.width = '60%'; remBtn.style.width = '40%'; remBtn.style.opacity = '0.72';
+        repBtn.style.width = '78%'; remBtn.style.width = '22%'; remBtn.style.opacity = '0.35';
         document.getElementById('dm-bg-left').style.opacity = '0.26';
         const fl = document.getElementById('dm-flash-left'); fl.classList.add('burst'); fl.style.opacity = '1';
         cfg.mistakes[card.key] = true;
         dmToRepeat.push(card);
         saveState();
       } else {
-        remBtn.style.width = '60%'; repBtn.style.width = '40%'; repBtn.style.opacity = '0.72';
+        remBtn.style.width = '78%'; repBtn.style.width = '22%'; repBtn.style.opacity = '0.35';
         document.getElementById('dm-bg-right').style.opacity = '0.26';
         const fr = document.getElementById('dm-flash-right'); fr.classList.add('burst'); fr.style.opacity = '1';
         const prev = cfg.mastery[card.key] || 0;
@@ -3024,6 +3047,8 @@
     function openDailyMix(customCards = null) {
       dmDeck = customCards ? [...customCards] : buildDailyMixCards(DM_SESSION_SIZE);
       dmIndex = 0; dmHistory = []; dmRemembered = []; dmToRepeat = [];
+      dmSwipeStreakWithoutButtons = 0;
+      dmHasShownHint = false;
       dmOpen = true;
       clearTimeout(dmIdleTimer);
       dmSetButtonsHidden(false);
