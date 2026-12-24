@@ -341,8 +341,8 @@
           </div>
           <span id="home-xp-next" class="text-[12px] font-normal">до 2 ур.: 100 XP</span>
         </div>
-        <div class="w-full h-2 overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
-          <div id="home-xp-bar" class="h-full bg-forest transition-all duration-300" style="width: 0%"></div>
+        <div class="w-full h-2 rounded-[10px] overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
+          <div id="home-xp-bar" class="h-full bg-forest rounded-[10px] transition-all duration-300" style="width: 0%"></div>
         </div>
         <div class="flex items-center justify-between text-[11px] font-normal mt-2.5">
           <span id="home-xp-total">0 XP всего</span>
@@ -370,8 +370,8 @@
             <span>Цель дня</span>
             <span id="home-daily-text">0 / 50</span>
           </div>
-          <div class="w-full h-2 overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
-            <div id="home-daily-bar" class="h-full bg-cream transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-2 rounded-[10px] overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
+            <div id="home-daily-bar" class="h-full bg-cream rounded-[10px] transition-all duration-300" style="width: 0%"></div>
           </div>
           <div class="mt-5 inline-flex items-center gap-3 text-[15px] leading-[18px] font-bold">
             <span>Продолжить</span>
@@ -396,8 +396,8 @@
             <span>изучено</span>
             <span id="learn-phrasal-count">0 / 110</span>
           </div>
-          <div class="w-full h-2 overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
-            <div id="learn-phrasal-bar" class="h-full bg-forest transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-2 rounded-[10px] overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
+            <div id="learn-phrasal-bar" class="h-full bg-forest rounded-[10px] transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
       </button>
@@ -415,8 +415,8 @@
             <span>изучено</span>
             <span id="learn-verbs-count">0 / 100</span>
           </div>
-          <div class="w-full h-2 overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
-            <div id="learn-verbs-bar" class="h-full bg-forest transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-2 rounded-[10px] overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
+            <div id="learn-verbs-bar" class="h-full bg-forest rounded-[10px] transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
       </button>
@@ -434,8 +434,8 @@
             <span>изучено</span>
             <span id="learn-idioms-count">0 / 100</span>
           </div>
-          <div class="w-full h-2 overflow-hidden" style="background: rgba(255, 255, 255, 0.25);">
-            <div id="learn-idioms-bar" class="h-full bg-lime transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-2 rounded-[10px] overflow-hidden" style="background: rgba(255, 255, 255, 0.25);">
+            <div id="learn-idioms-bar" class="h-full bg-lime rounded-[10px] transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
       </button>
@@ -564,8 +564,8 @@
                 <span class="inline-flex items-center gap-1.5">⏱ <span id="sprint-time">60</span>с</span>
                 <span class="inline-flex items-center gap-1.5">✓ <span id="sprint-score">0</span></span>
               </div>
-              <div class="w-full h-2 overflow-hidden" style="background: rgba(245, 242, 228, 0.28);">
-                <div id="sprint-time-bar" class="h-full bg-cream transition-all duration-1000 linear" style="width: 100%"></div>
+              <div class="w-full h-2 rounded-[10px] overflow-hidden" style="background: rgba(245, 242, 228, 0.28);">
+                <div id="sprint-time-bar" class="h-full bg-cream rounded-[10px] transition-all duration-1000 linear" style="width: 100%"></div>
               </div>
             </div>
             <div class="text-center mt-6">
@@ -633,6 +633,8 @@
                 </button>
               </div>
             </div>
+          </div>
+        </div>
         <div class="flex items-center gap-3 mt-10">
           <div class="w-16 h-16 rounded-full bg-orange shrink-0"></div>
           <div class="min-w-0">
@@ -689,6 +691,30 @@
         </div>
         <div id="profile-ach-row" class="grid grid-cols-4 gap-0 overflow-hidden"></div>
       </section>
+    </main>
+
+    <!-- ===== ЭКРАН 4: ИЗБРАННОЕ ===== -->
+    <main id="screen-favorites" class="hidden flex-1 flex-col bg-cream">
+      <div class="bg-cream px-5 pb-4 safe-top">
+        <div class="flex items-center justify-between text-xs font-bold text-forest mb-3">
+          <button id="fav-back-btn" type="button" class="inline-flex items-center gap-1.5 hover:opacity-75 transition">
+            <span>←</span> <span>назад</span>
+          </button>
+          <div id="fav-screen-counter" class="tabular-nums">0/100</div>
+        </div>
+        <h2 class="font-display text-[32px] leading-[33.6px] font-medium text-forest">избранное</h2>
+      </div>
+
+      <nav class="grid grid-cols-3 h-[46px] bg-cream border-t border-b border-forest/10">
+        <button data-fav-tab="verbs" type="button" class="fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.1] transition">неправильные<br>глаголы</button>
+        <button data-fav-tab="phrasal" type="button" class="fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.1] transition">фразовые<br>глаголы</button>
+        <button data-fav-tab="idioms" type="button" class="fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.1] transition">идиомы</button>
+      </nav>
+
+      <div class="bg-cream flex-1">
+        <div id="fav-cards-list" class="divide-y divide-charcoal/10"></div>
+        <div id="fav-empty-state" class="hidden py-14 text-center text-sm text-forest/55 px-5">В этом разделе пока нет избранных карточек.</div>
+      </div>
     </main>
 
     <!-- ===== НИЖНЯЯ НАВИГАЦИЯ ===== -->
@@ -771,8 +797,8 @@
         </svg>
         <span>назад</span>
       </button>
-      <div class="flex-1 h-2 dm-track rounded-[4px] overflow-hidden">
-        <div id="dm-progress-bar" class="h-full bg-orange rounded-[4px] transition-all duration-300" style="width: 0%;"></div>
+      <div class="flex-1 h-2 dm-track rounded-[10px] overflow-hidden">
+        <div id="dm-progress-bar" class="h-full bg-orange rounded-[10px] transition-all duration-300" style="width: 0%;"></div>
       </div>
       <span id="dm-counter-text" class="text-[12px] leading-[15px] font-bold min-w-[48px] text-right tabular-nums">1 / 50</span>
     </div>
@@ -1409,6 +1435,7 @@
     let hiddenCols = { v1: false, base: false, v2: true, v3: true, ru: false };
     let quizVerb = null, quizStreak = 0, quizHintUsed = false, quizAnswered = false;
     let sprintTimerId = null, sprintTimeLeft = 60, sprintScore = 0, sprintWrong = 0, sprintCurrentVerb = null, sprintLocked = false;
+    let favDeck = 'verbs', favExpandedRows = new Set();
 
     function getDeckConfig(deck = currentDeck) {
       if (deck === 'phrasal') return { items: PHRASAL_VERBS, keyOf: (x) => x.id, mastery: state.phrasalMastery || (state.phrasalMastery = {}), mistakes: state.phrasalMistakes || (state.phrasalMistakes = {}), favorites: state.phrasalFavorites || (state.phrasalFavorites = {}) };
@@ -1590,7 +1617,9 @@
       document.getElementById('profile-ach-row').innerHTML = ACHIEVEMENTS.map((a, idx) => {
         const ok = !!state.achievements[a.id];
         const bg = achPalette[idx % achPalette.length];
-        return `<div class="aspect-square flex items-center justify-center text-2xl transition ${ok ? 'opacity-100' : 'opacity-30'}" style="background:${bg};" title="${a.title}: ${a.desc}">${a.icon}</div>`;
+        const tEsc = a.title.replace(/'/g, "\\'");
+        const dEsc = a.desc.replace(/'/g, "\\'");
+        return `<button type="button" onclick="window.__toast('${tEsc}: ${dEsc}', '${a.icon}', 'info')" class="aspect-square flex items-center justify-center text-2xl transition active:scale-95 ${ok ? 'opacity-100' : 'opacity-30'}" style="background:${bg};" title="${a.title}: ${a.desc}">${a.icon}</button>`;
       }).join('');
 
       const deck = getDeckConfig();
@@ -1637,7 +1666,7 @@
       return deck.items.filter(v => {
         if (currentDeck === 'verbs' && currentPattern !== 'all' && v.p !== currentPattern) return false;
         if (currentLevel !== 'all' && v.lvl !== currentLevel) return false;
-        const key = deck.keyOf(v), stars = deck.mastery[key] || 0, hasMistake = !!deck.mistakes[key], isFav = !!deck.favorites[key];
+        const key = deck.keyOf(v), isFav = !!deck.favorites[key];
         if (currentStatus === 'fav' && !isFav) return false;
         if (q) {
           if (currentDeck === 'verbs') return v.v1.includes(q) || v.v2.includes(q) || v.v3.includes(q) || v.ru.toLowerCase().includes(q);
@@ -1713,17 +1742,99 @@
       }).join('');
     }
 
+    function renderFavoritesScreen() {
+      const cfg = getDeckConfig(favDeck);
+      const list = cfg.items.filter(v => !!cfg.favorites[cfg.keyOf(v)]);
+      document.getElementById('fav-screen-counter').textContent = `${list.length}/${cfg.items.length}`;
+      document.querySelectorAll('.fav-tab').forEach(btn => {
+        const active = btn.dataset.favTab === favDeck;
+        btn.className = `fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.1] transition ${active ? 'bg-lime text-charcoal font-bold' : 'text-forest/70 font-normal hover:text-forest'}`;
+      });
+      const box = document.getElementById('fav-cards-list');
+      const empty = document.getElementById('fav-empty-state');
+      if (!list.length) {
+        box.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      const escAttr = (s) => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      box.innerHTML = list.map(v => {
+        const key = cfg.keyOf(v), safeKey = escAttr(key), isMastered = (cfg.mastery[key] || 0) >= 3, isExpanded = favExpandedRows.has(key);
+        const cardBg = isExpanded ? 'bg-[#BAD27D]/32' : 'bg-cream';
+        const speakAction = favDeck === 'verbs' ? `window.speakVerbSequence('${v.v1}','${v.v2}','${v.v3}')` : `window.speakText('${safeKey}')`;
+        let titleHtml = '', subHtml = '';
+        if (favDeck === 'verbs') {
+          titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal">${v.v1} — ${v.v2} — ${v.v3}</span>`;
+          subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'}">${v.ru}</span>`;
+        } else if (favDeck === 'phrasal') {
+          titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal">${v.base}</span> <span class="font-mono font-bold text-[15px] text-forest">${v.particle}</span>`;
+          subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'}">${v.ru}</span>`;
+        } else {
+          titleHtml = `<span class="font-bold text-[15px] text-charcoal">${v.id}</span>`;
+          subHtml = `<div class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/80'}">${v.ru}</div><div class="text-[11px] italic text-forest/60">буквально: ${v.literal}</div>`;
+        }
+        const checkHtml = isMastered
+          ? `<span class="w-3.5 h-3.5 rounded-full bg-forest/30 text-cream text-[9px] font-bold flex items-center justify-center shrink-0">✓</span>`
+          : `<span class="w-3.5 h-3.5 rounded-full border border-forest/25 shrink-0"></span>`;
+        return `
+        <div class="px-5 py-3.5 ${cardBg} transition-colors cursor-pointer" onclick="window.toggleFavExpand('${safeKey}')">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 leading-snug">${titleHtml}</div>
+            <div class="flex items-center gap-1.5 shrink-0 pt-1">
+              <span class="text-orange text-xs leading-none">★</span>
+              ${checkHtml}
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 mt-1">
+            <div class="min-w-0">${subHtml}</div>
+            ${!isExpanded ? `<span class="w-[28px] h-[18px] rounded-[8px] border border-forest/25 text-[10px] font-bold text-forest/35 flex items-center justify-center shrink-0">${v.lvl}</span>` : ''}
+          </div>
+          ${isExpanded ? `
+          <div class="mt-2.5 flex items-end justify-between gap-3" onclick="event.stopPropagation()">
+            <div class="text-[12px] text-forest/60 min-w-0">
+              «${v.ex}»
+              <div class="text-forest/55 mt-0.5">${v.exRu}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="window.removeFavFromScreen('${safeKey}')" class="w-8 h-8 rounded-full border border-forest bg-transparent flex items-center justify-center text-sm leading-none text-orange">★</button>
+              <button type="button" onclick="${speakAction}" class="w-8 h-8 rounded-full border border-forest bg-transparent text-forest flex items-center justify-center leading-none" aria-label="Озвучить">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 9H9L14 4V20L9 15H5V9Z" fill="currentColor"/>
+                  <path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>` : ''}
+        </div>`;
+      }).join('');
+    }
+    window.toggleFavExpand = function(key) {
+      if (favExpandedRows.has(key)) favExpandedRows.delete(key);
+      else favExpandedRows.add(key);
+      renderFavoritesScreen();
+    };
+    window.removeFavFromScreen = function(key) {
+      const cfg = getDeckConfig(favDeck);
+      delete cfg.favorites[key];
+      favExpandedRows.delete(key);
+      saveState();
+      updateHeaderUI();
+      renderFavoritesScreen();
+    };
+
     function showScreen(screen) {
       currentScreen = screen;
-      ['home', 'learn', 'study', 'profile'].forEach(s => {
+      ['home', 'learn', 'study', 'profile', 'favorites'].forEach(s => {
         const el = document.getElementById(`screen-${s}`);
+        if (!el) return;
         el.classList.toggle('hidden', s !== screen);
         el.classList.toggle('flex', s === screen);
       });
       const isHome = screen === 'home';
       document.querySelector('.app-shell')?.classList.toggle('is-home-locked', isHome);
       document.body.classList.toggle('is-home-locked', isHome);
-      const navTarget = screen === 'study' ? 'learn' : screen;
+      const navTarget = screen === 'study' ? 'learn' : (screen === 'favorites' ? 'profile' : screen);
       document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === navTarget));
       window.scrollTo({ top: 0, behavior: 'instant' });
       updateHeaderUI();
@@ -1750,6 +1861,7 @@
       document.getElementById('view-sprint').classList.toggle('hidden', currentMode !== 'sprint');
       document.getElementById('view-sprint').classList.toggle('flex', currentMode === 'sprint');
       if (currentMode === 'table' || currentMode === 'guess') renderTable();
+      if (currentScreen === 'favorites') renderFavoritesScreen();
     }
 
     function switchMode(mode) { currentMode = mode; updateAllUI(); if (mode === 'quiz') nextQuizQuestion(); }
@@ -1787,19 +1899,23 @@
       document.getElementById('quiz-submit-btn').classList.remove('hidden');
       document.getElementById('quiz-hint-btn').classList.remove('hidden');
 
+      const qv1 = document.getElementById('quiz-v1');
       if (currentDeck === 'verbs') {
-        document.getElementById('quiz-v1').textContent = quizVerb.v1;
+        qv1.className = 'font-display text-[52px] leading-none font-normal tracking-tight text-forest break-words';
+        qv1.textContent = quizVerb.v1;
         document.getElementById('quiz-ru').textContent = quizVerb.ru;
         document.getElementById('quiz-label-v2').textContent = 'Yesterday I ...';
         document.getElementById('quiz-label-v3').textContent = 'I have already ...';
         v2Input.placeholder = 'V2'; v3Input.placeholder = 'V3'; v3Wrap.classList.remove('hidden');
       } else if (currentDeck === 'phrasal') {
-        document.getElementById('quiz-v1').textContent = `${quizVerb.base} ___`;
+        qv1.className = 'font-display text-[52px] leading-none font-normal tracking-tight text-forest break-words';
+        qv1.textContent = `${quizVerb.base} ___`;
         document.getElementById('quiz-ru').textContent = quizVerb.ru;
         document.getElementById('quiz-label-v2').textContent = 'Предлог / частица';
         v2Input.placeholder = 'Например: up, off, out of...'; v3Wrap.classList.add('hidden');
       } else {
-        document.getElementById('quiz-v1').textContent = quizVerb.ru;
+        qv1.className = 'font-display text-[32px] leading-[33.6px] font-medium tracking-tight text-forest break-words';
+        qv1.textContent = quizVerb.ru;
         document.getElementById('quiz-ru').textContent = `Буквально: «${quizVerb.literal}»`;
         document.getElementById('quiz-label-v2').textContent = 'Идиома на английском';
         v2Input.placeholder = 'Введите фразу целиком...'; v3Wrap.classList.add('hidden');
@@ -1956,7 +2072,17 @@
       dmTile.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDailyMix(); } });
       document.querySelectorAll('.learn-deck-card').forEach(btn => btn.addEventListener('click', () => openDeck(btn.dataset.openDeck, 'table')));
       document.getElementById('study-back-btn').addEventListener('click', () => showScreen('learn'));
-      document.getElementById('profile-fav-btn').addEventListener('click', () => { currentStatus = 'fav'; document.getElementById('status-filter').value = 'fav'; openDeck(currentDeck, 'table'); });
+      document.getElementById('profile-fav-btn').addEventListener('click', () => {
+        favExpandedRows.clear();
+        showScreen('favorites');
+        renderFavoritesScreen();
+      });
+      document.getElementById('fav-back-btn').addEventListener('click', () => showScreen('profile'));
+      document.querySelectorAll('.fav-tab').forEach(btn => btn.addEventListener('click', () => {
+        favDeck = btn.dataset.favTab;
+        favExpandedRows.clear();
+        renderFavoritesScreen();
+      }));
       document.querySelectorAll('.mode-tab').forEach(btn => btn.addEventListener('click', () => switchMode(btn.dataset.mode)));
       document.querySelectorAll('.pattern-btn').forEach(btn => btn.addEventListener('click', () => { currentPattern = btn.dataset.pattern; updateFilterButtons(); renderTable(); }));
       document.getElementById('fav-filter-pill').addEventListener('click', () => { currentStatus = currentStatus === 'fav' ? 'all' : 'fav'; document.getElementById('status-filter').value = currentStatus; updateFilterButtons(); renderTable(); });
