@@ -921,7 +921,8 @@
         if (!tgWebApp.initData) return;
         document.documentElement.classList.add('is-tg-app');
         const contentTop = tgWebApp.contentSafeAreaInset?.top || 0;
-        const inset = contentTop > 0 ? contentTop : (tgWebApp.isFullscreen ? 48 : 0);
+        const baseInset = contentTop > 0 ? contentTop : (tgWebApp.isFullscreen ? 48 : 0);
+        const inset = baseInset > 0 ? baseInset + 40 : 0;
         document.documentElement.style.setProperty('--tg-top-inset', `${inset}px`);
       };
       applyTgSafeArea();
