@@ -139,6 +139,23 @@
       padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
     }
     .card-face-back { transform: rotateY(180deg); }
+    .dm-card-center {
+      position: absolute;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+    .dm-card-center-front {
+      top: 39.1%;
+    }
+    .dm-card-center-back {
+      top: 35.5%;
+    }
     .swipe-flash {
       position: absolute;
       inset: 0;
@@ -2721,7 +2738,7 @@
                 </button>
               </div>
             </div>
-            <div class="flex-1 w-full flex flex-col items-center justify-center text-center px-2">
+            <div class="dm-card-center dm-card-center-front">
               <div class="font-display ${wordSize} leading-[1.02] font-normal tracking-[-0.02em]" style="color:${card.ink};">${card.word}</div>
               <div class="text-[15px] leading-[20.25px] font-bold mt-4" style="color:${card.ink};">${card.prompt}</div>
             </div>
@@ -2742,7 +2759,7 @@
                 </button>
               </div>
             </div>
-            <div class="flex-1 w-full flex flex-col items-center justify-center text-center px-2">
+            <div class="dm-card-center dm-card-center-back">
               <div class="font-mono text-[18px] leading-[21.6px] font-bold" style="color:${card.ink};">${card.translation}</div>
               <div class="font-display text-[32px] leading-[33.6px] font-medium mt-6" style="color:${card.ink};">${card.forms}</div>
               <div class="mt-8 text-[14px] leading-[18.9px] opacity-[0.76] max-w-[300px]" style="color:${card.ink};">«${card.example}»</div>
