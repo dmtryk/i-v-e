@@ -368,7 +368,7 @@
         <div class="mt-8">
           <div class="flex items-center justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>Цель дня</span>
-            <span id="home-daily-text">0 / 10</span>
+            <span id="home-daily-text">0 / 50</span>
           </div>
           <div class="w-full h-2 overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
             <div id="home-daily-bar" class="h-full bg-cream transition-all duration-300" style="width: 0%"></div>
@@ -591,12 +591,15 @@
     </main>
 
     <!-- ===== ЭКРАН 3: ПРОФИЛЬ (ЛК) ===== -->
-    <main id="screen-profile" class="hidden flex-1 flex-col">
-      <section class="bg-lavender px-5 pb-7 safe-top text-cream">
+    <main id="screen-profile" class="hidden flex-1 flex-col bg-cream">
+      <section class="bg-lavender px-5 pb-8 safe-top text-cream">
         <div class="flex items-center justify-end">
           <div class="relative" id="settings-menu-wrap">
-            <button id="settings-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition" title="Настройки и вход">
-              <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
+            <button id="settings-toggle-btn" type="button" class="w-9 h-9 flex items-center justify-center text-cream hover:opacity-80 transition relative" title="Настройки и вход" aria-label="Настройки">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.49.49 0 0 0-.48-.41h-3.84a.49.49 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94 0 .31.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.14.24.43.34.68.22l2.39-.96c.49.38 1.03.7 1.62.94l.36 2.54c.04.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.25.12.54.02.68-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+              </svg>
+              <span id="sync-dot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-300 ring-2 ring-lavender"></span>
             </button>
             <div id="settings-dropdown" class="hidden absolute right-0 mt-2 w-72 bg-white text-charcoal border border-charcoal/10 rounded-3xl shadow-2xl p-3.5 z-50 space-y-2.5">
               <button id="auth-btn" type="button" class="w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-rose-500/15 text-rose-600 border border-rose-500/30 hover:bg-rose-500/25 transition flex items-center justify-between gap-2">
@@ -630,20 +633,18 @@
                 </button>
               </div>
             </div>
-          </div>
-        </div>
-        <div class="flex items-center gap-4 mt-8">
+        <div class="flex items-center gap-3 mt-10">
           <div class="w-16 h-16 rounded-full bg-orange shrink-0"></div>
           <div class="min-w-0">
-            <h2 id="profile-username" class="font-display text-[40px] leading-none font-medium truncate">username</h2>
-            <p id="profile-level-label" class="text-xs font-bold mt-2 opacity-90">1 ур. • Новичок</p>
+            <h2 id="profile-username" class="font-display text-[48px] leading-[45.12px] font-medium truncate">username</h2>
+            <p id="profile-level-label" class="text-[13px] font-bold mt-1.5 opacity-95">1 ур. • Новичок</p>
           </div>
         </div>
-        <div class="mt-6">
-          <div class="w-full h-2.5 rounded-full overflow-hidden" style="background: rgba(245, 242, 228, 0.28);">
-            <div id="profile-xp-bar" class="h-full bg-cream rounded-full transition-all duration-300" style="width: 0%"></div>
+        <div class="mt-7">
+          <div class="w-full h-2 rounded-[10px] overflow-hidden" style="background: rgba(255, 255, 255, 0.25);">
+            <div id="profile-xp-bar" class="h-full bg-cream rounded-[10px] transition-all duration-300" style="width: 0%"></div>
           </div>
-          <div class="flex items-center justify-between text-xs font-medium mt-2 opacity-90">
+          <div class="flex items-center justify-between text-[12px] font-normal mt-2">
             <span id="profile-xp-total">0 XP всего</span>
             <span id="profile-xp-next">до 2 ур.: 100 XP</span>
           </div>
@@ -652,39 +653,41 @@
 
       <section class="bg-lime px-4 py-8 text-forest grid grid-cols-3 gap-2 text-center">
         <div>
-          <div id="profile-streak-val" class="font-display text-[40px] leading-none font-medium">0</div>
-          <div class="text-xs font-bold mt-2">серия дней</div>
-          <div class="text-[11px] opacity-75">активность</div>
+          <div id="profile-streak-val" class="font-display text-[48px] leading-[45.12px] font-medium">0</div>
+          <div class="text-[11px] font-bold mt-3">серия дней</div>
+          <div class="text-[10px] opacity-80">активность</div>
         </div>
         <div>
-          <div id="profile-mastered-val" class="font-display text-[40px] leading-none font-medium">0</div>
-          <div class="text-xs font-bold mt-2">освоено слов</div>
-          <div class="text-[11px] opacity-75">из 310</div>
+          <div id="profile-mastered-val" class="font-display text-[48px] leading-[45.12px] font-medium">0</div>
+          <div class="text-[11px] font-bold mt-3">освоено слов</div>
+          <div class="text-[10px] opacity-80">из 310</div>
         </div>
         <div>
-          <div id="profile-sprint-val" class="font-display text-[40px] leading-none font-medium">0</div>
-          <div class="text-xs font-bold mt-2">спринт</div>
-          <div class="text-[11px] opacity-75">лучший счёт</div>
+          <div id="profile-sprint-val" class="font-display text-[48px] leading-[45.12px] font-medium">0</div>
+          <div class="text-[11px] font-bold mt-3">спринт</div>
+          <div class="text-[10px] opacity-80">лучший счёт</div>
         </div>
       </section>
 
-      <button id="profile-fav-btn" type="button" class="bg-cream px-5 py-7 flex items-center justify-between text-orange hover:bg-cream/80 transition">
+      <button id="profile-fav-btn" type="button" class="bg-orange h-[114px] px-5 flex items-center justify-between text-cream hover:brightness-95 transition">
         <div class="flex items-center gap-3">
-          <span class="text-lg">★</span>
-          <span class="font-display text-[28px] leading-none font-medium">избранное</span>
-          <span id="profile-fav-count" class="text-xs font-bold opacity-85 mt-1">0 слов</span>
+          <span class="font-display text-[32px] leading-[33.6px] font-medium">избранное</span>
+          <svg width="20" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/>
+          </svg>
+          <span id="profile-fav-count" class="hidden">0 слов</span>
         </div>
         <span class="thin-arrow"></span>
       </button>
 
-      <section class="bg-orchid px-5 py-7 text-cream flex-1">
-        <div class="flex items-baseline justify-between mb-5">
-          <h3 class="font-display text-[32px] leading-none font-medium">достижения</h3>
-          <button id="achievements-btn" type="button" class="text-xs font-bold opacity-90 hover:opacity-100">
-            <span id="achievements-count">0 / 10</span> →
+      <section class="bg-cream px-5 py-8 text-forest flex-1">
+        <div class="flex items-baseline justify-between mb-6">
+          <h3 class="font-display text-[32px] leading-[33.6px] font-medium">достижения</h3>
+          <button id="achievements-btn" type="button" class="text-[12px] font-bold text-forest hover:opacity-75 transition">
+            <span id="achievements-count">0/10</span>
           </button>
         </div>
-        <div id="profile-ach-row" class="grid grid-cols-4 gap-3"></div>
+        <div id="profile-ach-row" class="grid grid-cols-4 gap-0 overflow-hidden"></div>
       </section>
     </main>
 
@@ -1385,7 +1388,7 @@
     function getTodayStr() { return new Date().toISOString().slice(0, 10); }
     function getDefaultState() {
       return {
-        xp: 0, streak: 0, lastActiveDate: null, dailyGoal: 10, dailyDate: getTodayStr(), dailyCount: 0, dailyBonusClaimed: false,
+        xp: 0, streak: 0, lastActiveDate: null, dailyGoal: 50, dailyDate: getTodayStr(), dailyCount: 0, dailyBonusClaimed: false,
         bestSprint: 0, mastery: {}, mistakes: {}, favorites: {}, phrasalMastery: {}, phrasalMistakes: {}, phrasalFavorites: {},
         idiomsMastery: {}, idiomsMistakes: {}, idiomsFavorites: {}, achievements: {},
         settings: { theme: 'dark', accent: 'en-US', sfx: true }, updatedAt: 0
@@ -1431,7 +1434,7 @@
       merged.dailyCount = Math.max(local.dailyDate === today ? (local.dailyCount || 0) : 0, remote.dailyDate === today ? (remote.dailyCount || 0) : 0);
       merged.dailyBonusClaimed = (local.dailyDate === today && local.dailyBonusClaimed) || (remote.dailyDate === today && remote.dailyBonusClaimed);
       const newest = (remote.updatedAt || 0) >= (local.updatedAt || 0) ? remote : local;
-      merged.dailyGoal = newest.dailyGoal || 10;
+      merged.dailyGoal = newest.dailyGoal || 50;
       ['', 'phrasal', 'idioms'].forEach(prefix => {
         const mKey = prefix ? `${prefix}Mastery` : 'mastery';
         const eKey = prefix ? `${prefix}Mistakes` : 'mistakes';
@@ -1512,7 +1515,7 @@
         if (state.streak >= 3) unlockAchievement('streak_3');
       }
       state.dailyCount += 1;
-      if (state.dailyCount >= (state.dailyGoal || 10) && !state.dailyBonusClaimed) {
+      if (state.dailyCount >= (state.dailyGoal || 50) && !state.dailyBonusClaimed) {
         state.dailyBonusClaimed = true; unlockAchievement('daily_done'); addXp(25, 'Цель дня выполнена!');
       } else { saveState(); updateHeaderUI(); }
     }
@@ -1561,7 +1564,7 @@
       document.getElementById('home-xp-total').textContent = `${state.xp} XP всего`;
       document.getElementById('home-mastered-total').textContent = `Освоено: ${allMastered} / ${totalItems}`;
 
-      const today = getTodayStr(), dCount = state.dailyDate === today ? (state.dailyCount || 0) : 0, dGoal = state.dailyGoal || 10;
+      const today = getTodayStr(), dCount = state.dailyDate === today ? (state.dailyCount || 0) : 0, dGoal = state.dailyGoal || 50;
       document.getElementById('home-daily-text').textContent = `${dCount} / ${dGoal}`;
       document.getElementById('home-daily-bar').style.width = `${Math.min(100, (dCount / dGoal) * 100)}%`;
 
@@ -1581,11 +1584,13 @@
       document.getElementById('profile-mastered-val').textContent = allMastered;
       document.getElementById('profile-sprint-val').textContent = state.bestSprint || 0;
       document.getElementById('profile-fav-count').textContent = `${allFavs} слов`;
-      document.getElementById('achievements-count').textContent = `${Object.keys(state.achievements || {}).length} / ${ACHIEVEMENTS.length}`;
+      document.getElementById('achievements-count').textContent = `${Object.keys(state.achievements || {}).length}/${ACHIEVEMENTS.length}`;
 
-      document.getElementById('profile-ach-row').innerHTML = ACHIEVEMENTS.slice(0, 4).map(a => {
+      const achPalette = ['#BAD27D', '#DBA5DF', '#A59FF9', '#124A1D', '#EB7432', '#124A1D', '#BAD27D', '#DBA5DF', '#BAD27D', '#DBA5DF', '#EB7432', '#A59FF9'];
+      document.getElementById('profile-ach-row').innerHTML = ACHIEVEMENTS.map((a, idx) => {
         const ok = !!state.achievements[a.id];
-        return `<div class="aspect-square rounded-2xl flex items-center justify-center text-xl ${ok ? 'bg-cream text-forest shadow-sm' : 'bg-white/25 text-cream/70'}" title="${a.title}">${a.icon}</div>`;
+        const bg = achPalette[idx % achPalette.length];
+        return `<div class="aspect-square flex items-center justify-center text-2xl transition ${ok ? 'opacity-100' : 'opacity-30'}" style="background:${bg};" title="${a.title}: ${a.desc}">${a.icon}</div>`;
       }).join('');
 
       const deck = getDeckConfig();
@@ -2042,20 +2047,24 @@
     }
     function dmScheduleButtonsReturn() {
       clearTimeout(dmIdleTimer);
-      dmIdleTimer = setTimeout(() => { if (dmOpen && dmIndex < dmDeck.length) dmSetButtonsHidden(false); }, DM_IDLE_MS);
+      dmIdleTimer = setTimeout(() => {
+        if (dmOpen && dmIndex < dmDeck.length) dmSetButtonsHidden(false);
+      }, DM_IDLE_MS);
+    }
+    function dmTriggerHintOnce() {
+      if (!dmOpen || dmAnimating || dmIndex >= dmDeck.length) return;
+      const activeEl = document.querySelector('#dm-cards-layer .sheet-card.is-active');
+      if (!activeEl) return;
+      activeEl.classList.remove('is-hinting');
+      void activeEl.offsetWidth;
+      activeEl.classList.add('is-hinting');
+      setTimeout(() => activeEl.classList.remove('is-hinting'), 1450);
     }
     function dmScheduleIdleHint() {
       clearTimeout(dmHintTimer);
       if (!dmOpen || dmIndex >= dmDeck.length) return;
       dmHintTimer = setTimeout(() => {
-        if (!dmOpen || dmAnimating || dmIndex >= dmDeck.length) return;
-        const activeEl = document.querySelector('#dm-cards-layer .sheet-card.is-active');
-        if (activeEl) {
-          activeEl.classList.remove('is-hinting');
-          void activeEl.offsetWidth;
-          activeEl.classList.add('is-hinting');
-          setTimeout(() => activeEl.classList.remove('is-hinting'), 1450);
-        }
+        dmTriggerHintOnce();
         dmScheduleIdleHint();
       }, DM_HINT_IDLE_MS);
     }
@@ -2266,6 +2275,7 @@
       dmSetButtonsHidden(false);
       document.getElementById('dm-overlay').classList.remove('hidden');
       dmRenderCards();
+      setTimeout(dmTriggerHintOnce, 250);
     }
     function closeDailyMix() {
       dmOpen = false; clearTimeout(dmIdleTimer); clearTimeout(dmHintTimer);
