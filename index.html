@@ -40,6 +40,7 @@
       --brand-lime: #BAD27D;
       --brand-forest: #124A1D;
       --brand-orchid: #DBA5DF;
+      --tg-top-inset: 0px;
     }
     html, body {
       margin: 0;
@@ -71,7 +72,7 @@
       overflow: hidden;
     }
     .safe-top {
-      padding-top: max(18px, env(safe-area-inset-top, 0px));
+      padding-top: max(18px, calc(env(safe-area-inset-top, 0px) + var(--tg-top-inset)));
     }
     .sheet-card {
       position: absolute;
@@ -109,7 +110,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: calc(118px + env(safe-area-inset-top, 0px)) 24px calc(116px + env(safe-area-inset-bottom, 0px)) 24px;
+      padding: calc(118px + env(safe-area-inset-top, 0px) + var(--tg-top-inset)) 24px calc(116px + env(safe-area-inset-bottom, 0px)) 24px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       background-color: var(--card-bg, var(--brand-lime));
@@ -188,7 +189,7 @@
       position: absolute;
       top: 0; left: 0; right: 0;
       z-index: 40;
-      padding-top: max(14px, env(safe-area-inset-top, 0px));
+      padding-top: calc(max(14px, env(safe-area-inset-top, 0px)) + var(--tg-top-inset));
       pointer-events: none;
       transition: color 0.28s ease;
     }
@@ -916,6 +917,16 @@
     if (tgWebApp) {
       tgWebApp.ready();
       tgWebApp.expand();
+      const applyTgSafeArea = () => {
+        if (!tgWebApp.initData) return;
+        document.documentElement.classList.add('is-tg-app');
+        const contentTop = tgWebApp.contentSafeAreaInset?.top || 0;
+        const inset = contentTop > 0 ? contentTop : (tgWebApp.isFullscreen ? 48 : 0);
+        document.documentElement.style.setProperty('--tg-top-inset', `${inset}px`);
+      };
+      applyTgSafeArea();
+      tgWebApp.onEvent?.('contentSafeAreaChanged', applyTgSafeArea);
+      tgWebApp.onEvent?.('fullscreenChanged', applyTgSafeArea);
     }
 
     function getActiveUserId() {
