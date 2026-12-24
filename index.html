@@ -49,11 +49,14 @@
       color: var(--bg-charcoal);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      overscroll-behavior: none;
     }
     .font-display {
       font-family: 'Playfair Display', Georgia, serif;
     }
     .app-shell {
+      width: 100%;
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
@@ -61,6 +64,8 @@
       flex-direction: column;
       background-color: var(--bg-cream);
       position: relative;
+      overflow-x: hidden;
+      overscroll-behavior: none;
       padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
     }
     .app-shell.is-home-locked {
