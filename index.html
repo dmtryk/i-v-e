@@ -72,7 +72,7 @@
       overflow: hidden;
     }
     .safe-top {
-      padding-top: max(18px, calc(env(safe-area-inset-top, 0px) + var(--tg-top-inset)));
+      padding-top: max(18px, calc(env(safe-area-inset-top, 0px) + var(--tg-top-inset))) !important;
     }
     .sheet-card {
       position: absolute;
@@ -334,7 +334,7 @@
     <!-- ===== ЭКРАН 1: ГЛАВНАЯ (HOME) ===== -->
     <main id="screen-home" class="flex-1 min-h-0 flex flex-col overflow-hidden">
       <!-- Лавандовый Hero-блок — единственный гибкий блок (flex-1), забирает всё свободное место -->
-      <section class="bg-lavender px-5 pb-6 flex-1 min-h-[160px] flex flex-col justify-between text-cream overflow-hidden" style="padding-top: calc(env(safe-area-inset-top, 0px) + 52px);">
+      <section class="bg-lavender px-5 pb-6 flex-1 min-h-[160px] flex flex-col justify-between text-cream overflow-hidden safe-top">
         <div class="flex justify-end">
           <div class="text-[12px] font-bold text-cream">
             🔥 <span id="home-streak-text">0 дн.</span>
@@ -407,7 +407,7 @@
     <!-- ===== ЭКРАН 2: УЧИТЬ (ВЫБОР КОЛОДЫ) ===== -->
     <main id="screen-learn" class="hidden flex-1 flex-col">
       <!-- Фразовые глаголы (Cream, высота из макета 304px) -->
-      <button type="button" data-open-deck="phrasal" class="learn-deck-card flex-1 min-h-[304px] bg-cream text-forest px-5 pt-24 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
+      <button type="button" data-open-deck="phrasal" class="learn-deck-card flex-1 min-h-[304px] bg-cream text-forest px-5 pb-5 flex flex-col justify-between text-left transition active:brightness-95" style="padding-top: calc(max(18px, env(safe-area-inset-top, 0px)) + var(--tg-top-inset) + 48px);">
         <div class="flex items-center justify-between gap-4">
           <div>
             <h2 class="font-display text-[32px] leading-[33.6px] font-medium">фразовые<br>глаголы</h2>
@@ -470,7 +470,7 @@
     <!-- ===== ЭКРАН 2.1: РАБОЧАЯ ОБЛАСТЬ КОЛОДЫ (ТАБЛИЦА / УГАДАЙ / КВИЗ / СПРИНТ) ===== -->
     <main id="screen-study" class="hidden flex-1 flex-col bg-cream">
       <!-- Кремовая шапка колоды -->
-      <div class="bg-cream px-5 pt-4 pb-4 safe-top">
+      <div class="bg-cream px-5 pb-4 safe-top">
         <div class="flex items-center justify-between text-xs font-bold text-forest mb-3">
           <button id="study-back-btn" type="button" class="inline-flex items-center gap-1.5 hover:opacity-75 transition">
             <span>←</span> <span>назад</span>
@@ -842,7 +842,7 @@
     </footer>
 
     <div id="dm-done-screen" class="dm-done-screen hidden">
-      <div class="flex-1 min-h-[380px] flex flex-col items-center justify-center px-6 pt-20 text-center text-forest">
+      <div class="flex-1 min-h-[380px] flex flex-col items-center justify-center px-6 text-center text-forest" style="padding-top: calc(max(18px, env(safe-area-inset-top, 0px)) + var(--tg-top-inset) + 48px);">
         <h2 class="font-display text-[48px] leading-[45.12px] font-medium tracking-tight">done!</h2>
         <p class="text-[14px] leading-[1.35] mt-8 max-w-[260px]">
           Отличная сессия!<br>Все карточки микса пройдены
