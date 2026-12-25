@@ -191,7 +191,7 @@
     }
     .bg-swipe-word {
       position: absolute;
-      top: calc(22% + var(--tg-top-inset) * 0.48);
+      top: calc(25% + var(--tg-top-inset) * 0.48);
       left: 0;
       right: 0;
       text-align: center;
@@ -204,7 +204,7 @@
       pointer-events: none;
       opacity: 0;
       z-index: 25;
-      transition: opacity 0.1s linear;
+      transition: opacity 0.15s ease;
     }
     .dm-footer-nav {
       position: absolute;
@@ -239,7 +239,7 @@
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding-top: 20px;
+      padding-top: 30px;
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 24px;
       line-height: 26.4px;
@@ -426,6 +426,11 @@
       background-color: transparent !important;
       color: var(--bg-cream) !important;
     }
+    html.dark #fav-filter-pill.bg-forest {
+      background-color: var(--bg-cream) !important;
+      border-color: var(--bg-cream) !important;
+      color: var(--brand-orange) !important;
+    }
     html.dark .pattern-btn,
     html.dark .hide-col-btn {
       border-color: var(--bg-cream) !important;
@@ -571,6 +576,9 @@
     html.dark .sheet-card [style*="color:"],
     html.dark .dm-footer-nav {
       color: var(--bg-cream) !important;
+    }
+    html.dark .sheet-card .dm-title-label {
+      color: rgba(245, 242, 228, 0.20) !important;
     }
     html.dark .sheet-card [style*="border:1px solid"] {
       border-color: var(--bg-cream) !important;
@@ -2521,8 +2529,8 @@
       const hiddenClass = dmButtonsHidden ? 'buttons-hidden' : '';
       const hintColor = card.isDark ? card.ink : '#1D1D1D', hintOpacity = card.isDark ? '0.35' : '0.15';
       const actions = `
-        <div class="relative z-10 shrink-0 flex flex-col gap-3">
-          <div class="text-center text-[12px] font-bold tracking-[0.12em] uppercase" style="color:${card.ink};">DAILY MIX</div>
+        <div class="relative z-10 shrink-0 flex flex-col gap-7">
+          <div class="dm-title-label text-center text-[12px] font-bold tracking-[0.12em] uppercase" style="color:${card.ink};">DAILY MIX</div>
           <div class="flex items-center justify-between h-[28px]">
             <span class="px-5 h-[28px] rounded-full flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
             <div class="flex items-center gap-1.5">
