@@ -350,8 +350,7 @@
     html.dark #home-daily-bar {
       background-color: var(--bg-cream) !important;
     }
-    html.dark #home-xp-bar-wrap,
-    html.dark #home-daily-bar-wrap {
+    html.dark #screen-home .h-2.rounded-\[10px\] {
       background: rgba(245, 242, 228, 0.20) !important;
     }
     html.dark #home-daily-mix-tile .relative > div {
@@ -481,10 +480,18 @@
     /* Квиз и Спринт */
     html.dark #quiz-card > div:first-child,
     html.dark #quiz-form,
-    html.dark #sprint-game > div:last-child {
+    html.dark #sprint-intro,
+    html.dark #sprint-game > div:first-child,
+    html.dark #sprint-game > div:last-child,
+    html.dark #sprint-result {
       background-color: var(--bg-charcoal) !important;
       color: var(--bg-cream) !important;
       border-top: 1px solid rgba(245, 242, 228, 0.15);
+    }
+    html.dark #sprint-start-btn,
+    html.dark #sprint-retry-btn {
+      background-color: var(--bg-cream) !important;
+      color: var(--bg-charcoal) !important;
     }
     html.dark #quiz-v1,
     html.dark #quiz-ru,
@@ -527,7 +534,21 @@
     html.dark #profile-xp-bar {
       background-color: var(--bg-cream) !important;
     }
+    html.dark #screen-profile .h-2.rounded-\[10px\] {
+      background: rgba(245, 242, 228, 0.20) !important;
+    }
     html.dark #achievements-btn {
+      color: var(--bg-cream) !important;
+    }
+    html.dark #fav-empty-state {
+      color: var(--bg-cream) !important;
+    }
+    html.dark #screen-profile > section:last-child {
+      background-color: var(--bg-charcoal) !important;
+      border-top: 1px solid rgba(245, 242, 228, 0.20) !important;
+      color: var(--bg-cream) !important;
+    }
+    html.dark #screen-profile > section:last-child h3 {
       color: var(--bg-cream) !important;
     }
 
@@ -2353,6 +2374,9 @@
       document.getElementById('profile-fav-btn').addEventListener('click', () => { favExpandedRows.clear(); renderFavoritesScreen(); showScreen('favorites'); });
       document.querySelectorAll('.mode-tab').forEach(btn => btn.addEventListener('click', () => switchMode(btn.dataset.mode)));
       document.querySelectorAll('.pattern-btn').forEach(btn => btn.addEventListener('click', () => { currentPattern = btn.dataset.pattern; updateFilterButtons(); renderTable(); }));
+      document.getElementById('fav-filter-pill').addEventListener('click', () => { currentStatus = currentStatus === 'fav' ? 'all' : 'fav'; document.getElementById('status-filter').value = currentStatus; updateFilterButtons(); renderTable(); });
+      document.getElementById('search-input').addEventListener('input', e => { searchQuery = e.target.value; renderTable(); });
+      document.querySelectorAll('.hide-col-btn').forEach(btn => btn.addEventListener('click', () => { hiddenCols[btn.dataset.hide] = !hiddenCols[btn.dataset.hide]; updateFilterButtons(); renderTable(); }));
       document.getElementById('theme-btn').addEventListener('click', () => {
         state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
         saveState();
@@ -2557,7 +2581,7 @@
       document.getElementById('dm-done-screen').classList.add('hidden');
       const activeCard = dmDeck[dmIndex], nextCard = dmDeck[dmIndex + 1];
       dmUpdateHeader(activeCard);
-      const revealColor = activeCard && activeCard.isDark ? '#F5F2E4' : '#124A1D';
+      const revealColor = '#F5F2E4';
       document.getElementById('dm-bg-left').style.color = revealColor; document.getElementById('dm-bg-right').style.color = revealColor;
       if (nextCard) {
         const nextEl = document.createElement('div'); nextEl.className = 'sheet-card is-next'; nextEl.innerHTML = dmBuildCardHTML(nextCard); layer.appendChild(nextEl);
