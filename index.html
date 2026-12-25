@@ -74,6 +74,10 @@
     }
     .app-shell.is-home-locked { height: 100dvh; min-height: 100dvh; overflow: hidden; }
     body.is-home-locked { overflow: hidden; }
+    .app-shell.is-screen-locked { height: 100dvh; min-height: 100dvh; overflow: hidden; }
+    body.is-screen-locked { overflow: hidden; }
+    body.keyboard-open .bottom-tab-bar { display: none; }
+    body.keyboard-open .app-shell { padding-bottom: 0; }
     .safe-top { padding-top: max(18px, calc(env(safe-area-inset-top, 0px) + var(--tg-top-inset))) !important; }
     .sheet-card {
       position: absolute;
@@ -133,10 +137,14 @@
       padding: calc(56px + env(safe-area-inset-top, 0px) + var(--tg-top-inset)) 24px calc(158px + env(safe-area-inset-bottom, 0px)) 24px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
       background-color: var(--card-bg, var(--brand-lime));
       box-shadow: none;
       transition: padding-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .card-face-front { transform: rotateY(0deg) translateZ(1px); -webkit-transform: rotateY(0deg) translateZ(1px); }
+    .card-face-back { transform: rotateY(180deg) translateZ(1px); -webkit-transform: rotateY(180deg) translateZ(1px); }
     .sheet-card.is-active .card-face::before {
       content: '';
       position: absolute;
@@ -149,7 +157,6 @@
       pointer-events: none;
     }
     .card-face.buttons-hidden { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
-    .card-face-back { transform: rotateY(180deg); }
     .dm-card-center {
       position: absolute;
       left: 0;
@@ -326,7 +333,7 @@
       border-right: 1px solid currentColor;
       transform: rotate(45deg);
     }
-    .blur-cell { filter: blur(6px); user-select: none; cursor: pointer; transition: filter 0.2s ease; }
+    .blur-cell { filter: blur(6px); user-select: none; cursor: pointer; }
     .blur-cell.revealed { filter: none; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -402,8 +409,8 @@
     </main>
 
     <!-- ===== ЭКРАН 2: УЧИТЬ (ВЫБОР КОЛОДЫ) ===== -->
-    <main id="screen-learn" class="hidden flex-1 flex-col">
-      <button type="button" data-open-deck="phrasal" class="learn-deck-card flex-1 min-h-[304px] bg-cream text-forest px-5 pb-5 flex flex-col justify-between text-left transition active:brightness-95" style="padding-top: calc(max(18px, env(safe-area-inset-top, 0px)) + var(--tg-top-inset) + 48px);">
+    <main id="screen-learn" class="hidden flex-1 min-h-0 flex-col overflow-hidden">
+      <button type="button" data-open-deck="phrasal" class="learn-deck-card flex-1 min-h-[200px] bg-cream text-forest px-5 pt-6 pb-5 flex flex-col justify-end text-left transition active:brightness-95">
         <div class="flex items-center justify-between gap-4">
           <div>
             <h2 class="font-display text-[32px] leading-[33.6px] font-medium">фразовые<br>глаголы</h2>
@@ -422,7 +429,7 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="verbs" class="learn-deck-card flex-1 min-h-[228px] bg-lime text-forest px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
+      <button type="button" data-open-deck="verbs" class="learn-deck-card shrink-0 h-[212px] bg-lime text-forest px-5 pt-8 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
         <div class="flex items-center justify-between gap-4">
           <div>
             <h2 class="font-display text-[32px] leading-[33.6px] font-medium">неправильные<br>глаголы</h2>
@@ -430,7 +437,7 @@
           </div>
           <span class="thin-arrow opacity-80 shrink-0"></span>
         </div>
-        <div class="mt-8">
+        <div class="mt-6">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-verbs-count">0 / 100</span>
@@ -441,7 +448,7 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="idioms" class="learn-deck-card flex-1 min-h-[228px] bg-forest text-lime px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-110">
+      <button type="button" data-open-deck="idioms" class="learn-deck-card shrink-0 h-[212px] bg-forest text-lime px-5 pt-8 pb-5 flex flex-col justify-between text-left transition active:brightness-110">
         <div class="flex items-center justify-between gap-4">
           <div>
             <h2 class="font-display text-[32px] leading-[33.6px] font-medium">идиомы</h2>
@@ -449,7 +456,7 @@
           </div>
           <span class="thin-arrow opacity-80 shrink-0"></span>
         </div>
-        <div class="mt-8">
+        <div class="mt-6">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-idioms-count">0 / 100</span>
@@ -484,12 +491,19 @@
       <section id="view-table" class="flex-1 flex flex-col">
         <div class="bg-orchid px-5 py-3 min-h-[105px] flex flex-col justify-center gap-3">
           <div id="table-filters-row" class="space-y-3">
-            <div class="relative">
-              <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-forest pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-              </svg>
-              <input id="search-input" type="text" placeholder="Поиск по слову или переводу…" class="w-full h-[42px] pl-10 pr-4 rounded-[14px] text-[13px] bg-cream text-charcoal placeholder:text-forest/35 border-0 focus:outline-none focus:ring-1 focus:ring-forest/40" />
+            <div class="flex items-center gap-2">
+              <div class="relative flex-1 min-w-0">
+                <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-forest pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                </svg>
+                <input id="search-input" type="text" placeholder="Поиск по слову или переводу…" class="w-full h-[42px] pl-10 pr-4 rounded-[14px] text-[13px] bg-cream text-charcoal placeholder:text-forest/35 border-0 focus:outline-none focus:ring-1 focus:ring-forest/40" />
+              </div>
+              <button id="fav-filter-pill" type="button" class="w-[42px] h-[42px] rounded-[14px] flex items-center justify-center shrink-0 transition bg-cream text-orchid" title="Только избранное" aria-label="Только избранное">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/>
+                </svg>
+              </button>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div id="pattern-filter-row" class="flex flex-wrap items-center gap-2">
@@ -506,7 +520,6 @@
                 <button data-hide="v3" type="button" class="hide-col-btn">V3</button>
                 <button data-hide="ru" type="button" class="hide-col-btn">Перевод</button>
               </div>
-              <button id="fav-filter-pill" type="button" class="h-[29px] px-3 rounded-[8px] border border-forest text-[12px] font-bold transition bg-transparent text-forest" title="Только избранное">★</button>
               <select id="level-filter" class="hidden"><option value="all">all</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option></select>
               <select id="status-filter" class="hidden"><option value="all">all</option><option value="fav">fav</option></select>
             </div>
@@ -1681,7 +1694,7 @@
         btn.className = `pattern-btn h-[29px] px-3 rounded-[8px] border border-forest text-[12px] leading-[15px] font-bold transition ${active ? 'bg-forest text-cream' : 'bg-transparent text-forest hover:bg-forest/10'}`;
       });
       const favPill = document.getElementById('fav-filter-pill');
-      if (favPill) favPill.className = `h-[29px] px-3 rounded-[8px] border border-forest text-[12px] leading-[15px] font-bold transition ${currentStatus === 'fav' ? 'bg-forest text-cream' : 'bg-transparent text-forest hover:bg-forest/10'}`;
+      if (favPill) favPill.className = `w-[42px] h-[42px] rounded-[14px] flex items-center justify-center shrink-0 transition ${currentStatus === 'fav' ? 'bg-forest text-orange' : 'bg-cream text-orchid'}`;
       const hideLabels = currentDeck === 'phrasal' ? { v1: 'Глагол', base: 'Основа', v2: 'Предлог', v3: null, ru: 'Перевод' } : currentDeck === 'idioms' ? { v1: 'Идиома', base: null, v2: 'Буквально', v3: null, ru: 'Смысл' } : { v1: 'V1', base: null, v2: 'V2', v3: 'V3', ru: 'Перевод' };
       document.querySelectorAll('.hide-col-btn').forEach(btn => {
         const key = btn.dataset.hide, label = hideLabels[key];
@@ -1723,7 +1736,7 @@
         const key = deck.keyOf(v), safeKey = escAttr(key), isMastered = (deck.mastery[key] || 0) >= 3, isFav = !!deck.favorites[key], isExpanded = expandedRows.has(key);
         const cardBg = isExpanded ? 'bg-[#BAD27D]/32' : 'bg-cream';
         const blurCls = (h) => h ? 'blur-cell inline-block px-1.5 py-0.5 rounded bg-charcoal/10' : '';
-        const blurEvt = (h) => h ? ' onclick="event.stopPropagation(); this.classList.add(\'revealed\')"' : '';
+        const blurEvt = (h) => h ? ' onclick="event.stopPropagation(); this.classList.toggle(\'revealed\')"' : '';
         const speakAction = currentDeck === 'verbs' ? `window.speakVerbSequence('${v.v1}','${v.v2}','${v.v3}')` : `window.speakText('${safeKey}')`;
 
         let titleHtml = '', subHtml = '';
@@ -1847,14 +1860,16 @@
       else favExpandedRows.add(key);
       renderFavoritesScreen();
     };
-    window.removeFavFromScreen = function(key) {
-      const cfg = getDeckConfig(favDeck);
-      delete cfg.favorites[key];
-      favExpandedRows.delete(key);
-      saveState();
-      updateHeaderUI();
-      renderFavoritesScreen();
-    };
+    function updateScreenLock() {
+      const isHome = currentScreen === 'home';
+      const isLearn = currentScreen === 'learn';
+      const isQuizOrSprint = currentScreen === 'study' && (currentMode === 'quiz' || currentMode === 'sprint');
+      const lock = isHome || isLearn || isQuizOrSprint;
+      document.querySelector('.app-shell')?.classList.toggle('is-home-locked', isHome);
+      document.body.classList.toggle('is-home-locked', isHome);
+      document.querySelector('.app-shell')?.classList.toggle('is-screen-locked', lock);
+      document.body.classList.toggle('is-screen-locked', lock);
+    }
 
     function showScreen(screen) {
       currentScreen = screen;
@@ -1864,9 +1879,7 @@
         el.classList.toggle('hidden', s !== screen);
         el.classList.toggle('flex', s === screen);
       });
-      const isHome = screen === 'home';
-      document.querySelector('.app-shell')?.classList.toggle('is-home-locked', isHome);
-      document.body.classList.toggle('is-home-locked', isHome);
+      updateScreenLock();
       const navTarget = screen === 'study' ? 'learn' : (screen === 'favorites' ? 'profile' : screen);
       document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === navTarget));
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1893,6 +1906,7 @@
       document.getElementById('view-quiz').classList.toggle('flex', currentMode === 'quiz');
       document.getElementById('view-sprint').classList.toggle('hidden', currentMode !== 'sprint');
       document.getElementById('view-sprint').classList.toggle('flex', currentMode === 'sprint');
+      updateScreenLock();
       if (currentMode === 'table' || currentMode === 'guess') renderTable();
       if (currentScreen === 'favorites') renderFavoritesScreen();
     }
@@ -2131,6 +2145,20 @@
       settingsBtn.addEventListener('click', (e) => { e.stopPropagation(); settingsDropdown.classList.toggle('hidden'); });
       document.addEventListener('click', (e) => { if (!settingsWrap.contains(e.target)) settingsDropdown.classList.add('hidden'); });
       document.getElementById('quiz-form').addEventListener('submit', checkQuizAnswer);
+      ['quiz-input-v2', 'quiz-input-v3'].forEach(id => {
+        const inp = document.getElementById(id);
+        if (!inp) return;
+        inp.addEventListener('focus', () => {
+          document.body.classList.add('keyboard-open');
+        });
+        inp.addEventListener('blur', () => {
+          setTimeout(() => {
+            const ae = document.activeElement;
+            if (ae && (ae.id === 'quiz-input-v2' || ae.id === 'quiz-input-v3')) return;
+            document.body.classList.remove('keyboard-open');
+          }, 120);
+        });
+      });
       document.getElementById('quiz-hint-btn').addEventListener('click', giveQuizHint);
       document.getElementById('quiz-next-btn').addEventListener('click', nextQuizQuestion);
       document.getElementById('quiz-speak-btn').addEventListener('click', () => { if (quizVerb) speak(currentDeck === 'verbs' ? quizVerb.v1 : quizVerb.id); });
