@@ -322,6 +322,247 @@
       40%, 80% { transform: translateX(6px); }
     }
     .animate-shake { animation: shake 0.32s ease; }
+
+    /* ===== ТЁМНАЯ ТЕМА (html.dark) ===== */
+    html.dark,
+    html.dark body,
+    html.dark .app-shell {
+      background-color: var(--bg-charcoal);
+      color: var(--bg-cream);
+    }
+    html.dark .bottom-tab-bar {
+      background-color: var(--bg-charcoal);
+      border-top: 1px solid rgba(245, 242, 228, 0.20);
+    }
+
+    /* Главная */
+    html.dark #screen-home > section {
+      background-color: var(--bg-charcoal) !important;
+      color: var(--bg-cream) !important;
+    }
+    html.dark #screen-home > section + section {
+      border-top: 1px solid rgba(245, 242, 228, 0.20);
+    }
+    html.dark #screen-home .rounded-full.bg-orange:not(#home-level-num) {
+      background-color: var(--brand-lavender) !important;
+    }
+    html.dark #home-xp-bar,
+    html.dark #home-daily-bar {
+      background-color: var(--bg-cream) !important;
+    }
+    html.dark #home-xp-bar-wrap,
+    html.dark #home-daily-bar-wrap {
+      background: rgba(245, 242, 228, 0.20) !important;
+    }
+    html.dark #home-daily-mix-tile .relative > div {
+      background-color: var(--bg-charcoal) !important;
+      border: 1px solid var(--bg-cream);
+      color: var(--bg-cream) !important;
+      box-shadow: none !important;
+    }
+
+    /* Учить */
+    html.dark #screen-learn > button {
+      background-color: var(--bg-charcoal) !important;
+      color: var(--bg-cream) !important;
+    }
+    html.dark #screen-learn > button + button {
+      border-top: 1px solid rgba(245, 242, 228, 0.20);
+    }
+    html.dark #learn-phrasal-bar,
+    html.dark #learn-verbs-bar,
+    html.dark #learn-idioms-bar {
+      background-color: var(--bg-cream) !important;
+    }
+    html.dark #screen-learn .overflow-hidden {
+      background: rgba(245, 242, 228, 0.20) !important;
+    }
+
+    /* Рабочая область колоды (Таблица / Угадай / Квиз / Спринт) */
+    html.dark #screen-study,
+    html.dark #screen-study > div:first-child,
+    html.dark #screen-study nav,
+    html.dark #view-table,
+    html.dark #view-table > div:last-child,
+    html.dark #search-panel,
+    html.dark #screen-favorites,
+    html.dark #screen-favorites > div,
+    html.dark #screen-favorites nav {
+      background-color: var(--bg-charcoal) !important;
+      color: var(--bg-cream) !important;
+    }
+    html.dark #screen-study h2,
+    html.dark #screen-study #study-back-btn,
+    html.dark #screen-study .tabular-nums,
+    html.dark #screen-favorites h2,
+    html.dark #screen-favorites #fav-back-btn {
+      color: var(--bg-cream) !important;
+    }
+    html.dark #screen-study nav,
+    html.dark #screen-favorites nav {
+      border-color: rgba(245, 242, 228, 0.15) !important;
+    }
+    html.dark .mode-tab:not(.bg-lavender):not(.bg-lime):not(.bg-orchid),
+    html.dark .fav-tab:not(.bg-orchid) {
+      color: rgba(245, 242, 228, 0.70) !important;
+    }
+    html.dark .mode-tab.bg-lavender {
+      color: var(--bg-cream) !important;
+    }
+    html.dark #search-input {
+      background-color: rgba(245, 242, 228, 0.10) !important;
+      color: var(--bg-cream) !important;
+      border: 1px solid rgba(245, 242, 228, 0.20) !important;
+    }
+    html.dark #search-input::placeholder {
+      color: rgba(245, 242, 228, 0.45) !important;
+    }
+    html.dark #search-panel svg.text-forest {
+      color: var(--bg-cream) !important;
+    }
+    html.dark #fav-filter-pill {
+      border: 1px solid rgba(245, 242, 228, 0.35);
+    }
+    html.dark #fav-filter-pill:not(.bg-forest) {
+      background-color: transparent !important;
+      color: var(--bg-cream) !important;
+    }
+    html.dark .pattern-btn,
+    html.dark .hide-col-btn {
+      border-color: var(--bg-cream) !important;
+      color: var(--bg-cream) !important;
+    }
+    html.dark .pattern-btn.bg-forest,
+    html.dark .hide-col-btn.bg-forest {
+      background-color: var(--bg-cream) !important;
+      color: var(--bg-charcoal) !important;
+    }
+    html.dark #mobile-cards-list,
+    html.dark #fav-cards-list {
+      border-color: rgba(245, 242, 228, 0.10) !important;
+    }
+    html.dark #mobile-cards-list > div,
+    html.dark #fav-cards-list > div {
+      background-color: var(--bg-charcoal) !important;
+      color: var(--bg-cream) !important;
+      border-color: rgba(245, 242, 228, 0.10) !important;
+    }
+    html.dark #mobile-cards-list .text-charcoal,
+    html.dark #fav-cards-list .text-charcoal,
+    html.dark #mobile-cards-list .text-forest,
+    html.dark #fav-cards-list .text-forest {
+      color: var(--bg-cream) !important;
+    }
+    html.dark #mobile-cards-list .text-forest\/60,
+    html.dark #fav-cards-list .text-forest\/60,
+    html.dark #mobile-cards-list .text-forest\/80,
+    html.dark #fav-cards-list .text-forest\/80,
+    html.dark #mobile-cards-list .text-forest\/55,
+    html.dark #fav-cards-list .text-forest\/55,
+    html.dark #mobile-cards-list .text-charcoal\/50 {
+      color: rgba(245, 242, 228, 0.60) !important;
+    }
+    html.dark #mobile-cards-list .border-forest,
+    html.dark #fav-cards-list .border-forest {
+      border-color: var(--bg-cream) !important;
+    }
+    html.dark #mobile-cards-list .border-forest\/25,
+    html.dark #fav-cards-list .border-forest\/25 {
+      border-color: rgba(245, 242, 228, 0.25) !important;
+    }
+    html.dark #mobile-cards-list .text-forest\/35,
+    html.dark #fav-cards-list .text-forest\/35 {
+      color: rgba(245, 242, 228, 0.35) !important;
+    }
+    html.dark .blur-cell {
+      background-color: rgba(245, 242, 228, 0.15) !important;
+    }
+
+    /* Квиз и Спринт */
+    html.dark #quiz-card > div:first-child,
+    html.dark #quiz-form,
+    html.dark #sprint-game > div:last-child {
+      background-color: var(--bg-charcoal) !important;
+      color: var(--bg-cream) !important;
+      border-top: 1px solid rgba(245, 242, 228, 0.15);
+    }
+    html.dark #quiz-v1,
+    html.dark #quiz-ru,
+    html.dark #quiz-level-badge,
+    html.dark #quiz-streak-badge {
+      color: var(--bg-cream) !important;
+      border-color: var(--bg-cream) !important;
+    }
+    html.dark #quiz-speak-btn path {
+      fill: var(--bg-cream);
+      stroke: var(--bg-cream);
+    }
+    html.dark #quiz-label-v2,
+    html.dark #quiz-label-v3 {
+      color: var(--bg-cream) !important;
+    }
+    html.dark #quiz-submit-btn {
+      background-color: var(--bg-cream) !important;
+      color: var(--bg-charcoal) !important;
+    }
+    html.dark #quiz-hint-btn {
+      border-color: var(--bg-cream) !important;
+      color: var(--bg-cream) !important;
+    }
+
+    /* ЛК (Профиль) */
+    html.dark #screen-profile,
+    html.dark #screen-profile > section,
+    html.dark #screen-profile > button {
+      background-color: var(--bg-charcoal) !important;
+      color: var(--bg-cream) !important;
+    }
+    html.dark #screen-profile > section + section,
+    html.dark #screen-profile > button {
+      border-top: 1px solid rgba(245, 242, 228, 0.20);
+    }
+    html.dark #screen-profile .w-16.h-16.rounded-full.bg-orange {
+      background-color: var(--brand-lavender) !important;
+    }
+    html.dark #profile-xp-bar {
+      background-color: var(--bg-cream) !important;
+    }
+    html.dark #achievements-btn {
+      color: var(--bg-cream) !important;
+    }
+
+    /* Daily Mix */
+    html.dark .dm-overlay,
+    html.dark .dm-done-screen,
+    html.dark .dm-done-screen > div,
+    html.dark .dm-done-screen > button,
+    html.dark .sheet-card .card-face {
+      background-color: var(--bg-charcoal) !important;
+      color: var(--bg-cream) !important;
+    }
+    html.dark .sheet-card .card-face {
+      border: 1px solid rgba(245, 242, 228, 0.22);
+    }
+    html.dark .dm-done-screen > div + div,
+    html.dark .dm-done-screen > button {
+      border-top: 1px solid rgba(245, 242, 228, 0.20);
+    }
+    html.dark .sheet-card [style*="color:"],
+    html.dark .dm-footer-nav {
+      color: var(--bg-cream) !important;
+    }
+    html.dark .sheet-card [style*="border:1px solid"] {
+      border-color: var(--bg-cream) !important;
+    }
+    html.dark .sheet-card svg path[fill]:not([fill="none"]):not([fill="#EB7432"]) {
+      fill: var(--bg-cream) !important;
+    }
+    html.dark .sheet-card svg path[stroke]:not([stroke="#EB7432"]) {
+      stroke: var(--bg-cream) !important;
+    }
+    html.dark .dm-track {
+      background: rgba(245, 242, 228, 0.20) !important;
+    }
   </style>
 </head>
 <body class="bg-cream text-charcoal min-h-screen antialiased">
@@ -635,7 +876,11 @@
                 <div id="tg-login-container" class="absolute inset-0 flex items-center justify-center opacity-[0.01] scale-[1.8]"></div>
               </div>
               <div class="h-px bg-charcoal/10"></div>
-              <div class="grid grid-cols-2 gap-2">
+              <div class="grid grid-cols-3 gap-2">
+                <button id="theme-btn" type="button" class="py-2 px-2 rounded-2xl bg-cream border border-charcoal/10 hover:border-forest transition flex flex-col items-center gap-0.5 text-sm">
+                  <span id="theme-icon">🌙</span>
+                  <span class="text-[10px] font-semibold text-zinc-600">Тема</span>
+                </button>
                 <button id="sfx-btn" type="button" class="py-2 px-2 rounded-2xl bg-cream border border-charcoal/10 hover:border-forest transition flex flex-col items-center gap-0.5 text-sm">
                   <span id="sfx-icon">🔊</span>
                   <span class="text-[10px] font-semibold text-zinc-600">Звук</span>
@@ -1577,7 +1822,14 @@
 
     function renderStars(n) { return '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n)); }
     function applyTheme() {
-      document.documentElement.classList.remove('dark');
+      const isDark = state.settings.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const bg = isDark ? '#1D1D1D' : '#F5F2E4';
+      document.documentElement.style.backgroundColor = bg;
+      document.body.style.backgroundColor = bg;
+      try { window.Telegram?.WebApp?.setHeaderColor?.(bg); } catch {}
+      const themeIcon = document.getElementById('theme-icon');
+      if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
       const sfxIcon = document.getElementById('sfx-icon');
       if (sfxIcon) sfxIcon.textContent = state.settings.sfx ? '🔊' : '🔇';
     }
@@ -2101,11 +2353,11 @@
       document.getElementById('profile-fav-btn').addEventListener('click', () => { favExpandedRows.clear(); renderFavoritesScreen(); showScreen('favorites'); });
       document.querySelectorAll('.mode-tab').forEach(btn => btn.addEventListener('click', () => switchMode(btn.dataset.mode)));
       document.querySelectorAll('.pattern-btn').forEach(btn => btn.addEventListener('click', () => { currentPattern = btn.dataset.pattern; updateFilterButtons(); renderTable(); }));
-      document.getElementById('fav-filter-pill').addEventListener('click', () => { currentStatus = currentStatus === 'fav' ? 'all' : 'fav'; document.getElementById('status-filter').value = currentStatus; updateFilterButtons(); renderTable(); });
-      document.getElementById('search-input').addEventListener('input', e => { searchQuery = e.target.value; renderTable(); });
-      document.getElementById('level-filter').addEventListener('change', e => { currentLevel = e.target.value; renderTable(); });
-      document.getElementById('status-filter').addEventListener('change', e => { currentStatus = e.target.value; renderTable(); });
-      document.querySelectorAll('.hide-col-btn').forEach(btn => btn.addEventListener('click', () => { hiddenCols[btn.dataset.hide] = !hiddenCols[btn.dataset.hide]; updateFilterButtons(); renderTable(); }));
+      document.getElementById('theme-btn').addEventListener('click', () => {
+        state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
       document.getElementById('sfx-btn').addEventListener('click', () => { state.settings.sfx = !state.settings.sfx; saveState(); applyTheme(); });
       document.getElementById('auth-btn').addEventListener('click', () => { if (window.__toggleAuth) window.__toggleAuth(); });
       const settingsBtn = document.getElementById('settings-toggle-btn'), settingsDropdown = document.getElementById('settings-dropdown'), settingsWrap = document.getElementById('settings-menu-wrap');
