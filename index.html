@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Тренажёр английского: Глаголы, Фразовые, Идиомы</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -49,15 +49,11 @@
       color: var(--bg-charcoal);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
       overflow-x: hidden;
       overscroll-behavior: none;
     }
-    button, [role="button"], a {
-      -webkit-tap-highlight-color: transparent;
-    }
-    button:focus:not(:focus-visible), [role="button"]:focus:not(:focus-visible) {
-      outline: none;
-    }
+    button, [role="button"] { -webkit-tap-highlight-color: transparent; }
     .font-display { font-family: 'Playfair Display', Georgia, serif; }
     .app-shell {
       width: 100%;
@@ -72,12 +68,12 @@
       overscroll-behavior: none;
       padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
     }
-    .app-shell.is-home-locked { height: 100dvh; min-height: 100dvh; overflow: hidden; }
-    body.is-home-locked { overflow: hidden; }
-    .app-shell.is-screen-locked { height: 100dvh; min-height: 100dvh; overflow: hidden; }
-    body.is-screen-locked { overflow: hidden; }
-    body.keyboard-open .bottom-tab-bar { display: none; }
+    .app-shell.is-home-locked,
+    .app-shell.is-study-locked { height: 100dvh; min-height: 100dvh; overflow: hidden; }
+    body.is-home-locked,
+    body.is-study-locked { overflow: hidden; }
     body.keyboard-open .app-shell { padding-bottom: 0; }
+    body.keyboard-open .bottom-tab-bar { display: none; }
     .safe-top { padding-top: max(18px, calc(env(safe-area-inset-top, 0px) + var(--tg-top-inset))) !important; }
     .sheet-card {
       position: absolute;
@@ -97,7 +93,7 @@
       transform-origin: 50% 50%;
       transform: scale(0.84);
     }
-    .sheet-card.animating { transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+    .sheet-card.animating { transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease; }
     .sheet-card.is-next.animating { transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease; }
     @keyframes dmSwipeHint {
       0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
@@ -105,17 +101,15 @@
       52% { transform: translate(24px, 4px) rotate(3deg); }
       78% { transform: translate(-10px, 2px) rotate(-1.2deg); }
     }
-    .sheet-card.is-hinting { animation: dmSwipeHint 1.4s ease-in-out; }
     @keyframes dmFlyLeft {
       0% { transform: translate(0px, 0px) rotate(0deg); }
-      18% { transform: translate(12px, -4px) rotate(2deg); }
       100% { transform: translate(-145%, -36px) rotate(-24deg); }
     }
     @keyframes dmFlyRight {
       0% { transform: translate(0px, 0px) rotate(0deg); }
-      18% { transform: translate(-12px, -4px) rotate(-2deg); }
       100% { transform: translate(145%, -36px) rotate(24deg); }
     }
+    .sheet-card.is-hinting { animation: dmSwipeHint 1.4s ease-in-out; }
     .sheet-card.fly-left { animation: dmFlyLeft 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .sheet-card.fly-right { animation: dmFlyRight 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .card-flipper {
@@ -123,6 +117,7 @@
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
       transition: transform 0.4s cubic-bezier(0.455, 0.030, 0.515, 0.955);
     }
     .card-flipper.is-flipped { transform: rotateY(180deg); }
@@ -134,11 +129,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: calc(56px + env(safe-area-inset-top, 0px) + var(--tg-top-inset)) 24px calc(158px + env(safe-area-inset-bottom, 0px)) 24px;
+      padding: calc(16px + env(safe-area-inset-top, 0px) + var(--tg-top-inset)) 24px calc(158px + env(safe-area-inset-bottom, 0px)) 24px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
       background-color: var(--card-bg, var(--brand-lime));
       box-shadow: none;
       transition: padding-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
@@ -190,7 +183,7 @@
         radial-gradient(circle at 100% 50%, rgba(16, 185, 129, 0.78) 0%, rgba(16, 185, 129, 0.46) 44%, rgba(16, 185, 129, 0.08) 85%),
         linear-gradient(270deg, rgba(16, 185, 129, 0.72) 0%, rgba(16, 185, 129, 0.38) 54%, rgba(16, 185, 129, 0.05) 100%);
     }
-    .swipe-flash.burst { animation: swipeBurst 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .swipe-flash.burst { animation: swipeBurst 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes swipeBurst {
       0% { opacity: 0.82; filter: brightness(1.12) saturate(1.1); }
       45% { opacity: 0.7; filter: brightness(1.06) saturate(1.05); }
@@ -199,8 +192,9 @@
     .bg-swipe-word {
       position: absolute;
       top: calc(22% + var(--tg-top-inset) * 0.48);
-      left: 50%;
-      transform: translateX(-50%);
+      left: 0;
+      right: 0;
+      text-align: center;
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 56px;
       font-weight: 500;
@@ -210,21 +204,8 @@
       pointer-events: none;
       opacity: 0;
       z-index: 25;
-      transition: opacity 0.14s ease;
+      transition: opacity 0.1s linear;
     }
-    .bg-swipe-word.left { left: 50%; transform: translateX(-50%); }
-    .bg-swipe-word.right { left: 50%; transform: translateX(-50%); }
-    .dm-header {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      z-index: 70;
-      padding-top: calc(max(14px, env(safe-area-inset-top, 0px)) + var(--tg-top-inset));
-      pointer-events: none;
-      transition: color 0.28s ease;
-    }
-    .dm-header button { pointer-events: auto; }
-    .dm-header.header-dark { color: #124A1D; }
-    .dm-header.header-light { color: #F5F2E4; }
     .dm-footer-nav {
       position: absolute;
       left: 0; right: 0;
@@ -409,8 +390,8 @@
     </main>
 
     <!-- ===== ЭКРАН 2: УЧИТЬ (ВЫБОР КОЛОДЫ) ===== -->
-    <main id="screen-learn" class="hidden flex-1 min-h-0 flex-col overflow-hidden">
-      <button type="button" data-open-deck="phrasal" class="learn-deck-card flex-1 min-h-[200px] bg-cream text-forest px-5 pt-6 pb-5 flex flex-col justify-end text-left transition active:brightness-95">
+    <main id="screen-learn" class="hidden flex-1 flex-col">
+      <button type="button" data-open-deck="phrasal" class="learn-deck-card flex-1 min-h-[228px] bg-cream text-forest px-5 pt-10 pb-5 flex flex-col justify-end text-left transition active:brightness-95">
         <div class="flex items-center justify-between gap-4">
           <div>
             <h2 class="font-display text-[32px] leading-[33.6px] font-medium">фразовые<br>глаголы</h2>
@@ -429,7 +410,7 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="verbs" class="learn-deck-card shrink-0 h-[212px] bg-lime text-forest px-5 pt-8 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
+      <button type="button" data-open-deck="verbs" class="learn-deck-card shrink-0 min-h-[228px] bg-lime text-forest px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
         <div class="flex items-center justify-between gap-4">
           <div>
             <h2 class="font-display text-[32px] leading-[33.6px] font-medium">неправильные<br>глаголы</h2>
@@ -437,7 +418,7 @@
           </div>
           <span class="thin-arrow opacity-80 shrink-0"></span>
         </div>
-        <div class="mt-6">
+        <div class="mt-8">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-verbs-count">0 / 100</span>
@@ -448,7 +429,7 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="idioms" class="learn-deck-card shrink-0 h-[212px] bg-forest text-lime px-5 pt-8 pb-5 flex flex-col justify-between text-left transition active:brightness-110">
+      <button type="button" data-open-deck="idioms" class="learn-deck-card shrink-0 min-h-[228px] bg-forest text-lime px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-110">
         <div class="flex items-center justify-between gap-4">
           <div>
             <h2 class="font-display text-[32px] leading-[33.6px] font-medium">идиомы</h2>
@@ -456,7 +437,7 @@
           </div>
           <span class="thin-arrow opacity-80 shrink-0"></span>
         </div>
-        <div class="mt-6">
+        <div class="mt-8">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-idioms-count">0 / 100</span>
@@ -469,8 +450,8 @@
     </main>
 
     <!-- ===== ЭКРАН 2.1: РАБОЧАЯ ОБЛАСТЬ КОЛОДЫ ===== -->
-    <main id="screen-study" class="hidden flex-1 flex-col bg-cream">
-      <div class="bg-cream px-5 pb-4 safe-top">
+    <main id="screen-study" class="hidden flex-1 min-h-0 flex-col bg-cream">
+      <div class="bg-cream px-5 pb-4 safe-top shrink-0">
         <div class="flex items-center justify-between text-xs font-bold text-forest mb-3">
           <button id="study-back-btn" type="button" class="inline-flex items-center gap-1.5 hover:opacity-75 transition">
             <span>←</span> <span>назад</span>
@@ -480,7 +461,7 @@
         <h2 id="study-deck-title" class="font-display text-[32px] leading-tight font-medium text-forest tracking-tight">неправильные глаголы</h2>
       </div>
 
-      <nav class="grid grid-cols-4 h-[46px] bg-cream border-t border-forest/10">
+      <nav class="grid grid-cols-4 h-[46px] bg-cream border-t border-forest/10 shrink-0">
         <button data-mode="table" type="button" class="mode-tab h-full flex items-center justify-center text-[13px] transition">таблица</button>
         <button data-mode="guess" type="button" class="mode-tab h-full flex items-center justify-center text-[13px] transition">угадай</button>
         <button data-mode="quiz" type="button" class="mode-tab h-full flex items-center justify-center text-[13px] transition">квиз</button>
@@ -489,7 +470,7 @@
 
       <!-- ТАБЛИЦА / УГАДАЙ -->
       <section id="view-table" class="flex-1 flex flex-col">
-        <div class="bg-orchid px-5 py-3 min-h-[105px] flex flex-col justify-center gap-3">
+        <div id="search-panel" class="bg-orchid px-5 py-3 flex flex-col justify-center">
           <div id="table-filters-row" class="space-y-3">
             <div class="flex items-center gap-2">
               <div class="relative flex-1 min-w-0">
@@ -505,7 +486,7 @@
                 </svg>
               </button>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
+            <div id="filters-chips-row" class="flex flex-wrap items-center gap-2">
               <div id="pattern-filter-row" class="flex flex-wrap items-center gap-2">
                 <button data-pattern="all" type="button" class="pattern-btn">Все</button>
                 <button data-pattern="AAA" type="button" class="pattern-btn">AAA</button>
@@ -533,15 +514,15 @@
       </section>
 
       <!-- КВИЗ -->
-      <section id="view-quiz" class="hidden flex-1 flex-col">
-        <div id="quiz-card" class="flex-1 flex flex-col">
-          <div class="bg-lime text-forest px-5 pt-5 pb-6 flex flex-col justify-between min-h-[195px]">
+      <section id="view-quiz" class="hidden flex-1 min-h-0 flex-col overflow-hidden">
+        <div id="quiz-card" class="flex-1 min-h-0 flex flex-col">
+          <div class="bg-lime text-forest px-5 pt-4 pb-5 flex flex-col justify-between min-h-[175px] shrink-0">
             <div class="flex items-center justify-between">
               <span id="quiz-level-badge" class="h-6 px-2.5 rounded-[12px] border border-forest flex items-center text-[10px] font-bold text-forest">A1</span>
               <span id="quiz-stars" class="hidden">☆☆☆</span>
               <div id="quiz-streak-badge" class="h-6 px-3 rounded-[12px] border border-forest flex items-center text-[10px] font-bold text-forest">🔥 0 серия • x1</div>
             </div>
-            <div class="flex items-center justify-between gap-3 mt-4">
+            <div class="flex items-center justify-between gap-3 mt-3">
               <div class="min-w-0">
                 <h2 id="quiz-v1" class="font-display text-[52px] leading-none font-normal tracking-tight text-forest break-words">break</h2>
                 <p id="quiz-ru" class="text-forest/80 mt-2 text-[15px] font-normal">ломать, разбивать</p>
@@ -556,29 +537,29 @@
             </div>
           </div>
 
-          <form id="quiz-form" class="bg-forest text-cream px-5 pt-5 pb-10 flex-1 flex flex-col gap-5">
-            <div id="quiz-inputs-grid" class="grid grid-cols-1 gap-4">
+          <form id="quiz-form" class="bg-forest text-cream px-5 pt-4 pb-5 flex-1 flex flex-col gap-3.5 overflow-y-auto">
+            <div id="quiz-inputs-grid" class="grid grid-cols-1 gap-3">
               <div id="quiz-v2-wrap">
                 <label id="quiz-label-v2" for="quiz-input-v2" class="block text-[11px] font-bold text-lime mb-1.5">Yesterday I ...</label>
-                <input id="quiz-input-v2" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V2" class="w-full h-[56px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender" />
+                <input id="quiz-input-v2" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V2" class="w-full h-[52px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender" />
               </div>
               <div id="quiz-v3-wrap">
                 <label id="quiz-label-v3" for="quiz-input-v3" class="block text-[11px] font-bold text-lime mb-1.5">I have already ...</label>
-                <input id="quiz-input-v3" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V3" class="w-full h-[56px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender" />
+                <input id="quiz-input-v3" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V3" class="w-full h-[52px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender" />
               </div>
             </div>
-            <div id="quiz-feedback" class="hidden p-3.5 text-sm font-medium"></div>
-            <div class="flex items-center gap-2.5 mt-1">
-              <button id="quiz-submit-btn" type="submit" class="flex-1 h-[54px] px-5 rounded-[14px] font-bold text-[15px] bg-charcoal hover:opacity-90 text-cream transition">Проверить</button>
-              <button id="quiz-hint-btn" type="button" class="w-[108px] h-[54px] px-3 rounded-[14px] font-bold text-[13px] border border-lime bg-transparent hover:bg-lime/10 text-lime transition shrink-0">Подсказка</button>
-              <button id="quiz-next-btn" type="button" class="hidden flex-1 h-[54px] px-5 rounded-[14px] font-bold text-[15px] bg-lime hover:opacity-95 text-forest transition">Следующее →</button>
+            <div id="quiz-feedback" class="hidden p-3 text-sm font-medium"></div>
+            <div class="flex items-center gap-2.5 mt-0.5">
+              <button id="quiz-submit-btn" type="submit" class="flex-1 h-[52px] px-5 rounded-[14px] font-bold text-[15px] bg-charcoal hover:opacity-90 text-cream transition">Проверить</button>
+              <button id="quiz-hint-btn" type="button" class="w-[108px] h-[52px] px-3 rounded-[14px] font-bold text-[13px] border border-lime bg-transparent hover:bg-lime/10 text-lime transition shrink-0">Подсказка</button>
+              <button id="quiz-next-btn" type="button" class="hidden flex-1 h-[52px] px-5 rounded-[14px] font-bold text-[15px] bg-lime hover:opacity-95 text-forest transition">Следующее →</button>
             </div>
           </form>
         </div>
       </section>
 
       <!-- СПРИНТ 60с -->
-      <section id="view-sprint" class="hidden flex-1 flex-col">
+      <section id="view-sprint" class="hidden flex-1 min-h-0 flex-col overflow-hidden">
         <div id="sprint-intro" class="flex-1 flex flex-col justify-between bg-orange text-cream px-5 py-10 text-center">
           <div class="my-auto space-y-4">
             <div class="text-5xl">⚡</div>
@@ -589,8 +570,8 @@
           <button id="sprint-start-btn" type="button" class="w-full py-4 rounded-2xl font-bold text-base bg-charcoal text-cream hover:opacity-90 transition">Начать спринт</button>
         </div>
 
-        <div id="sprint-game" class="hidden flex-1 flex flex-col">
-          <div class="bg-orange text-cream px-5 pt-5 pb-6 min-h-[208px] flex flex-col justify-between">
+        <div id="sprint-game" class="hidden flex-1 min-h-0 flex-col">
+          <div class="bg-orange text-cream px-5 pt-4 pb-5 min-h-[180px] flex flex-col justify-between shrink-0">
             <div>
               <div class="flex items-center justify-between text-[13px] font-bold mb-2">
                 <span class="inline-flex items-center gap-1.5">⏱ <span id="sprint-time">60</span>с</span>
@@ -600,12 +581,12 @@
                 <div id="sprint-time-bar" class="h-full bg-cream rounded-[10px] transition-all duration-1000 linear" style="width: 100%"></div>
               </div>
             </div>
-            <div class="text-center mt-6">
+            <div class="text-center mt-4">
               <h3 id="sprint-v1" class="font-display text-[56px] leading-none font-normal">become</h3>
-              <p id="sprint-ru" class="text-cream/90 mt-2.5 text-[16px] font-normal">становиться</p>
+              <p id="sprint-ru" class="text-cream/90 mt-2 text-[15px] font-normal">становиться</p>
             </div>
           </div>
-          <div class="bg-lavender px-5 py-8 flex-1 flex flex-col justify-start">
+          <div class="bg-lavender px-5 py-4 flex-1 flex flex-col justify-center min-h-0">
             <div id="sprint-options" class="grid grid-cols-1 gap-2.5"></div>
           </div>
         </div>
@@ -725,7 +706,7 @@
       </section>
     </main>
 
-    <!-- ===== ЭКРАН 4: ИЗБРАННОЕ ===== -->
+    <!-- ===== ЭКРАН 3.1: ИЗБРАННОЕ ===== -->
     <main id="screen-favorites" class="hidden flex-1 flex-col bg-cream">
       <div class="bg-cream px-5 pb-4 safe-top">
         <div class="flex items-center justify-between text-xs font-bold text-forest mb-3">
@@ -734,18 +715,18 @@
           </button>
           <div id="fav-screen-counter" class="tabular-nums">0/100</div>
         </div>
-        <h2 class="font-display text-[32px] leading-[33.6px] font-medium text-forest">избранное</h2>
+        <h2 class="font-display text-[32px] leading-[33.6px] font-medium text-forest tracking-tight">избранное</h2>
       </div>
 
-      <nav class="grid grid-cols-3 h-[46px] bg-cream border-t border-b border-forest/10">
-        <button data-fav-tab="verbs" type="button" class="fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.1] transition">неправильные<br>глаголы</button>
-        <button data-fav-tab="phrasal" type="button" class="fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.1] transition">фразовые<br>глаголы</button>
-        <button data-fav-tab="idioms" type="button" class="fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.1] transition">идиомы</button>
+      <nav class="grid grid-cols-3 h-[58px] bg-cream border-t border-b border-forest/10">
+        <button data-fav-tab="verbs" type="button" class="fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.15] transition">неправильные<br>глаголы</button>
+        <button data-fav-tab="phrasal" type="button" class="fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.15] transition">фразовые<br>глаголы</button>
+        <button data-fav-tab="idioms" type="button" class="fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.15] transition">идиомы</button>
       </nav>
 
       <div class="bg-cream flex-1">
-        <div id="fav-cards-list" class="divide-y divide-charcoal/10"></div>
-        <div id="fav-empty-state" class="hidden py-14 text-center text-sm text-forest/55 px-5">В этом разделе пока нет избранных карточек.</div>
+        <div id="fav-cards-list" class="divide-y divide-forest/10"></div>
+        <div id="fav-empty-state" class="hidden py-14 text-center text-sm text-forest/60 px-5">В этом разделе пока нет избранных карточек.</div>
       </div>
     </main>
 
@@ -807,17 +788,11 @@
 
   <!-- ПОЛНОЭКРАННЫЙ DAILY MIX -->
   <section id="dm-overlay" class="dm-overlay hidden" aria-label="Daily Mix">
-    <header id="dm-header" class="dm-header header-dark">
-      <div class="px-5 pt-2 flex items-center justify-center relative">
-        <span class="text-[12px] font-bold tracking-[0.12em] uppercase">DAILY MIX</span>
-      </div>
-    </header>
-
     <div class="dm-viewport" id="dm-viewport">
       <div id="dm-flash-left" class="swipe-flash left"></div>
       <div id="dm-flash-right" class="swipe-flash right"></div>
-      <div id="dm-bg-left" class="bg-swipe-word left">повторить</div>
-      <div id="dm-bg-right" class="bg-swipe-word right">помню</div>
+      <div id="dm-bg-left" class="bg-swipe-word">повторить</div>
+      <div id="dm-bg-right" class="bg-swipe-word">помню</div>
       <div id="dm-cards-layer" class="relative w-full h-full"></div>
     </div>
 
@@ -911,15 +886,14 @@
       tgWebApp.expand();
       const applyTgSafeArea = () => {
         if (!tgWebApp.initData) return;
-        document.documentElement.classList.add('is-tg-app');
-        const p = tgWebApp.platform;
+        const p = (tgWebApp.platform || '').toLowerCase();
         const isMobileTg = p === 'ios' || p === 'android';
         if (!isMobileTg) {
           document.documentElement.classList.add('is-tg-desktop');
           document.documentElement.style.setProperty('--tg-top-inset', '0px');
           return;
         }
-        document.documentElement.classList.add('is-tg-mobile');
+        document.documentElement.classList.add('is-tg-app', 'is-tg-mobile');
         const contentTop = tgWebApp.contentSafeAreaInset?.top || 0;
         const baseInset = contentTop > 0 ? contentTop : (tgWebApp.isFullscreen ? 48 : 0);
         const vh = tgWebApp.viewportHeight || window.innerHeight || 844;
@@ -956,7 +930,7 @@
       const tgWrap = document.getElementById('tg-login-wrap');
       if (!dot || !label) return;
       const colors = { ok: 'bg-emerald-500', sync: 'bg-amber-400 animate-pulse', err: 'bg-rose-500', off: 'bg-slate-400' };
-      dot.className = `w-2.5 h-2.5 rounded-full ${colors[mode] || colors.off}`;
+      dot.className = `absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-lavender ${colors[mode] || colors.off}`;
       label.textContent = text;
       const isTgAuth = !!(tgUser || currentUser?.uid?.startsWith('tg_'));
       const isLoggedIn = isTgAuth || !!currentUser;
@@ -1549,10 +1523,10 @@
       const cls = type === 'err'
         ? 'bg-orange text-cream border border-cream/25'
         : type === 'info'
-          ? 'bg-charcoal text-cream border border-lime/25'
+          ? 'bg-charcoal text-cream border border-lime/30'
           : 'bg-lime text-forest border border-forest/20';
-      el.className = `pointer-events-auto px-4 py-3 rounded-[14px] text-xs font-bold shadow-xl flex items-center gap-2.5 ${cls}`;
-      el.innerHTML = `<span class="text-sm leading-none">${icon}</span><span>${msg}</span>`;
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-[14px] text-xs font-bold shadow-lg flex items-center gap-2 ${cls}`;
+      el.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
       box.appendChild(el);
       setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2800);
     }
@@ -1663,7 +1637,7 @@
         const bg = achPalette[idx % achPalette.length];
         const tEsc = a.title.replace(/'/g, "\\'");
         const dEsc = a.desc.replace(/'/g, "\\'");
-        return `<button type="button" onclick="window.__toast('${tEsc}: ${dEsc}', '${a.icon}', 'info')" class="aspect-square flex items-center justify-center text-2xl transition active:scale-95 ${ok ? 'opacity-100' : 'opacity-30'}" style="background:${bg};" title="${a.title}: ${a.desc}">${a.icon}</button>`;
+        return `<button type="button" onclick="window.__toast('${tEsc}: ${dEsc}', '${a.icon}', '${ok ? 'ok' : 'info'}')" class="aspect-square flex items-center justify-center text-2xl transition active:scale-95 ${ok ? 'opacity-100' : 'opacity-30'}" style="background:${bg};" aria-label="${a.title}">${a.icon}</button>`;
       }).join('');
 
       const deck = getDeckConfig();
@@ -1686,7 +1660,9 @@
         btn.className = `mode-tab h-full flex items-center justify-center text-[13px] transition ${active ? (tabColors[btn.dataset.mode] || 'bg-lavender text-charcoal font-bold') : 'text-forest/70 font-normal hover:text-forest'}`;
       });
       const isVerbs = currentDeck === 'verbs', isGuess = currentMode === 'guess';
+      const showChipsRow = (isVerbs && !isGuess) || isGuess;
       document.getElementById('table-filters-row').classList.remove('hidden');
+      document.getElementById('filters-chips-row').classList.toggle('hidden', !showChipsRow);
       document.getElementById('pattern-filter-row').classList.toggle('hidden', !isVerbs || isGuess);
       document.getElementById('fav-filter-pill').classList.toggle('hidden', isGuess);
       document.querySelectorAll('.pattern-btn').forEach(btn => {
@@ -1695,7 +1671,7 @@
       });
       const favPill = document.getElementById('fav-filter-pill');
       if (favPill) favPill.className = `w-[42px] h-[42px] rounded-[14px] flex items-center justify-center shrink-0 transition ${currentStatus === 'fav' ? 'bg-forest text-orange' : 'bg-cream text-orchid'}`;
-      const hideLabels = currentDeck === 'phrasal' ? { v1: 'Глагол', base: 'Основа', v2: 'Предлог', v3: null, ru: 'Перевод' } : currentDeck === 'idioms' ? { v1: 'Идиома', base: null, v2: 'Буквально', v3: null, ru: 'Смысл' } : { v1: 'V1', base: null, v2: 'V2', v3: 'V3', ru: 'Перевод' };
+      const hideLabels = currentDeck === 'phrasal' ? { v1: null, base: 'Основа', v2: 'Предлог', v3: null, ru: 'Перевод' } : currentDeck === 'idioms' ? { v1: 'Идиома', base: null, v2: 'Буквально', v3: null, ru: 'Смысл' } : { v1: 'V1', base: null, v2: 'V2', v3: 'V3', ru: 'Перевод' };
       document.querySelectorAll('.hide-col-btn').forEach(btn => {
         const key = btn.dataset.hide, label = hideLabels[key];
         if (!label) { btn.classList.add('hidden'); return; }
@@ -1744,7 +1720,7 @@
           titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.v1}</span> <span class="text-charcoal/50">—</span> <span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV2)}"${blurEvt(hideV2)}>${v.v2}</span> <span class="text-charcoal/50">—</span> <span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV3)}"${blurEvt(hideV3)}>${v.v3}</span>`;
           subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
         } else if (currentDeck === 'phrasal') {
-          titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV1 || hideBase)}"${blurEvt(hideV1 || hideBase)}>${v.base}</span> <span class="font-mono font-bold text-[15px] text-forest ${blurCls(hideV1 || hideV2)}"${blurEvt(hideV1 || hideV2)}>${v.particle}</span>`;
+          titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideBase)}"${blurEvt(hideBase)}>${v.base}</span> <span class="font-mono font-bold text-[15px] text-forest ${blurCls(hideV2)}"${blurEvt(hideV2)}>${v.particle}</span>`;
           subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
         } else {
           titleHtml = `<span class="font-bold text-[15px] text-charcoal ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.id}</span>`;
@@ -1794,15 +1770,11 @@
       document.getElementById('fav-screen-counter').textContent = `${list.length}/${cfg.items.length}`;
       document.querySelectorAll('.fav-tab').forEach(btn => {
         const active = btn.dataset.favTab === favDeck;
-        btn.className = `fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.1] transition ${active ? 'bg-lime text-charcoal font-bold' : 'text-forest/70 font-normal hover:text-forest'}`;
+        btn.className = `fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.15] transition ${active ? 'bg-orchid text-charcoal font-bold' : 'text-forest/70 font-normal hover:text-forest'}`;
       });
       const box = document.getElementById('fav-cards-list');
       const empty = document.getElementById('fav-empty-state');
-      if (!list.length) {
-        box.innerHTML = '';
-        empty.classList.remove('hidden');
-        return;
-      }
+      if (!list.length) { box.innerHTML = ''; empty.classList.remove('hidden'); return; }
       empty.classList.add('hidden');
       const escAttr = (s) => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
       box.innerHTML = list.map(v => {
@@ -1814,7 +1786,7 @@
           titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal">${v.v1} — ${v.v2} — ${v.v3}</span>`;
           subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'}">${v.ru}</span>`;
         } else if (favDeck === 'phrasal') {
-          titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal">${v.base}</span> <span class="font-mono font-bold text-[15px] text-forest">${v.particle}</span>`;
+          titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal">${v.base} <span class="text-forest">${v.particle}</span></span>`;
           subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'}">${v.ru}</span>`;
         } else {
           titleHtml = `<span class="font-bold text-[15px] text-charcoal">${v.id}</span>`;
@@ -1855,20 +1827,13 @@
         </div>`;
       }).join('');
     }
-    window.toggleFavExpand = function(key) {
-      if (favExpandedRows.has(key)) favExpandedRows.delete(key);
-      else favExpandedRows.add(key);
-      renderFavoritesScreen();
-    };
-    function updateScreenLock() {
-      const isHome = currentScreen === 'home';
-      const isLearn = currentScreen === 'learn';
-      const isQuizOrSprint = currentScreen === 'study' && (currentMode === 'quiz' || currentMode === 'sprint');
-      const lock = isHome || isLearn || isQuizOrSprint;
-      document.querySelector('.app-shell')?.classList.toggle('is-home-locked', isHome);
-      document.body.classList.toggle('is-home-locked', isHome);
-      document.querySelector('.app-shell')?.classList.toggle('is-screen-locked', lock);
-      document.body.classList.toggle('is-screen-locked', lock);
+    window.toggleFavExpand = function(key) { if (favExpandedRows.has(key)) favExpandedRows.delete(key); else favExpandedRows.add(key); renderFavoritesScreen(); };
+    window.removeFavFromScreen = function(key) { const cfg = getDeckConfig(favDeck); delete cfg.favorites[key]; saveState(); renderFavoritesScreen(); updateHeaderUI(); };
+
+    function updateStudyScrollLock() {
+      const lock = currentScreen === 'study' && (currentMode === 'quiz' || currentMode === 'sprint');
+      document.querySelector('.app-shell')?.classList.toggle('is-study-locked', lock);
+      document.body.classList.toggle('is-study-locked', lock);
     }
 
     function showScreen(screen) {
@@ -1879,7 +1844,10 @@
         el.classList.toggle('hidden', s !== screen);
         el.classList.toggle('flex', s === screen);
       });
-      updateScreenLock();
+      const isHome = screen === 'home';
+      document.querySelector('.app-shell')?.classList.toggle('is-home-locked', isHome);
+      document.body.classList.toggle('is-home-locked', isHome);
+      updateStudyScrollLock();
       const navTarget = screen === 'study' ? 'learn' : (screen === 'favorites' ? 'profile' : screen);
       document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === navTarget));
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1897,7 +1865,7 @@
     }
 
     function updateAllUI() {
-      updateHeaderUI(); updateFilterButtons();
+      updateHeaderUI(); updateFilterButtons(); updateStudyScrollLock();
       const guessControls = document.getElementById('guess-controls');
       guessControls.classList.toggle('hidden', currentMode !== 'guess');
       guessControls.classList.toggle('flex', currentMode === 'guess');
@@ -1906,9 +1874,7 @@
       document.getElementById('view-quiz').classList.toggle('flex', currentMode === 'quiz');
       document.getElementById('view-sprint').classList.toggle('hidden', currentMode !== 'sprint');
       document.getElementById('view-sprint').classList.toggle('flex', currentMode === 'sprint');
-      updateScreenLock();
       if (currentMode === 'table' || currentMode === 'guess') renderTable();
-      if (currentScreen === 'favorites') renderFavoritesScreen();
     }
 
     function switchMode(mode) { currentMode = mode; updateAllUI(); if (mode === 'quiz') nextQuizQuestion(); }
@@ -1938,7 +1904,7 @@
       document.getElementById('quiz-level-badge').textContent = quizVerb.lvl;
       document.getElementById('quiz-stars').textContent = renderStars(deck.mastery[key] || 0);
       const v3Wrap = document.getElementById('quiz-v3-wrap'), v2Input = document.getElementById('quiz-input-v2'), v3Input = document.getElementById('quiz-input-v3');
-      const baseInputCls = 'w-full h-[56px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender';
+      const baseInputCls = 'w-full h-[52px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender';
       v2Input.value = ''; v3Input.value = ''; v2Input.disabled = false; v3Input.disabled = false;
       v2Input.className = baseInputCls; v3Input.className = baseInputCls;
       document.getElementById('quiz-feedback').classList.add('hidden');
@@ -1946,23 +1912,23 @@
       document.getElementById('quiz-submit-btn').classList.remove('hidden');
       document.getElementById('quiz-hint-btn').classList.remove('hidden');
 
-      const qv1 = document.getElementById('quiz-v1');
+      const qTitle = document.getElementById('quiz-v1');
       if (currentDeck === 'verbs') {
-        qv1.className = 'font-display text-[52px] leading-none font-normal tracking-tight text-forest break-words';
-        qv1.textContent = quizVerb.v1;
+        qTitle.className = 'font-display text-[52px] leading-none font-normal tracking-tight text-forest break-words';
+        qTitle.textContent = quizVerb.v1;
         document.getElementById('quiz-ru').textContent = quizVerb.ru;
         document.getElementById('quiz-label-v2').textContent = 'Yesterday I ...';
         document.getElementById('quiz-label-v3').textContent = 'I have already ...';
         v2Input.placeholder = 'V2'; v3Input.placeholder = 'V3'; v3Wrap.classList.remove('hidden');
       } else if (currentDeck === 'phrasal') {
-        qv1.className = 'font-display text-[52px] leading-none font-normal tracking-tight text-forest break-words';
-        qv1.textContent = `${quizVerb.base} ___`;
+        qTitle.className = 'font-display text-[48px] leading-none font-normal tracking-tight text-forest break-words';
+        qTitle.textContent = `${quizVerb.base} ___`;
         document.getElementById('quiz-ru').textContent = quizVerb.ru;
         document.getElementById('quiz-label-v2').textContent = 'Предлог / частица';
         v2Input.placeholder = 'Например: up, off, out of...'; v3Wrap.classList.add('hidden');
       } else {
-        qv1.className = 'font-display text-[32px] leading-[33.6px] font-medium tracking-tight text-forest break-words';
-        qv1.textContent = quizVerb.ru;
+        qTitle.className = 'font-display text-[32px] leading-[33.6px] font-medium tracking-tight text-forest break-words';
+        qTitle.textContent = quizVerb.ru;
         document.getElementById('quiz-ru').textContent = `Буквально: «${quizVerb.literal}»`;
         document.getElementById('quiz-label-v2').textContent = 'Идиома на английском';
         v2Input.placeholder = 'Введите фразу целиком...'; v3Wrap.classList.add('hidden');
@@ -1988,7 +1954,7 @@
         const prev = deck.mastery[key] || 0, next = Math.min(3, prev + 1);
         deck.mastery[key] = next; delete deck.mistakes[key];
         const gained = Math.round((prev >= 3 ? 2 : 10) * ((quizHintUsed || prev >= 3) ? 1 : getQuizMultiplier(quizStreak)));
-        fb.className = 'rounded-[14px] p-3.5 text-sm font-medium bg-lime text-forest border border-forest/20';
+        fb.className = 'rounded-[14px] p-3 text-sm font-medium bg-lime text-forest';
         fb.innerHTML = currentDeck === 'verbs' ? `✓ Верно! <strong>${quizVerb.v1} — ${quizVerb.v2} — ${quizVerb.v3}</strong> (+${gained} XP)` : `✓ Верно! <strong>${quizVerb.id}</strong> (+${gained} XP)`;
         v2Input.classList.add('!border-lime', '!bg-lime/25', '!text-cream');
         v3Input.classList.add('!border-lime', '!bg-lime/25', '!text-cream');
@@ -1999,8 +1965,8 @@
         quizStreak = 0;
         const prev = deck.mastery[key] || 0; if (prev > 0) deck.mastery[key] = prev - 1;
         deck.mistakes[key] = true;
-        fb.className = 'rounded-[14px] p-3.5 text-sm font-medium bg-orange text-cream border border-cream/25';
-        fb.innerHTML = currentDeck === 'verbs' ? `✕ Правильный ответ: <strong class="font-mono">${quizVerb.v2} — ${quizVerb.v3}</strong>` : `✕ Правильный ответ: <strong class="font-mono">${quizVerb.id}</strong>`;
+        fb.className = 'rounded-[14px] p-3 text-sm font-medium bg-orange text-cream';
+        fb.innerHTML = currentDeck === 'verbs' ? `× Правильный ответ: <strong class="font-mono">${quizVerb.v2} — ${quizVerb.v3}</strong>` : `× Правильный ответ: <strong class="font-mono">${quizVerb.id}</strong>`;
         if (!okV2) v2Input.classList.add('!border-orange', '!bg-orange/20', '!text-cream');
         if (!okV3) v3Input.classList.add('!border-orange', '!bg-orange/20', '!text-cream');
         card.classList.remove('animate-shake'); void card.offsetWidth; card.classList.add('animate-shake');
@@ -2064,13 +2030,17 @@
       if (currentDeck === 'verbs') {
         correct = `${sprintCurrentVerb.v2} — ${sprintCurrentVerb.v3}`;
         options = generateTrickyDistractors(sprintCurrentVerb);
-        document.getElementById('sprint-v1').textContent = sprintCurrentVerb.v1;
+        const sv1 = document.getElementById('sprint-v1');
+        sv1.className = 'font-display text-[56px] leading-none font-normal';
+        sv1.textContent = sprintCurrentVerb.v1;
         document.getElementById('sprint-ru').textContent = sprintCurrentVerb.ru;
       } else {
         correct = sprintCurrentVerb.ru;
         const others = validItems.filter(x => deck.keyOf(x) !== deck.keyOf(sprintCurrentVerb)).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.ru);
         options = [correct, ...others].sort(() => Math.random() - 0.5);
-        document.getElementById('sprint-v1').textContent = sprintCurrentVerb.id;
+        const sv1 = document.getElementById('sprint-v1');
+        sv1.className = currentDeck === 'idioms' ? 'font-display text-[30px] leading-[1.08] font-medium' : 'font-display text-[44px] leading-none font-normal';
+        sv1.textContent = sprintCurrentVerb.id;
         document.getElementById('sprint-ru').textContent = currentDeck === 'idioms' ? `Буквально: «${sprintCurrentVerb.literal}»` : 'Выбери перевод';
       }
       const box = document.getElementById('sprint-options');
@@ -2081,13 +2051,13 @@
           const key = deck.keyOf(sprintCurrentVerb);
           if (btn.dataset.opt === correct) {
             sprintScore += 1; addXp((deck.mastery[key] || 0) >= 3 ? 1 : 3, '');
-            btn.classList.add('!bg-lime', '!text-forest', '!border-forest/30'); sfxSuccess();
+            btn.classList.add('!bg-forest', '!text-cream', '!border-forest'); sfxSuccess();
           } else {
             sprintWrong += 1;
             const prev = deck.mastery[key] || 0; if (prev > 0) deck.mastery[key] = prev - 1;
             deck.mistakes[key] = true;
             btn.classList.add('!bg-orange', '!text-cream', '!border-orange');
-            box.querySelectorAll('.sprint-opt-btn').forEach(b => { if (b.dataset.opt === correct) b.classList.add('!bg-lime', '!text-forest', '!border-forest/30'); });
+            box.querySelectorAll('.sprint-opt-btn').forEach(b => { if (b.dataset.opt === correct) b.classList.add('!bg-lime', '!text-forest', '!border-forest'); });
             sfxError(); saveState();
           }
           document.getElementById('sprint-score').textContent = sprintScore;
@@ -2121,17 +2091,9 @@
       dmTile.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDailyMix(); } });
       document.querySelectorAll('.learn-deck-card').forEach(btn => btn.addEventListener('click', () => openDeck(btn.dataset.openDeck, 'table')));
       document.getElementById('study-back-btn').addEventListener('click', () => showScreen('learn'));
-      document.getElementById('profile-fav-btn').addEventListener('click', () => {
-        favExpandedRows.clear();
-        showScreen('favorites');
-        renderFavoritesScreen();
-      });
+      document.getElementById('profile-fav-btn').addEventListener('click', () => { favDeck = currentDeck || 'verbs'; favExpandedRows.clear(); renderFavoritesScreen(); showScreen('favorites'); });
       document.getElementById('fav-back-btn').addEventListener('click', () => showScreen('profile'));
-      document.querySelectorAll('.fav-tab').forEach(btn => btn.addEventListener('click', () => {
-        favDeck = btn.dataset.favTab;
-        favExpandedRows.clear();
-        renderFavoritesScreen();
-      }));
+      document.querySelectorAll('.fav-tab').forEach(btn => btn.addEventListener('click', () => { favDeck = btn.dataset.favTab; favExpandedRows.clear(); renderFavoritesScreen(); }));
       document.querySelectorAll('.mode-tab').forEach(btn => btn.addEventListener('click', () => switchMode(btn.dataset.mode)));
       document.querySelectorAll('.pattern-btn').forEach(btn => btn.addEventListener('click', () => { currentPattern = btn.dataset.pattern; updateFilterButtons(); renderTable(); }));
       document.getElementById('fav-filter-pill').addEventListener('click', () => { currentStatus = currentStatus === 'fav' ? 'all' : 'fav'; document.getElementById('status-filter').value = currentStatus; updateFilterButtons(); renderTable(); });
@@ -2145,19 +2107,25 @@
       settingsBtn.addEventListener('click', (e) => { e.stopPropagation(); settingsDropdown.classList.toggle('hidden'); });
       document.addEventListener('click', (e) => { if (!settingsWrap.contains(e.target)) settingsDropdown.classList.add('hidden'); });
       document.getElementById('quiz-form').addEventListener('submit', checkQuizAnswer);
+      document.getElementById('quiz-input-v2').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && currentDeck === 'verbs' && !quizAnswered) {
+          const v3Input = document.getElementById('quiz-input-v3');
+          if (v3Input && !v3Input.classList.contains('hidden')) {
+            e.preventDefault();
+            v3Input.focus();
+          }
+        }
+      });
       ['quiz-input-v2', 'quiz-input-v3'].forEach(id => {
         const inp = document.getElementById(id);
         if (!inp) return;
-        inp.addEventListener('focus', () => {
-          document.body.classList.add('keyboard-open');
-        });
-        inp.addEventListener('blur', () => {
-          setTimeout(() => {
-            const ae = document.activeElement;
-            if (ae && (ae.id === 'quiz-input-v2' || ae.id === 'quiz-input-v3')) return;
+        inp.addEventListener('focus', () => document.body.classList.add('keyboard-open'));
+        inp.addEventListener('blur', () => setTimeout(() => {
+          const a = document.activeElement;
+          if (a !== document.getElementById('quiz-input-v2') && a !== document.getElementById('quiz-input-v3')) {
             document.body.classList.remove('keyboard-open');
-          }, 120);
-        });
+          }
+        }, 120));
       });
       document.getElementById('quiz-hint-btn').addEventListener('click', giveQuizHint);
       document.getElementById('quiz-next-btn').addEventListener('click', nextQuizQuestion);
@@ -2274,7 +2242,6 @@
       document.getElementById('dm-progress-bar').style.width = `${total > 0 ? Math.min(100, (dmIndex / total) * 100) : 0}%`;
       document.getElementById('dm-counter-text').textContent = dmIndex < total ? `${dmIndex + 1} / ${total}` : `${total} / ${total}`;
       const isDark = !!(activeCard && activeCard.isDark);
-      const hdr = document.getElementById('dm-header'); hdr.classList.toggle('header-light', isDark); hdr.classList.toggle('header-dark', !isDark);
       const fnav = document.getElementById('dm-footer-nav'); if (fnav) { fnav.classList.toggle('nav-light', isDark); fnav.classList.toggle('nav-dark', !isDark); }
     }
     function dmBuildCardHTML(card) {
@@ -2283,15 +2250,18 @@
       const hiddenClass = dmButtonsHidden ? 'buttons-hidden' : '';
       const hintColor = card.isDark ? card.ink : '#1D1D1D', hintOpacity = card.isDark ? '0.35' : '0.15';
       const actions = `
-        <div class="flex items-center justify-between relative z-10 shrink-0 h-[28px]">
-          <span class="px-5 h-[28px] rounded-full flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
-          <div class="flex items-center gap-1.5">
-            <button type="button" data-action="fav" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
-            </button>
-            <button type="button" data-action="audio" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.ink}"/><path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/></svg>
-            </button>
+        <div class="relative z-10 shrink-0 flex flex-col gap-3">
+          <div class="text-center text-[12px] font-bold tracking-[0.12em] uppercase" style="color:${card.ink};">DAILY MIX</div>
+          <div class="flex items-center justify-between h-[28px]">
+            <span class="px-5 h-[28px] rounded-full flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="fav" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
+              </button>
+              <button type="button" data-action="audio" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.ink}"/><path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </button>
+            </div>
           </div>
         </div>`;
       return `
@@ -2320,7 +2290,6 @@
       clearTimeout(dmIdleTimer); clearTimeout(dmHintTimer);
       dmSetButtonsHidden(false);
       const gainedXP = dmRemembered.length * 5;
-      const hdr = document.getElementById('dm-header'); hdr.classList.remove('header-light'); hdr.classList.add('header-dark');
       document.getElementById('dm-progress-bar').style.width = '100%';
       document.getElementById('dm-counter-text').textContent = `${dmDeck.length} / ${dmDeck.length}`;
       document.getElementById('dm-stat-remember').textContent = dmRemembered.length;
@@ -2341,7 +2310,7 @@
       document.getElementById('dm-done-screen').classList.add('hidden');
       const activeCard = dmDeck[dmIndex], nextCard = dmDeck[dmIndex + 1];
       dmUpdateHeader(activeCard);
-      const revealColor = nextCard && nextCard.isDark ? '#F5F2E4' : '#124A1D';
+      const revealColor = activeCard && activeCard.isDark ? '#F5F2E4' : '#124A1D';
       document.getElementById('dm-bg-left').style.color = revealColor; document.getElementById('dm-bg-right').style.color = revealColor;
       if (nextCard) {
         const nextEl = document.createElement('div'); nextEl.className = 'sheet-card is-next'; nextEl.innerHTML = dmBuildCardHTML(nextCard); layer.appendChild(nextEl);
@@ -2382,7 +2351,7 @@
         if (dmAnimating || e.target.closest('[data-action]')) return;
         isDragging = true; moved = false; startX = e.clientX; startY = e.clientY; dx = 0;
         clearTimeout(dmIdleTimer); clearTimeout(dmHintTimer);
-        activeEl.classList.remove('animating', 'is-hinting');
+        activeEl.classList.remove('animating', 'is-hinting', 'fly-left', 'fly-right');
         if (nextEl) nextEl.classList.remove('animating');
         repBtn.classList.add('dragging'); remBtn.classList.add('dragging');
         activeEl.setPointerCapture(e.pointerId);
@@ -2454,16 +2423,14 @@
         if (card.deckType === 'verbs') checkMasteryAchievements();
         dmRemembered.push(card);
       }
-      const xOut = direction === 'right' ? '145%' : '-145%', rotOut = direction === 'right' ? 24 : -24;
       activeEl.classList.remove('is-hinting', 'animating', 'fly-left', 'fly-right');
+      activeEl.style.transform = '';
       void activeEl.offsetWidth;
-      if (fromSwipe) {
-        activeEl.classList.add('animating');
-        activeEl.style.transform = `translate(${xOut}, -36px) rotate(${rotOut}deg)`;
-      } else {
-        activeEl.classList.add(direction === 'right' ? 'fly-right' : 'fly-left');
+      activeEl.classList.add(direction === 'right' ? 'fly-right' : 'fly-left');
+      if (nextEl) {
+        nextEl.classList.add('animating');
+        requestAnimationFrame(() => { nextEl.style.transform = 'scale(1)'; });
       }
-      if (nextEl) { nextEl.classList.add('animating'); nextEl.style.transform = 'scale(1)'; }
       dmHistory.push({ card, direction });
       setTimeout(() => { dmIndex++; dmAnimating = false; dmRenderCards(); }, 480);
     }
