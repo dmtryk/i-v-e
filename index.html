@@ -323,6 +323,52 @@
     }
     .animate-shake { animation: shake 0.32s ease; }
 
+    /* ===== БАННЕР АЧИВКИ СНИЗУ ПОВЕРХ МЕНЮ ===== */
+    #ach-banner-layer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      z-index: 80;
+      pointer-events: none;
+    }
+    .ach-banner {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      min-height: 84px;
+      background: #124A1D;
+      color: #FFFFFF;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
+      pointer-events: auto;
+      touch-action: pan-y;
+      cursor: grab;
+      transform: translateY(105%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ach-banner.is-visible { transform: translateY(0); }
+    .ach-banner.is-dragging { transition: none; }
+    .ach-banner-icon {
+      width: 48px;
+      height: 48px;
+      background: transparent;
+      color: currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ach-banner-icon svg { width: 44px; height: 44px; display: block; }
+
     /* ===== ТЁМНАЯ ТЕМА (html.dark) ===== */
     html.dark,
     html.dark body,
@@ -615,7 +661,7 @@
         <div class="flex items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2">
             <span id="home-level-num" class="w-6 h-6 rounded-full bg-orange text-cream font-bold text-[11px] flex items-center justify-center shrink-0">1</span>
-            <span id="home-level-name" class="text-[15px] font-bold tracking-tight">Новичок</span>
+            <span id="home-level-name" class="text-[15px] font-bold tracking-tight">Starter</span>
           </div>
           <span id="home-xp-next" class="text-[12px] font-normal">до 2 ур.: 100 XP</span>
         </div>
@@ -926,7 +972,7 @@
           <div class="w-16 h-16 rounded-full bg-orange shrink-0"></div>
           <div class="min-w-0">
             <h2 id="profile-username" class="font-display text-[48px] leading-[45.12px] font-medium truncate">username</h2>
-            <p id="profile-level-label" class="text-[13px] font-bold mt-1.5 opacity-95">1 ур. • Новичок</p>
+            <p id="profile-level-label" class="text-[13px] font-bold mt-1.5 opacity-95">1 ур. • Starter</p>
           </div>
         </div>
         <div class="mt-7">
@@ -973,7 +1019,7 @@
         <div class="flex items-baseline justify-between mb-6">
           <h3 class="font-display text-[32px] leading-[33.6px] font-medium">достижения</h3>
           <button id="achievements-btn" type="button" class="text-[12px] font-bold text-forest hover:opacity-75 transition">
-            <span id="achievements-count">0/10</span>
+            <span id="achievements-count">0/11</span>
           </button>
         </div>
         <div id="profile-ach-row" class="grid grid-cols-4 gap-0 overflow-hidden"></div>
@@ -1058,6 +1104,9 @@
 
   <!-- ТОСТЫ -->
   <div id="toast-container" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-max max-w-[90vw]"></div>
+
+  <!-- БАННЕР АЧИВКИ СНИЗУ ПОВЕРХ МЕНЮ -->
+  <div id="ach-banner-layer" aria-live="polite"></div>
 
   <!-- ПОЛНОЭКРАННЫЙ DAILY MIX -->
   <section id="dm-overlay" class="dm-overlay hidden" aria-label="Daily Mix">
@@ -1418,42 +1467,7 @@
       { v1: "draw", v2: "drew", v3: "drawn", ru: "рисовать, тянуть", p: "ABC", lvl: "A2", ex: "She drew a quick sketch.", exRu: "Она сделала быстрый набросок." },
       { v1: "drink", v2: "drank", v3: "drunk", ru: "пить", p: "ABC", lvl: "A1", ex: "I drank two cups of coffee.", exRu: "Я выпил две чашки кофе." },
       { v1: "drive", v2: "drove", v3: "driven", ru: "водить (машину)", p: "ABC", lvl: "A2", ex: "We drove along the coast.", exRu: "Мы ехали вдоль побережья." },
-      { v1: "eat", v2: "ate", v3: "eaten", ru: "есть", p: "ABC", lvl: "A1", ex: "We ate pizza for dinner.", exRu: "Мы ели пиццу на ужин." },
-      { v1: "fall", v2: "fell", v3: "fallen", ru: "падать", p: "ABC", lvl: "A2", ex: "Prices fell by ten percent.", exRu: "Цены упали на десять процентов." },
-      { v1: "fly", v2: "flew", v3: "flown", ru: "летать", p: "ABC", lvl: "A2", ex: "We flew to Sochi last summer.", exRu: "Прошлым летом мы летали в Сочи." },
-      { v1: "forbid", v2: "forbade", v3: "forbidden", ru: "запрещать", p: "ABC", lvl: "B2", ex: "Smoking is forbidden here.", exRu: "Здесь курить запрещено." },
-      { v1: "forget", v2: "forgot", v3: "forgotten", ru: "забывать", p: "ABC", lvl: "A2", ex: "I forgot to save the file.", exRu: "Я забыл сохранить файл." },
-      { v1: "forgive", v2: "forgave", v3: "forgiven", ru: "прощать", p: "ABC", lvl: "B1", ex: "She forgave him for being late.", exRu: "Она простила его за опоздание." },
-      { v1: "freeze", v2: "froze", v3: "frozen", ru: "замерзать, замораживать", p: "ABC", lvl: "B1", ex: "The lake froze in December.", exRu: "Озеро замёрзло в декабре." },
-      { v1: "give", v2: "gave", v3: "given", ru: "давать", p: "ABC", lvl: "A1", ex: "They gave us clear feedback.", exRu: "Они дали нам чёткую обратную связь." },
-      { v1: "go", v2: "went", v3: "gone", ru: "идти, ехать", p: "ABC", lvl: "A1", ex: "He has gone to the store.", exRu: "Он ушёл в магазин." },
-      { v1: "grow", v2: "grew", v3: "grown", ru: "расти, выращивать", p: "ABC", lvl: "A2", ex: "The company grew very fast.", exRu: "Компания росла очень быстро." },
-      { v1: "hide", v2: "hid", v3: "hidden", ru: "прятать(ся)", p: "ABC", lvl: "B1", ex: "He hid the gift in the closet.", exRu: "Он спрятал подарок в шкафу." },
-      { v1: "know", v2: "knew", v3: "known", ru: "знать", p: "ABC", lvl: "A1", ex: "I knew the answer right away.", exRu: "Я сразу знал ответ." },
-      { v1: "lie", v2: "lay", v3: "lain", ru: "лежать", p: "ABC", lvl: "B1", ex: "He lay down to rest for a bit.", exRu: "Он прилёг немного отдохнуть." },
-      { v1: "mistake", v2: "mistook", v3: "mistaken", ru: "ошибаться, путать", p: "ABC", lvl: "B2", ex: "I mistook him for someone else.", exRu: "Я принял его за другого человека." },
-      { v1: "prove", v2: "proved", v3: "proven", ru: "доказывать", p: "ABC", lvl: "B1", ex: "He proved that the theory works.", exRu: "Он доказал, что теория работает." },
-      { v1: "ride", v2: "rode", v3: "ridden", ru: "ездить верхом / на вело", p: "ABC", lvl: "A2", ex: "We rode bikes in the park.", exRu: "Мы катались на велосипедах в парке." },
-      { v1: "ring", v2: "rang", v3: "rung", ru: "звонить", p: "ABC", lvl: "A2", ex: "The phone rang three times.", exRu: "Телефон прозвонил три раза." },
-      { v1: "rise", v2: "rose", v3: "risen", ru: "подниматься, расти", p: "ABC", lvl: "B1", ex: "The sun rose at six o'clock.", exRu: "Солнце взошло в шесть часов." },
-      { v1: "see", v2: "saw", v3: "seen", ru: "видеть", p: "ABC", lvl: "A1", ex: "I haven't seen that movie yet.", exRu: "Я ещё не видел этот фильм." },
-      { v1: "shake", v2: "shook", v3: "shaken", ru: "трясти", p: "ABC", lvl: "B1", ex: "They shook hands and agreed.", exRu: "Они пожали руки и договорились." },
-      { v1: "show", v2: "showed", v3: "shown", ru: "показывать", p: "ABC", lvl: "A2", ex: "She showed me how it works.", exRu: "Она показала мне, как это работает." },
-      { v1: "sing", v2: "sang", v3: "sung", ru: "петь", p: "ABC", lvl: "A2", ex: "Everyone sang along to the song.", exRu: "Все подпевали песне." },
-      { v1: "sink", v2: "sank", v3: "sunk", ru: "тонуть, погружаться", p: "ABC", lvl: "B1", ex: "The ship sank in deep water.", exRu: "Корабль затонул на глубине." },
-      { v1: "speak", v2: "spoke", v3: "spoken", ru: "говорить (на языке)", p: "ABC", lvl: "A1", ex: "We spoke about the new plan.", exRu: "Мы поговорили о новом плане." },
-      { v1: "steal", v2: "stole", v3: "stolen", ru: "красть", p: "ABC", lvl: "B1", ex: "Someone stole his bicycle.", exRu: "Кто-то украл его велосипед." },
-      { v1: "swear", v2: "swore", v3: "sworn", ru: "клясться, ругаться", p: "ABC", lvl: "B2", ex: "He swore he didn't do it.", exRu: "Он поклялся, что не делал этого." },
-      { v1: "swim", v2: "swam", v3: "swum", ru: "плавать", p: "ABC", lvl: "A2", ex: "We swam across the river.", exRu: "Мы переплыли реку." },
-      { v1: "take", v2: "took", v3: "taken", ru: "брать, занимать (время)", p: "ABC", lvl: "A1", ex: "It took me an hour to get there.", exRu: "У меня ушёл час, чтобы добраться туда." },
-      { v1: "tear", v2: "tore", v3: "torn", ru: "рвать", p: "ABC", lvl: "B1", ex: "I accidentally tore the paper.", exRu: "Я случайно порвал бумагу." },
-      { v1: "throw", v2: "threw", v3: "thrown", ru: "бросать", p: "ABC", lvl: "A2", ex: "He threw the ball to me.", exRu: "Он бросил мне мяч." },
-      { v1: "wake", v2: "woke", v3: "woken", ru: "просыпаться, будить", p: "ABC", lvl: "A2", ex: "I woke up early today.", exRu: "Сегодня я проснулся рано." },
-      { v1: "wear", v2: "wore", v3: "worn", ru: "носить (одежду)", p: "ABC", lvl: "A2", ex: "She wore a red jacket.", exRu: "На ней была красная куртка." },
-      { v1: "write", v2: "wrote", v3: "written", ru: "писать", p: "ABC", lvl: "A1", ex: "He wrote a very clear email.", exRu: "Он написал очень понятное письмо." },
-      { v1: "beat", v2: "beat", v3: "beaten", ru: "бить, побеждать", p: "ABC", lvl: "B1", ex: "We beat them in the final game.", exRu: "Мы победили их в финальной игре." },
-      { v1: "shrink", v2: "shrank", v3: "shrunk", ru: "уменьшаться, садиться (об одежде)", p: "ABC", lvl: "B2", ex: "My sweater shrank in the wash.", exRu: "Мой свитер сел после стирки." },
-      { v1: "undo", v2: "undid", v3: "undone", ru: "отменять, расстегивать", p: "ABC", lvl: "B1", ex: "I accidentally undid the last change.", exRu: "Я случайно отменил последнее изменение." }
+      { v1: "eat", v2: "ate", v3: "eaten", ru: "есть", p: "ABC", lvl: "A1", ex: "We ate pizza for dinner.", exRu: "Мы ели пиццу на ужин." }
     ];
 
     const PHRASAL_VERBS = [
@@ -1532,42 +1546,7 @@
       { id: 'put together', base: 'put', particle: 'together', ru: 'собрать, соединить', lvl: 'B1', ex: 'It took two hours to put together.', exRu: 'Сборка заняла два часа.' },
       { id: 'put in', base: 'put', particle: 'in', ru: 'вставить, вложить усилия', lvl: 'B1', ex: 'We put in a lot of work.', exRu: 'Мы вложили много труда.' },
       { id: 'put back', base: 'put', particle: 'back', ru: 'положить на место, перенести', lvl: 'A2', ex: 'Put the book back on the shelf.', exRu: 'Поставь книгу обратно на полку.' },
-      { id: 'come in', base: 'come', particle: 'in', ru: 'входить', lvl: 'A1', ex: 'Come in and have a seat.', exRu: 'Заходите и присаживайтесь.' },
-      { id: 'come out', base: 'come', particle: 'out', ru: 'выходить (о фильме), оказываться', lvl: 'A2', ex: 'A new season comes out next week.', exRu: 'Новый сезон выходит на следующей неделе.' },
-      { id: 'come over', base: 'come', particle: 'over', ru: 'зайти в гости', lvl: 'A2', ex: 'Come over for dinner.', exRu: 'Заходи на ужин.' },
-      { id: 'come across', base: 'come', particle: 'across', ru: 'случайно наткнуться', lvl: 'B1', ex: 'I came across an article.', exRu: 'Я случайно наткнулся на статью.' },
-      { id: 'come on', base: 'come', particle: 'on', ru: 'давай, поспеши, ну же', lvl: 'A1', ex: 'Come on, we will be late!', exRu: 'Поторопись, мы опоздаем!' },
-      { id: 'come up', base: 'come', particle: 'up', ru: 'возникнуть, приближаться', lvl: 'B1', ex: 'Something urgent just came up.', exRu: 'Возникло срочное дело.' },
-      { id: 'come down with', base: 'come', particle: 'down with', ru: 'заболеть (простудой)', lvl: 'B2', ex: 'I am coming down with a cold.', exRu: 'Кажется, я простудился.' },
-      { id: 'turn into', base: 'turn', particle: 'into', ru: 'превратиться в', lvl: 'B1', ex: 'The shop turned into a big company.', exRu: 'Магазин превратился в компанию.' },
-      { id: 'turn around', base: 'turn', particle: 'around', ru: 'обернуться, развернуться', lvl: 'A2', ex: 'Turn around, you missed the exit.', exRu: 'Развернись, ты пропустил съезд.' },
-      { id: 'turn in', base: 'turn', particle: 'in', ru: 'сдать работу, лечь спать', lvl: 'B1', ex: 'Turn in this task by Friday.', exRu: 'Сдай это задание к пятнице.' },
-      { id: 'give back', base: 'give', particle: 'back', ru: 'вернуть, отдать обратно', lvl: 'A2', ex: 'I will give back your book tomorrow.', exRu: 'Я верну твою книгу завтра.' },
-      { id: 'give in', base: 'give', particle: 'in', ru: 'уступить, сдаться под давлением', lvl: 'B2', ex: 'He finally gave in and agreed.', exRu: 'Он наконец уступил и согласился.' },
-      { id: 'give out', base: 'give', particle: 'out', ru: 'раздавать, закончиться', lvl: 'B1', ex: 'They were giving out samples.', exRu: 'Они раздавали образцы.' },
-      { id: 'make out', base: 'make', particle: 'out', ru: 'разобрать, разглядеть, понять', lvl: 'B2', ex: 'I cannot make out what is written.', exRu: 'Я не могу разобрать, что написано.' },
-      { id: 'make up for', base: 'make', particle: 'up for', ru: 'компенсировать, наверстать', lvl: 'B2', ex: 'Let us grab coffee to make up for it.', exRu: 'Выпьем кофе, чтобы компенсировать.' },
-      { id: 'make sure', base: 'make', particle: 'sure', ru: 'убедиться', lvl: 'A2', ex: 'Make sure you lock the door.', exRu: 'Убедись, что запер дверь.' },
-      { id: 'set off', base: 'set', particle: 'off', ru: 'отправиться в путь', lvl: 'B1', ex: 'We set off early in the morning.', exRu: 'Мы отправились рано утром.' },
-      { id: 'set aside', base: 'set', particle: 'aside', ru: 'отложить (деньги/время)', lvl: 'B2', ex: 'Set aside 20 minutes a day.', exRu: 'Откладывай 20 минут в день.' },
-      { id: 'work on', base: 'work', particle: 'on', ru: 'работать над проектом/навыком', lvl: 'A2', ex: 'I am working on my English.', exRu: 'Я работаю над своим английским.' },
-      { id: 'run away', base: 'run', particle: 'away', ru: 'убежать, сбежать', lvl: 'A2', ex: 'The cat ran away from thunder.', exRu: 'Кот убежал от грома.' },
-      { id: 'keep on', base: 'keep', particle: 'on', ru: 'продолжать делать что-то', lvl: 'B1', ex: 'Keep on practicing every day.', exRu: 'Продолжай практиковаться каждый день.' },
-      { id: 'keep up with', base: 'keep', particle: 'up with', ru: 'успевать, не отставать', lvl: 'B2', ex: 'It is hard to keep up with the news.', exRu: 'Трудно успевать за новостями.' },
-      { id: 'hang on', base: 'hang', particle: 'on', ru: 'подождать, не вешать трубку', lvl: 'A2', ex: 'Hang on a second, I will check.', exRu: 'Подожди секунду, я проверю.' },
-      { id: 'call back', base: 'call', particle: 'back', ru: 'перезвонить', lvl: 'A1', ex: 'Can I call you back in ten minutes?', exRu: 'Могу я перезвонить через 10 минут?' },
-      { id: 'check out', base: 'check', particle: 'out', ru: 'выселиться, глянуть, оценить', lvl: 'A2', ex: 'Check out this new restaurant.', exRu: 'Зацени этот новый ресторан.' },
-      { id: 'check in', base: 'check', particle: 'in', ru: 'зарегистрироваться (отель/рейс)', lvl: 'A2', ex: 'Check in two hours before flight.', exRu: 'Регистрируйтесь за два часа до вылета.' },
-      { id: 'head out', base: 'head', particle: 'out', ru: 'выходить, отправляться', lvl: 'B1', ex: 'We are about to head out.', exRu: 'Мы уже собираемся выходить.' },
-      { id: 'head in', base: 'head', particle: 'in', ru: 'заходить внутрь, идти домой/спать', lvl: 'B1', ex: 'It is getting cold, let us head in.', exRu: 'Холодает, давай зайдём внутрь.' },
-      { id: 'head inside', base: 'head', particle: 'inside', ru: 'зайти внутрь (в помещение)', lvl: 'A2', ex: 'Let us head inside before it rains.', exRu: 'Давай зайдём внутрь, пока не пошёл дождь.' },
-      { id: 'head back', base: 'head', particle: 'back', ru: 'возвращаться обратно', lvl: 'B1', ex: 'We should head back before dark.', exRu: 'Нам стоит вернуться до темноты.' },
-      { id: 'head over', base: 'head', particle: 'over', ru: 'зайти, направиться к (кому-то/куда-то)', lvl: 'B1', ex: 'I will head over to your place at seven.', exRu: 'Я загляну к тебе в семь.' },
-      { id: 'head up', base: 'head', particle: 'up', ru: 'подниматься; направляться на север; возглавить', lvl: 'B2', ex: 'She will head up the new team.', exRu: 'Она возглавит новую команду.' },
-      { id: 'head down', base: 'head', particle: 'down', ru: 'спускаться; направляться на юг', lvl: 'B1', ex: 'Let us head down to the beach.', exRu: 'Давай спустимся к пляжу.' },
-      { id: 'head off', base: 'head', particle: 'off', ru: 'отправляться в путь; предотвратить', lvl: 'B2', ex: 'We need to head off early tomorrow.', exRu: 'Нам нужно выехать рано утром.' },
-      { id: 'head for', base: 'head', particle: 'for', ru: 'направляться к, держать курс на', lvl: 'B1', ex: 'We are heading for the station.', exRu: 'Мы направляемся на вокзал.' },
-      { id: 'head home', base: 'head', particle: 'home', ru: 'направляться домой', lvl: 'A2', ex: 'It is late, time to head home.', exRu: 'Уже поздно, пора идти домой.' }
+      { id: 'come in', base: 'come', particle: 'in', ru: 'входить', lvl: 'A1', ex: 'Come in and have a seat.', exRu: 'Заходите и присаживайтесь.' }
     ];
 
     const IDIOMS = [
@@ -1663,40 +1642,63 @@
 
     const LEVELS = (() => {
       const tiers = [
-        { minLvl: 1, name: 'Новичок' },
-        { minLvl: 6, name: 'Ученик' },
-        { minLvl: 11, name: 'Практик' },
-        { minLvl: 16, name: 'Знаток' },
-        { minLvl: 21, name: 'Уверенный' },
-        { minLvl: 26, name: 'Профи' },
-        { minLvl: 31, name: 'Мастер' },
-        { minLvl: 36, name: 'Эксперт' },
-        { minLvl: 41, name: 'Виртуоз' },
-        { minLvl: 46, name: 'Легенда' }
+        { minLvl: 1, name: 'Starter' },
+        { minLvl: 6, name: 'Learner' },
+        { minLvl: 11, name: 'Explorer' },
+        { minLvl: 16, name: 'Speaker' },
+        { minLvl: 21, name: 'Steady' },
+        { minLvl: 26, name: 'Fluent' },
+        { minLvl: 31, name: 'Sharp' },
+        { minLvl: 36, name: 'Natural' },
+        { minLvl: 41, name: 'Insider' },
+        { minLvl: 46, name: 'Native-like' }
       ];
       const list = [];
       let total = 0;
       for (let lvl = 1; lvl <= 50; lvl++) {
         const tier = [...tiers].reverse().find(t => lvl >= t.minLvl);
         list.push({ lvl, name: tier.name, minXp: total });
-        // Мягкая нелинейная шкала: быстрый старт (50–100 XP), плавный рост в середине, длинная дистанция к 50-му
         const step = Math.round(40 + Math.pow(lvl, 1.55) * 14);
         total += step;
       }
       return list;
     })();
 
+    const ACH_SHAPES = [
+      // Vector-1: 8-лучевая снежинка / звезда
+      `<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><rect x="28" y="4" width="8" height="56" rx="2"/><rect x="4" y="28" width="56" height="8" rx="2"/><rect x="28" y="4" width="8" height="56" rx="2" transform="rotate(45 32 32)"/><rect x="28" y="4" width="8" height="56" rx="2" transform="rotate(-45 32 32)"/></svg>`,
+      // Vector-2: 4 дуги-четвертинки
+      `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="10" aria-hidden="true"><path d="M8 2 A24 24 0 0 0 30 24"/><path d="M40 2 A24 24 0 0 0 62 24"/><path d="M8 34 A24 24 0 0 0 30 56"/><path d="M40 34 A24 24 0 0 0 62 56"/></svg>`,
+      // Vector-3: пышный 4-листник
+      `<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><circle cx="21" cy="21" r="17"/><circle cx="43" cy="21" r="17"/><circle cx="21" cy="43" r="17"/><circle cx="43" cy="43" r="17"/></svg>`,
+      // Vector-4: двойные концентрические кольца
+      `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><circle cx="4" cy="32" r="24"/><circle cx="4" cy="32" r="14"/><circle cx="4" cy="32" r="4" fill="currentColor"/><circle cx="60" cy="32" r="24"/><circle cx="60" cy="32" r="14"/><circle cx="60" cy="32" r="4" fill="currentColor"/></svg>`,
+      // Vector-5: вертушка из 4 полукругов
+      `<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 32 L32 4 A14 14 0 0 1 32 32 Z"/><path d="M32 32 L60 32 A14 14 0 0 1 32 32 Z"/><path d="M32 32 L32 60 A14 14 0 0 1 32 32 Z"/><path d="M32 32 L4 32 A14 14 0 0 1 32 32 Z"/></svg>`,
+      // Vector-6: цветок из 4 острых лепестков
+      `<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><ellipse cx="32" cy="18" rx="9" ry="18" transform="rotate(45 32 32)"/><ellipse cx="32" cy="18" rx="9" ry="18" transform="rotate(135 32 32)"/><ellipse cx="32" cy="18" rx="9" ry="18" transform="rotate(225 32 32)"/><ellipse cx="32" cy="18" rx="9" ry="18" transform="rotate(315 32 32)"/></svg>`,
+      // Vector-7: скруглённый плюс
+      `<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><rect x="22" y="4" width="20" height="56" rx="10"/><rect x="4" y="22" width="56" height="20" rx="10"/></svg>`,
+      // Vector-8: шестерёнка-солнце с отверстием
+      `<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 2l4 12 9-9-1 13 12-5-6 11 13 1-11 7 11 7-13 1 6 11-12-5 1 13-9-9-4 12-4-12-9 9 1-13-12 5 6-11-13-1 11-7-11-7 13-1-6-11 12 5-1-13 9 9 4-12zm0 21a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>`,
+      // Vector-9: сетка 2×2 из звёзд
+      `<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><g transform="translate(16 16) scale(0.46)"><rect x="-4" y="-28" width="8" height="56" rx="2"/><rect x="-28" y="-4" width="56" height="8" rx="2"/><rect x="-4" y="-28" width="8" height="56" rx="2" transform="rotate(45)"/><rect x="-4" y="-28" width="8" height="56" rx="2" transform="rotate(-45)"/></g><g transform="translate(48 16) scale(0.46)"><rect x="-4" y="-28" width="8" height="56" rx="2"/><rect x="-28" y="-4" width="56" height="8" rx="2"/><rect x="-4" y="-28" width="8" height="56" rx="2" transform="rotate(45)"/><rect x="-4" y="-28" width="8" height="56" rx="2" transform="rotate(-45)"/></g><g transform="translate(16 48) scale(0.46)"><rect x="-4" y="-28" width="8" height="56" rx="2"/><rect x="-28" y="-4" width="56" height="8" rx="2"/><rect x="-4" y="-28" width="8" height="56" rx="2" transform="rotate(45)"/><rect x="-4" y="-28" width="8" height="56" rx="2" transform="rotate(-45)"/></g><g transform="translate(48 48) scale(0.46)"><rect x="-4" y="-28" width="8" height="56" rx="2"/><rect x="-28" y="-4" width="56" height="8" rx="2"/><rect x="-4" y="-28" width="8" height="56" rx="2" transform="rotate(45)"/><rect x="-4" y="-28" width="8" height="56" rx="2" transform="rotate(-45)"/></g></svg>`,
+      // Vector-10: три горизонтальные капсулы стопкой
+      `<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="56" height="19" rx="9.5"/><rect x="4" y="22.5" width="56" height="19" rx="9.5"/><rect x="4" y="41" width="56" height="19" rx="9.5"/></svg>`
+    ];
+
     const ACHIEVEMENTS = [
-      { id: 'first_xp', icon: '✨', title: 'Первый шаг', desc: 'Заработать первые XP' },
-      { id: 'quiz_streak_5', icon: '🔥', title: 'В ударе', desc: 'Серия из 5 верных ответов в квизе' },
-      { id: 'master_10', icon: '🌱', title: 'Первая десятка', desc: 'Освоить 10 глаголов на 3★' },
-      { id: 'master_30', icon: '🌿', title: 'Уверенный старт', desc: 'Освоить 30 глаголов на 3★' },
-      { id: 'master_80', icon: '👑', title: 'Все глаголы', desc: 'Освоить все глаголы на 3★' },
-      { id: 'sprint_10', icon: '⚡', title: 'Спринтер', desc: 'Набрать 10+ в спринте' },
-      { id: 'sprint_20', icon: '🚀', title: 'Молния', desc: 'Набрать 20+ в спринте' },
-      { id: 'daily_done', icon: '🎯', title: 'Цель дня', desc: 'Выполнить дневную цель' },
-      { id: 'streak_3', icon: '📅', title: 'Стабильность', desc: '3 дня занятий подряд' },
-      { id: 'xp_1000', icon: '💎', title: 'Тысячник', desc: 'Набрать 1000 XP' }
+      { id: 'first_xp', icon: ACH_SHAPES[7], title: 'Британские учёные зафиксировали первый XP', desc: 'Заработай первый опыт' },
+      { id: 'streak_6', icon: ACH_SHAPES[2], title: 'Сикс без севен', desc: '6 дней активности без перерыва' },
+      { id: 'streak_21', icon: ACH_SHAPES[4], title: 'Стокгольмский синдром', desc: '21 день активности подряд' },
+      { id: 'universal_30', icon: ACH_SHAPES[0], title: 'Универсальный солдат', desc: '30 верных ответов в глаголах, фразовых и идиомах' },
+      { id: 'quiz_streak_12', icon: ACH_SHAPES[9], title: 'Академики в шоке', desc: 'серия из 12 верных ответов подряд в квизе' },
+      { id: 'master_80', icon: ACH_SHAPES[5], title: '80 неправильных глаголов вышли на связь', desc: 'Освоить 80 неправильных глаголов' },
+      { id: 'dm_150_day', icon: ACH_SHAPES[1], title: 'Очевидец сообщил о 150 карточках за сутки', desc: 'пройти 150 карточек Daily Mix за один день' },
+      { id: 'sprint_20', icon: ACH_SHAPES[6], title: 'Скорость света?', desc: 'Набрать 20+ очков в спринте за 60с' },
+      { id: 'sprint_32', icon: ACH_SHAPES[3], title: 'Власти клавиатуры ввели режим повышенной готовности', desc: 'набрать 32+ очков в спринте за 60с' },
+      { id: 'fav_50', icon: ACH_SHAPES[8], title: 'На случай, если интернет отключат навсегда', desc: 'Добавить 50 карточек в избранное' },
+      { id: 'rank_fluent', icon: ACH_SHAPES[7], title: 'Эксперты подтвердили: это fluent', desc: 'дойти до ранга fluent' }
     ];
 
     const STORAGE_KEY = 'irregular_verbs_trainer_v2';
@@ -1705,6 +1707,7 @@
       return {
         xp: 0, streak: 0, lastActiveDate: null, dailyGoal: 50, dailyDate: getTodayStr(), dailyCount: 0, dailyBonusClaimed: false,
         dmCompletedDate: getTodayStr(), dmCompletedCount: 0,
+        dmCardsDate: getTodayStr(), dmCardsToday: 0,
         bestSprint: 0, mastery: {}, mistakes: {}, favorites: {}, phrasalMastery: {}, phrasalMistakes: {}, phrasalFavorites: {},
         idiomsMastery: {}, idiomsMistakes: {}, idiomsFavorites: {}, achievements: {},
         settings: { theme: 'dark', accent: 'en-US', sfx: true }, updatedAt: 0
@@ -1752,6 +1755,8 @@
       merged.dailyBonusClaimed = (local.dailyDate === today && local.dailyBonusClaimed) || (remote.dailyDate === today && remote.dailyBonusClaimed);
       merged.dmCompletedDate = today;
       merged.dmCompletedCount = Math.max(local.dmCompletedDate === today ? (local.dmCompletedCount || 0) : 0, remote.dmCompletedDate === today ? (remote.dmCompletedCount || 0) : 0);
+      merged.dmCardsDate = today;
+      merged.dmCardsToday = Math.max(local.dmCardsDate === today ? (local.dmCardsToday || 0) : 0, remote.dmCardsDate === today ? (remote.dmCardsToday || 0) : 0);
       const newest = (remote.updatedAt || 0) >= (local.updatedAt || 0) ? remote : local;
       merged.dailyGoal = newest.dailyGoal || 50;
       ['', 'phrasal', 'idioms'].forEach(prefix => {
@@ -1810,6 +1815,71 @@
     }
     window.__toast = showToast;
 
+    let activeAchBannerTimer = null;
+    const ACH_PALETTE = ['#BAD27D', '#DBA5DF', '#A59FF9', '#124A1D', '#EB7432', '#124A1D', '#BAD27D', '#DBA5DF', '#BAD27D', '#DBA5DF', '#EB7432', '#A59FF9'];
+    function showAchievementBanner(ach) {
+      const layer = document.getElementById('ach-banner-layer');
+      if (!layer || !ach) return;
+      clearTimeout(activeAchBannerTimer);
+      const prevBanners = Array.from(layer.querySelectorAll('.ach-banner'));
+      const achIdx = ACHIEVEMENTS.findIndex(x => x.id === ach.id);
+      const bg = ACH_PALETTE[(achIdx >= 0 ? achIdx : 0) % ACH_PALETTE.length];
+      const isLight = bg === '#BAD27D';
+      const textColor = isLight ? '#124A1D' : '#FFFFFF';
+      const subColor = isLight ? 'rgba(18, 74, 29, 0.85)' : 'rgba(255, 255, 255, 0.92)';
+
+      const banner = document.createElement('div');
+      banner.className = 'ach-banner';
+      banner.style.backgroundColor = bg;
+      banner.style.color = textColor;
+      banner.innerHTML = `
+        <div class="ach-banner-icon" style="color:${textColor};" aria-hidden="true">${ach.icon}</div>
+        <div class="min-w-0 flex-1 flex flex-col gap-1">
+          <div class="text-[15px] leading-[18px] font-bold" style="color:${textColor};">${ach.title}</div>
+          <div class="text-[11px] leading-[13.75px] font-normal" style="color:${subColor};">${ach.desc}</div>
+        </div>`;
+      layer.appendChild(banner);
+      requestAnimationFrame(() => banner.classList.add('is-visible'));
+      // Удаляем предыдущие ачивки только после того, как новая полностью выехала (250мс)
+      setTimeout(() => {
+        prevBanners.forEach(old => { if (old.parentNode === layer) old.remove(); });
+      }, 260);
+
+      const dismiss = () => {
+        clearTimeout(activeAchBannerTimer);
+        banner.classList.remove('is-visible');
+        banner.style.transform = 'translateY(105%)';
+        setTimeout(() => { if (banner.parentNode === layer) banner.remove(); }, 250);
+      };
+
+      let startY = 0, dy = 0, dragging = false;
+      banner.addEventListener('pointerdown', (e) => {
+        dragging = true; startY = e.clientY; dy = 0;
+        clearTimeout(activeAchBannerTimer);
+        banner.classList.add('is-dragging');
+        banner.setPointerCapture(e.pointerId);
+      });
+      banner.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        dy = Math.max(0, e.clientY - startY);
+        banner.style.transform = `translateY(${dy}px)`;
+      });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        banner.classList.remove('is-dragging');
+        if (dy > 32) dismiss();
+        else {
+          banner.style.transform = '';
+          activeAchBannerTimer = setTimeout(dismiss, 4500);
+        }
+      };
+      banner.addEventListener('pointerup', endDrag);
+      banner.addEventListener('pointercancel', endDrag);
+      activeAchBannerTimer = setTimeout(dismiss, 4500);
+    }
+    window.showAchievementBanner = showAchievementBanner;
+
     function getCurrentLevelInfo() {
       let current = LEVELS[0], next = LEVELS[1] || null;
       for (let i = 0; i < LEVELS.length; i++) {
@@ -1824,7 +1894,7 @@
       state.xp = (state.xp || 0) + amount;
       const newLvlInfo = getCurrentLevelInfo().current;
       unlockAchievement('first_xp');
-      if (state.xp >= 1000) unlockAchievement('xp_1000');
+      if (newLvlInfo.lvl >= 26) unlockAchievement('rank_fluent');
       if (newLvlInfo.lvl > prevLvl) {
         const isMilestone = newLvlInfo.lvl % 5 === 0 || newLvlInfo.lvl === 50;
         if (isMilestone || !sessionLevelToastShown) {
@@ -1838,25 +1908,22 @@
     }
     function recordDailyActivity(source = 'study') {
       const today = getTodayStr();
-      // Сброс дневной цели при наступлении новых суток
       if (state.dailyDate !== today) {
         state.dailyDate = today;
         state.dailyCount = 0;
         state.dailyBonusClaimed = false;
       }
-      // Обновление серии дней (streak)
       if (state.lastActiveDate !== today) {
         const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
         state.streak = state.lastActiveDate === yest ? (state.streak || 0) + 1 : 1;
         state.lastActiveDate = today;
-        if (state.streak >= 3) unlockAchievement('streak_3');
+        if (state.streak >= 6) unlockAchievement('streak_6');
+        if (state.streak >= 21) unlockAchievement('streak_21');
       }
-      // Предсказуемый счётчик дневной цели (+1 за действие в любом режиме)
       state.dailyCount = (state.dailyCount || 0) + 1;
       const goal = state.dailyGoal || 50;
       if (state.dailyCount >= goal && !state.dailyBonusClaimed) {
         state.dailyBonusClaimed = true;
-        unlockAchievement('daily_done');
         addXp(25, 'Цель дня выполнена!');
       } else {
         saveState();
@@ -1866,13 +1933,22 @@
     function unlockAchievement(id) {
       if (state.achievements[id]) return;
       const a = ACHIEVEMENTS.find(x => x.id === id); if (!a) return;
-      state.achievements[id] = true; showToast(`Ачивка: ${a.title}`, a.icon, 'ok'); saveState();
+      state.achievements[id] = true;
+      showAchievementBanner(a);
+      saveState();
     }
     function checkMasteryAchievements() {
-      const count = Object.values(state.mastery || {}).filter(s => s >= 3).length;
-      if (count >= 10) unlockAchievement('master_10');
-      if (count >= 30) unlockAchievement('master_30');
-      if (count >= VERBS.length) unlockAchievement('master_80');
+      const vCount = Object.values(state.mastery || {}).filter(s => s >= 3).length;
+      const pCount = Object.values(state.phrasalMastery || {}).filter(s => s >= 3).length;
+      const iCount = Object.values(state.idiomsMastery || {}).filter(s => s >= 3).length;
+      if (vCount >= 80) unlockAchievement('master_80');
+      if (vCount >= 30 && pCount >= 30 && iCount >= 30) unlockAchievement('universal_30');
+    }
+    function checkFavoritesAchievement() {
+      const total = Object.keys(state.favorites || {}).length +
+                    Object.keys(state.phrasalFavorites || {}).length +
+                    Object.keys(state.idiomsFavorites || {}).length;
+      if (total >= 50) unlockAchievement('fav_50');
     }
 
     function renderStars(n) { return '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n)); }
@@ -1940,10 +2016,8 @@
       const achPalette = ['#BAD27D', '#DBA5DF', '#A59FF9', '#124A1D', '#EB7432', '#124A1D', '#BAD27D', '#DBA5DF', '#BAD27D', '#DBA5DF', '#EB7432', '#A59FF9'];
       document.getElementById('profile-ach-row').innerHTML = ACHIEVEMENTS.map((a, idx) => {
         const ok = !!state.achievements[a.id];
-        const bg = achPalette[idx % achPalette.length];
-        const tEsc = a.title.replace(/'/g, "\\'");
-        const dEsc = a.desc.replace(/'/g, "\\'");
-        return `<button type="button" onclick="window.__toast('${tEsc}: ${dEsc}', '${a.icon}', '${ok ? 'ok' : 'info'}')" class="aspect-square flex items-center justify-center text-2xl transition active:scale-95 ${ok ? 'opacity-100' : 'opacity-30'}" style="background:${bg};" aria-label="${a.title}">${a.icon}</button>`;
+        const bg = ACH_PALETTE[idx % ACH_PALETTE.length];
+        return `<button type="button" onclick="window.showAchievementBanner(ACHIEVEMENTS[${idx}])" class="aspect-square p-4 flex items-center justify-center text-cream transition active:scale-95 ${ok ? 'opacity-100' : 'opacity-30'}" style="background:${bg};" aria-label="${a.title}"><span class="w-full h-full block">${a.icon}</span></button>`;
       }).join('');
 
       const deck = getDeckConfig();
@@ -2187,7 +2261,12 @@
     }
 
     function switchMode(mode) { currentMode = mode; updateAllUI(); if (mode === 'quiz') nextQuizQuestion(); }
-    window.toggleFavorite = function(key) { const deck = getDeckConfig(); if (deck.favorites[key]) delete deck.favorites[key]; else deck.favorites[key] = true; saveState(); renderTable(); };
+    window.toggleFavorite = function(key) {
+      const deck = getDeckConfig();
+      if (deck.favorites[key]) delete deck.favorites[key];
+      else { deck.favorites[key] = true; checkFavoritesAchievement(); }
+      saveState(); renderTable();
+    };
     window.toggleExpand = function(key) {
       if (expandedRows.has(key)) expandedRows.clear();
       else { expandedRows.clear(); expandedRows.add(key); }
@@ -2273,8 +2352,8 @@
         v2Input.classList.add('!border-lime', '!bg-lime/20', '!text-cream');
         v3Input.classList.add('!border-lime', '!bg-lime/20', '!text-cream');
         sfxSuccess(); addXp(gained, ''); if (prev < 3 && next === 3) addXp(15, `Освоено «${key}»!`);
-        if (quizStreak >= 5) unlockAchievement('quiz_streak_5');
-        recordDailyActivity(); if (currentDeck === 'verbs') checkMasteryAchievements();
+        if (quizStreak >= 12) unlockAchievement('quiz_streak_12');
+        recordDailyActivity(); checkMasteryAchievements();
       } else {
         quizStreak = 0;
         const prev = deck.mastery[key] || 0; if (prev > 0) deck.mastery[key] = prev - 1;
@@ -2389,15 +2468,15 @@
         state.bestSprint = sprintScore;
         if (prevBest > 0) addXp(15, 'Новый рекорд спринта!');
       }
-      if (sprintScore >= 10) unlockAchievement('sprint_10');
       if (sprintScore >= 20) unlockAchievement('sprint_20');
+      if (sprintScore >= 32) unlockAchievement('sprint_32');
       recordDailyActivity('sprint'); saveState(); updateHeaderUI();
     }
 
     function renderAchievementsModal() {
       document.getElementById('achievements-list').innerHTML = ACHIEVEMENTS.map(a => {
         const ok = !!state.achievements[a.id];
-        return `<div class="p-3.5 rounded-2xl border flex items-start gap-3 ${ok ? 'bg-lime/40 border-forest/20' : 'bg-white border-charcoal/10 opacity-55'}"><div class="text-2xl">${a.icon}</div><div><div class="text-sm font-bold text-forest">${a.title}</div><div class="text-xs text-zinc-600">${a.desc}</div></div></div>`;
+        return `<div class="p-3.5 rounded-2xl border flex items-start gap-3 ${ok ? 'bg-lime/40 border-forest/20' : 'bg-white border-charcoal/10 opacity-55'}"><div class="w-8 h-8 shrink-0 text-forest">${a.icon}</div><div><div class="text-sm font-bold text-forest">${a.title}</div><div class="text-xs text-zinc-600">${a.desc}</div></div></div>`;
       }).join('');
     }
 
@@ -2599,7 +2678,6 @@
     function dmRenderDone() {
       clearTimeout(dmIdleTimer); clearTimeout(dmHintTimer);
       dmSetButtonsHidden(false);
-      // Финишный бонус за завершение стопки (строго 1 раз на сессию)
       let finishBonus = 0;
       if (!dmSessionBonusClaimed && dmDeck.length > 0) {
         dmSessionBonusClaimed = true;
@@ -2663,7 +2741,7 @@
           else if (btn.dataset.action === 'fav') {
             const cfg = getDeckConfig(card.deckType);
             if (cfg.favorites[card.key]) { delete cfg.favorites[card.key]; showToast('Убрано из избранного', '☆', 'info'); }
-            else { cfg.favorites[card.key] = true; showToast('Добавлено в избранное', '★', 'ok'); }
+            else { cfg.favorites[card.key] = true; checkFavoritesAchievement(); showToast('Добавлено в избранное', '★', 'ok'); }
             saveState(); updateHeaderUI();
             activeEl.querySelectorAll('[data-action="fav"] svg').forEach(svg => svg.setAttribute('fill', cfg.favorites[card.key] ? '#EB7432' : 'none'));
           }
@@ -2748,9 +2826,13 @@
         dmSessionXpEarned += dmXp;
         addXp(dmXp, '');
         recordDailyActivity('daily_mix');
-        if (card.deckType === 'verbs') checkMasteryAchievements();
+        checkMasteryAchievements();
         dmRemembered.push(card);
       }
+      const todayDm = getTodayStr();
+      if (state.dmCardsDate !== todayDm) { state.dmCardsDate = todayDm; state.dmCardsToday = 0; }
+      state.dmCardsToday = (state.dmCardsToday || 0) + 1;
+      if (state.dmCardsToday >= 150) unlockAchievement('dm_150_day');
       activeEl.classList.remove('is-hinting', 'fly-left', 'fly-right');
       const xOut = direction === 'right' ? Math.max(window.innerWidth * 1.45, 560) : -Math.max(window.innerWidth * 1.45, 560);
       const rotOut = direction === 'right' ? 24 : -24;
