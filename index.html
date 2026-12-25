@@ -348,7 +348,7 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
+      box-shadow: none;
       pointer-events: auto;
       touch-action: pan-y;
       cursor: grab;
@@ -357,6 +357,12 @@
     }
     .ach-banner.is-visible { transform: translateY(0); }
     .ach-banner.is-dragging { transition: none; }
+    #profile-ach-row > button {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      height: auto;
+      min-width: 0;
+    }
     .ach-banner-icon {
       width: 48px;
       height: 48px;
@@ -844,10 +850,10 @@
                 <p id="quiz-ru" class="text-forest/80 mt-2 text-[15px] font-normal">ломать, разбивать</p>
               </div>
               <button id="quiz-speak-btn" type="button" class="w-10 h-10 hover:opacity-75 transition flex items-center justify-center shrink-0" title="Озвучить">
-                <svg width="24" height="22" viewBox="0 0 24 22" fill="none">
-                  <path d="M2 7H6L12 2V20L6 15H2V7Z" fill="#124A1D"/>
-                  <path d="M16 7.5a5 5 0 0 1 0 7" stroke="#124A1D" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M19.5 4.5a9.5 9.5 0 0 1 0 13" stroke="#124A1D" stroke-width="2" stroke-linecap="round"/>
+                <svg width="24" height="22" viewBox="0 0 24 22" fill="none" aria-hidden="true">
+                  <path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="#124A1D"/>
+                  <path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="#124A1D" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="#124A1D" stroke-width="2.2" stroke-linecap="round"/>
                 </svg>
               </button>
             </div>
@@ -926,9 +932,9 @@
           <div class="relative" id="settings-menu-wrap">
             <button id="settings-toggle-btn" type="button" class="w-9 h-9 flex items-center justify-center text-cream hover:opacity-80 transition relative" title="Настройки и вход" aria-label="Настройки">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.49.49 0 0 0-.48-.41h-3.84a.49.49 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94 0 .31.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.14.24.43.34.68.22l2.39-.96c.49.38 1.03.7 1.62.94l.36 2.54c.04.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.25.12.54.02.68-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.5c1.15 0 2.02.98 2.95 1.48.94.5 2.21.45 2.98 1.22.77.77.72 2.04 1.22 2.98.5.93 1.48 1.8 1.48 2.95 0 1.15-.98 2.02-1.48 2.95-.5.94-.45 2.21-1.22 2.98-.77.77-2.04.72-2.98 1.22-.93.5-1.8 1.48-2.95 1.48-1.15 0-2.02-.98-2.95-1.48-.94-.5-2.21-.45-2.98-1.22-.77-.77-.72-2.04-1.22-2.98C4.35 12.15 3.37 11.28 3.37 10.13c0-1.15.98-2.02 1.48-2.95.5-.94.45-2.21 1.22-2.98.77-.77 2.04-.72 2.98-1.22C9.98 2.48 10.85 1.5 12 1.5zm0 5.4a3.23 3.23 0 1 0 0 6.46 3.23 3.23 0 0 0 0-6.46z"/>
               </svg>
-              <span id="sync-dot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-300 ring-2 ring-lavender"></span>
+              <span id="sync-dot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-300 ring-2 ring-lavender"></span>
             </button>
             <div id="settings-dropdown" class="hidden absolute right-0 mt-2 w-72 bg-white text-charcoal border border-charcoal/10 rounded-3xl shadow-2xl p-3.5 z-50 space-y-2.5">
               <button id="auth-btn" type="button" class="w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-rose-500/15 text-rose-600 border border-rose-500/30 hover:bg-rose-500/25 transition flex items-center justify-between gap-2">
@@ -1708,9 +1714,10 @@
         xp: 0, streak: 0, lastActiveDate: null, dailyGoal: 50, dailyDate: getTodayStr(), dailyCount: 0, dailyBonusClaimed: false,
         dmCompletedDate: getTodayStr(), dmCompletedCount: 0,
         dmCardsDate: getTodayStr(), dmCardsToday: 0,
+        correctCounts: { verbs: 0, phrasal: 0, idioms: 0 },
         bestSprint: 0, mastery: {}, mistakes: {}, favorites: {}, phrasalMastery: {}, phrasalMistakes: {}, phrasalFavorites: {},
         idiomsMastery: {}, idiomsMistakes: {}, idiomsFavorites: {}, achievements: {},
-        settings: { theme: 'dark', accent: 'en-US', sfx: true }, updatedAt: 0
+        settings: { theme: 'light', accent: 'en-US', sfx: true }, updatedAt: 0
       };
     }
     function loadLocalState() {
@@ -1757,6 +1764,11 @@
       merged.dmCompletedCount = Math.max(local.dmCompletedDate === today ? (local.dmCompletedCount || 0) : 0, remote.dmCompletedDate === today ? (remote.dmCompletedCount || 0) : 0);
       merged.dmCardsDate = today;
       merged.dmCardsToday = Math.max(local.dmCardsDate === today ? (local.dmCardsToday || 0) : 0, remote.dmCardsDate === today ? (remote.dmCardsToday || 0) : 0);
+      merged.correctCounts = {
+        verbs: Math.max(local.correctCounts?.verbs || 0, remote.correctCounts?.verbs || 0),
+        phrasal: Math.max(local.correctCounts?.phrasal || 0, remote.correctCounts?.phrasal || 0),
+        idioms: Math.max(local.correctCounts?.idioms || 0, remote.correctCounts?.idioms || 0)
+      };
       const newest = (remote.updatedAt || 0) >= (local.updatedAt || 0) ? remote : local;
       merged.dailyGoal = newest.dailyGoal || 50;
       ['', 'phrasal', 'idioms'].forEach(prefix => {
@@ -1939,10 +1951,16 @@
     }
     function checkMasteryAchievements() {
       const vCount = Object.values(state.mastery || {}).filter(s => s >= 3).length;
-      const pCount = Object.values(state.phrasalMastery || {}).filter(s => s >= 3).length;
-      const iCount = Object.values(state.idiomsMastery || {}).filter(s => s >= 3).length;
       if (vCount >= 80) unlockAchievement('master_80');
-      if (vCount >= 30 && pCount >= 30 && iCount >= 30) unlockAchievement('universal_30');
+      const cc = state.correctCounts || {};
+      if ((cc.verbs || 0) >= 30 && (cc.phrasal || 0) >= 30 && (cc.idioms || 0) >= 30) unlockAchievement('universal_30');
+    }
+    function recordCorrectAnswer(deckType) {
+      if (!state.correctCounts) state.correctCounts = { verbs: 0, phrasal: 0, idioms: 0 };
+      if (deckType === 'verbs' || deckType === 'phrasal' || deckType === 'idioms') {
+        state.correctCounts[deckType] = (state.correctCounts[deckType] || 0) + 1;
+      }
+      checkMasteryAchievements();
     }
     function checkFavoritesAchievement() {
       const total = Object.keys(state.favorites || {}).length +
@@ -1966,8 +1984,10 @@
     }
     function getUserDisplayName() {
       const label = document.getElementById('auth-label')?.textContent || '';
-      if (label && !label.includes('Войти') && !label.includes('Синхронизация') && !label.includes('Проверка')) return label;
-      return window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name || 'username';
+      const raw = (label && !label.includes('Войти') && !label.includes('Синхронизация') && !label.includes('Проверка'))
+        ? label
+        : (window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name || 'username');
+      return String(raw).trim().split(/\s+/)[0] || 'username';
     }
 
     function updateHeaderUI() {
@@ -2017,7 +2037,7 @@
       document.getElementById('profile-ach-row').innerHTML = ACHIEVEMENTS.map((a, idx) => {
         const ok = !!state.achievements[a.id];
         const bg = ACH_PALETTE[idx % ACH_PALETTE.length];
-        return `<button type="button" onclick="window.showAchievementBanner(ACHIEVEMENTS[${idx}])" class="aspect-square p-4 flex items-center justify-center text-cream transition active:scale-95 ${ok ? 'opacity-100' : 'opacity-30'}" style="background:${bg};" aria-label="${a.title}"><span class="w-full h-full block">${a.icon}</span></button>`;
+        return `<button type="button" onclick="window.showAchievementBanner(ACHIEVEMENTS[${idx}])" class="aspect-square w-full h-auto min-w-0 p-4 flex items-center justify-center text-cream transition active:scale-95 ${ok ? 'opacity-100' : 'opacity-30'}" style="background:${bg};aspect-ratio:1/1;" aria-label="${a.title}"><span class="w-full h-full block">${a.icon}</span></button>`;
       }).join('');
 
       const deck = getDeckConfig();
@@ -2133,9 +2153,10 @@
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="window.toggleFavorite('${safeKey}')" class="w-8 h-8 rounded-full border border-forest bg-transparent flex items-center justify-center text-sm leading-none ${isFav ? 'text-orange' : 'text-orange/80'}">${isFav ? '★' : '☆'}</button>
               <button type="button" onclick="${speakAction}" class="w-8 h-8 rounded-full border border-forest bg-transparent text-forest flex items-center justify-center leading-none" aria-label="Озвучить">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 9H9L14 4V20L9 15H5V9Z" fill="currentColor"/>
-                  <path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <svg width="14" height="13" viewBox="0 0 24 22" fill="none" aria-hidden="true">
+                  <path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/>
+                  <path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
                 </svg>
               </button>
             </div>
@@ -2196,9 +2217,10 @@
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="window.removeFavFromScreen('${safeKey}')" class="w-8 h-8 rounded-full border border-forest bg-transparent flex items-center justify-center text-sm leading-none text-orange">★</button>
               <button type="button" onclick="${speakAction}" class="w-8 h-8 rounded-full border border-forest bg-transparent text-forest flex items-center justify-center leading-none" aria-label="Озвучить">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 9H9L14 4V20L9 15H5V9Z" fill="currentColor"/>
-                  <path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <svg width="14" height="13" viewBox="0 0 24 22" fill="none" aria-hidden="true">
+                  <path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/>
+                  <path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
                 </svg>
               </button>
             </div>
@@ -2353,7 +2375,8 @@
         v3Input.classList.add('!border-lime', '!bg-lime/20', '!text-cream');
         sfxSuccess(); addXp(gained, ''); if (prev < 3 && next === 3) addXp(15, `Освоено «${key}»!`);
         if (quizStreak >= 12) unlockAchievement('quiz_streak_12');
-        recordDailyActivity(); checkMasteryAchievements();
+        recordCorrectAnswer(currentDeck);
+        recordDailyActivity();
       } else {
         quizStreak = 0;
         const prev = deck.mastery[key] || 0; if (prev > 0) deck.mastery[key] = prev - 1;
@@ -2443,6 +2466,7 @@
           const key = deck.keyOf(sprintCurrentVerb);
           if (btn.dataset.opt === correct) {
             sprintScore += 1; addXp((deck.mastery[key] || 0) >= 3 ? 1 : 3, '');
+            recordCorrectAnswer(currentDeck);
             btn.classList.add('!bg-forest', '!text-cream', '!border-forest'); sfxSuccess();
           } else {
             sprintWrong += 1;
@@ -2648,7 +2672,7 @@
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
               </button>
               <button type="button" data-action="audio" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 9H9L14 4V20L9 15H5V9Z" fill="${card.ink}"/><path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/></svg>
+                <svg width="14" height="13" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="${card.ink}"/><path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/><path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/></svg>
               </button>
             </div>
           </div>
@@ -2826,7 +2850,7 @@
         dmSessionXpEarned += dmXp;
         addXp(dmXp, '');
         recordDailyActivity('daily_mix');
-        checkMasteryAchievements();
+        recordCorrectAnswer(card.deckType);
         dmRemembered.push(card);
       }
       const todayDm = getTodayStr();
