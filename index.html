@@ -54,7 +54,7 @@
       overscroll-behavior: none;
     }
     button, [role="button"] { -webkit-tap-highlight-color: transparent; }
-    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-display { font-family: 'Playfair Display', Georgia, serif; text-transform: lowercase; }
     .app-shell {
       width: 100%;
       max-width: 480px;
@@ -191,7 +191,7 @@
     }
     .bg-swipe-word {
       position: absolute;
-      top: calc(25% + var(--tg-top-inset) * 0.48);
+      top: calc(25% + 10px + var(--tg-top-inset) * 0.48);
       left: 0;
       right: 0;
       text-align: center;
@@ -721,7 +721,7 @@
 
     <!-- ===== ЭКРАН 2.1: РАБОЧАЯ ОБЛАСТЬ КОЛОДЫ ===== -->
     <main id="screen-study" class="hidden flex-1 min-h-0 flex-col bg-cream">
-      <div class="bg-cream px-5 pb-4 safe-top shrink-0">
+      <div class="bg-cream px-5 pb-4 safe-top shrink-0 cursor-pointer" onclick="if (!event.target.closest('button')) window.scrollTo({ top: 0, behavior: 'smooth' })">
         <div class="flex items-center justify-between text-xs font-bold text-forest mb-3">
           <button id="study-back-btn" type="button" class="inline-flex items-center gap-1.5 hover:opacity-75 transition">
             <span>←</span> <span>назад</span>
@@ -811,7 +811,11 @@
             <div id="quiz-inputs-grid" class="grid grid-cols-1 gap-3">
               <div id="quiz-v2-wrap">
                 <label id="quiz-label-v2" for="quiz-input-v2" class="block text-[11px] font-bold text-lime mb-1.5">Yesterday I ...</label>
-                <input id="quiz-input-v2" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V2" class="w-full h-[52px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender" />
+                <input id="quiz-input-v2" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V2" class="w-full h-[52px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border border-lime focus:outline-none focus:border focus:border-lavender" />
+              </div>
+              <div id="quiz-v3-wrap">
+                <label id="quiz-label-v3" for="quiz-input-v3" class="block text-[11px] font-bold text-lime mb-1.5">I have already ...</label>
+                <input id="quiz-input-v3" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V3" class="w-full h-[52px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border border-lime focus:outline-none focus:border focus:border-lavender" />
               </div>
               <div id="quiz-v3-wrap">
                 <label id="quiz-label-v3" for="quiz-input-v3" class="block text-[11px] font-bold text-lime mb-1.5">I have already ...</label>
@@ -982,7 +986,7 @@
 
     <!-- ===== ЭКРАН 3.1: ИЗБРАННОЕ ===== -->
     <main id="screen-favorites" class="hidden flex-1 flex-col bg-cream">
-      <div class="bg-cream px-5 pb-4 safe-top">
+      <div class="bg-cream px-5 pb-4 safe-top cursor-pointer" onclick="if (!event.target.closest('button')) window.scrollTo({ top: 0, behavior: 'smooth' })">
         <div class="flex items-center justify-between text-xs font-bold text-forest mb-3">
           <button id="fav-back-btn" type="button" class="inline-flex items-center gap-1.5 hover:opacity-75 transition">
             <span>←</span> <span>назад</span>
@@ -2191,7 +2195,7 @@
       document.getElementById('quiz-level-badge').textContent = quizVerb.lvl;
       document.getElementById('quiz-stars').textContent = renderStars(deck.mastery[key] || 0);
       const v3Wrap = document.getElementById('quiz-v3-wrap'), v2Input = document.getElementById('quiz-input-v2'), v3Input = document.getElementById('quiz-input-v3');
-      const baseInputCls = 'w-full h-[52px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender';
+      const baseInputCls = 'w-full h-[52px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border border-lime focus:outline-none focus:border focus:border-lavender';
       v2Input.value = ''; v3Input.value = ''; v2Input.disabled = false; v3Input.disabled = false;
       v2Input.className = baseInputCls; v3Input.className = baseInputCls;
       document.getElementById('quiz-feedback').classList.add('hidden');
@@ -2330,7 +2334,7 @@
         document.getElementById('sprint-ru').textContent = currentDeck === 'idioms' ? `Буквально: «${sprintCurrentVerb.literal}»` : 'Выбери перевод';
       }
       const box = document.getElementById('sprint-options');
-      box.innerHTML = options.map(opt => `<button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" class="sprint-opt-btn h-[54px] px-5 rounded-[14px] bg-cream text-charcoal border-[1.4px] border-forest/15 ${currentDeck === 'verbs' ? 'font-mono' : ''} text-[15px] font-bold hover:brightness-95 transition">${opt}</button>`).join('');
+      box.innerHTML = options.map(opt => `<button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" class="sprint-opt-btn h-[54px] px-5 rounded-[14px] bg-cream text-charcoal border border-forest/15 ${currentDeck === 'verbs' ? 'font-mono' : ''} text-[15px] font-bold hover:brightness-95 transition">${opt}</button>`).join('');
       box.querySelectorAll('.sprint-opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           if (sprintLocked) return; sprintLocked = true;
