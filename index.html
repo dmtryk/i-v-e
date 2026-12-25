@@ -817,10 +817,6 @@
                 <label id="quiz-label-v3" for="quiz-input-v3" class="block text-[11px] font-bold text-lime mb-1.5">I have already ...</label>
                 <input id="quiz-input-v3" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V3" class="w-full h-[52px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border border-lime focus:outline-none focus:border focus:border-lavender" />
               </div>
-              <div id="quiz-v3-wrap">
-                <label id="quiz-label-v3" for="quiz-input-v3" class="block text-[11px] font-bold text-lime mb-1.5">I have already ...</label>
-                <input id="quiz-input-v3" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V3" class="w-full h-[52px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border-[1.6px] border-lime focus:outline-none focus:border-2 focus:border-lavender" />
-              </div>
             </div>
             <div id="quiz-feedback" class="hidden p-3 text-sm font-medium"></div>
             <div class="flex items-center gap-2.5 mt-0.5">
@@ -1662,31 +1658,33 @@
       { id: 'get out of hand', literal: 'выйти из руки', ru: 'выйти из-под контроля', lvl: 'B2', ex: 'The discussion quickly got out of hand.', exRu: 'Дискуссия быстро вышла из-под контроля.' },
       { id: 'piece of cake', literal: 'кусок торта', ru: 'проще простого, пустяк', lvl: 'A2', ex: 'The exam was a piece of cake.', exRu: 'Экзамен был проще простого.' },
       { id: 'break a leg', literal: 'сломай ногу', ru: 'ни пуха ни пера', lvl: 'B1', ex: 'Break a leg at your interview tomorrow!', exRu: 'Ни пуха ни пера завтра на собеседовании!' },
-      { id: 'bite the bullet', literal: 'укусить пулю', ru: 'стиснуть зубы и сделать неприятное', lvl: 'B2', ex: 'I will just bite the bullet and go.', exRu: 'Придётся перетерпеть и пойти.' },
-      { id: 'a blessing in disguise', literal: 'благословение под прикрытием', ru: 'нет худа без добра', lvl: 'B2', ex: 'Losing that job was a blessing in disguise.', exRu: 'Потеря той работы оказалась к лучшему.' },
-      { id: 'no pain, no gain', literal: 'нет боли — нет результата', ru: 'без труда не выловишь рыбку', lvl: 'A2', ex: 'Keep running! No pain, no gain.', exRu: 'Продолжай бежать! Без усилий нет результата.' },
-      { id: 'the last straw', literal: 'последняя соломинка', ru: 'последняя капля', lvl: 'B2', ex: 'That rude comment was the last straw.', exRu: 'Этот грубый комментарий стал последней каплей.' },
-      { id: 'under the weather', literal: 'под погодой', ru: 'нездоровиться, плохо себя чувствовать', lvl: 'B1', ex: 'I am feeling a bit under the weather today.', exRu: 'Я сегодня неважно себя чувствую.' },
-      { id: 'on cloud nine', literal: 'на девятом облаке', ru: 'на седьмом небе от счастья', lvl: 'B2', ex: 'She was on cloud nine after the promotion.', exRu: 'Она была на седьмом небе после повышения.' },
-      { id: 'hit the sack', literal: 'ударить мешок', ru: 'пойти спать', lvl: 'B1', ex: 'I am exhausted, time to hit the sack.', exRu: 'Я вымотан, пора спать.' },
-      { id: 'cost an arm and a leg', literal: 'стоить руку и ногу', ru: 'стоить целое состояние', lvl: 'B1', ex: 'Fixing this car will cost an arm and a leg.', exRu: 'Ремонт этой машины влетит в копеечку.' },
-      { id: 'once in a blue moon', literal: 'раз в голубую луну', ru: 'крайне редко, раз в сто лет', lvl: 'B2', ex: 'I only eat fast food once in a blue moon.', exRu: 'Я ем фастфуд крайне редко.' },
-      { id: 'better late than never', literal: 'лучше поздно, чем никогда', ru: 'лучше поздно, чем никогда', lvl: 'A2', ex: 'You finally arrived — better late than never!', exRu: 'Наконец-то ты приехал — лучше поздно, чем никогда!' },
-      { id: 'time flies', literal: 'время летает', ru: 'время летит', lvl: 'A2', ex: 'Time flies when you are having fun.', exRu: 'Время летит, когда хорошо проводишь время.' },
-      { id: 'so far, so good', literal: 'так далеко, так хорошо', ru: 'пока что всё идёт хорошо', lvl: 'A2', ex: 'How is the new script? So far, so good.', exRu: 'Как новый скрипт? Пока всё отлично.' },
-      { id: 'see eye to eye', literal: 'видеть глаз к глазу', ru: 'быть полностью согласным', lvl: 'B2', ex: 'We do not always see eye to eye.', exRu: 'Мы не всегда сходимся во взглядах.' }
+      { id: 'bite the bullet', literal: 'укусить пулю', ru: 'стиснуть зубы и сделать неприятное', lvl: 'B2', ex: 'I will just bite the bullet and go.', exRu: 'Придётся перетерпеть и пойти.' }
     ];
 
-    const LEVELS = [
-      { lvl: 1, name: 'Новичок', minXp: 0 },
-      { lvl: 2, name: 'Ученик', minXp: 100 },
-      { lvl: 3, name: 'Практик', minXp: 300 },
-      { lvl: 4, name: 'Знаток', minXp: 600 },
-      { lvl: 5, name: 'Уверенный', minXp: 1000 },
-      { lvl: 6, name: 'Профи', minXp: 1600 },
-      { lvl: 7, name: 'Мастер', minXp: 2400 },
-      { lvl: 8, name: 'Легенда', minXp: 3500 }
-    ];
+    const LEVELS = (() => {
+      const tiers = [
+        { minLvl: 1, name: 'Новичок' },
+        { minLvl: 6, name: 'Ученик' },
+        { minLvl: 11, name: 'Практик' },
+        { minLvl: 16, name: 'Знаток' },
+        { minLvl: 21, name: 'Уверенный' },
+        { minLvl: 26, name: 'Профи' },
+        { minLvl: 31, name: 'Мастер' },
+        { minLvl: 36, name: 'Эксперт' },
+        { minLvl: 41, name: 'Виртуоз' },
+        { minLvl: 46, name: 'Легенда' }
+      ];
+      const list = [];
+      let total = 0;
+      for (let lvl = 1; lvl <= 50; lvl++) {
+        const tier = [...tiers].reverse().find(t => lvl >= t.minLvl);
+        list.push({ lvl, name: tier.name, minXp: total });
+        // Мягкая нелинейная шкала: быстрый старт (50–100 XP), плавный рост в середине, длинная дистанция к 50-му
+        const step = Math.round(40 + Math.pow(lvl, 1.55) * 14);
+        total += step;
+      }
+      return list;
+    })();
 
     const ACHIEVEMENTS = [
       { id: 'first_xp', icon: '✨', title: 'Первый шаг', desc: 'Заработать первые XP' },
@@ -1706,6 +1704,7 @@
     function getDefaultState() {
       return {
         xp: 0, streak: 0, lastActiveDate: null, dailyGoal: 50, dailyDate: getTodayStr(), dailyCount: 0, dailyBonusClaimed: false,
+        dmCompletedDate: getTodayStr(), dmCompletedCount: 0,
         bestSprint: 0, mastery: {}, mistakes: {}, favorites: {}, phrasalMastery: {}, phrasalMistakes: {}, phrasalFavorites: {},
         idiomsMastery: {}, idiomsMistakes: {}, idiomsFavorites: {}, achievements: {},
         settings: { theme: 'dark', accent: 'en-US', sfx: true }, updatedAt: 0
@@ -1751,6 +1750,8 @@
       merged.dailyDate = today;
       merged.dailyCount = Math.max(local.dailyDate === today ? (local.dailyCount || 0) : 0, remote.dailyDate === today ? (remote.dailyCount || 0) : 0);
       merged.dailyBonusClaimed = (local.dailyDate === today && local.dailyBonusClaimed) || (remote.dailyDate === today && remote.dailyBonusClaimed);
+      merged.dmCompletedDate = today;
+      merged.dmCompletedCount = Math.max(local.dmCompletedDate === today ? (local.dmCompletedCount || 0) : 0, remote.dmCompletedDate === today ? (remote.dmCompletedCount || 0) : 0);
       const newest = (remote.updatedAt || 0) >= (local.updatedAt || 0) ? remote : local;
       merged.dailyGoal = newest.dailyGoal || 50;
       ['', 'phrasal', 'idioms'].forEach(prefix => {
@@ -1810,36 +1811,57 @@
     window.__toast = showToast;
 
     function getCurrentLevelInfo() {
-      let current = LEVELS[0], next = LEVELS[1];
+      let current = LEVELS[0], next = LEVELS[1] || null;
       for (let i = 0; i < LEVELS.length; i++) {
         if (state.xp >= LEVELS[i].minXp) { current = LEVELS[i]; next = LEVELS[i + 1] || null; }
       }
       return { current, next };
     }
+    let sessionLevelToastShown = false;
     function addXp(amount, label = '') {
       if (amount <= 0) return;
       const prevLvl = getCurrentLevelInfo().current.lvl;
       state.xp = (state.xp || 0) + amount;
-      const newLvl = getCurrentLevelInfo().current.lvl;
+      const newLvlInfo = getCurrentLevelInfo().current;
       unlockAchievement('first_xp');
       if (state.xp >= 1000) unlockAchievement('xp_1000');
-      if (newLvl > prevLvl) showToast(`Новый уровень: ${newLvl} (${getCurrentLevelInfo().current.name})!`, '🎉', 'ok');
-      else if (label) showToast(`+${amount} XP • ${label}`, '✨', 'ok');
+      if (newLvlInfo.lvl > prevLvl) {
+        const isMilestone = newLvlInfo.lvl % 5 === 0 || newLvlInfo.lvl === 50;
+        if (isMilestone || !sessionLevelToastShown) {
+          sessionLevelToastShown = true;
+          showToast(`Уровень ${newLvlInfo.lvl} • ${newLvlInfo.name}`, '🎉', 'ok');
+        }
+      } else if (label) {
+        showToast(`+${amount} XP • ${label}`, '✨', 'ok');
+      }
       saveState(); updateHeaderUI();
     }
-    function recordDailyActivity() {
+    function recordDailyActivity(source = 'study') {
       const today = getTodayStr();
-      if (state.dailyDate !== today) { state.dailyDate = today; state.dailyCount = 0; state.dailyBonusClaimed = false; }
+      // Сброс дневной цели при наступлении новых суток
+      if (state.dailyDate !== today) {
+        state.dailyDate = today;
+        state.dailyCount = 0;
+        state.dailyBonusClaimed = false;
+      }
+      // Обновление серии дней (streak)
       if (state.lastActiveDate !== today) {
         const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
         state.streak = state.lastActiveDate === yest ? (state.streak || 0) + 1 : 1;
         state.lastActiveDate = today;
         if (state.streak >= 3) unlockAchievement('streak_3');
       }
-      state.dailyCount += 1;
-      if (state.dailyCount >= (state.dailyGoal || 50) && !state.dailyBonusClaimed) {
-        state.dailyBonusClaimed = true; unlockAchievement('daily_done'); addXp(25, 'Цель дня выполнена!');
-      } else { saveState(); updateHeaderUI(); }
+      // Предсказуемый счётчик дневной цели (+1 за действие в любом режиме)
+      state.dailyCount = (state.dailyCount || 0) + 1;
+      const goal = state.dailyGoal || 50;
+      if (state.dailyCount >= goal && !state.dailyBonusClaimed) {
+        state.dailyBonusClaimed = true;
+        unlockAchievement('daily_done');
+        addXp(25, 'Цель дня выполнена!');
+      } else {
+        saveState();
+        updateHeaderUI();
+      }
     }
     function unlockAchievement(id) {
       if (state.achievements[id]) return;
@@ -2244,7 +2266,8 @@
         quizStreak += 1;
         const prev = deck.mastery[key] || 0, next = Math.min(3, prev + 1);
         deck.mastery[key] = next; delete deck.mistakes[key];
-        const gained = Math.round((prev >= 3 ? 2 : 10) * ((quizHintUsed || prev >= 3) ? 1 : getQuizMultiplier(quizStreak)));
+        const baseXp = prev >= 3 ? 4 : 10;
+        const gained = Math.round(baseXp * ((quizHintUsed || prev >= 3) ? 1 : getQuizMultiplier(quizStreak)));
         fb.className = 'rounded-[14px] p-3 text-sm font-medium bg-lime text-forest border border-forest/15';
         fb.innerHTML = currentDeck === 'verbs' ? `✓ Верно! <strong>${quizVerb.v1} — ${quizVerb.v2} — ${quizVerb.v3}</strong> (+${gained} XP)` : `✓ Верно! <strong>${quizVerb.id}</strong> (+${gained} XP)`;
         v2Input.classList.add('!border-lime', '!bg-lime/20', '!text-cream');
@@ -2361,10 +2384,14 @@
       document.getElementById('sprint-result').classList.remove('hidden');
       document.getElementById('sprint-res-ok').textContent = sprintScore;
       document.getElementById('sprint-res-err').textContent = sprintWrong;
-      if (sprintScore > (state.bestSprint || 0)) state.bestSprint = sprintScore;
+      const prevBest = state.bestSprint || 0;
+      if (sprintScore > prevBest) {
+        state.bestSprint = sprintScore;
+        if (prevBest > 0) addXp(15, 'Новый рекорд спринта!');
+      }
       if (sprintScore >= 10) unlockAchievement('sprint_10');
       if (sprintScore >= 20) unlockAchievement('sprint_20');
-      recordDailyActivity(); saveState(); updateHeaderUI();
+      recordDailyActivity('sprint'); saveState(); updateHeaderUI();
     }
 
     function renderAchievementsModal() {
@@ -2442,7 +2469,7 @@
     // DAILY MIX
     let dmOpen = false, dmDeck = [], dmIndex = 0, dmHistory = [], dmRemembered = [], dmToRepeat = [];
     let dmAnimating = false, dmShowingAnswer = false, dmButtonsHidden = false, dmIdleTimer = null, dmHintTimer = null;
-    let dmSwipeStreakWithoutButtons = 0;
+    let dmSwipeStreakWithoutButtons = 0, dmSessionBonusClaimed = false, dmSessionXpEarned = 0;
     const DM_IDLE_MS = 4500, DM_HINT_IDLE_MS = 5000, DM_SESSION_SIZE = 50;
 
     function buildDailyMixCards(count = DM_SESSION_SIZE) {
@@ -2572,7 +2599,21 @@
     function dmRenderDone() {
       clearTimeout(dmIdleTimer); clearTimeout(dmHintTimer);
       dmSetButtonsHidden(false);
-      const gainedXP = dmRemembered.length * 5;
+      // Финишный бонус за завершение стопки (строго 1 раз на сессию)
+      let finishBonus = 0;
+      if (!dmSessionBonusClaimed && dmDeck.length > 0) {
+        dmSessionBonusClaimed = true;
+        const today = getTodayStr();
+        if (state.dmCompletedDate !== today) {
+          state.dmCompletedDate = today;
+          state.dmCompletedCount = 0;
+        }
+        state.dmCompletedCount = (state.dmCompletedCount || 0) + 1;
+        finishBonus = state.dmCompletedCount === 1 ? 25 : 10;
+        dmSessionXpEarned += finishBonus;
+        addXp(finishBonus, state.dmCompletedCount === 1 ? 'Первая стопка дня!' : 'Стопка завершена!');
+      }
+      const gainedXP = dmSessionXpEarned;
       document.getElementById('dm-progress-bar').style.width = '100%';
       document.getElementById('dm-counter-text').textContent = `${dmDeck.length} / ${dmDeck.length}`;
       document.getElementById('dm-stat-remember').textContent = dmRemembered.length;
@@ -2702,7 +2743,11 @@
         document.getElementById('dm-bg-right').style.opacity = '0.26';
         const fr = document.getElementById('dm-flash-right'); fr.classList.add('burst'); fr.style.opacity = '1';
         const prev = cfg.mastery[card.key] || 0; if (prev < 3) cfg.mastery[card.key] = prev + 1;
-        delete cfg.mistakes[card.key]; addXp(5, ''); recordDailyActivity();
+        delete cfg.mistakes[card.key];
+        const dmXp = prev >= 3 ? 3 : 5;
+        dmSessionXpEarned += dmXp;
+        addXp(dmXp, '');
+        recordDailyActivity('daily_mix');
         if (card.deckType === 'verbs') checkMasteryAchievements();
         dmRemembered.push(card);
       }
@@ -2723,7 +2768,7 @@
     function openDailyMix(customCards = null) {
       dmDeck = customCards ? [...customCards] : buildDailyMixCards(DM_SESSION_SIZE);
       dmIndex = 0; dmHistory = []; dmRemembered = []; dmToRepeat = [];
-      dmSwipeStreakWithoutButtons = 0; dmOpen = true;
+      dmSwipeStreakWithoutButtons = 0; dmSessionBonusClaimed = false; dmSessionXpEarned = 0; dmOpen = true;
       clearTimeout(dmIdleTimer); clearTimeout(dmHintTimer);
       dmSetButtonsHidden(false);
       document.getElementById('dm-overlay').classList.remove('hidden');
