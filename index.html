@@ -1262,9 +1262,10 @@
         <svg width="28" height="22" viewBox="0 0 33 25" fill="currentColor" aria-hidden="true">
           <path d="M31.6 0.4L1.4 11.9c-1.1.4-1.1 1.9 0 2.3l7.3 2.3 2.8 8.3c.3.9 1.5 1.1 2.2.4l4.1-3.9 7.8 5.7c.9.6 2.1.2 2.4-.9L32.9 1.8c.2-1-.7-1.8-1.3-1.4zM12.2 18.8l-.8 4.4-1.8-5.7 15.2-10-12.6 11.3z"/>
         </svg>
-        <span class="text-[15px] font-bold leading-[20.25px]">Войти через Telegram</span>
+        <span id="tg-login-label" class="text-[15px] font-bold leading-[20.25px]">Войти через Telegram</span>
       </div>
-      <span class="thin-arrow pointer-events-none"></span>
+      <span id="tg-login-arrow" class="thin-arrow pointer-events-none"></span>
+      <span id="tg-login-check" class="hidden text-[18px] font-bold leading-none pointer-events-none">✓</span>
       <div id="tg-login-container" class="absolute inset-0 flex items-center justify-center opacity-[0.01] scale-[2.2]"></div>
     </div>
 
@@ -1554,11 +1555,17 @@
       const hint = document.getElementById('auth-action-hint');
       const badge = document.getElementById('auth-provider-badge');
       const tgWrap = document.getElementById('tg-login-wrap');
-      if (!dot || !label) return;
-      const colors = { ok: 'bg-emerald-500', sync: 'bg-amber-400 animate-pulse', err: 'bg-rose-500', off: 'bg-slate-400' };
-      dot.className = `absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-lavender ${colors[mode] || colors.off}`;
-      label.textContent = text;
+      const tgLabel = document.getElementById('tg-login-label');
+      const tgArrow = document.getElementById('tg-login-arrow');
+      const tgCheck = document.getElementById('tg-login-check');
+      const tgContainer = document.getElementById('tg-login-container');
+      if (dot) {
+        const colors = { ok: 'bg-emerald-500', sync: 'bg-amber-400 animate-pulse', err: 'bg-rose-500', off: 'bg-slate-400' };
+        dot.className = `absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-lavender ${colors[mode] || colors.off}`;
+      }
+      if (label) label.textContent = text;
       const isTgAuth = !!(tgUser || currentUser?.uid?.startsWith('tg_'));
+      const isTgConnected = isTgAuth || !!(currentUser && linkedTgId);
       const isLoggedIn = isTgAuth || !!currentUser;
 
       if (authBtn) {
@@ -1575,7 +1582,16 @@
         else if (currentUser) { hint.textContent = 'Выйти'; hint.className = 'text-[11px] font-bold text-rose-500 shrink-0'; }
         else { hint.textContent = '→'; hint.className = 'text-rose-500 shrink-0'; }
       }
-      if (tgWrap) tgWrap.style.display = (!isTgAuth && (!currentUser || !linkedTgId)) ? 'flex' : 'none';
+      if (tgWrap) {
+        tgWrap.style.display = 'flex';
+        tgWrap.classList.toggle('cursor-default', isTgConnected);
+        tgWrap.classList.toggle('cursor-pointer', !isTgConnected);
+        tgWrap.classList.toggle('active:brightness-95', !isTgConnected);
+      }
+      if (tgLabel) tgLabel.textContent = isTgConnected ? 'Telegram подключён' : 'Войти через Telegram';
+      if (tgArrow) tgArrow.classList.toggle('hidden', isTgConnected);
+      if (tgCheck) tgCheck.classList.toggle('hidden', !isTgConnected);
+      if (tgContainer) tgContainer.style.display = isTgConnected ? 'none' : 'flex';
       if (mode === 'ok' || mode === 'err' || mode === 'off') hidePreloader();
     }
 
