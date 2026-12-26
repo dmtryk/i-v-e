@@ -764,18 +764,19 @@
       position: fixed;
       inset: 0;
       z-index: 9900;
-      background: transparent;
+      background: #F5F2E4;
       overflow: hidden;
       pointer-events: auto;
+      transition: background-color 0.25s ease;
+    }
+    html.dark #preloader-layer {
+      background: #1D1D1D;
     }
     #preloader-layer.is-hidden {
       pointer-events: none;
     }
-    @keyframes preloaderWave {
-      0% { transform: translateY(0%); }
-      52% { transform: translateY(-100%); }
-      52.01% { transform: translateY(0%); }
-      100% { transform: translateY(0%); }
+    #preloader-layer.is-finishing {
+      background: transparent !important;
     }
     .preloader {
       position: absolute;
@@ -784,19 +785,13 @@
       height: 100%;
       transform: translateY(0%);
       will-change: transform;
-      animation: preloaderWave 1.6s ease-in-out infinite;
     }
-    .preloader.is-final {
-      animation: none !important;
-      transition: transform 0.85s ease-in-out;
-      transform: translateY(-100%);
-    }
-    .preloader1 { background-color: #f5f2e4; z-index: 6; animation-delay: 0.1s; }
-    .preloader2 { background-color: #124a1d; z-index: 5; animation-delay: 0.2s; }
-    .preloader3 { background-color: #bad27d; z-index: 4; animation-delay: 0.3s; }
-    .preloader4 { background-color: #eb7432; z-index: 3; animation-delay: 0.4s; }
-    .preloader5 { background-color: #dba5df; z-index: 2; animation-delay: 0.5s; }
-    .preloader6 { background-color: #a59ff9; z-index: 1; animation-delay: 0.6s; }
+    .preloader1 { background-color: #f5f2e4; z-index: 6; }
+    .preloader2 { background-color: #124a1d; z-index: 5; }
+    .preloader3 { background-color: #bad27d; z-index: 4; }
+    .preloader4 { background-color: #eb7432; z-index: 3; }
+    .preloader5 { background-color: #dba5df; z-index: 2; }
+    .preloader6 { background-color: #a59ff9; z-index: 1; }
   </style>
 </head>
 <body class="bg-cream text-charcoal min-h-screen antialiased">
@@ -1388,21 +1383,64 @@
     let unsubSnapshot = null;
     let syncTimeoutId = null;
     let preloaderFinished = false;
+    let preloaderLoopStopped = false;
+    const preloaderAnims = [];
+
+    function startPreloaderLoop() {
+      const wrap = document.getElementById('preloader-layer');
+      if (!wrap) return;
+      const layers = Array.from(wrap.querySelectorAll('.preloader'));
+      if (!layers.length || typeof layers[0].animate !== 'function') return;
+
+      // Запускаем плавный каскадный цикл для каждого слоя (снизу вверх со сдвигом по фазе),
+      // чтобы не было резких 0%/52% телепортов и просветов фона между волнами.
+      layers.forEach((el, i) => {
+        const anim = el.animate(
+          [
+            { transform: 'translateY(0%)' },
+            { transform: 'translateY(-100%)' },
+            { transform: 'translateY(100%)' },
+            { transform: 'translateY(0%)' }
+          ],
+          {
+            duration: 2400,
+            delay: -(i * 220),
+            iterations: Infinity,
+            easing: 'cubic-bezier(0.45, 0, 0.55, 1)'
+          }
+        );
+        preloaderAnims.push(anim);
+      });
+    }
 
     function hidePreloader() {
       if (preloaderFinished) return;
       preloaderFinished = true;
+      preloaderLoopStopped = true;
       const wrap = document.getElementById('preloader-layer');
       if (!wrap) return;
-      wrap.classList.add('is-hidden');
+      wrap.classList.add('is-hidden', 'is-finishing');
       const layers = Array.from(wrap.querySelectorAll('.preloader'));
-      // Плавно уводим все слои вверх каскадом: последним уходит фиолетовый (.preloader6)
-      layers.forEach((el, i) => {
-        setTimeout(() => {
-          el.classList.add('is-final');
-        }, i * 100);
+
+      // Останавливаем бесконечный цикл и доводим финальный каскад: последним уходит фиолетовый (.preloader6)
+      preloaderAnims.forEach(a => {
+        try { a.cancel(); } catch {}
       });
-      setTimeout(() => { if (wrap) wrap.remove(); }, 1500);
+
+      layers.forEach((el, i) => {
+        el.style.transition = 'transform 0.72s cubic-bezier(0.22, 1, 0.36, 1)';
+        el.style.transform = 'translateY(0%)';
+        setTimeout(() => {
+          el.style.transform = 'translateY(-100%)';
+        }, 60 + i * 95);
+      });
+      setTimeout(() => { if (wrap) wrap.remove(); }, 1350);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startPreloaderLoop, { once: true });
+    } else {
+      startPreloaderLoop();
     }
 
     // Страховка на случай оффлайна / долгого ответа сети
