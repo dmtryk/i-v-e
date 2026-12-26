@@ -764,13 +764,10 @@
       position: fixed;
       inset: 0;
       z-index: 9900;
-      background: #F5F2E4;
+      background: #a59ff9;
       overflow: hidden;
       pointer-events: auto;
       transition: background-color 0.25s ease;
-    }
-    html.dark #preloader-layer {
-      background: #1D1D1D;
     }
     #preloader-layer.is-hidden {
       pointer-events: none;
@@ -1396,36 +1393,54 @@
 
     function startPreloaderLoop() {
       const wrap = document.getElementById('preloader-layer');
-      if (!wrap) return;
+      if (!wrap || preloaderLoopStopped) return;
       const layers = PRELOADER_ORDER
         .map(sel => wrap.querySelector(sel))
         .filter(Boolean);
       if (!layers.length || typeof layers[0].animate !== 'function') return;
 
-      // Keep the stack ordered top-to-bottom and animate each layer seamlessly upward
-      // without a sudden bottom snap that causes dark flashes.
-      const total = layers.length;
-      const period = 2400;
-      layers.forEach((el, i) => {
-        const anim = el.animate(
-          [
-            { transform: 'translateY(0%)', opacity: 1, offset: 0 },
-            { transform: 'translateY(-100%)', opacity: 1, offset: 0.48 },
-            { transform: 'translateY(-100%)', opacity: 0, offset: 0.49 },
-            { transform: 'translateY(0%)', opacity: 0, offset: 0.50 },
-            { transform: 'translateY(0%)', opacity: 1, offset: 0.56 },
-            { transform: 'translateY(0%)', opacity: 1, offset: 1 }
-          ],
-          {
-            duration: period,
-            delay: -((total - 1 - i) * 180),
-            iterations: Infinity,
-            easing: 'ease-in-out',
-            fill: 'both'
-          }
-        );
-        preloaderAnims.push(anim);
-      });
+      // Оригинальный каскад: 1s ease-in-out, шаг 100ms, от preloader1 (#f5f2e4) к preloader6 (#a59ff9).
+      // Контейнер держит #a59ff9 под стопкой, поэтому во время цикла нет ни чёрных бликов, ни просветов интерфейса.
+      const stepMs = 100;
+      const exitMs = 1000;
+      const cycleMs = exitMs + (layers.length - 1) * stepMs + 260;
+
+      const runCycle = () => {
+        if (preloaderLoopStopped || preloaderFinished) return;
+        layers.forEach((el, i) => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0%)';
+          const anim = el.animate(
+            [
+              { transform: 'translateY(0%)' },
+              { transform: 'translateY(-100%)' }
+            ],
+            {
+              duration: exitMs,
+              delay: i * stepMs,
+              easing: 'ease-in-out',
+              fill: 'forwards'
+            }
+          );
+          preloaderAnims.push(anim);
+        });
+
+        setTimeout(() => {
+          if (preloaderLoopStopped || preloaderFinished) return;
+          preloaderAnims.forEach(a => { try { a.cancel(); } catch {} });
+          preloaderAnims.length = 0;
+          layers.forEach((el) => {
+            el.style.transform = 'translateY(0%)';
+            el.style.opacity = '1';
+          });
+          // Небольшой кадр на перерисовку стопки и сразу следующий проход
+          requestAnimationFrame(() => {
+            if (!preloaderLoopStopped && !preloaderFinished) runCycle();
+          });
+        }, cycleMs);
+      };
+
+      runCycle();
     }
 
     function hidePreloader() {
@@ -1439,22 +1454,22 @@
         .map(sel => wrap.querySelector(sel))
         .filter(Boolean);
 
-      // Cancel WAAPI loops and run a uniform upward cascade ending on lavender (.preloader6)
       preloaderAnims.forEach(a => {
         try { a.cancel(); } catch {}
       });
+      preloaderAnims.length = 0;
 
       layers.forEach((el, i) => {
         el.style.opacity = '1';
         el.style.transform = 'translateY(0%)';
         el.style.transition = 'none';
         void el.offsetHeight;
-        el.style.transition = 'transform 0.78s cubic-bezier(0.22, 1, 0.36, 1)';
+        el.style.transition = 'transform 1s ease-in-out';
         setTimeout(() => {
           el.style.transform = 'translateY(-100%)';
-        }, 80 + i * 105);
+        }, i * 100);
       });
-      setTimeout(() => { if (wrap) wrap.remove(); }, 1550);
+      setTimeout(() => { if (wrap) wrap.remove(); }, 1800);
     }
 
     if (document.readyState === 'loading') {
