@@ -762,41 +762,61 @@
       position: fixed;
       inset: 0;
       z-index: 9900;
-      background-color: #f5f2e4;
+      background-color: transparent;
       overflow: hidden;
       pointer-events: auto;
-      transition: opacity 0.35s ease;
-    }
-    html.dark #preloader-layer { background-color: #1D1D1D; }
-    #preloader-layer.is-revealing { background-color: transparent !important; pointer-events: none; }
-    .preloader {
-      height: 100%;
-      width: 100%;
-      position: absolute;
-      inset: 0;
       transform: translateY(0%);
-      transition: transform 0.9s ease-in-out;
-      will-change: transform;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    #preloader-layer.is-revealing {
+      transform: translateY(-100%);
+      opacity: 0;
       pointer-events: none;
     }
-    .preloader.is-out-top { transform: translateY(-100%); }
-    .preloader1 { background-color: #f5f2e4; z-index: 9909; }
-    .preloader2 { background-color: #124a1d; z-index: 9908; }
-    .preloader3 { background-color: #bad27d; z-index: 9907; }
-    .preloader4 { background-color: #eb7432; z-index: 9906; }
-    .preloader5 { background-color: #dba5df; z-index: 9905; }
-    .preloader6 { background-color: #a59ff9; z-index: 9904; }
+    .preloader-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 300vh; /* 2 одинаковых блока по 6 полос (каждая полоса ровно 25vh) */
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+      animation: preloaderScrollUp 1.8s linear infinite;
+    }
+    .preloader-band {
+      flex: 0 0 25vh;
+      width: 100%;
+    }
+    @keyframes preloaderScrollUp {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-150vh); }
+    }
+    .preloader1 { background-color: #f5f2e4; }
+    .preloader2 { background-color: #124a1d; }
+    .preloader3 { background-color: #bad27d; }
+    .preloader4 { background-color: #eb7432; }
+    .preloader5 { background-color: #dba5df; }
+    .preloader6 { background-color: #a59ff9; }
   </style>
 </head>
 <body class="bg-cream text-charcoal min-h-screen antialiased">
   <!-- ===== ПРЕЛОАДЕР ДО АВТОРИЗАЦИИ ===== -->
   <div id="preloader-layer" aria-hidden="true">
-    <div class="preloader preloader1"></div>
-    <div class="preloader preloader2"></div>
-    <div class="preloader preloader3"></div>
-    <div class="preloader preloader4"></div>
-    <div class="preloader preloader5"></div>
-    <div class="preloader preloader6"></div>
+    <div class="preloader-track">
+      <div class="preloader-band preloader1"></div>
+      <div class="preloader-band preloader2"></div>
+      <div class="preloader-band preloader3"></div>
+      <div class="preloader-band preloader4"></div>
+      <div class="preloader-band preloader5"></div>
+      <div class="preloader-band preloader6"></div>
+      <div class="preloader-band preloader1"></div>
+      <div class="preloader-band preloader2"></div>
+      <div class="preloader-band preloader3"></div>
+      <div class="preloader-band preloader4"></div>
+      <div class="preloader-band preloader5"></div>
+      <div class="preloader-band preloader6"></div>
+    </div>
   </div>
   <div class="app-shell">
     <!-- ===== ЭКРАН 1: ГЛАВНАЯ (HOME) ===== -->
@@ -1372,37 +1392,8 @@
     let preloaderFinished = false;
     let preloaderWaveTimer = null;
 
-    function runPreloaderCascade() {
-      if (preloaderFinished) return;
-      const wrap = document.getElementById('preloader-layer');
-      const layers = Array.from(document.querySelectorAll('#preloader-layer .preloader'));
-      if (!wrap || !layers.length) return;
-
-      // Сбрасываем стопку в исходное положение (preloader1 сверху)
-      layers.forEach((el, i) => {
-        el.style.transition = 'none';
-        el.style.zIndex = String(9909 - i);
-        el.classList.remove('is-out-top');
-      });
-      void wrap.offsetWidth;
-      layers.forEach((el) => { el.style.transition = ''; });
-
-      // Поочерёдно уводим все 6 слоёв вверх с шагом 100 мс (как в оригинале)
-      layers.forEach((el, i) => {
-        setTimeout(() => {
-          if (preloaderFinished) return;
-          el.classList.add('is-out-top');
-        }, 100 * (i + 1));
-      });
-
-      // Когда все слои уехали вверх — повторяем каскад, пока идёт авторизация
-      preloaderWaveTimer = setTimeout(() => {
-        if (!preloaderFinished) runPreloaderCascade();
-      }, 100 * layers.length + 920);
-    }
-
     function startPreloaderLoop() {
-      runPreloaderCascade();
+      // Анимация теперь работает бесшовно на чистом CSS (@keyframes preloaderScrollUp)
     }
 
     function hidePreloader() {
@@ -1410,14 +1401,9 @@
       preloaderFinished = true;
       clearTimeout(preloaderWaveTimer);
       const wrap = document.getElementById('preloader-layer');
-      const layers = Array.from(document.querySelectorAll('#preloader-layer .preloader'));
       if (!wrap) return;
       wrap.classList.add('is-revealing');
-      // Доигрываем уход оставшихся слоёв вверх, как в оригинале (100, 200, 300... мс)
-      layers.forEach((el, i) => {
-        setTimeout(() => el.classList.add('is-out-top'), 80 * i);
-      });
-      setTimeout(() => { if (wrap) wrap.remove(); }, 80 * layers.length + 950);
+      setTimeout(() => { if (wrap) wrap.remove(); }, 700);
     }
 
     startPreloaderLoop();
