@@ -2912,7 +2912,10 @@
       document.querySelectorAll('.mode-tab').forEach(btn => btn.addEventListener('click', () => { haptic('selection'); switchMode(btn.dataset.mode); }));
       document.querySelectorAll('.pattern-btn').forEach(btn => btn.addEventListener('click', () => { haptic('selection'); currentPattern = btn.dataset.pattern; updateFilterButtons(); renderTable(); }));
       document.getElementById('fav-filter-pill').addEventListener('click', () => { haptic('selection'); currentStatus = currentStatus === 'fav' ? 'all' : 'fav'; document.getElementById('status-filter').value = currentStatus; updateFilterButtons(); renderTable(); });
-      document.getElementById('search-input').addEventListener('input', e => { searchQuery = e.target.value; renderTable(); });
+      const searchInput = document.getElementById('search-input');
+      searchInput.addEventListener('input', e => { searchQuery = e.target.value; renderTable(); });
+      searchInput.addEventListener('focus', () => document.body.classList.add('keyboard-open'));
+      searchInput.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== searchInput) document.body.classList.remove('keyboard-open'); }, 120));
       document.querySelectorAll('.hide-col-btn').forEach(btn => btn.addEventListener('click', () => { haptic('selection'); hiddenCols[btn.dataset.hide] = !hiddenCols[btn.dataset.hide]; updateFilterButtons(); renderTable(); }));
       document.getElementById('theme-btn').addEventListener('click', () => {
         state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
@@ -3405,7 +3408,7 @@
           dmSwipeStreakWithoutButtons = 0; dmSetButtonsHidden(false);
         }
         dmScheduleButtonsReturn();
-        haptic(direction === 'right' ? 'medium' : 'light');
+        haptic(direction === 'right' ? 'medium' : 'warning');
 
         const repBtn = document.getElementById('dm-repeat-btn'), remBtn = document.getElementById('dm-remember-btn');
         repBtn.classList.remove('dragging'); remBtn.classList.remove('dragging');
