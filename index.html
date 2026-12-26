@@ -758,27 +758,36 @@
     }
 
     /* ===== МНОГОСЛОЙНЫЙ ПРЕЛОАДЕР ===== */
-    .preloader {
-      height: 100vh;
-      height: 100dvh;
-      width: 100vw;
+    #preloader-layer {
       position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 9910;
-      transform: translateY(105%);
-      transition: transform 0.72s cubic-bezier(0.65, 0, 0.35, 1);
+      inset: 0;
+      z-index: 9900;
+      background-color: #f5f2e4;
+      overflow: hidden;
       pointer-events: auto;
+      transition: opacity 0.35s ease;
+    }
+    html.dark #preloader-layer { background-color: #1D1D1D; }
+    #preloader-layer.is-revealing { background-color: transparent !important; pointer-events: none; }
+    .preloader {
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      inset: 0;
+      transform: translateY(100%);
+      transition: transform 0.62s cubic-bezier(0.65, 0, 0.35, 1);
+      will-change: transform;
+      pointer-events: none;
     }
     .preloader.is-covering { transform: translateY(0%); }
-    .preloader.is-exiting { transform: translateY(-105%); pointer-events: none; }
-    .preloader1 { background-color: #f5f2e4; z-index: 9909; }
-    .preloader2 { background-color: #124a1d; z-index: 9908; }
-    .preloader3 { background-color: #bad27d; z-index: 9907; }
-    .preloader4 { background-color: #eb7432; z-index: 9906; }
-    .preloader5 { background-color: #dba5df; z-index: 9905; }
-    .preloader6 { background-color: #a59ff9; z-index: 9904; }
+    .preloader.is-exiting { transform: translateY(-100%); }
     .preloader.is-initial { transform: translateY(0%); transition: none; }
+    .preloader1 { background-color: #f5f2e4; z-index: 1; }
+    .preloader2 { background-color: #124a1d; z-index: 2; }
+    .preloader3 { background-color: #bad27d; z-index: 3; }
+    .preloader4 { background-color: #eb7432; z-index: 4; }
+    .preloader5 { background-color: #dba5df; z-index: 5; }
+    .preloader6 { background-color: #a59ff9; z-index: 6; }
   </style>
 </head>
 <body class="bg-cream text-charcoal min-h-screen antialiased">
@@ -1369,42 +1378,57 @@
     function startPreloaderLoop() {
       const layers = Array.from(document.querySelectorAll('#preloader-layer .preloader'));
       if (!layers.length) return;
+      let zCounter = 10;
+      layers[0].style.zIndex = zCounter++;
       const runWave = () => {
         if (preloaderFinished) return;
-        const curr = layers[preloaderStep % layers.length];
-        const next = layers[(preloaderStep + 1) % layers.length];
+        const nextIdx = (preloaderStep + 1) % layers.length;
+        const next = layers[nextIdx];
+        const prev = layers[preloaderStep % layers.length];
         preloaderStep++;
 
+        // Ставим новую полосу снизу поверх текущей и плавно поднимаем
         next.style.transition = 'none';
-        next.classList.remove('is-exiting', 'is-initial');
-        next.classList.remove('is-covering');
+        next.classList.remove('is-exiting', 'is-initial', 'is-covering');
+        next.style.zIndex = zCounter++;
         void next.offsetWidth;
         next.style.transition = '';
-
-        curr.classList.remove('is-initial', 'is-covering');
-        curr.classList.add('is-exiting');
         next.classList.add('is-covering');
 
-        preloaderWaveTimer = setTimeout(runWave, 680);
+        // Предыдущую полосу прячем только ПОСЛЕ того, как новая полностью накрыла экран
+        setTimeout(() => {
+          if (preloaderFinished || prev === next) return;
+          prev.style.transition = 'none';
+          prev.classList.remove('is-initial', 'is-covering', 'is-exiting');
+          void prev.offsetWidth;
+          prev.style.transition = '';
+        }, 640);
+
+        preloaderWaveTimer = setTimeout(runWave, 660);
       };
-      preloaderWaveTimer = setTimeout(runWave, 220);
+      preloaderWaveTimer = setTimeout(runWave, 180);
     }
 
     function hidePreloader() {
       if (preloaderFinished) return;
       preloaderFinished = true;
       clearTimeout(preloaderWaveTimer);
+      const wrap = document.getElementById('preloader-layer');
       const layers = Array.from(document.querySelectorAll('#preloader-layer .preloader'));
-      layers.forEach((el, idx) => {
-        setTimeout(() => {
-          el.classList.remove('is-initial', 'is-covering');
-          el.classList.add('is-exiting');
-        }, idx * 80);
+      if (wrap) wrap.classList.add('is-revealing');
+      // Уводим текущую видимую полосу вверх, открывая приложение
+      const topLayer = layers[preloaderStep % layers.length];
+      layers.forEach((el) => {
+        if (el !== topLayer) {
+          el.style.transition = 'none';
+          el.style.opacity = '0';
+        }
       });
-      setTimeout(() => {
-        const wrap = document.getElementById('preloader-layer');
-        if (wrap) wrap.remove();
-      }, 1300);
+      if (topLayer) {
+        topLayer.classList.remove('is-initial', 'is-covering');
+        topLayer.classList.add('is-exiting');
+      }
+      setTimeout(() => { if (wrap) wrap.remove(); }, 680);
     }
 
     startPreloaderLoop();
