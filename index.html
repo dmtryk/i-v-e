@@ -762,9 +762,16 @@
       position: fixed;
       inset: 0;
       z-index: 9900;
-      background: transparent;
+      background: #f5f2e4;
       overflow: hidden;
       pointer-events: auto;
+    }
+    html.dark #preloader-layer {
+      background: #1D1D1D;
+    }
+    #preloader-layer.is-revealing {
+      background: transparent !important;
+      pointer-events: none;
     }
     #preloader-layer.is-hidden {
       pointer-events: none;
@@ -1390,7 +1397,6 @@
           el.classList.remove('is-out');
           el.classList.add('is-reset');
         });
-        // Принудительный reflow перед стартом каскада
         void wrap.offsetWidth;
         layers.forEach(el => el.classList.remove('is-reset'));
 
@@ -1401,8 +1407,8 @@
           }, (i + 1) * 100);
         });
 
-        // Перезапускаем волну до того, как последний слой полностью откроет пустоту
-        preloaderWaveTimer = setTimeout(runWave, 1050);
+        // Ждём полного завершения движения последнего слоя (600ms старт + 850ms анимация = 1450ms)
+        preloaderWaveTimer = setTimeout(runWave, 1480);
       };
 
       runWave();
@@ -1414,15 +1420,16 @@
       clearTimeout(preloaderWaveTimer);
       const wrap = document.getElementById('preloader-layer');
       if (!wrap) return;
-      wrap.classList.add('is-hidden');
+      wrap.classList.add('is-revealing', 'is-hidden');
       const layers = Array.from(wrap.querySelectorAll('.preloader'));
+      // Плавно уводим все оставшиеся слои вверх: последним уходит фиолетовый (.preloader6)
       layers.forEach((el, i) => {
         setTimeout(() => {
           el.classList.remove('is-reset');
           el.classList.add('is-out');
-        }, i * 80);
+        }, i * 90);
       });
-      setTimeout(() => { if (wrap) wrap.remove(); }, 1350);
+      setTimeout(() => { if (wrap) wrap.remove(); }, 1400);
     }
 
     startPreloaderLoop();
