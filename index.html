@@ -109,10 +109,6 @@
       0% { transform: translate(0px, 0px) rotate(0deg); }
       100% { transform: translate(195%, -48px) rotate(32deg); }
     }
-    @keyframes dmFlyRight {
-      0% { transform: translate(0px, 0px) rotate(0deg); }
-      100% { transform: translate(145%, -36px) rotate(24deg); }
-    }
     .sheet-card.is-hinting { animation: dmSwipeHint 1.4s ease-in-out; }
     .sheet-card.fly-left { animation: dmFlyLeft 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .sheet-card.fly-right { animation: dmFlyRight 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
@@ -209,18 +205,6 @@
       opacity: 0;
       z-index: 25;
       transition: opacity 0.15s ease;
-    }
-    @keyframes dmBgWordFlash {
-      0% { opacity: 0; }
-      33.33% { opacity: 0.34; }
-      66.67% { opacity: 0.34; }
-      100% { opacity: 0; }
-    }
-    .bg-swipe-word.is-flashing {
-      animation: dmBgWordFlash 0.45s ease forwards;
-    }
-    .bg-swipe-word.is-flashing {
-      animation: dmBgWordFlash 0.35s ease forwards;
     }
     .dm-footer-nav {
       position: absolute;
@@ -628,6 +612,11 @@
     html.dark #mobile-cards-list .text-forest\/35,
     html.dark #fav-cards-list .text-forest\/35 {
       color: rgba(245, 242, 228, 0.35) !important;
+    }
+    html.dark #mobile-cards-list .mastered-check,
+    html.dark #fav-cards-list .mastered-check {
+      background-color: rgba(245, 242, 228, 0.18) !important;
+      color: #1D1D1D !important;
     }
     html.dark .blur-cell {
       background-color: rgba(245, 242, 228, 0.15) !important;
@@ -1180,7 +1169,7 @@
   <!-- ШТОРКА НАСТРОЕК СВЕРХУ -->
   <div id="settings-sheet-backdrop" aria-hidden="true"></div>
   <div id="settings-sheet" role="dialog" aria-label="Настройки">
-    <div class="px-5 pb-5 pt-16 safe-top">
+    <div class="px-5 pb-5" style="padding-top: calc(123px + var(--tg-top-inset));">
       <div class="flex items-end justify-between gap-3">
         <h3 class="font-display text-[32px] leading-[33.6px] font-medium">настройки</h3>
         <button id="auth-btn" type="button" class="hidden text-[11px] font-bold opacity-70 hover:opacity-100 transition flex items-center gap-1.5 pb-1">
@@ -1204,15 +1193,15 @@
       <div id="tg-login-container" class="absolute inset-0 flex items-center justify-center opacity-[0.01] scale-[2.2]"></div>
     </div>
 
-    <div class="grid grid-cols-3 w-full">
-      <button id="theme-btn" type="button" class="settings-tile-btn h-[130px] bg-[#EB7334] text-[#F5F2E4] flex items-center justify-center transition active:brightness-95" aria-label="Сменить тему">
-        <span id="theme-icon" class="w-12 h-12 flex items-center justify-center"></span>
+    <div class="w-full h-[96px] bg-[#124A1D] flex items-center justify-around px-4">
+      <button id="theme-btn" type="button" class="settings-tile-btn w-[56px] h-[56px] rounded-full bg-[#BAD27D] text-[#124A1D] flex items-center justify-center transition active:scale-95" aria-label="Сменить тему">
+        <span id="theme-icon" class="w-6 h-6 flex items-center justify-center"></span>
       </button>
-      <button id="sfx-btn" type="button" class="settings-tile-btn h-[130px] bg-[#DBA5DF] text-[#F5F2E4] flex items-center justify-center transition active:brightness-95" aria-label="Звук">
-        <span id="sfx-icon" class="w-12 h-12 flex items-center justify-center"></span>
+      <button id="sfx-btn" type="button" class="settings-tile-btn w-[56px] h-[56px] rounded-full bg-[#BAD27D] text-[#124A1D] flex items-center justify-center transition active:scale-95" aria-label="Звук">
+        <span id="sfx-icon" class="w-6 h-6 flex items-center justify-center"></span>
       </button>
-      <button id="data-btn" type="button" class="settings-tile-btn h-[130px] bg-[#124A1D] text-[#F5F2E4] flex items-center justify-center transition active:brightness-95" aria-label="Резервная копия">
-        <svg width="44" height="44" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+      <button id="data-btn" type="button" class="settings-tile-btn w-[56px] h-[56px] rounded-full bg-[#BAD27D] text-[#124A1D] flex items-center justify-center transition active:scale-95" aria-label="Резервная копия">
+        <svg width="22" height="22" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
           <path d="M8 2h26l12 12v28a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4zm6 0v14h18V2H14zm-2 26v14h24V28H12z"/>
         </svg>
       </button>
@@ -2083,14 +2072,14 @@
       const themeIcon = document.getElementById('theme-icon');
       if (themeIcon) {
         themeIcon.innerHTML = isDark
-          ? `<svg width="48" height="48" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="10"/><rect x="22" y="3" width="4" height="7" rx="2"/><rect x="22" y="38" width="4" height="7" rx="2"/><rect x="3" y="22" width="7" height="4" rx="2"/><rect x="38" y="22" width="7" height="4" rx="2"/><rect x="22" y="3" width="4" height="7" rx="2" transform="rotate(45 24 24)"/><rect x="22" y="38" width="4" height="7" rx="2" transform="rotate(45 24 24)"/><rect x="22" y="3" width="4" height="7" rx="2" transform="rotate(-45 24 24)"/><rect x="22" y="38" width="4" height="7" rx="2" transform="rotate(-45 24 24)"/></svg>`
-          : `<svg width="48" height="48" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M26 10a15 15 0 1 0 14 20.5A12.5 12.5 0 0 1 26 10z"/><path d="M36 4l1.6 4.4L42 10l-4.4 1.6L36 16l-1.6-4.4L30 10l4.4-1.6L36 4z"/></svg>`;
+          ? `<svg width="24" height="24" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="10"/><rect x="22" y="3" width="4" height="7" rx="2"/><rect x="22" y="38" width="4" height="7" rx="2"/><rect x="3" y="22" width="7" height="4" rx="2"/><rect x="38" y="22" width="7" height="4" rx="2"/><rect x="22" y="3" width="4" height="7" rx="2" transform="rotate(45 24 24)"/><rect x="22" y="38" width="4" height="7" rx="2" transform="rotate(45 24 24)"/><rect x="22" y="3" width="4" height="7" rx="2" transform="rotate(-45 24 24)"/><rect x="22" y="38" width="4" height="7" rx="2" transform="rotate(-45 24 24)"/></svg>`
+          : `<svg width="24" height="24" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M26 10a15 15 0 1 0 14 20.5A12.5 12.5 0 0 1 26 10z"/><path d="M36 4l1.6 4.4L42 10l-4.4 1.6L36 16l-1.6-4.4L30 10l4.4-1.6L36 4z"/></svg>`;
       }
       const sfxIcon = document.getElementById('sfx-icon');
       if (sfxIcon) {
         sfxIcon.innerHTML = state.settings.sfx
-          ? `<svg width="48" height="44" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/><path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`
-          : `<svg width="48" height="44" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/><path d="M16.5 8l5 6M21.5 8l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+          ? `<svg width="24" height="22" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/><path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`
+          : `<svg width="24" height="22" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/><path d="M16.5 8l5 6M21.5 8l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
       }
     }
     function getUserDisplayName() {
@@ -2239,7 +2228,7 @@
         }
 
         const checkHtml = isMastered
-          ? `<span class="w-3.5 h-3.5 rounded-full bg-forest/30 text-cream text-[9px] font-bold flex items-center justify-center shrink-0">✓</span>`
+          ? `<span class="mastered-check w-3.5 h-3.5 rounded-full bg-forest/30 text-cream text-[9px] font-bold flex items-center justify-center shrink-0">✓</span>`
           : `<span class="w-3.5 h-3.5 rounded-full border border-forest/25 shrink-0"></span>`;
 
         return `
@@ -2307,7 +2296,7 @@
           subHtml = `<div class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/80'}">${v.ru}</div><div class="text-[11px] italic text-forest/60">буквально: ${v.literal}</div>`;
         }
         const checkHtml = isMastered
-          ? `<span class="w-3.5 h-3.5 rounded-full bg-forest/30 text-cream text-[9px] font-bold flex items-center justify-center shrink-0">✓</span>`
+          ? `<span class="mastered-check w-3.5 h-3.5 rounded-full bg-forest/30 text-cream text-[9px] font-bold flex items-center justify-center shrink-0">✓</span>`
           : `<span class="w-3.5 h-3.5 rounded-full border border-forest/25 shrink-0"></span>`;
         return `
         <div class="px-5 py-3.5 ${cardBg} transition-colors cursor-pointer" data-fav-key="${safeKey}" onclick="window.toggleFavExpand('${safeKey}')">
@@ -2803,9 +2792,7 @@
       const rep = document.getElementById('dm-repeat-btn'), rem = document.getElementById('dm-remember-btn');
       rep.classList.remove('dragging'); rem.classList.remove('dragging');
       rep.style.width = '50%'; rem.style.width = '50%'; rep.style.opacity = '1'; rem.style.opacity = '1';
-      const bgL = document.getElementById('dm-bg-left'), bgR = document.getElementById('dm-bg-right');
-      bgL.classList.remove('is-flashing'); bgR.classList.remove('is-flashing');
-      bgL.style.opacity = '0'; bgR.style.opacity = '0';
+      document.getElementById('dm-bg-left').style.opacity = '0'; document.getElementById('dm-bg-right').style.opacity = '0';
       const fl = document.getElementById('dm-flash-left'), fr = document.getElementById('dm-flash-right');
       fl.classList.remove('burst'); fr.classList.remove('burst'); fl.style.opacity = '0'; fr.style.opacity = '0';
     }
@@ -2996,18 +2983,12 @@
       repBtn.classList.remove('dragging'); remBtn.classList.remove('dragging');
       if (direction === 'left') {
         repBtn.style.width = '78%'; remBtn.style.width = '22%'; remBtn.style.opacity = '0.55';
-        const bgL = document.getElementById('dm-bg-left');
-        bgL.classList.remove('is-flashing'); void bgL.offsetWidth;
-        if (fromSwipe) bgL.style.opacity = '0';
-        else bgL.classList.add('is-flashing');
+        document.getElementById('dm-bg-left').style.opacity = '0.26';
         const fl = document.getElementById('dm-flash-left'); fl.classList.add('burst'); fl.style.opacity = '1';
         cfg.mistakes[card.key] = true; dmToRepeat.push(card); saveState();
       } else {
         remBtn.style.width = '78%'; repBtn.style.width = '22%'; repBtn.style.opacity = '0.55';
-        const bgR = document.getElementById('dm-bg-right');
-        bgR.classList.remove('is-flashing'); void bgR.offsetWidth;
-        if (fromSwipe) bgR.style.opacity = '0';
-        else bgR.classList.add('is-flashing');
+        document.getElementById('dm-bg-right').style.opacity = '0.26';
         const fr = document.getElementById('dm-flash-right'); fr.classList.add('burst'); fr.style.opacity = '1';
         const prev = cfg.mastery[card.key] || 0; if (prev < 3) cfg.mastery[card.key] = prev + 1;
         delete cfg.mistakes[card.key];
