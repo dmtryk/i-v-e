@@ -812,14 +812,14 @@
         </div>
         <div class="mt-8">
           <div class="flex items-center justify-between text-[12px] leading-[15px] font-bold mb-2">
-            <span>Цель дня</span>
+            <span id="home-daily-label">Цель дня</span>
             <span id="home-daily-text">0 / 50</span>
           </div>
           <div class="w-full h-2 rounded-[10px] overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
             <div id="home-daily-bar" class="h-full bg-cream rounded-[10px] transition-all duration-300" style="width: 0%"></div>
           </div>
           <div class="mt-5 inline-flex items-center gap-3 text-[15px] leading-[18px] font-bold">
-            <span>Продолжить</span>
+            <span id="home-daily-cta">Продолжить</span>
             <span class="thin-arrow"></span>
           </div>
         </div>
@@ -2134,9 +2134,21 @@
       document.getElementById('home-xp-total').textContent = `${state.xp} XP всего`;
       document.getElementById('home-mastered-total').textContent = `Освоено: ${allMastered} / ${totalItems}`;
 
-      const today = getTodayStr(), dCount = state.dailyDate === today ? (state.dailyCount || 0) : 0, dGoal = 50;
-      document.getElementById('home-daily-text').textContent = `${dCount} / ${dGoal}`;
-      document.getElementById('home-daily-bar').style.width = `${Math.min(100, (dCount / dGoal) * 100)}%`;
+      const today = getTodayStr(), dCount = state.dmCardsDate === today ? (state.dmCardsToday || 0) : 0, dGoal = 50;
+      const dailyLabel = document.getElementById('home-daily-label');
+      const dailyCta = document.getElementById('home-daily-cta');
+      if (dCount >= dGoal) {
+        const extra = dCount - dGoal;
+        if (dailyLabel) dailyLabel.textContent = 'Выполнено ✓';
+        document.getElementById('home-daily-text').textContent = extra > 0 ? `${dGoal} / ${dGoal} (+${extra})` : `${dGoal} / ${dGoal}`;
+        if (dailyCta) dailyCta.textContent = 'Ещё микс';
+        document.getElementById('home-daily-bar').style.width = '100%';
+      } else {
+        if (dailyLabel) dailyLabel.textContent = 'Цель дня';
+        document.getElementById('home-daily-text').textContent = `${dCount} / ${dGoal}`;
+        if (dailyCta) dailyCta.textContent = 'Продолжить';
+        document.getElementById('home-daily-bar').style.width = `${Math.min(100, (dCount / dGoal) * 100)}%`;
+      }
 
       document.getElementById('learn-phrasal-count').textContent = `${pMastered} / ${PHRASAL_VERBS.length}`;
       document.getElementById('learn-phrasal-bar').style.width = `${Math.min(100, (pMastered / PHRASAL_VERBS.length) * 100)}%`;
