@@ -163,6 +163,8 @@
     }
     .dm-card-center-front { top: calc(39.1% + var(--tg-top-inset) * 0.48); }
     .dm-card-center-back { top: calc(35.5% + var(--tg-top-inset) * 0.48); }
+    .dm-translation-text { opacity: 0.76; }
+    html.dark .dm-translation-text { opacity: 0.65; }
     .dm-flip-hint {
       width: 246px;
       max-width: 100%;
@@ -1320,7 +1322,14 @@
     </footer>
 
     <div id="dm-done-screen" class="dm-done-screen hidden">
-      <div class="flex-1 min-h-[380px] flex flex-col items-center justify-center px-6 text-center text-forest" style="padding-top: calc(max(18px, env(safe-area-inset-top, 0px)) + var(--tg-top-inset) + 48px);">
+      <div class="relative flex-1 min-h-[380px] flex flex-col items-center justify-center px-6 text-center text-forest" style="padding-top: calc(max(18px, env(safe-area-inset-top, 0px)) + var(--tg-top-inset) + 48px);">
+        <button id="dm-done-back-btn" type="button" class="dm-pressable absolute left-5 flex items-center gap-1.5 text-[12px] leading-[15px] font-bold opacity-80 hover:opacity-100" style="top: calc(max(18px, env(safe-area-inset-top, 0px)) + var(--tg-top-inset));">
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
+            <path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="1" y1="7" x2="17" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>назад</span>
+        </button>
         <h2 class="font-display text-[48px] leading-[45.12px] font-medium tracking-tight">done!</h2>
         <p class="text-[14px] leading-[1.35] mt-8 max-w-[260px]">Отличная сессия!<br>Все карточки микса пройдены</p>
       </div>
@@ -1407,8 +1416,8 @@
           }, (i + 1) * 100);
         });
 
-        // Ждём полного завершения движения последнего слоя (600ms старт + 850ms анимация = 1450ms)
-        preloaderWaveTimer = setTimeout(runWave, 1480);
+        // Перезапускаем волну чуть раньше полного ухода последнего слоя, чтобы не было тёмного блика
+        preloaderWaveTimer = setTimeout(runWave, 1180);
       };
 
       runWave();
@@ -3108,7 +3117,7 @@
           <div class="card-face card-face-back ${hiddenClass}" style="background:${card.bg};">
             ${actions}
             <div class="dm-card-center dm-card-center-back">
-              <div class="font-mono text-[18px] leading-[21.6px] font-bold" style="color:${card.ink};">${card.translation}</div>
+              <div class="dm-translation-text font-mono text-[18px] leading-[21.6px] font-bold" style="color:${card.ink};">${card.translation}</div>
               <div class="font-display text-[32px] leading-[33.6px] font-medium mt-6" style="color:${card.ink};">${card.forms}</div>
               <div class="mt-8 text-[14px] leading-[18.9px] opacity-[0.76] max-w-[300px]" style="color:${card.ink};">«${card.example}»</div>
               <div class="mt-1.5 text-[11px] leading-[13.75px] opacity-[0.76] max-w-[300px]" style="color:${card.ink};">${card.exampleRu}</div>
@@ -3371,6 +3380,7 @@
       document.getElementById('dm-repeat-btn').addEventListener('click', () => dmPeel('left', false));
       document.getElementById('dm-remember-btn').addEventListener('click', () => dmPeel('right', false));
       document.getElementById('dm-back-btn').addEventListener('click', closeDailyMix);
+      document.getElementById('dm-done-back-btn')?.addEventListener('click', closeDailyMix);
       document.getElementById('dm-more-btn').addEventListener('click', () => openDailyMix());
       document.getElementById('dm-retry-btn').addEventListener('click', () => { if (dmToRepeat.length > 0) openDailyMix(dmToRepeat); else closeDailyMix(); });
       window.addEventListener('keydown', (e) => {
