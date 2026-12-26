@@ -1439,7 +1439,7 @@
       // а .preloader-base держит непрозрачный фон темы между циклами.
       const stepMs = 100;
       const exitMs = 1000;
-      const cycleMs = exitMs + (layers.length - 1) * stepMs + 50;
+      const cycleMs = exitMs + (layers.length - 1) * stepMs + 0;
 
       const runCycle = () => {
         if (preloaderLoopStopped || preloaderFinished) return;
