@@ -2122,6 +2122,24 @@
         osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + dur);
       } catch {}
     }
+    function haptic(kind) {
+      if (!state.settings.sfx) return;
+      const hf = window.Telegram?.WebApp?.HapticFeedback;
+      if (hf) {
+        try {
+          if (kind === 'selection') hf.selectionChanged();
+          else if (kind === 'success' || kind === 'warning' || kind === 'error') hf.notificationOccurred(kind);
+          else hf.impactOccurred(kind);
+          return;
+        } catch {}
+      }
+      if (navigator.vibrate) {
+        try {
+          const map = { light: 10, medium: 20, heavy: 35, selection: 6, success: [14, 40, 22], warning: [20, 40, 20], error: [35, 35, 35] };
+          if (map[kind]) navigator.vibrate(map[kind]);
+        } catch {}
+      }
+    }
     function sfxSuccess() { playTone(587.33, 0.12); setTimeout(() => playTone(880, 0.18), 80); }
     function sfxError() { playTone(220, 0.18, 'triangle'); }
     function speak(text) {
@@ -2231,6 +2249,7 @@
         const isMilestone = newLvlInfo.lvl % 5 === 0 || newLvlInfo.lvl === 50;
         if (isMilestone || !sessionLevelToastShown) {
           sessionLevelToastShown = true;
+          haptic('success');
           showToast(`Уровень ${newLvlInfo.lvl} • ${newLvlInfo.name}`, '🎉', 'ok');
         }
       } else if (label) {
@@ -2266,6 +2285,7 @@
       if (state.achievements[id]) return;
       const a = ACHIEVEMENTS.find(x => x.id === id); if (!a) return;
       state.achievements[id] = true;
+      haptic('success');
       showAchievementBanner(a);
       saveState();
     }
@@ -2741,6 +2761,7 @@
         fb.innerHTML = currentDeck === 'verbs' ? `✓ Верно! <strong>${quizVerb.v1} — ${quizVerb.v2} — ${quizVerb.v3}</strong> (+${gained} XP)` : `✓ Верно! <strong>${quizVerb.id}</strong> (+${gained} XP)`;
         v2Input.classList.add('!border-lime', '!bg-lime/20', '!text-cream');
         v3Input.classList.add('!border-lime', '!bg-lime/20', '!text-cream');
+        haptic('success');
         sfxSuccess(); addXp(gained, ''); if (prev < 3 && next === 3) addXp(15, `Освоено «${key}»!`);
         if (quizStreak >= 12) unlockAchievement('quiz_streak_12');
         recordCorrectAnswer(currentDeck);
@@ -2754,6 +2775,7 @@
         if (!okV2) v2Input.classList.add('!border-orange', '!bg-orange/20', '!text-cream');
         if (!okV3) v3Input.classList.add('!border-orange', '!bg-orange/20', '!text-cream');
         card.classList.remove('animate-shake'); void card.offsetWidth; card.classList.add('animate-shake');
+        haptic('error');
         sfxError(); saveState();
       }
       fb.classList.remove('hidden'); updateQuizStatusUI();
@@ -2788,6 +2810,7 @@
     }
     function startSprint() {
       sprintScore = 0; sprintWrong = 0; sprintTimeLeft = 60; sprintLocked = false;
+      haptic('medium');
       document.getElementById('sprint-intro').classList.add('hidden');
       document.getElementById('sprint-result').classList.add('hidden');
       const sg = document.getElementById('sprint-game');
@@ -2835,13 +2858,16 @@
           if (btn.dataset.opt === correct) {
             sprintScore += 1; addXp((deck.mastery[key] || 0) >= 3 ? 1 : 3, '');
             recordCorrectAnswer(currentDeck);
-            btn.classList.add('!bg-forest', '!text-cream', '!border-forest'); sfxSuccess();
+            btn.classList.add('!bg-forest', '!text-cream', '!border-forest');
+            haptic('light');
+            sfxSuccess();
           } else {
             sprintWrong += 1;
             const prev = deck.mastery[key] || 0; if (prev > 0) deck.mastery[key] = prev - 1;
             deck.mistakes[key] = true;
             btn.classList.add('!bg-orange', '!text-cream', '!border-orange');
             box.querySelectorAll('.sprint-opt-btn').forEach(b => { if (b.dataset.opt === correct) b.classList.add('!border-forest', '!bg-lime', '!text-forest'); });
+            haptic('error');
             sfxError(); saveState();
           }
           document.getElementById('sprint-score').textContent = sprintScore;
@@ -2851,6 +2877,7 @@
     }
     function finishSprint() {
       if (sprintTimerId) { clearInterval(sprintTimerId); sprintTimerId = null; }
+      haptic('success');
       document.getElementById('sprint-game').classList.add('hidden');
       document.getElementById('sprint-result').classList.remove('hidden');
       document.getElementById('sprint-res-ok').textContent = sprintScore;
@@ -2873,20 +2900,20 @@
     }
 
     function bindEvents() {
-      document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => showScreen(btn.dataset.nav)));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => { haptic('selection'); showScreen(btn.dataset.nav); }));
       document.getElementById('fav-back-btn').addEventListener('click', () => showScreen('profile'));
-      document.querySelectorAll('.fav-tab').forEach(btn => btn.addEventListener('click', () => { favDeck = btn.dataset.favTab; favExpandedRows.clear(); renderFavoritesScreen(); }));
+      document.querySelectorAll('.fav-tab').forEach(btn => btn.addEventListener('click', () => { haptic('selection'); favDeck = btn.dataset.favTab; favExpandedRows.clear(); renderFavoritesScreen(); }));
       const dmTile = document.getElementById('home-daily-mix-tile');
       dmTile.addEventListener('click', () => openDailyMix());
       dmTile.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDailyMix(); } });
       document.querySelectorAll('.learn-deck-card').forEach(btn => btn.addEventListener('click', () => openDeck(btn.dataset.openDeck, 'table')));
       document.getElementById('study-back-btn').addEventListener('click', () => showScreen('learn'));
       document.getElementById('profile-fav-btn').addEventListener('click', () => { favExpandedRows.clear(); renderFavoritesScreen(); showScreen('favorites'); });
-      document.querySelectorAll('.mode-tab').forEach(btn => btn.addEventListener('click', () => switchMode(btn.dataset.mode)));
-      document.querySelectorAll('.pattern-btn').forEach(btn => btn.addEventListener('click', () => { currentPattern = btn.dataset.pattern; updateFilterButtons(); renderTable(); }));
-      document.getElementById('fav-filter-pill').addEventListener('click', () => { currentStatus = currentStatus === 'fav' ? 'all' : 'fav'; document.getElementById('status-filter').value = currentStatus; updateFilterButtons(); renderTable(); });
+      document.querySelectorAll('.mode-tab').forEach(btn => btn.addEventListener('click', () => { haptic('selection'); switchMode(btn.dataset.mode); }));
+      document.querySelectorAll('.pattern-btn').forEach(btn => btn.addEventListener('click', () => { haptic('selection'); currentPattern = btn.dataset.pattern; updateFilterButtons(); renderTable(); }));
+      document.getElementById('fav-filter-pill').addEventListener('click', () => { haptic('selection'); currentStatus = currentStatus === 'fav' ? 'all' : 'fav'; document.getElementById('status-filter').value = currentStatus; updateFilterButtons(); renderTable(); });
       document.getElementById('search-input').addEventListener('input', e => { searchQuery = e.target.value; renderTable(); });
-      document.querySelectorAll('.hide-col-btn').forEach(btn => btn.addEventListener('click', () => { hiddenCols[btn.dataset.hide] = !hiddenCols[btn.dataset.hide]; updateFilterButtons(); renderTable(); }));
+      document.querySelectorAll('.hide-col-btn').forEach(btn => btn.addEventListener('click', () => { haptic('selection'); hiddenCols[btn.dataset.hide] = !hiddenCols[btn.dataset.hide]; updateFilterButtons(); renderTable(); }));
       document.getElementById('theme-btn').addEventListener('click', () => {
         state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
         saveState();
@@ -3220,6 +3247,7 @@
     function dmRenderDone() {
       clearTimeout(dmIdleTimer); clearTimeout(dmHintTimer);
       dmSetButtonsHidden(false);
+      haptic('success');
       let finishBonus = 0;
       if (!dmSessionBonusClaimed && dmDeck.length > 0) {
         dmSessionBonusClaimed = true;
@@ -3272,6 +3300,7 @@
       if (card && card.noFlip) return;
       const flipper = cardEl.querySelector('[data-role="flipper"]'); if (!flipper) return;
       dmShowingAnswer = !dmShowingAnswer; flipper.classList.toggle('is-flipped', dmShowingAnswer);
+      haptic('light');
       if (card && card.isOnboarding && card.onbStep === 1 && dmShowingAnswer) {
         setTimeout(() => dmTriggerHintOnce(), 420);
         dmScheduleIdleHint();
@@ -3294,8 +3323,8 @@
             activeEl.querySelectorAll('[data-action="onb-fav"] svg').forEach(svg => svg.setAttribute('fill', dmOnbFavActive ? '#EB7432' : 'none'));
             return;
           }
-          if (btn.dataset.action === 'audio') speak(card.word);
-          else if (btn.dataset.action === 'fav') {
+          if (btn.dataset.action === 'fav') {
+            haptic('light');
             const cfg = getDeckConfig(card.deckType);
             if (cfg.favorites[card.key]) { delete cfg.favorites[card.key]; showToast('Убрано из избранного', '☆', 'info'); }
             else { cfg.favorites[card.key] = true; checkFavoritesAchievement(); showToast('Добавлено в избранное', '★', 'ok'); }
@@ -3376,7 +3405,7 @@
           dmSwipeStreakWithoutButtons = 0; dmSetButtonsHidden(false);
         }
         dmScheduleButtonsReturn();
-        try { window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('light'); } catch {}
+        haptic(direction === 'right' ? 'medium' : 'light');
 
         const repBtn = document.getElementById('dm-repeat-btn'), remBtn = document.getElementById('dm-remember-btn');
         repBtn.classList.remove('dragging'); remBtn.classList.remove('dragging');
@@ -3403,7 +3432,7 @@
         state.dmCardsToday = (state.dmCardsToday || 0) + 1;
         if (state.dmCardsToday >= 150) unlockAchievement('dm_150_day');
       } else {
-        try { window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('light'); } catch {}
+        haptic('light');
       }
 
       activeEl.classList.remove('is-hinting', 'fly-left', 'fly-right');
