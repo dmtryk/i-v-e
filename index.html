@@ -759,24 +759,23 @@
       background: rgba(245, 242, 228, 0.20) !important;
     }
 
-    /* ===== МНОГОСЛОЙНЫЙ ПРЕЛОАДЕР (ОРИГИНАЛЬНЫЙ КАСКАД) ===== */
+    /* ===== МНОГОСЛОЙНЫЙ ПРЕЛОАДЕР (БЕСШОВНЫЙ КАСКАД) ===== */
     #preloader-layer {
       position: fixed;
       inset: 0;
       z-index: 9900;
-      background: #f5f2e4;
+      background: transparent;
       overflow: hidden;
       pointer-events: auto;
     }
-    html.dark #preloader-layer {
-      background: #1D1D1D;
-    }
-    #preloader-layer.is-revealing {
-      background: transparent !important;
-      pointer-events: none;
-    }
     #preloader-layer.is-hidden {
       pointer-events: none;
+    }
+    @keyframes preloaderWave {
+      0% { transform: translateY(0%); }
+      52% { transform: translateY(-100%); }
+      52.01% { transform: translateY(0%); }
+      100% { transform: translateY(0%); }
     }
     .preloader {
       position: absolute;
@@ -784,22 +783,20 @@
       width: 100%;
       height: 100%;
       transform: translateY(0%);
-      transition: transform 0.85s ease-in-out;
       will-change: transform;
+      animation: preloaderWave 1.6s ease-in-out infinite;
     }
-    .preloader.is-out {
+    .preloader.is-final {
+      animation: none !important;
+      transition: transform 0.85s ease-in-out;
       transform: translateY(-100%);
     }
-    .preloader.is-reset {
-      transition: none !important;
-      transform: translateY(0%);
-    }
-    .preloader1 { background-color: #f5f2e4; z-index: 6; }
-    .preloader2 { background-color: #124a1d; z-index: 5; }
-    .preloader3 { background-color: #bad27d; z-index: 4; }
-    .preloader4 { background-color: #eb7432; z-index: 3; }
-    .preloader5 { background-color: #dba5df; z-index: 2; }
-    .preloader6 { background-color: #a59ff9; z-index: 1; }
+    .preloader1 { background-color: #f5f2e4; z-index: 6; animation-delay: 0.1s; }
+    .preloader2 { background-color: #124a1d; z-index: 5; animation-delay: 0.2s; }
+    .preloader3 { background-color: #bad27d; z-index: 4; animation-delay: 0.3s; }
+    .preloader4 { background-color: #eb7432; z-index: 3; animation-delay: 0.4s; }
+    .preloader5 { background-color: #dba5df; z-index: 2; animation-delay: 0.5s; }
+    .preloader6 { background-color: #a59ff9; z-index: 1; animation-delay: 0.6s; }
   </style>
 </head>
 <body class="bg-cream text-charcoal min-h-screen antialiased">
@@ -1391,57 +1388,23 @@
     let unsubSnapshot = null;
     let syncTimeoutId = null;
     let preloaderFinished = false;
-    let preloaderWaveTimer = null;
-
-    function startPreloaderLoop() {
-      const wrap = document.getElementById('preloader-layer');
-      if (!wrap) return;
-      const layers = Array.from(wrap.querySelectorAll('.preloader'));
-      if (!layers.length) return;
-
-      const runWave = () => {
-        if (preloaderFinished) return;
-        // Мгновенно возвращаем все слои в исходную стопку
-        layers.forEach(el => {
-          el.classList.remove('is-out');
-          el.classList.add('is-reset');
-        });
-        void wrap.offsetWidth;
-        layers.forEach(el => el.classList.remove('is-reset'));
-
-        // Оригинальный каскад: 100ms, 200ms, 300ms, 400ms, 500ms, 600ms
-        layers.forEach((el, i) => {
-          setTimeout(() => {
-            if (!preloaderFinished) el.classList.add('is-out');
-          }, (i + 1) * 100);
-        });
-
-        // Перезапускаем волну чуть раньше полного ухода последнего слоя, чтобы не было тёмного блика
-        preloaderWaveTimer = setTimeout(runWave, 1180);
-      };
-
-      runWave();
-    }
 
     function hidePreloader() {
       if (preloaderFinished) return;
       preloaderFinished = true;
-      clearTimeout(preloaderWaveTimer);
       const wrap = document.getElementById('preloader-layer');
       if (!wrap) return;
-      wrap.classList.add('is-revealing', 'is-hidden');
+      wrap.classList.add('is-hidden');
       const layers = Array.from(wrap.querySelectorAll('.preloader'));
-      // Плавно уводим все оставшиеся слои вверх: последним уходит фиолетовый (.preloader6)
+      // Плавно уводим все слои вверх каскадом: последним уходит фиолетовый (.preloader6)
       layers.forEach((el, i) => {
         setTimeout(() => {
-          el.classList.remove('is-reset');
-          el.classList.add('is-out');
-        }, i * 90);
+          el.classList.add('is-final');
+        }, i * 100);
       });
-      setTimeout(() => { if (wrap) wrap.remove(); }, 1400);
+      setTimeout(() => { if (wrap) wrap.remove(); }, 1500);
     }
 
-    startPreloaderLoop();
     // Страховка на случай оффлайна / долгого ответа сети
     setTimeout(hidePreloader, 5000);
 
