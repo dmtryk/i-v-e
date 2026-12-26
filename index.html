@@ -1418,12 +1418,12 @@
         el.style.transform = 'translateY(0%)';
         el.style.transition = 'none';
         void el.offsetHeight;
-        el.style.transition = 'transform 1s ease-in-out';
+        el.style.transition = 'transform 1800ms ease-in-out';
         setTimeout(() => {
           el.style.transform = 'translateY(-100%)';
-        }, i * 100);
+        }, i * 300);
       });
-      setTimeout(() => { if (wrap) wrap.remove(); }, 1800);
+      setTimeout(() => { if (wrap) wrap.remove(); }, 3600);
     }
 
     function startPreloaderLoop() {
@@ -1437,8 +1437,8 @@
 
       // Все 6 цветных полос (включая .preloader6) едут шторкой вверх одинаково,
       // а .preloader-base держит непрозрачный фон темы между циклами.
-      const stepMs = 100;
-      const exitMs = 1000;
+      const stepMs = 300;
+      const exitMs = 1800;
       const cycleMs = exitMs + (layers.length - 1) * stepMs + 0;
 
       const runCycle = () => {
