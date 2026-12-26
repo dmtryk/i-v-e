@@ -766,25 +766,25 @@
       top: 0;
       left: 0;
       z-index: 9910;
-      transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1), top 1s ease-in-out;
+      transform: translateY(105%);
+      transition: transform 0.72s cubic-bezier(0.65, 0, 0.35, 1);
       pointer-events: auto;
     }
+    .preloader.is-covering { transform: translateY(0%); }
+    .preloader.is-exiting { transform: translateY(-105%); pointer-events: none; }
     .preloader1 { background-color: #f5f2e4; z-index: 9909; }
     .preloader2 { background-color: #124a1d; z-index: 9908; }
     .preloader3 { background-color: #bad27d; z-index: 9907; }
     .preloader4 { background-color: #eb7432; z-index: 9906; }
     .preloader5 { background-color: #dba5df; z-index: 9905; }
     .preloader6 { background-color: #a59ff9; z-index: 9904; }
-    .preloader_in_top {
-      transform: translateY(-105%);
-      pointer-events: none;
-    }
+    .preloader.is-initial { transform: translateY(0%); transition: none; }
   </style>
 </head>
 <body class="bg-cream text-charcoal min-h-screen antialiased">
   <!-- ===== ПРЕЛОАДЕР ДО АВТОРИЗАЦИИ ===== -->
   <div id="preloader-layer" aria-hidden="true">
-    <div class="preloader preloader1"></div>
+    <div class="preloader preloader1 is-initial"></div>
     <div class="preloader preloader2"></div>
     <div class="preloader preloader3"></div>
     <div class="preloader preloader4"></div>
@@ -1362,20 +1362,52 @@
     let linkedTgId = null;
     let unsubSnapshot = null;
     let syncTimeoutId = null;
-    let preloaderStarted = false;
+    let preloaderFinished = false;
+    let preloaderWaveTimer = null;
+    let preloaderStep = 0;
+
+    function startPreloaderLoop() {
+      const layers = Array.from(document.querySelectorAll('#preloader-layer .preloader'));
+      if (!layers.length) return;
+      const runWave = () => {
+        if (preloaderFinished) return;
+        const curr = layers[preloaderStep % layers.length];
+        const next = layers[(preloaderStep + 1) % layers.length];
+        preloaderStep++;
+
+        next.style.transition = 'none';
+        next.classList.remove('is-exiting', 'is-initial');
+        next.classList.remove('is-covering');
+        void next.offsetWidth;
+        next.style.transition = '';
+
+        curr.classList.remove('is-initial', 'is-covering');
+        curr.classList.add('is-exiting');
+        next.classList.add('is-covering');
+
+        preloaderWaveTimer = setTimeout(runWave, 680);
+      };
+      preloaderWaveTimer = setTimeout(runWave, 220);
+    }
 
     function hidePreloader() {
-      if (preloaderStarted) return;
-      preloaderStarted = true;
-      const layers = document.querySelectorAll('#preloader-layer .preloader');
+      if (preloaderFinished) return;
+      preloaderFinished = true;
+      clearTimeout(preloaderWaveTimer);
+      const layers = Array.from(document.querySelectorAll('#preloader-layer .preloader'));
       layers.forEach((el, idx) => {
-        setTimeout(() => el.classList.add('preloader_in_top'), (idx + 1) * 100);
+        setTimeout(() => {
+          el.classList.remove('is-initial', 'is-covering');
+          el.classList.add('is-exiting');
+        }, idx * 80);
       });
       setTimeout(() => {
         const wrap = document.getElementById('preloader-layer');
         if (wrap) wrap.remove();
-      }, 1700);
+      }, 1300);
     }
+
+    startPreloaderLoop();
     // Страховка на случай оффлайна / долгого ответа сети
     setTimeout(hidePreloader, 5000);
 
