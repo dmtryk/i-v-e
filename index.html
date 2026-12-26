@@ -772,51 +772,51 @@
       transform: translateY(-100%);
       opacity: 0;
       pointer-events: none;
+    /* ===== МНОГОСЛОЙНЫЙ ПРЕЛОАДЕР (ОРИГИНАЛЬНЫЙ КАСКАД) ===== */
+    #preloader-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 9900;
+      background: transparent;
+      overflow: hidden;
+      pointer-events: auto;
     }
-    .preloader-track {
+    #preloader-layer.is-hidden {
+      pointer-events: none;
+    }
+    .preloader {
       position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 300vh; /* 2 одинаковых блока по 6 полос (каждая полоса ровно 25vh) */
-      display: flex;
-      flex-direction: column;
-      will-change: transform;
-      animation: preloaderScrollUp 1.8s linear infinite;
-    }
-    .preloader-band {
-      flex: 0 0 25vh;
+      inset: 0;
       width: 100%;
+      height: 100%;
+      transform: translateY(0%);
+      transition: transform 0.85s ease-in-out;
+      will-change: transform;
     }
-    @keyframes preloaderScrollUp {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-150vh); }
+    .preloader.is-out {
+      transform: translateY(-100%);
     }
-    .preloader1 { background-color: #f5f2e4; }
-    .preloader2 { background-color: #124a1d; }
-    .preloader3 { background-color: #bad27d; }
-    .preloader4 { background-color: #eb7432; }
-    .preloader5 { background-color: #dba5df; }
-    .preloader6 { background-color: #a59ff9; }
+    .preloader.is-reset {
+      transition: none !important;
+      transform: translateY(0%);
+    }
+    .preloader1 { background-color: #f5f2e4; z-index: 6; }
+    .preloader2 { background-color: #124a1d; z-index: 5; }
+    .preloader3 { background-color: #bad27d; z-index: 4; }
+    .preloader4 { background-color: #eb7432; z-index: 3; }
+    .preloader5 { background-color: #dba5df; z-index: 2; }
+    .preloader6 { background-color: #a59ff9; z-index: 1; }
   </style>
 </head>
 <body class="bg-cream text-charcoal min-h-screen antialiased">
   <!-- ===== ПРЕЛОАДЕР ДО АВТОРИЗАЦИИ ===== -->
   <div id="preloader-layer" aria-hidden="true">
-    <div class="preloader-track">
-      <div class="preloader-band preloader1"></div>
-      <div class="preloader-band preloader2"></div>
-      <div class="preloader-band preloader3"></div>
-      <div class="preloader-band preloader4"></div>
-      <div class="preloader-band preloader5"></div>
-      <div class="preloader-band preloader6"></div>
-      <div class="preloader-band preloader1"></div>
-      <div class="preloader-band preloader2"></div>
-      <div class="preloader-band preloader3"></div>
-      <div class="preloader-band preloader4"></div>
-      <div class="preloader-band preloader5"></div>
-      <div class="preloader-band preloader6"></div>
-    </div>
+    <div class="preloader preloader1"></div>
+    <div class="preloader preloader2"></div>
+    <div class="preloader preloader3"></div>
+    <div class="preloader preloader4"></div>
+    <div class="preloader preloader5"></div>
+    <div class="preloader preloader6"></div>
   </div>
   <div class="app-shell">
     <!-- ===== ЭКРАН 1: ГЛАВНАЯ (HOME) ===== -->
@@ -1393,7 +1393,34 @@
     let preloaderWaveTimer = null;
 
     function startPreloaderLoop() {
-      // Анимация теперь работает бесшовно на чистом CSS (@keyframes preloaderScrollUp)
+      const wrap = document.getElementById('preloader-layer');
+      if (!wrap) return;
+      const layers = Array.from(wrap.querySelectorAll('.preloader'));
+      if (!layers.length) return;
+
+      const runWave = () => {
+        if (preloaderFinished) return;
+        // Мгновенно возвращаем все слои в исходную стопку
+        layers.forEach(el => {
+          el.classList.remove('is-out');
+          el.classList.add('is-reset');
+        });
+        // Принудительный reflow перед стартом каскада
+        void wrap.offsetWidth;
+        layers.forEach(el => el.classList.remove('is-reset'));
+
+        // Оригинальный каскад: 100ms, 200ms, 300ms, 400ms, 500ms, 600ms
+        layers.forEach((el, i) => {
+          setTimeout(() => {
+            if (!preloaderFinished) el.classList.add('is-out');
+          }, (i + 1) * 100);
+        });
+
+        // Перезапускаем волну до того, как последний слой полностью откроет пустоту
+        preloaderWaveTimer = setTimeout(runWave, 1050);
+      };
+
+      runWave();
     }
 
     function hidePreloader() {
@@ -1402,8 +1429,15 @@
       clearTimeout(preloaderWaveTimer);
       const wrap = document.getElementById('preloader-layer');
       if (!wrap) return;
-      wrap.classList.add('is-revealing');
-      setTimeout(() => { if (wrap) wrap.remove(); }, 700);
+      wrap.classList.add('is-hidden');
+      const layers = Array.from(wrap.querySelectorAll('.preloader'));
+      layers.forEach((el, i) => {
+        setTimeout(() => {
+          el.classList.remove('is-reset');
+          el.classList.add('is-out');
+        }, i * 80);
+      });
+      setTimeout(() => { if (wrap) wrap.remove(); }, 1350);
     }
 
     startPreloaderLoop();
