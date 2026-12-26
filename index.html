@@ -1383,6 +1383,7 @@
     let syncTimeoutId = null;
     let preloaderFinished = false;
     let preloaderLoopStopped = false;
+    let preloaderExitPending = false;
     const preloaderAnims = [];
     const PRELOADER_ORDER = [
       '.preloader1',
@@ -1392,6 +1393,38 @@
       '.preloader5',
       '.preloader6'
     ];
+
+    function runFinalPreloaderExit() {
+      if (preloaderFinished) return;
+      preloaderFinished = true;
+      preloaderLoopStopped = true;
+      preloaderExitPending = false;
+      const wrap = document.getElementById('preloader-layer');
+      if (!wrap) return;
+      wrap.classList.add('is-hidden', 'is-finishing');
+      const baseLayer = wrap.querySelector('.preloader-base');
+      if (baseLayer) baseLayer.style.opacity = '0';
+      const layers = PRELOADER_ORDER
+        .map(sel => wrap.querySelector(sel))
+        .filter(Boolean);
+
+      preloaderAnims.forEach(a => {
+        try { a.cancel(); } catch {}
+      });
+      preloaderAnims.length = 0;
+
+      layers.forEach((el, i) => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0%)';
+        el.style.transition = 'none';
+        void el.offsetHeight;
+        el.style.transition = 'transform 1s ease-in-out';
+        setTimeout(() => {
+          el.style.transform = 'translateY(-100%)';
+        }, i * 100);
+      });
+      setTimeout(() => { if (wrap) wrap.remove(); }, 1800);
+    }
 
     function startPreloaderLoop() {
       const wrap = document.getElementById('preloader-layer');
@@ -1434,6 +1467,10 @@
 
         setTimeout(() => {
           if (preloaderLoopStopped || preloaderFinished) return;
+          if (preloaderExitPending) {
+            runFinalPreloaderExit();
+            return;
+          }
           preloaderAnims.forEach(a => { try { a.cancel(); } catch {} });
           preloaderAnims.length = 0;
           layers.forEach((el) => {
@@ -1450,34 +1487,12 @@
     }
 
     function hidePreloader() {
-      if (preloaderFinished) return;
-      preloaderFinished = true;
-      preloaderLoopStopped = true;
-      const wrap = document.getElementById('preloader-layer');
-      if (!wrap) return;
-      wrap.classList.add('is-hidden', 'is-finishing');
-      const baseLayer = wrap.querySelector('.preloader-base');
-      if (baseLayer) baseLayer.style.opacity = '0';
-      const layers = PRELOADER_ORDER
-        .map(sel => wrap.querySelector(sel))
-        .filter(Boolean);
-
-      preloaderAnims.forEach(a => {
-        try { a.cancel(); } catch {}
-      });
-      preloaderAnims.length = 0;
-
-      layers.forEach((el, i) => {
-        el.style.opacity = '1';
-        el.style.transform = 'translateY(0%)';
-        el.style.transition = 'none';
-        void el.offsetHeight;
-        el.style.transition = 'transform 1s ease-in-out';
-        setTimeout(() => {
-          el.style.transform = 'translateY(-100%)';
-        }, i * 100);
-      });
-      setTimeout(() => { if (wrap) wrap.remove(); }, 1800);
+      if (preloaderFinished || preloaderExitPending) return;
+      if (preloaderAnims.length > 0 && !preloaderLoopStopped) {
+        preloaderExitPending = true;
+        return;
+      }
+      runFinalPreloaderExit();
     }
 
     if (document.readyState === 'loading') {
