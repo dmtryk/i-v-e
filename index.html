@@ -6,7 +6,7 @@
   <title>Тренажёр английского: Глаголы, Фразовые, Идиомы</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.goo      gleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <script>
@@ -1054,7 +1054,6 @@
               <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.5c1.15 0 2.02.98 2.95 1.48.94.5 2.21.45 2.98 1.22.77.77.72 2.04 1.22 2.98.5.93 1.48 1.8 1.48 2.95 0 1.15-.98 2.02-1.48 2.95-.5.94-.45 2.21-1.22 2.98-.77.77-2.04.72-2.98 1.22-.93.5-1.8 1.48-2.95 1.48-1.15 0-2.02-.98-2.95-1.48-.94-.5-2.21-.45-2.98-1.22-.77-.77-.72-2.04-1.22-2.98C4.35 12.15 3.37 11.28 3.37 10.13c0-1.15.98-2.02 1.48-2.95.5-.94.45-2.21 1.22-2.98.77-.77 2.04-.72 2.98-1.22C9.98 2.48 10.85 1.5 12 1.5zm0 5.4a3.23 3.23 0 1 0 0 6.46 3.23 3.23 0 0 0 0-6.46z"/>
               </svg>
-              <span id="sync-dot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-300 ring-2 ring-lavender"></span>
             </button>
           </div>
         </div>
@@ -2974,6 +2973,7 @@
       const wordSize = card.word.length > 14 ? 'text-[38px]' : (card.word.length > 8 ? 'text-[52px]' : 'text-[68px]');
       const hiddenClass = dmButtonsHidden ? 'buttons-hidden' : '';
       const hintColor = card.isDark ? card.ink : '#1D1D1D', hintOpacity = card.isDark ? '0.35' : '0.15';
+      const starColor = card.bg === '#EB7432' ? '#F5F2E4' : '#EB7432';
       const actions = `
         <div class="relative z-10 shrink-0 flex flex-col gap-7">
           <div class="dm-title-label text-center text-[12px] font-bold tracking-[0.12em] uppercase" style="color:${card.ink};">DAILY MIX</div>
@@ -2981,7 +2981,7 @@
             <span class="px-5 h-[28px] rounded-full flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${card.badge}</span>
             <div class="flex items-center gap-1.5">
               <button type="button" data-action="fav" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? '#EB7432' : 'none'}" stroke="#EB7432" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? starColor : 'none'}" stroke="${starColor}" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
               </button>
               <button type="button" data-action="audio" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
                 <svg width="14" height="13" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="${card.ink}"/><path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/><path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -3094,7 +3094,11 @@
             if (cfg.favorites[card.key]) { delete cfg.favorites[card.key]; showToast('Убрано из избранного', '☆', 'info'); }
             else { cfg.favorites[card.key] = true; checkFavoritesAchievement(); showToast('Добавлено в избранное', '★', 'ok'); }
             saveState(); updateHeaderUI();
-            activeEl.querySelectorAll('[data-action="fav"] svg').forEach(svg => svg.setAttribute('fill', cfg.favorites[card.key] ? '#EB7432' : 'none'));
+            const starColor = card.bg === '#EB7432' ? '#F5F2E4' : '#EB7432';
+            activeEl.querySelectorAll('[data-action="fav"] svg').forEach(svg => {
+              svg.setAttribute('fill', cfg.favorites[card.key] ? starColor : 'none');
+              svg.setAttribute('stroke', starColor);
+            });
           }
         });
       });
