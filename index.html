@@ -767,7 +767,6 @@
       background: #F5F2E4;
       overflow: hidden;
       pointer-events: auto;
-      transition: background-color 0.25s ease;
     }
     #preloader-layer.is-hidden {
       pointer-events: none;
@@ -1402,8 +1401,13 @@
       const wrap = document.getElementById('preloader-layer');
       if (!wrap) return;
       wrap.classList.add('is-hidden', 'is-finishing');
+      wrap.style.background = 'transparent';
       const baseLayer = wrap.querySelector('.preloader-base');
-      if (baseLayer) baseLayer.style.opacity = '0';
+      if (baseLayer) {
+        baseLayer.style.transition = 'none';
+        baseLayer.style.display = 'none';
+        baseLayer.style.opacity = '0';
+      }
     }
 
     function runFinalPreloaderExit() {
@@ -1413,53 +1417,56 @@
       preloaderExitPending = false;
       const wrap = document.getElementById('preloader-layer');
       if (!wrap) return;
-      revealUnderPreloader();
-      const layers = PRELOADER_ORDER
-        .map(sel => wrap.querySelector(sel))
-        .filter(Boolean);
 
-      preloaderAnims.forEach(a => {
-        try { a.cancel(); } catch {}
-      });
+      revealUnderPreloader();
+      preloaderAnims.forEach(a => { try { a.cancel(); } catch {} });
       preloaderAnims.length = 0;
 
+      const layers = PRELOADER_ORDER.map(sel => wrap.querySelector(sel)).filter(Boolean);
+      const stepMs = 300;
+      const exitMs = 1800;
+
       layers.forEach((el, i) => {
+        el.style.transition = 'none';
         el.style.opacity = '1';
         el.style.transform = 'translateY(0%)';
-        el.style.transition = 'none';
         void el.offsetHeight;
-        el.style.transition = 'transform 1800ms ease-in-out';
+        el.style.transition = `transform ${exitMs}ms ease-in-out`;
         setTimeout(() => {
           el.style.transform = 'translateY(-100%)';
-        }, i * 300);
+        }, i * stepMs);
       });
+
       setTimeout(() => { if (wrap) wrap.remove(); }, 3600);
+    }
+
+    function hidePreloader() {
+      if (preloaderFinished) return;
+      if (preloaderAnims.length > 0 && !preloaderLoopStopped) {
+        preloaderExitPending = true;
+        revealUnderPreloader();
+        return;
+      }
+      runFinalPreloaderExit();
     }
 
     function startPreloaderLoop() {
       const wrap = document.getElementById('preloader-layer');
-      if (!wrap || preloaderLoopStopped) return;
-      const layers = PRELOADER_ORDER
-        .map(sel => wrap.querySelector(sel))
-        .filter(Boolean);
-      const baseLayer = wrap.querySelector('.preloader-base');
-      if (!layers.length || typeof layers[0].animate !== 'function') return;
-
-      // Все 6 цветных полос (включая .preloader6) едут шторкой вверх одинаково,
-      // а .preloader-base держит фон #F5F2E4 только пока авторизация ещё не готова.
+      if (!wrap) return;
+      const layers = PRELOADER_ORDER.map(sel => wrap.querySelector(sel)).filter(Boolean);
       const stepMs = 300;
       const exitMs = 1800;
       const cycleMs = exitMs + (layers.length - 1) * stepMs + 0;
 
       const runCycle = () => {
-        if (preloaderLoopStopped || preloaderFinished) return;
-        if (baseLayer && !preloaderExitPending) {
-          baseLayer.style.opacity = '1';
-          baseLayer.style.transform = 'translateY(0%)';
-        }
-        layers.forEach((el, i) => {
-          el.style.opacity = '1';
+        if (preloaderFinished || preloaderLoopStopped) return;
+        layers.forEach(el => {
+          el.style.transition = 'none';
           el.style.transform = 'translateY(0%)';
+        });
+        preloaderAnims.length = 0;
+
+        layers.forEach((el, i) => {
           const anim = el.animate(
             [
               { transform: 'translateY(0%)' },
@@ -1476,261 +1483,44 @@
         });
 
         setTimeout(() => {
-          if (preloaderLoopStopped || preloaderFinished) return;
+          if (preloaderFinished) return;
           if (preloaderExitPending) {
             preloaderFinished = true;
             preloaderLoopStopped = true;
-            preloaderExitPending = false;
-            preloaderAnims.length = 0;
             if (wrap) wrap.remove();
             return;
           }
           preloaderAnims.forEach(a => { try { a.cancel(); } catch {} });
           preloaderAnims.length = 0;
-          layers.forEach((el) => {
-            el.style.transform = 'translateY(0%)';
-            el.style.opacity = '1';
-          });
-          requestAnimationFrame(() => {
-            if (!preloaderLoopStopped && !preloaderFinished) runCycle();
-          });
+          requestAnimationFrame(runCycle);
         }, cycleMs);
       };
 
-      runCycle();
+      requestAnimationFrame(runCycle);
     }
 
-    function hidePreloader() {
-      if (preloaderFinished || preloaderExitPending) return;
-      if (preloaderAnims.length > 0 && !preloaderLoopStopped) {
-        // Авторизация готова прямо во время волны — сразу убираем подложку,
-        // чтобы текущая волна стала финальной и сразу открыла экран.
-        preloaderExitPending = true;
-        revealUnderPreloader();
-        return;
-      }
-      runFinalPreloaderExit();
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', startPreloaderLoop, { once: true });
-    } else {
-      startPreloaderLoop();
-    }
-
-    // Страховка на случай оффлайна / долгого ответа сети
+    startPreloaderLoop();
     setTimeout(hidePreloader, 5000);
 
-    const tgWebApp = window.Telegram?.WebApp;
+    const tgWebApp = window.Telegram?.WebApp || null;
     const tgUser = tgWebApp?.initDataUnsafe?.user || null;
 
-    if (tgWebApp) {
-      tgWebApp.ready();
-      tgWebApp.expand();
-      const applyTgSafeArea = () => {
-        if (!tgWebApp.initData) return;
-        const p = (tgWebApp.platform || '').toLowerCase();
-        const isMobileTg = p === 'ios' || p === 'android';
-        if (!isMobileTg) {
-          document.documentElement.classList.add('is-tg-desktop');
-          document.documentElement.style.setProperty('--tg-top-inset', '0px');
-          return;
-        }
-        document.documentElement.classList.add('is-tg-app', 'is-tg-mobile');
-        const contentTop = tgWebApp.contentSafeAreaInset?.top || 0;
-        const baseInset = contentTop > 0 ? contentTop : (tgWebApp.isFullscreen ? 48 : 0);
-        const vh = tgWebApp.viewportHeight || window.innerHeight || 844;
-        const proportionalGap = Math.round(vh * (40 / 844));
-        const inset = baseInset > 0 ? baseInset + proportionalGap : 0;
-        document.documentElement.style.setProperty('--tg-top-inset', `${inset}px`);
-      };
-      applyTgSafeArea();
-      tgWebApp.onEvent?.('contentSafeAreaChanged', applyTgSafeArea);
-      tgWebApp.onEvent?.('fullscreenChanged', applyTgSafeArea);
-      tgWebApp.onEvent?.('viewportChanged', applyTgSafeArea);
-    }
-
-    function getActiveUserId() {
-      if (activeStorageUid) return activeStorageUid;
-      if (currentUser?.uid) return currentUser.uid;
-      if (tgUser?.id) return `tg_${tgUser.id}`;
-      return null;
-    }
-
-    function getActiveUserName() {
-      if (tgUser) return tgUser.first_name || tgUser.username || 'Telegram';
-      if (currentUser?.uid?.startsWith('tg_')) return currentUser.displayName || 'Telegram';
-      return currentUser?.displayName?.split(' ')[0] || 'В сети';
-    }
-
-    function setSyncStatus(mode, text) {
-      const dot = document.getElementById('sync-dot');
-      const authBtn = document.getElementById('auth-btn');
-      const googleIcon = document.getElementById('auth-google-icon');
-      const label = document.getElementById('auth-label');
-      const hint = document.getElementById('auth-action-hint');
-      const badge = document.getElementById('auth-provider-badge');
-      const tgWrap = document.getElementById('tg-login-wrap');
-      const tgLabel = document.getElementById('tg-login-label');
-      const tgArrow = document.getElementById('tg-login-arrow');
-      const tgCheck = document.getElementById('tg-login-check');
-      const tgContainer = document.getElementById('tg-login-container');
-      if (dot) {
-        const colors = { ok: 'bg-emerald-500', sync: 'bg-amber-400 animate-pulse', err: 'bg-rose-500', off: 'bg-slate-400' };
-        dot.className = `absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-lavender ${colors[mode] || colors.off}`;
-      }
-      if (label) label.textContent = text;
-      const isTgAuth = !!(tgUser || currentUser?.uid?.startsWith('tg_'));
-      const isTgConnected = isTgAuth || !!(currentUser && linkedTgId);
-      const isLoggedIn = isTgAuth || !!currentUser;
-
-      if (authBtn) {
-        authBtn.className = 'hidden';
-      }
-      if (googleIcon) googleIcon.classList.toggle('hidden', isLoggedIn);
-      if (badge) {
-        if (isTgAuth) { badge.textContent = 'TG'; badge.className = 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-600 shrink-0'; }
-        else if (currentUser && linkedTgId) { badge.textContent = 'G + TG'; badge.className = 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-600 shrink-0'; }
-        else { badge.textContent = ''; badge.className = 'hidden'; }
-      }
-      if (hint) {
-        if (isTgAuth) { hint.textContent = 'Telegram'; hint.className = 'text-[11px] font-bold text-sky-500 shrink-0'; }
-        else if (currentUser) { hint.textContent = 'Выйти'; hint.className = 'text-[11px] font-bold text-rose-500 shrink-0'; }
-        else { hint.textContent = '→'; hint.className = 'text-rose-500 shrink-0'; }
-      }
-      if (tgWrap) {
-        tgWrap.style.display = 'flex';
-        tgWrap.classList.toggle('cursor-default', isTgConnected);
-        tgWrap.classList.toggle('cursor-pointer', !isTgConnected);
-        tgWrap.classList.toggle('active:brightness-95', !isTgConnected);
-      }
-      if (tgLabel) tgLabel.textContent = isTgConnected ? 'Telegram подключён' : 'Войти через Telegram';
-      if (tgArrow) tgArrow.classList.toggle('hidden', isTgConnected);
-      if (tgCheck) tgCheck.classList.toggle('hidden', !isTgConnected);
-      if (tgContainer) tgContainer.style.display = isTgConnected ? 'none' : 'flex';
-      if (mode === 'ok' || mode === 'err' || mode === 'off') hidePreloader();
-    }
-
-    async function resolveCanonicalUid(rawUid) {
-      if (!rawUid || !rawUid.startsWith('tg_')) return rawUid;
-      try {
-        const linkSnap = await getDoc(doc(db, 'artifacts', appId, 'tgLinks', rawUid));
-        if (linkSnap.exists() && linkSnap.data()?.uid) return linkSnap.data().uid;
-      } catch (e) { console.warn('tgLinks lookup failed:', e); }
-      return rawUid;
-    }
-
-    function mountTelegramLoginWidget() {
-      if (tgUser) return;
-      const container = document.getElementById('tg-login-container');
-      if (!container || container.hasChildNodes()) return;
-      window.__onTelegramAuth = async function(widgetData) {
-        setSyncStatus('sync', 'Проверка Telegram...');
-        try {
-          const res = await fetch(AUTH_WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ widgetData }) });
-          const data = await res.json();
-          if (!res.ok || !data.token) throw new Error(data.error || 'Ошибка авторизации Telegram');
-          if (currentUser && !currentUser.uid.startsWith('tg_')) {
-            const tgUid = data.uid, googleUid = currentUser.uid;
-            try {
-              const oldTgSnap = await getDoc(doc(db, 'artifacts', appId, 'users', tgUid, 'data', 'progress'));
-              if (oldTgSnap.exists() && window.__onCloudData) window.__onCloudData(oldTgSnap.data());
-            } catch (e) { console.warn('Merge old TG data skipped:', e); }
-            await setDoc(doc(db, 'artifacts', appId, 'tgLinks', tgUid), { uid: googleUid, tgId: data.user?.id || null, linkedAt: Date.now() }, { merge: true });
-            await setDoc(doc(db, 'artifacts', appId, 'users', googleUid, 'data', 'progress'), { linkedTgId: tgUid }, { merge: true });
-            linkedTgId = tgUid; activeStorageUid = googleUid;
-            setSyncStatus('ok', getActiveUserName());
-            if (window.__toast) window.__toast(`Telegram (${data.user?.first_name || 'OK'}) привязан к Google!`, '🔗', 'ok');
-            return;
-          }
-          await signInWithCustomToken(auth, data.token);
-          const canonicalUid = await resolveCanonicalUid(data.uid);
-          activeStorageUid = canonicalUid;
-          attachSnapshot(canonicalUid, data.user?.first_name || 'Telegram');
-          if (window.__toast) window.__toast(`Вы вошли через Telegram (${data.user?.first_name || 'OK'})`, '✈️', 'ok');
-        } catch (e) {
-          setSyncStatus('err', 'Ошибка входа TG');
-          if (window.__toast) window.__toast('Не удалось войти через Telegram: ' + e.message, '⚠️', 'err');
-        }
-      };
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://telegram.org/js/telegram-widget.js?22';
-      script.setAttribute('data-telegram-login', TG_BOT_USERNAME);
-      script.setAttribute('data-size', 'medium');
-      script.setAttribute('data-radius', '10');
-      script.setAttribute('data-onauth', '__onTelegramAuth(user)');
-      script.setAttribute('data-request-access', 'write');
-      container.appendChild(script);
-    }
-
-    function attachSnapshot(uid, displayName) {
-      if (unsubSnapshot) unsubSnapshot();
-      activeStorageUid = uid;
-      const dbg = document.getElementById('debug-uid-label');
-      if (dbg) { dbg.textContent = `UID: ${uid}`; dbg.classList.remove('hidden'); }
-      setSyncStatus('sync', 'Синхронизация...');
-      if (syncTimeoutId) clearTimeout(syncTimeoutId);
-      syncTimeoutId = setTimeout(() => { if (getActiveUserId()) setSyncStatus('ok', displayName); }, 5000);
-      unsubSnapshot = onSnapshot(doc(db, 'artifacts', appId, 'users', uid, 'data', 'progress'), (snap) => {
-        if (syncTimeoutId) clearTimeout(syncTimeoutId);
-        if (snap.exists()) {
-          const remote = snap.data();
-          if (remote?.linkedTgId) linkedTgId = remote.linkedTgId;
-          if (window.__onCloudData) window.__onCloudData(remote);
-        }
-        setSyncStatus('ok', displayName);
-      }, () => {
-        if (syncTimeoutId) clearTimeout(syncTimeoutId);
-        setSyncStatus('err', 'Оффлайн-кэш');
-      });
-    }
-
-    window.__cloudPush = async function(data) {
-      const uid = getActiveUserId();
-      if (!uid) return;
-      try { await setDoc(doc(db, 'artifacts', appId, 'users', uid, 'data', 'progress'), data, { merge: true }); }
-      catch (e) { console.warn('Cloud push failed:', e); }
-    };
-
-    window.__toggleAuth = async function() {
-      if (tgUser) { if (window.__toast) window.__toast(`Вы вошли через Telegram (${getActiveUserName()})`, '✈️', 'info'); return; }
-      if (currentUser) { await signOut(auth); if (window.__toast) window.__toast('Вы вышли из аккаунта', '👋', 'info'); return; }
-      try { await signInWithPopup(auth, provider); }
-      catch (e) {
-        if (e.code === 'auth/unauthorized-domain' || e.code === 'auth/operation-not-allowed') {
-          if (window.__toast) window.__toast('Вход через Google отключён для этого домена. Используйте Экспорт/Импорт JSON', '⚠️', 'err');
-        } else if (e.code !== 'auth/popup-closed-by-user') {
-          if (window.__toast) window.__toast('Не удалось войти: ' + (e.message || e.code), '⚠️', 'err');
-        }
-      }
-    };
-
-    async function initMiniAppAuth() {
-      setSyncStatus('sync', 'Вход через Telegram...');
-      try {
-        const res = await fetch(AUTH_WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData: tgWebApp.initData }) });
-        const data = await res.json();
-        if (res.ok && data.token) {
-          await signInWithCustomToken(auth, data.token);
-          const canonicalUid = await resolveCanonicalUid(data.uid);
-          attachSnapshot(canonicalUid, getActiveUserName());
-          return;
-        }
-        throw new Error(data.error || 'No custom token');
-      } catch (e) {
-        const fallbackUid = await resolveCanonicalUid(`tg_${tgUser.id}`);
-        signInAnonymously(auth).then(() => attachSnapshot(fallbackUid, getActiveUserName())).catch(() => { setSyncStatus('err', 'Оффлайн-кэш'); attachSnapshot(fallbackUid, getActiveUserName()); });
-      }
-    }
-
-    if (tgUser && tgWebApp?.initData) initMiniAppAuth();
-    else {
-      mountTelegramLoginWidget();
+    if (tgUser && tgWebApp?.initData) {
+      if (typeof initMiniAppAuth === 'function') initMiniAppAuth();
+    } else {
+      if (typeof mountTelegramLoginWidget === 'function') mountTelegramLoginWidget();
       onAuthStateChanged(auth, async (user) => {
-        currentUser = user; linkedTgId = null;
-        if (user) attachSnapshot(await resolveCanonicalUid(user.uid), getActiveUserName());
-        else { activeStorageUid = null; if (unsubSnapshot) unsubSnapshot(); setSyncStatus('off', 'Войти через Google'); }
+        currentUser = user;
+        linkedTgId = null;
+        if (user) {
+          const canonicalUid = typeof resolveCanonicalUid === 'function' ? await resolveCanonicalUid(user.uid) : user.uid;
+          const activeName = typeof getActiveUserName === 'function' ? getActiveUserName() : (user.displayName || 'username');
+          if (typeof attachSnapshot === 'function') attachSnapshot(canonicalUid, activeName);
+        } else {
+          activeStorageUid = null;
+          if (unsubSnapshot) unsubSnapshot();
+          if (typeof setSyncStatus === 'function') setSyncStatus('off', 'Войти через Google');
+        }
       });
     }
   </script>
