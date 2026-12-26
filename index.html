@@ -3326,8 +3326,8 @@
           if (btn.dataset.action === 'fav') {
             haptic('light');
             const cfg = getDeckConfig(card.deckType);
-            if (cfg.favorites[card.key]) { delete cfg.favorites[card.key]; showToast('Убрано из избранного', '☆', 'info'); }
-            else { cfg.favorites[card.key] = true; checkFavoritesAchievement(); showToast('Добавлено в избранное', '★', 'ok'); }
+            if (cfg.favorites[card.key]) { delete cfg.favorites[card.key]; }
+            else { cfg.favorites[card.key] = true; checkFavoritesAchievement(); }
             saveState(); updateHeaderUI();
             const starColor = card.bg === '#EB7432' ? '#F5F2E4' : '#EB7432';
             activeEl.querySelectorAll('[data-action="fav"] svg').forEach(svg => {
