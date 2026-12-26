@@ -181,8 +181,13 @@
     }
     .dm-onboarding-mode #dm-progress-bar,
     .dm-onboarding-mode #dm-counter-text,
-    .dm-onboarding-mode .dm-track {
+    .dm-onboarding-mode .dm-track,
+    .dm-onboarding-mode #dm-bg-left,
+    .dm-onboarding-mode #dm-bg-right,
+    .dm-onboarding-mode #dm-flash-left,
+    .dm-onboarding-mode #dm-flash-right {
       visibility: hidden;
+      opacity: 0 !important;
       pointer-events: none;
     }
     .swipe-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 16; transition: opacity 0.1s ease; }
@@ -461,14 +466,20 @@
       background: #1D1D1D !important;
       color: #F5F2E4 !important;
       border-top: 1px solid rgba(245, 242, 228, 0.20);
+      border-bottom: none;
+    }
+    html.dark #settings-sheet .settings-tiles-row {
+      background: #1D1D1D !important;
+      border-top: 1px solid rgba(245, 242, 228, 0.20);
       border-bottom: 1px solid rgba(245, 242, 228, 0.20);
     }
     html.dark #settings-sheet .settings-tile-btn {
       background: #1D1D1D !important;
       color: #F5F2E4 !important;
+      border: 1px solid #F5F2E4 !important;
     }
     html.dark #settings-sheet .settings-tile-btn + .settings-tile-btn {
-      border-left: 1px solid rgba(245, 242, 228, 0.20);
+      border-left: 1px solid #F5F2E4 !important;
     }
 
     /* ===== ТЁМНАЯ ТЕМА (html.dark) ===== */
@@ -1206,7 +1217,7 @@
       <div id="tg-login-container" class="absolute inset-0 flex items-center justify-center opacity-[0.01] scale-[2.2]"></div>
     </div>
 
-    <div class="w-full h-[96px] bg-[#124A1D] flex items-center justify-around px-4">
+    <div class="settings-tiles-row w-full h-[96px] bg-[#124A1D] flex items-center justify-around px-4">
       <button id="theme-btn" type="button" class="settings-tile-btn w-[56px] h-[56px] rounded-full bg-[#BAD27D] text-[#124A1D] flex items-center justify-center transition active:scale-95" aria-label="Сменить тему">
         <span id="theme-icon" class="w-6 h-6 flex items-center justify-center"></span>
       </button>
@@ -3068,14 +3079,16 @@
         activeEl.style.transform = `translate(${dx}px, ${dy * 0.14}px) rotate(${dx * 0.068}deg)`;
         if (nextEl) nextEl.style.transform = `scale(${0.84 + 0.16 * progress * progress})`;
         const shift = Math.min(34, Math.abs(dx) / 4.2), flashOp = Math.min(0.8, progress * 0.92).toFixed(3);
-        if (dx < 0) {
-          bgL.style.opacity = (progress * 0.34).toFixed(3); bgR.style.opacity = '0'; flL.style.opacity = flashOp; flR.style.opacity = '0';
-          repBtn.style.width = `${50 + shift}%`; remBtn.style.width = `${50 - shift}%`;
-          repBtn.style.opacity = '1'; remBtn.style.opacity = `${1 - progress * 0.5}`;
-        } else {
-          bgR.style.opacity = (progress * 0.34).toFixed(3); bgL.style.opacity = '0'; flR.style.opacity = flashOp; flL.style.opacity = '0';
-          remBtn.style.width = `${50 + shift}%`; repBtn.style.width = `${50 - shift}%`;
-          remBtn.style.opacity = '1'; repBtn.style.opacity = `${1 - progress * 0.5}`;
+        if (!card.isOnboarding) {
+          if (dx < 0) {
+            bgL.style.opacity = (progress * 0.34).toFixed(3); bgR.style.opacity = '0'; flL.style.opacity = flashOp; flR.style.opacity = '0';
+            repBtn.style.width = `${50 + shift}%`; remBtn.style.width = `${50 - shift}%`;
+            repBtn.style.opacity = '1'; remBtn.style.opacity = `${1 - progress * 0.5}`;
+          } else {
+            bgR.style.opacity = (progress * 0.34).toFixed(3); bgL.style.opacity = '0'; flR.style.opacity = flashOp; flL.style.opacity = '0';
+            remBtn.style.width = `${50 + shift}%`; repBtn.style.width = `${50 - shift}%`;
+            remBtn.style.opacity = '1'; repBtn.style.opacity = `${1 - progress * 0.5}`;
+          }
         }
       });
       const onEnd = (e) => {
