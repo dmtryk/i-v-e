@@ -1385,6 +1385,7 @@
     let preloaderFinished = false;
     let preloaderLoopStopped = false;
     let preloaderExitPending = false;
+    let preloaderBaseRevealed = false;
     const preloaderAnims = [];
     const PRELOADER_ORDER = [
       '.preloader1',
@@ -1395,6 +1396,16 @@
       '.preloader6'
     ];
 
+    function revealUnderPreloader() {
+      if (preloaderBaseRevealed) return;
+      preloaderBaseRevealed = true;
+      const wrap = document.getElementById('preloader-layer');
+      if (!wrap) return;
+      wrap.classList.add('is-hidden', 'is-finishing');
+      const baseLayer = wrap.querySelector('.preloader-base');
+      if (baseLayer) baseLayer.style.opacity = '0';
+    }
+
     function runFinalPreloaderExit() {
       if (preloaderFinished) return;
       preloaderFinished = true;
@@ -1402,9 +1413,7 @@
       preloaderExitPending = false;
       const wrap = document.getElementById('preloader-layer');
       if (!wrap) return;
-      wrap.classList.add('is-hidden', 'is-finishing');
-      const baseLayer = wrap.querySelector('.preloader-base');
-      if (baseLayer) baseLayer.style.opacity = '0';
+      revealUnderPreloader();
       const layers = PRELOADER_ORDER
         .map(sel => wrap.querySelector(sel))
         .filter(Boolean);
@@ -1437,14 +1446,14 @@
       if (!layers.length || typeof layers[0].animate !== 'function') return;
 
       // Все 6 цветных полос (включая .preloader6) едут шторкой вверх одинаково,
-      // а .preloader-base держит непрозрачный фон темы между циклами.
+      // а .preloader-base держит фон #F5F2E4 только пока авторизация ещё не готова.
       const stepMs = 300;
       const exitMs = 1800;
       const cycleMs = exitMs + (layers.length - 1) * stepMs + 0;
 
       const runCycle = () => {
         if (preloaderLoopStopped || preloaderFinished) return;
-        if (baseLayer) {
+        if (baseLayer && !preloaderExitPending) {
           baseLayer.style.opacity = '1';
           baseLayer.style.transform = 'translateY(0%)';
         }
@@ -1469,7 +1478,11 @@
         setTimeout(() => {
           if (preloaderLoopStopped || preloaderFinished) return;
           if (preloaderExitPending) {
-            runFinalPreloaderExit();
+            preloaderFinished = true;
+            preloaderLoopStopped = true;
+            preloaderExitPending = false;
+            preloaderAnims.length = 0;
+            if (wrap) wrap.remove();
             return;
           }
           preloaderAnims.forEach(a => { try { a.cancel(); } catch {} });
@@ -1490,7 +1503,10 @@
     function hidePreloader() {
       if (preloaderFinished || preloaderExitPending) return;
       if (preloaderAnims.length > 0 && !preloaderLoopStopped) {
+        // Авторизация готова прямо во время волны — сразу убираем подложку,
+        // чтобы текущая волна стала финальной и сразу открыла экран.
         preloaderExitPending = true;
+        revealUnderPreloader();
         return;
       }
       runFinalPreloaderExit();
