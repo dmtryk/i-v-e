@@ -103,7 +103,11 @@
     }
     @keyframes dmFlyLeft {
       0% { transform: translate(0px, 0px) rotate(0deg); }
-      100% { transform: translate(-145%, -36px) rotate(-24deg); }
+      100% { transform: translate(-195%, -48px) rotate(-32deg); }
+    }
+    @keyframes dmFlyRight {
+      0% { transform: translate(0px, 0px) rotate(0deg); }
+      100% { transform: translate(195%, -48px) rotate(32deg); }
     }
     @keyframes dmFlyRight {
       0% { transform: translate(0px, 0px) rotate(0deg); }
@@ -358,10 +362,38 @@
     .ach-banner.is-visible { transform: translateY(0); }
     .ach-banner.is-dragging { transition: none; }
     #profile-ach-row > button {
+      position: relative;
       aspect-ratio: 1 / 1;
       width: 100%;
-      height: auto;
+      padding: 0;
       min-width: 0;
+      overflow: hidden;
+    }
+    #profile-ach-row > button .ach-tile-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #profile-ach-row > button .ach-tile-inner svg {
+      width: 58%;
+      height: 58%;
+      display: block;
+    }
+    .row-expand-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-top 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .row-expand-wrap.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 10px;
+    }
+    .row-expand-inner {
+      overflow: hidden;
     }
     .ach-banner-icon {
       width: 48px;
@@ -1030,14 +1062,14 @@
       </section>
 
       <button id="profile-fav-btn" type="button" class="bg-orange h-[114px] px-5 flex items-center justify-between text-cream hover:brightness-95 transition">
-        <div class="flex items-center gap-3">
-          <span class="font-display text-[32px] leading-[33.6px] font-medium">избранное</span>
-          <svg width="20" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <div class="flex items-center gap-3 leading-none">
+          <span class="font-display text-[32px] leading-none font-medium">избранное</span>
+          <svg class="translate-y-[2px] shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/>
           </svg>
           <span id="profile-fav-count" class="hidden">0 слов</span>
         </div>
-        <span class="thin-arrow"></span>
+        <span class="thin-arrow translate-y-[2px] shrink-0"></span>
       </button>
 
       <section class="bg-cream px-5 py-8 text-forest flex-1">
@@ -2098,13 +2130,13 @@
       document.getElementById('profile-mastered-val').textContent = allMastered;
       document.getElementById('profile-sprint-val').textContent = state.bestSprint || 0;
       document.getElementById('profile-fav-count').textContent = `${allFavs} слов`;
-      document.getElementById('achievements-count').textContent = `${Object.keys(state.achievements || {}).length}/${ACHIEVEMENTS.length}`;
+      const unlockedAchCount = ACHIEVEMENTS.filter(a => !!(state.achievements && state.achievements[a.id])).length;
+      document.getElementById('achievements-count').textContent = `${unlockedAchCount}/${ACHIEVEMENTS.length}`;
 
-      const achPalette = ['#BAD27D', '#DBA5DF', '#A59FF9', '#124A1D', '#EB7432', '#124A1D', '#BAD27D', '#DBA5DF', '#BAD27D', '#DBA5DF', '#EB7432', '#A59FF9'];
       document.getElementById('profile-ach-row').innerHTML = ACHIEVEMENTS.map((a, idx) => {
         const ok = !!state.achievements[a.id];
         const bg = ACH_PALETTE[idx % ACH_PALETTE.length];
-        return `<button type="button" onclick="window.showAchievementBanner(ACHIEVEMENTS[${idx}])" class="aspect-square w-full h-auto min-w-0 p-4 flex items-center justify-center text-cream transition active:scale-95 ${ok ? 'opacity-100' : 'opacity-30'}" style="background:${bg};aspect-ratio:1/1;" aria-label="${a.title}"><span class="w-full h-full block">${a.icon}</span></button>`;
+        return `<button type="button" onclick="window.showAchievementBanner(ACHIEVEMENTS[${idx}])" class="text-cream transition active:scale-95 ${ok ? 'opacity-100' : 'opacity-30'}" style="background:${bg};" aria-label="${a.title}"><span class="ach-tile-inner">${a.icon}</span></button>`;
       }).join('');
 
       const deck = getDeckConfig();
@@ -2199,7 +2231,7 @@
           : `<span class="w-3.5 h-3.5 rounded-full border border-forest/25 shrink-0"></span>`;
 
         return `
-        <div class="px-5 py-3.5 ${cardBg} transition-colors cursor-pointer" onclick="window.toggleExpand('${safeKey}')">
+        <div class="px-5 py-3.5 ${cardBg} transition-colors cursor-pointer" data-row-key="${safeKey}" onclick="window.toggleExpand('${safeKey}')">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0 leading-snug">${titleHtml}</div>
             <div class="flex items-center gap-1.5 shrink-0 pt-1">
@@ -2211,23 +2243,26 @@
             <div class="min-w-0">${subHtml}</div>
             ${!isExpanded ? `<span class="w-[28px] h-[18px] rounded-[8px] border border-forest/25 text-[10px] font-bold text-forest/35 flex items-center justify-center shrink-0">${v.lvl}</span>` : ''}
           </div>
-          ${isExpanded ? `
-          <div class="mt-2.5 flex items-end justify-between gap-3" onclick="event.stopPropagation()">
-            <div class="text-[12px] text-forest/60 min-w-0">
-              «${v.ex}»
-              <div class="text-forest/55 mt-0.5">${v.exRu}</div>
+          <div class="row-expand-wrap ${isExpanded ? 'is-open' : ''}" onclick="event.stopPropagation()">
+            <div class="row-expand-inner">
+              <div class="flex items-end justify-between gap-3">
+                <div class="text-[12px] text-forest/60 min-w-0">
+                  «${v.ex}»
+                  <div class="text-forest/55 mt-0.5">${v.exRu}</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="window.toggleFavorite('${safeKey}')" class="w-8 h-8 rounded-full border border-forest bg-transparent flex items-center justify-center text-sm leading-none ${isFav ? 'text-orange' : 'text-orange/80'}">${isFav ? '★' : '☆'}</button>
+                  <button type="button" onclick="${speakAction}" class="w-8 h-8 rounded-full border border-forest bg-transparent text-forest flex items-center justify-center leading-none" aria-label="Озвучить">
+                    <svg width="14" height="13" viewBox="0 0 24 22" fill="none" aria-hidden="true">
+                      <path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/>
+                      <path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                      <path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="window.toggleFavorite('${safeKey}')" class="w-8 h-8 rounded-full border border-forest bg-transparent flex items-center justify-center text-sm leading-none ${isFav ? 'text-orange' : 'text-orange/80'}">${isFav ? '★' : '☆'}</button>
-              <button type="button" onclick="${speakAction}" class="w-8 h-8 rounded-full border border-forest bg-transparent text-forest flex items-center justify-center leading-none" aria-label="Озвучить">
-                <svg width="14" height="13" viewBox="0 0 24 22" fill="none" aria-hidden="true">
-                  <path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/>
-                  <path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                  <path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
-              </button>
-            </div>
-          </div>` : ''}
+          </div>
         </div>`;
       }).join('');
     }
@@ -2263,7 +2298,7 @@
           ? `<span class="w-3.5 h-3.5 rounded-full bg-forest/30 text-cream text-[9px] font-bold flex items-center justify-center shrink-0">✓</span>`
           : `<span class="w-3.5 h-3.5 rounded-full border border-forest/25 shrink-0"></span>`;
         return `
-        <div class="px-5 py-3.5 ${cardBg} transition-colors cursor-pointer" onclick="window.toggleFavExpand('${safeKey}')">
+        <div class="px-5 py-3.5 ${cardBg} transition-colors cursor-pointer" data-fav-key="${safeKey}" onclick="window.toggleFavExpand('${safeKey}')">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0 leading-snug">${titleHtml}</div>
             <div class="flex items-center gap-1.5 shrink-0 pt-1">
@@ -2275,30 +2310,42 @@
             <div class="min-w-0">${subHtml}</div>
             ${!isExpanded ? `<span class="w-[28px] h-[18px] rounded-[8px] border border-forest/25 text-[10px] font-bold text-forest/35 flex items-center justify-center shrink-0">${v.lvl}</span>` : ''}
           </div>
-          ${isExpanded ? `
-          <div class="mt-2.5 flex items-end justify-between gap-3" onclick="event.stopPropagation()">
-            <div class="text-[12px] text-forest/60 min-w-0">
-              «${v.ex}»
-              <div class="text-forest/55 mt-0.5">${v.exRu}</div>
+          <div class="row-expand-wrap ${isExpanded ? 'is-open' : ''}" onclick="event.stopPropagation()">
+            <div class="row-expand-inner">
+              <div class="flex items-end justify-between gap-3">
+                <div class="text-[12px] text-forest/60 min-w-0">
+                  «${v.ex}»
+                  <div class="text-forest/55 mt-0.5">${v.exRu}</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="window.removeFavFromScreen('${safeKey}')" class="w-8 h-8 rounded-full border border-forest bg-transparent flex items-center justify-center text-sm leading-none text-orange">★</button>
+                  <button type="button" onclick="${speakAction}" class="w-8 h-8 rounded-full border border-forest bg-transparent text-forest flex items-center justify-center leading-none" aria-label="Озвучить">
+                    <svg width="14" height="13" viewBox="0 0 24 22" fill="none" aria-hidden="true">
+                      <path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/>
+                      <path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                      <path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="window.removeFavFromScreen('${safeKey}')" class="w-8 h-8 rounded-full border border-forest bg-transparent flex items-center justify-center text-sm leading-none text-orange">★</button>
-              <button type="button" onclick="${speakAction}" class="w-8 h-8 rounded-full border border-forest bg-transparent text-forest flex items-center justify-center leading-none" aria-label="Озвучить">
-                <svg width="14" height="13" viewBox="0 0 24 22" fill="none" aria-hidden="true">
-                  <path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/>
-                  <path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                  <path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
-              </button>
-            </div>
-          </div>` : ''}
+          </div>
         </div>`;
       }).join('');
     }
     window.toggleFavExpand = function(key) {
-      if (favExpandedRows.has(key)) favExpandedRows.clear();
-      else { favExpandedRows.clear(); favExpandedRows.add(key); }
-      renderFavoritesScreen();
+      const wasOpen = favExpandedRows.has(key);
+      favExpandedRows.clear();
+      if (!wasOpen) favExpandedRows.add(key);
+      const box = document.getElementById('fav-cards-list');
+      if (box) {
+        box.querySelectorAll('[data-fav-key]').forEach(row => {
+          const isOpen = favExpandedRows.has(row.dataset.favKey);
+          row.classList.toggle('bg-[#BAD27D]/32', isOpen);
+          row.classList.toggle('bg-cream', !isOpen);
+          row.querySelector('.row-expand-wrap')?.classList.toggle('is-open', isOpen);
+        });
+      }
     };
     window.removeFavFromScreen = function(key) { const cfg = getDeckConfig(favDeck); delete cfg.favorites[key]; saveState(); renderFavoritesScreen(); updateHeaderUI(); };
 
@@ -2357,9 +2404,18 @@
       saveState(); renderTable();
     };
     window.toggleExpand = function(key) {
-      if (expandedRows.has(key)) expandedRows.clear();
-      else { expandedRows.clear(); expandedRows.add(key); }
-      renderTable();
+      const wasOpen = expandedRows.has(key);
+      expandedRows.clear();
+      if (!wasOpen) expandedRows.add(key);
+      const box = document.getElementById('mobile-cards-list');
+      if (box) {
+        box.querySelectorAll('[data-row-key]').forEach(row => {
+          const isOpen = expandedRows.has(row.dataset.rowKey);
+          row.classList.toggle('bg-[#BAD27D]/32', isOpen);
+          row.classList.toggle('bg-cream', !isOpen);
+          row.querySelector('.row-expand-wrap')?.classList.toggle('is-open', isOpen);
+        });
+      }
     };
 
     // КВИЗ
@@ -2947,11 +3003,11 @@
       state.dmCardsToday = (state.dmCardsToday || 0) + 1;
       if (state.dmCardsToday >= 150) unlockAchievement('dm_150_day');
       activeEl.classList.remove('is-hinting', 'fly-left', 'fly-right');
-      const xOut = direction === 'right' ? Math.max(window.innerWidth * 1.45, 560) : -Math.max(window.innerWidth * 1.45, 560);
-      const rotOut = direction === 'right' ? 24 : -24;
+      const xOut = direction === 'right' ? Math.max(window.innerWidth * 1.95, 780) : -Math.max(window.innerWidth * 1.95, 780);
+      const rotOut = direction === 'right' ? 32 : -32;
       activeEl.classList.add('animating');
       requestAnimationFrame(() => {
-        activeEl.style.transform = `translate(${xOut}px, -36px) rotate(${rotOut}deg)`;
+        activeEl.style.transform = `translate(${xOut}px, -48px) rotate(${rotOut}deg)`;
         if (nextEl) {
           nextEl.classList.add('animating');
           nextEl.style.transform = 'scale(1)';
