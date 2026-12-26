@@ -2760,6 +2760,17 @@
     let dmSwipeStreakWithoutButtons = 0, dmSessionBonusClaimed = false, dmSessionXpEarned = 0;
     let dmIsOnboarding = false, dmOnbFavActive = false, dmPendingCustomCards = null, dmPreparedMainDeck = null;
     const DM_IDLE_MS = 4500, DM_HINT_IDLE_MS = 5000, DM_SESSION_SIZE = 50;
+    const DM_PALETTES = [
+      { bg: '#F5F2E4', ink: '#124A1D', isDark: false },
+      { bg: '#124A1D', ink: '#F5F2E4', isDark: true },
+      { bg: '#EB7432', ink: '#F5F2E4', isDark: true },
+      { bg: '#F5F2E4', ink: '#EB7432', isDark: false },
+      { bg: '#A59FF9', ink: '#F5F2E4', isDark: true },
+      { bg: '#F5F2E4', ink: '#A59FF9', isDark: false },
+      { bg: '#DBA5DF', ink: '#F5F2E4', isDark: true },
+      { bg: '#BAD27D', ink: '#124A1D', isDark: false },
+      { bg: '#124A1D', ink: '#BAD27D', isDark: true }
+    ];
 
     function buildOnboardingCards() {
       return [
@@ -2801,8 +2812,13 @@
       const ordered = [];
       while (pool.length) {
         const lastBg = ordered.length ? ordered[ordered.length - 1].bg : null;
-        const idx = pool.findIndex(c => c.bg !== lastBg);
-        ordered.push(pool.splice(idx >= 0 ? idx : 0, 1)[0]);
+        const availablePalettes = DM_PALETTES.filter(p => p.bg !== lastBg);
+        const palette = availablePalettes[Math.floor(Math.random() * availablePalettes.length)];
+        const card = pool.shift();
+        card.bg = palette.bg;
+        card.ink = palette.ink;
+        card.isDark = palette.isDark;
+        ordered.push(card);
       }
       return ordered;
     }
