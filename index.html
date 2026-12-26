@@ -756,9 +756,41 @@
     html.dark .dm-track {
       background: rgba(245, 242, 228, 0.20) !important;
     }
+
+    /* ===== МНОГОСЛОЙНЫЙ ПРЕЛОАДЕР ===== */
+    .preloader {
+      height: 100vh;
+      height: 100dvh;
+      width: 100vw;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9910;
+      transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1), top 1s ease-in-out;
+      pointer-events: auto;
+    }
+    .preloader1 { background-color: #f5f2e4; z-index: 9909; }
+    .preloader2 { background-color: #124a1d; z-index: 9908; }
+    .preloader3 { background-color: #bad27d; z-index: 9907; }
+    .preloader4 { background-color: #eb7432; z-index: 9906; }
+    .preloader5 { background-color: #dba5df; z-index: 9905; }
+    .preloader6 { background-color: #a59ff9; z-index: 9904; }
+    .preloader_in_top {
+      transform: translateY(-105%);
+      pointer-events: none;
+    }
   </style>
 </head>
 <body class="bg-cream text-charcoal min-h-screen antialiased">
+  <!-- ===== ПРЕЛОАДЕР ДО АВТОРИЗАЦИИ ===== -->
+  <div id="preloader-layer" aria-hidden="true">
+    <div class="preloader preloader1"></div>
+    <div class="preloader preloader2"></div>
+    <div class="preloader preloader3"></div>
+    <div class="preloader preloader4"></div>
+    <div class="preloader preloader5"></div>
+    <div class="preloader preloader6"></div>
+  </div>
   <div class="app-shell">
     <!-- ===== ЭКРАН 1: ГЛАВНАЯ (HOME) ===== -->
     <main id="screen-home" class="flex-1 min-h-0 flex flex-col overflow-hidden">
@@ -1330,6 +1362,22 @@
     let linkedTgId = null;
     let unsubSnapshot = null;
     let syncTimeoutId = null;
+    let preloaderStarted = false;
+
+    function hidePreloader() {
+      if (preloaderStarted) return;
+      preloaderStarted = true;
+      const layers = document.querySelectorAll('#preloader-layer .preloader');
+      layers.forEach((el, idx) => {
+        setTimeout(() => el.classList.add('preloader_in_top'), (idx + 1) * 100);
+      });
+      setTimeout(() => {
+        const wrap = document.getElementById('preloader-layer');
+        if (wrap) wrap.remove();
+      }, 1700);
+    }
+    // Страховка на случай оффлайна / долгого ответа сети
+    setTimeout(hidePreloader, 5000);
 
     const tgWebApp = window.Telegram?.WebApp;
     const tgUser = tgWebApp?.initDataUnsafe?.user || null;
@@ -1403,6 +1451,7 @@
         else { hint.textContent = '→'; hint.className = 'text-rose-500 shrink-0'; }
       }
       if (tgWrap) tgWrap.style.display = (!isTgAuth && (!currentUser || !linkedTgId)) ? 'flex' : 'none';
+      if (mode === 'ok' || mode === 'err' || mode === 'off') hidePreloader();
     }
 
     async function resolveCanonicalUid(rawUid) {
