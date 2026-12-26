@@ -3308,7 +3308,31 @@
       });
     }
 
-    function init() { applyTheme(); bindEvents(); showScreen('home'); updateAllUI(); }
+    function init() {
+      const tg = window.Telegram?.WebApp;
+      const applyTgInsets = () => {
+        if (!tg) return;
+        const topInset = Math.max(
+          Number(tg.contentSafeAreaInset?.top || 0),
+          Number(tg.safeAreaInset?.top || 0)
+        );
+        const fallbackTop = tg.isFullscreen ? 98 : 0;
+        const finalTop = topInset > 0 ? topInset : fallbackTop;
+        document.documentElement.style.setProperty('--tg-top-inset', `${finalTop}px`);
+      };
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          applyTgInsets();
+          tg.onEvent?.('viewportChanged', applyTgInsets);
+          tg.onEvent?.('safeAreaChanged', applyTgInsets);
+          tg.onEvent?.('contentSafeAreaChanged', applyTgInsets);
+          tg.onEvent?.('fullscreenChanged', applyTgInsets);
+        } catch {}
+      }
+      applyTheme(); bindEvents(); showScreen('home'); updateAllUI();
+    }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
   </script>
