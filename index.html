@@ -1385,28 +1385,38 @@
     let preloaderFinished = false;
     let preloaderLoopStopped = false;
     const preloaderAnims = [];
+    const PRELOADER_ORDER = [
+      '.preloader1',
+      '.preloader2',
+      '.preloader3',
+      '.preloader4',
+      '.preloader5',
+      '.preloader6'
+    ];
 
     function startPreloaderLoop() {
       const wrap = document.getElementById('preloader-layer');
       if (!wrap) return;
-      const layers = Array.from(wrap.querySelectorAll('.preloader'));
+      const layers = PRELOADER_ORDER
+        .map(sel => wrap.querySelector(sel))
+        .filter(Boolean);
       if (!layers.length || typeof layers[0].animate !== 'function') return;
 
-      // Запускаем плавный каскадный цикл для каждого слоя (снизу вверх со сдвигом по фазе),
-      // чтобы не было резких 0%/52% телепортов и просветов фона между волнами.
+      // Идём строго по порядку от .preloader1 к .preloader6 с уходом вверх и возвратом снизу,
+      // чтобы не было обратной фазы через 100% внутри цикла.
       layers.forEach((el, i) => {
         const anim = el.animate(
           [
-            { transform: 'translateY(0%)' },
-            { transform: 'translateY(-100%)' },
-            { transform: 'translateY(100%)' },
-            { transform: 'translateY(0%)' }
+            { transform: 'translateY(0%)', offset: 0 },
+            { transform: 'translateY(-100%)', offset: 0.42 },
+            { transform: 'translateY(100%)', offset: 0.4201 },
+            { transform: 'translateY(0%)', offset: 1 }
           ],
           {
-            duration: 2400,
-            delay: -(i * 220),
+            duration: 2100,
+            delay: -(i * 150),
             iterations: Infinity,
-            easing: 'cubic-bezier(0.45, 0, 0.55, 1)'
+            easing: 'ease-in-out'
           }
         );
         preloaderAnims.push(anim);
@@ -1420,7 +1430,9 @@
       const wrap = document.getElementById('preloader-layer');
       if (!wrap) return;
       wrap.classList.add('is-hidden', 'is-finishing');
-      const layers = Array.from(wrap.querySelectorAll('.preloader'));
+      const layers = PRELOADER_ORDER
+        .map(sel => wrap.querySelector(sel))
+        .filter(Boolean);
 
       // Останавливаем бесконечный цикл и доводим финальный каскад: последним уходит фиолетовый (.preloader6)
       preloaderAnims.forEach(a => {
