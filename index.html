@@ -764,13 +764,10 @@
       position: fixed;
       inset: 0;
       z-index: 9900;
-      background: var(--bg-cream);
+      background: #F5F2E4;
       overflow: hidden;
       pointer-events: auto;
       transition: background-color 0.25s ease;
-    }
-    html.dark #preloader-layer {
-      background: var(--bg-charcoal);
     }
     #preloader-layer.is-hidden {
       pointer-events: none;
@@ -786,14 +783,13 @@
       transform: translateY(0%);
       will-change: transform;
     }
-    .preloader1 { background-color: #f5f2e4; z-index: 6; }
+    .preloader1 { background-color: #F5F2E4; z-index: 6; }
     .preloader2 { background-color: #124a1d; z-index: 5; }
     .preloader3 { background-color: #bad27d; z-index: 4; }
     .preloader4 { background-color: #eb7432; z-index: 3; }
     .preloader5 { background-color: #dba5df; z-index: 2; }
     .preloader6 { background-color: #a59ff9; z-index: 1; }
-    .preloader-base { background-color: var(--bg-cream); z-index: 0; }
-    html.dark .preloader-base { background-color: var(--bg-charcoal); }
+    .preloader-base { background-color: #F5F2E4; z-index: 0; }
   </style>
 </head>
 <body class="bg-cream text-charcoal min-h-screen antialiased">
