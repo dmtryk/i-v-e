@@ -1402,21 +1402,26 @@
         .filter(Boolean);
       if (!layers.length || typeof layers[0].animate !== 'function') return;
 
-      // Идём строго по порядку от .preloader1 к .preloader6 с уходом вверх и возвратом снизу,
-      // чтобы не было обратной фазы через 100% внутри цикла.
+      // Keep the stack ordered top-to-bottom and animate each layer seamlessly upward
+      // without a sudden bottom snap that causes dark flashes.
+      const total = layers.length;
+      const period = 2400;
       layers.forEach((el, i) => {
         const anim = el.animate(
           [
-            { transform: 'translateY(0%)', offset: 0 },
-            { transform: 'translateY(-100%)', offset: 0.42 },
-            { transform: 'translateY(100%)', offset: 0.4201 },
-            { transform: 'translateY(0%)', offset: 1 }
+            { transform: 'translateY(0%)', opacity: 1, offset: 0 },
+            { transform: 'translateY(-100%)', opacity: 1, offset: 0.48 },
+            { transform: 'translateY(-100%)', opacity: 0, offset: 0.49 },
+            { transform: 'translateY(0%)', opacity: 0, offset: 0.50 },
+            { transform: 'translateY(0%)', opacity: 1, offset: 0.56 },
+            { transform: 'translateY(0%)', opacity: 1, offset: 1 }
           ],
           {
-            duration: 2100,
-            delay: -(i * 150),
+            duration: period,
+            delay: -((total - 1 - i) * 180),
             iterations: Infinity,
-            easing: 'ease-in-out'
+            easing: 'ease-in-out',
+            fill: 'both'
           }
         );
         preloaderAnims.push(anim);
@@ -1434,19 +1439,22 @@
         .map(sel => wrap.querySelector(sel))
         .filter(Boolean);
 
-      // Останавливаем бесконечный цикл и доводим финальный каскад: последним уходит фиолетовый (.preloader6)
+      // Cancel WAAPI loops and run a uniform upward cascade ending on lavender (.preloader6)
       preloaderAnims.forEach(a => {
         try { a.cancel(); } catch {}
       });
 
       layers.forEach((el, i) => {
-        el.style.transition = 'transform 0.72s cubic-bezier(0.22, 1, 0.36, 1)';
+        el.style.opacity = '1';
         el.style.transform = 'translateY(0%)';
+        el.style.transition = 'none';
+        void el.offsetHeight;
+        el.style.transition = 'transform 0.78s cubic-bezier(0.22, 1, 0.36, 1)';
         setTimeout(() => {
           el.style.transform = 'translateY(-100%)';
-        }, 60 + i * 95);
+        }, 80 + i * 105);
       });
-      setTimeout(() => { if (wrap) wrap.remove(); }, 1350);
+      setTimeout(() => { if (wrap) wrap.remove(); }, 1550);
     }
 
     if (document.readyState === 'loading') {
