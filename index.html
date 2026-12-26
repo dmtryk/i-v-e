@@ -1980,60 +1980,60 @@
       if (!layer || !ach) return;
       clearTimeout(activeAchBannerTimer);
       const prevBanners = Array.from(layer.querySelectorAll('.ach-banner'));
-      const achIdx = ACHIEVEMENTS.findIndex(x => x.id === ach.id);
-      const bg = ACH_PALETTE[(achIdx >= 0 ? achIdx : 0) % ACH_PALETTE.length];
-      const isLight = bg === '#BAD27D';
-      const textColor = isLight ? '#124A1D' : '#FFFFFF';
-      const subColor = isLight ? 'rgba(18, 74, 29, 0.85)' : 'rgba(255, 255, 255, 0.92)';
-
-      const banner = document.createElement('div');
-      banner.className = 'ach-banner';
-      banner.style.backgroundColor = bg;
-      banner.style.color = textColor;
-      banner.innerHTML = `
-        <div class="ach-banner-icon" style="color:${textColor};" aria-hidden="true">${ach.icon}</div>
-        <div class="min-w-0 flex-1 flex flex-col gap-1">
-          <div class="text-[15px] leading-[18px] font-bold" style="color:${textColor};">${ach.title}</div>
-          <div class="text-[11px] leading-[13.75px] font-normal" style="color:${subColor};">${ach.desc}</div>
-        </div>`;
-      layer.appendChild(banner);
-      requestAnimationFrame(() => banner.classList.add('is-visible'));
-      setTimeout(() => {
-        prevBanners.forEach(old => { if (old.parentNode === layer) old.remove(); });
-      }, 260);
-
-      const dismiss = () => {
+      const dismiss = (dir = 'down') => {
         clearTimeout(activeAchBannerTimer);
         banner.classList.remove('is-visible');
-        banner.style.transform = 'translateY(105%)';
-        setTimeout(() => { if (banner.parentNode === layer) banner.remove(); }, 250);
+        banner.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease';
+        if (dir === 'left') {
+          banner.style.transform = 'translateX(-110%)';
+          banner.style.opacity = '0';
+        } else if (dir === 'right') {
+          banner.style.transform = 'translateX(110%)';
+          banner.style.opacity = '0';
+        } else {
+          banner.style.transform = 'translateY(105%)';
+        }
+        setTimeout(() => { if (banner.parentNode === layer) banner.remove(); }, 260);
       };
 
-      let startY = 0, dy = 0, dragging = false;
+      let startX = 0, startY = 0, dx = 0, dy = 0, dragging = false, axis = null;
       banner.addEventListener('pointerdown', (e) => {
-        dragging = true; startY = e.clientY; dy = 0;
+        dragging = true; startX = e.clientX; startY = e.clientY; dx = 0; dy = 0; axis = null;
         clearTimeout(activeAchBannerTimer);
         banner.classList.add('is-dragging');
         banner.setPointerCapture(e.pointerId);
       });
       banner.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        dy = Math.max(0, e.clientY - startY);
-        banner.style.transform = `translateY(${dy}px)`;
+        const moveX = e.clientX - startX;
+        const moveY = e.clientY - startY;
+        if (!axis && (Math.abs(moveX) > 6 || Math.abs(moveY) > 6)) {
+          axis = Math.abs(moveX) > Math.abs(moveY) ? 'x' : 'y';
+        }
+        if (axis === 'x') {
+          dx = moveX;
+          banner.style.transform = `translateX(${dx}px)`;
+          banner.style.opacity = String(Math.max(0.25, 1 - Math.abs(dx) / 220));
+        } else if (axis === 'y') {
+          dy = Math.max(0, moveY);
+          banner.style.transform = `translateY(${dy}px)`;
+        }
       });
       const endDrag = () => {
         if (!dragging) return;
         dragging = false;
         banner.classList.remove('is-dragging');
-        if (dy > 32) dismiss();
+        if (axis === 'x' && Math.abs(dx) > 60) dismiss(dx < 0 ? 'left' : 'right');
+        else if (axis === 'y' && dy > 32) dismiss('down');
         else {
           banner.style.transform = '';
-          activeAchBannerTimer = setTimeout(dismiss, 4500);
+          banner.style.opacity = '';
+          activeAchBannerTimer = setTimeout(() => dismiss('down'), 4500);
         }
       };
       banner.addEventListener('pointerup', endDrag);
       banner.addEventListener('pointercancel', endDrag);
-      activeAchBannerTimer = setTimeout(dismiss, 4500);
+      activeAchBannerTimer = setTimeout(() => dismiss('down'), 4500);
     }
     window.showAchievementBanner = showAchievementBanner;
 
