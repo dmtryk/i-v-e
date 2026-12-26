@@ -816,7 +816,7 @@
           <h1 class="font-display text-[48px] leading-[45.12px] font-medium tracking-[-0.02em]">hello,</h1>
           <div class="flex items-center gap-2 mt-1">
             <span class="w-[45px] h-[45px] rounded-full bg-orange shrink-0"></span>
-            <span id="home-username" class="font-display text-[48px] leading-[45.12px] font-medium tracking-[-0.02em] truncate">username!</span>
+            <span id="home-username" class="font-display text-[48px] leading-[45.12px] font-medium tracking-[-0.02em] truncate">stranger!</span>
           </div>
         </div>
       </section>
@@ -1103,7 +1103,7 @@
         <div class="flex items-center gap-3 mt-10">
           <div class="w-16 h-16 rounded-full bg-orange shrink-0"></div>
           <div class="min-w-0">
-            <h2 id="profile-username" class="font-display text-[48px] leading-[45.12px] font-medium truncate">username</h2>
+            <h2 id="profile-username" class="font-display text-[48px] leading-[45.12px] font-medium truncate">stranger</h2>
             <p id="profile-level-label" class="text-[13px] font-bold mt-1.5 opacity-95">1 ур. • Starter</p>
           </div>
         </div>
@@ -1505,7 +1505,24 @@
     const tgWebApp = window.Telegram?.WebApp || null;
     const tgUser = tgWebApp?.initDataUnsafe?.user || null;
 
+    function markTelegramConnected() {
+      const wrap = document.getElementById('tg-login-wrap');
+      const label = document.getElementById('tg-login-label');
+      const arrow = document.getElementById('tg-login-arrow');
+      const check = document.getElementById('tg-login-check');
+      const widget = document.getElementById('tg-login-container');
+      if (label) label.textContent = 'Telegram подключён';
+      if (arrow) arrow.classList.add('hidden');
+      if (check) check.classList.remove('hidden');
+      if (widget) widget.style.display = 'none';
+      if (wrap) {
+        wrap.classList.remove('cursor-pointer', 'active:brightness-95');
+        wrap.style.pointerEvents = 'none';
+      }
+    }
+
     if (tgUser && tgWebApp?.initData) {
+      markTelegramConnected();
       if (typeof initMiniAppAuth === 'function') initMiniAppAuth();
     } else {
       if (typeof mountTelegramLoginWidget === 'function') mountTelegramLoginWidget();
@@ -1514,7 +1531,7 @@
         linkedTgId = null;
         if (user) {
           const canonicalUid = typeof resolveCanonicalUid === 'function' ? await resolveCanonicalUid(user.uid) : user.uid;
-          const activeName = typeof getActiveUserName === 'function' ? getActiveUserName() : (user.displayName || 'username');
+          const activeName = typeof getActiveUserName === 'function' ? getActiveUserName() : (user.displayName || 'stranger');
           if (typeof attachSnapshot === 'function') attachSnapshot(canonicalUid, activeName);
         } else {
           activeStorageUid = null;
@@ -2124,8 +2141,8 @@
       const label = document.getElementById('auth-label')?.textContent || '';
       const raw = (label && !label.includes('Войти') && !label.includes('Синхронизация') && !label.includes('Проверка'))
         ? label
-        : (window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name || 'username');
-      return String(raw).trim().split(/\s+/)[0] || 'username';
+        : (window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name || 'stranger');
+      return String(raw).trim().split(/\s+/)[0] || 'stranger';
     }
 
     function updateHeaderUI() {
@@ -3330,6 +3347,21 @@
           tg.onEvent?.('contentSafeAreaChanged', applyTgInsets);
           tg.onEvent?.('fullscreenChanged', applyTgInsets);
         } catch {}
+        if (tg.initDataUnsafe?.user) {
+          const tgLabel = document.getElementById('tg-login-label');
+          const tgArrow = document.getElementById('tg-login-arrow');
+          const tgCheck = document.getElementById('tg-login-check');
+          const tgWidget = document.getElementById('tg-login-container');
+          const tgWrap = document.getElementById('tg-login-wrap');
+          if (tgLabel) tgLabel.textContent = 'Telegram подключён';
+          if (tgArrow) tgArrow.classList.add('hidden');
+          if (tgCheck) tgCheck.classList.remove('hidden');
+          if (tgWidget) tgWidget.style.display = 'none';
+          if (tgWrap) {
+            tgWrap.classList.remove('cursor-pointer', 'active:brightness-95');
+            tgWrap.style.pointerEvents = 'none';
+          }
+        }
       }
       applyTheme(); bindEvents(); showScreen('home'); updateAllUI();
     }
