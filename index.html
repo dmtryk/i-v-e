@@ -210,6 +210,18 @@
       z-index: 25;
       transition: opacity 0.15s ease;
     }
+    @keyframes dmBgWordFlash {
+      0% { opacity: 0; }
+      33.33% { opacity: 0.34; }
+      66.67% { opacity: 0.34; }
+      100% { opacity: 0; }
+    }
+    .bg-swipe-word.is-flashing {
+      animation: dmBgWordFlash 0.45s ease forwards;
+    }
+    .bg-swipe-word.is-flashing {
+      animation: dmBgWordFlash 0.35s ease forwards;
+    }
     .dm-footer-nav {
       position: absolute;
       left: 0; right: 0;
@@ -2791,7 +2803,9 @@
       const rep = document.getElementById('dm-repeat-btn'), rem = document.getElementById('dm-remember-btn');
       rep.classList.remove('dragging'); rem.classList.remove('dragging');
       rep.style.width = '50%'; rem.style.width = '50%'; rep.style.opacity = '1'; rem.style.opacity = '1';
-      document.getElementById('dm-bg-left').style.opacity = '0'; document.getElementById('dm-bg-right').style.opacity = '0';
+      const bgL = document.getElementById('dm-bg-left'), bgR = document.getElementById('dm-bg-right');
+      bgL.classList.remove('is-flashing'); bgR.classList.remove('is-flashing');
+      bgL.style.opacity = '0'; bgR.style.opacity = '0';
       const fl = document.getElementById('dm-flash-left'), fr = document.getElementById('dm-flash-right');
       fl.classList.remove('burst'); fr.classList.remove('burst'); fl.style.opacity = '0'; fr.style.opacity = '0';
     }
@@ -2982,12 +2996,18 @@
       repBtn.classList.remove('dragging'); remBtn.classList.remove('dragging');
       if (direction === 'left') {
         repBtn.style.width = '78%'; remBtn.style.width = '22%'; remBtn.style.opacity = '0.55';
-        document.getElementById('dm-bg-left').style.opacity = '0.26';
+        const bgL = document.getElementById('dm-bg-left');
+        bgL.classList.remove('is-flashing'); void bgL.offsetWidth;
+        if (fromSwipe) bgL.style.opacity = '0';
+        else bgL.classList.add('is-flashing');
         const fl = document.getElementById('dm-flash-left'); fl.classList.add('burst'); fl.style.opacity = '1';
         cfg.mistakes[card.key] = true; dmToRepeat.push(card); saveState();
       } else {
         remBtn.style.width = '78%'; repBtn.style.width = '22%'; repBtn.style.opacity = '0.55';
-        document.getElementById('dm-bg-right').style.opacity = '0.26';
+        const bgR = document.getElementById('dm-bg-right');
+        bgR.classList.remove('is-flashing'); void bgR.offsetWidth;
+        if (fromSwipe) bgR.style.opacity = '0';
+        else bgR.classList.add('is-flashing');
         const fr = document.getElementById('dm-flash-right'); fr.classList.add('burst'); fr.style.opacity = '1';
         const prev = cfg.mastery[card.key] || 0; if (prev < 3) cfg.mastery[card.key] = prev + 1;
         delete cfg.mistakes[card.key];
