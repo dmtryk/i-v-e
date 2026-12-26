@@ -764,10 +764,13 @@
       position: fixed;
       inset: 0;
       z-index: 9900;
-      background: #a59ff9;
+      background: var(--bg-cream);
       overflow: hidden;
       pointer-events: auto;
       transition: background-color 0.25s ease;
+    }
+    html.dark #preloader-layer {
+      background: var(--bg-charcoal);
     }
     #preloader-layer.is-hidden {
       pointer-events: none;
@@ -789,11 +792,14 @@
     .preloader4 { background-color: #eb7432; z-index: 3; }
     .preloader5 { background-color: #dba5df; z-index: 2; }
     .preloader6 { background-color: #a59ff9; z-index: 1; }
+    .preloader-base { background-color: var(--bg-cream); z-index: 0; }
+    html.dark .preloader-base { background-color: var(--bg-charcoal); }
   </style>
 </head>
 <body class="bg-cream text-charcoal min-h-screen antialiased">
   <!-- ===== ПРЕЛОАДЕР ДО АВТОРИЗАЦИИ ===== -->
   <div id="preloader-layer" aria-hidden="true">
+    <div class="preloader preloader-base"></div>
     <div class="preloader preloader1"></div>
     <div class="preloader preloader2"></div>
     <div class="preloader preloader3"></div>
@@ -1397,16 +1403,21 @@
       const layers = PRELOADER_ORDER
         .map(sel => wrap.querySelector(sel))
         .filter(Boolean);
+      const baseLayer = wrap.querySelector('.preloader-base');
       if (!layers.length || typeof layers[0].animate !== 'function') return;
 
-      // Оригинальный каскад: 1s ease-in-out, шаг 100ms, от preloader1 (#f5f2e4) к preloader6 (#a59ff9).
-      // Контейнер держит #a59ff9 под стопкой, поэтому во время цикла нет ни чёрных бликов, ни просветов интерфейса.
+      // Все 6 цветных полос (включая .preloader6) едут шторкой вверх одинаково,
+      // а .preloader-base держит непрозрачный фон темы между циклами.
       const stepMs = 100;
       const exitMs = 1000;
-      const cycleMs = exitMs + (layers.length - 1) * stepMs + 260;
+      const cycleMs = exitMs + (layers.length - 1) * stepMs + 220;
 
       const runCycle = () => {
         if (preloaderLoopStopped || preloaderFinished) return;
+        if (baseLayer) {
+          baseLayer.style.opacity = '1';
+          baseLayer.style.transform = 'translateY(0%)';
+        }
         layers.forEach((el, i) => {
           el.style.opacity = '1';
           el.style.transform = 'translateY(0%)';
@@ -1433,7 +1444,6 @@
             el.style.transform = 'translateY(0%)';
             el.style.opacity = '1';
           });
-          // Небольшой кадр на перерисовку стопки и сразу следующий проход
           requestAnimationFrame(() => {
             if (!preloaderLoopStopped && !preloaderFinished) runCycle();
           });
@@ -1450,6 +1460,8 @@
       const wrap = document.getElementById('preloader-layer');
       if (!wrap) return;
       wrap.classList.add('is-hidden', 'is-finishing');
+      const baseLayer = wrap.querySelector('.preloader-base');
+      if (baseLayer) baseLayer.style.opacity = '0';
       const layers = PRELOADER_ORDER
         .map(sel => wrap.querySelector(sel))
         .filter(Boolean);
