@@ -3187,7 +3187,8 @@
         if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
         if (card.isOnboarding && card.onbStep === 1 && !dmShowingAnswer) return;
         const progress = Math.min(1, Math.abs(dx) / 140);
-        activeEl.style.transform = `translate(${dx}px, ${dy * 0.14}px) rotate(${dx * 0.068}deg)`;
+        const clampedDy = Math.min(0, dy) * 0.14;
+        activeEl.style.transform = `translate(${dx}px, ${clampedDy}px) rotate(${dx * 0.068}deg)`;
         if (nextEl) nextEl.style.transform = `scale(${0.84 + 0.16 * progress * progress})`;
         const shift = Math.min(34, Math.abs(dx) / 4.2), flashOp = Math.min(0.8, progress * 0.92).toFixed(3);
         if (!card.isOnboarding) {
@@ -3296,6 +3297,7 @@
     }
     function openDailyMix(customCards = null, skipOnboarding = false) {
       const overlay = document.getElementById('dm-overlay');
+      try { window.Telegram?.WebApp?.disableVerticalSwipes?.(); } catch {}
       if (!skipOnboarding && !state.dmOnboardingDone) {
         dmIsOnboarding = true;
         dmOnbFavActive = false;
@@ -3325,7 +3327,12 @@
     function closeDailyMix() {
       dmOpen = false; clearTimeout(dmIdleTimer); clearTimeout(dmHintTimer);
       document.getElementById('dm-overlay').classList.add('hidden');
-      try { document.documentElement.style.backgroundColor = '#F5F2E4'; document.body.style.backgroundColor = '#F5F2E4'; window.Telegram?.WebApp?.setHeaderColor?.('#F5F2E4'); } catch {}
+      try {
+        window.Telegram?.WebApp?.enableVerticalSwipes?.();
+        document.documentElement.style.backgroundColor = '#F5F2E4';
+        document.body.style.backgroundColor = '#F5F2E4';
+        window.Telegram?.WebApp?.setHeaderColor?.('#F5F2E4');
+      } catch {}
       updateHeaderUI();
     }
     function bindDailyMixEvents() {
@@ -3363,6 +3370,9 @@
         try {
           tg.ready();
           tg.expand();
+          if (tg.isVersionAtLeast?.('8.0') && tg.requestFullscreen) {
+            tg.requestFullscreen();
+          }
           applyTgInsets();
           tg.onEvent?.('viewportChanged', applyTgInsets);
           tg.onEvent?.('safeAreaChanged', applyTgInsets);
