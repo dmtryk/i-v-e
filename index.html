@@ -1500,7 +1500,10 @@
     }
 
     startPreloaderLoop();
-    setTimeout(hidePreloader, 5000);
+    // Даём прелоадеру гарантированно закрыться после первой волны (3.3с)
+    // без показа белой подложки .preloader-base
+    revealUnderPreloader();
+    setTimeout(hidePreloader, 3000);
 
     const tgWebApp = window.Telegram?.WebApp || null;
     const tgUser = tgWebApp?.initDataUnsafe?.user || null;
