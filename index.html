@@ -3153,6 +3153,11 @@
         btn.addEventListener('click', (e) => {
           e.stopPropagation(); dmScheduleIdleHint();
           if (btn.dataset.action === 'onb-audio') { speak("let's go!"); return; }
+          if (btn.dataset.action === 'audio') {
+            haptic('light');
+            speak(card.word);
+            return;
+          }
           if (btn.dataset.action === 'onb-fav') {
             dmOnbFavActive = !dmOnbFavActive;
             activeEl.querySelectorAll('[data-action="onb-fav"] svg').forEach(svg => svg.setAttribute('fill', dmOnbFavActive ? '#EB7432' : 'none'));
