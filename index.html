@@ -809,7 +809,7 @@
           <h1 class="font-display text-[48px] leading-[45.12px] font-medium tracking-[-0.02em]">hello,</h1>
           <div class="flex items-center gap-2 mt-1">
             <span class="w-[45px] h-[45px] rounded-full bg-orange shrink-0"></span>
-            <span id="home-username" class="font-display text-[48px] leading-[45.12px] font-medium tracking-[-0.02em] truncate">stranger!</span>
+            <span id="home-username" class="font-display text-[48px] leading-[1.18] pb-1 font-medium tracking-[-0.02em] truncate">stranger!</span>
           </div>
         </div>
       </section>
@@ -1099,8 +1099,8 @@
         <div class="flex items-center gap-3 mt-10">
           <div class="w-16 h-16 rounded-full bg-orange shrink-0"></div>
           <div class="min-w-0">
-            <h2 id="profile-username" class="font-display text-[48px] leading-[45.12px] font-medium truncate">stranger</h2>
-            <p id="profile-level-label" class="text-[13px] font-bold mt-1.5 opacity-95">1 ур. • Starter</p>
+            <h2 id="profile-username" class="font-display text-[48px] leading-[1.18] pb-1 font-medium truncate">stranger</h2>
+            <p id="profile-level-label" class="text-[13px] font-bold mt-0.5 opacity-95">1 ур. • Starter</p>
           </div>
         </div>
         <div class="mt-7">
@@ -2614,24 +2614,50 @@
       if (deck === 'verbs') {
         const v2Forms = String(item.v2 || '').split('/').map(s => s.trim()).filter(Boolean);
         const v3Forms = String(item.v3 || '').split('/').map(s => s.trim()).filter(Boolean);
+
+        // Ищем реальное вхождение V3 в примере ex
+        let realV3 = null;
         for (const form of v3Forms) {
           const re = new RegExp(`\\b${escReg(form)}\\b`, 'i');
           if (re.test(item.ex) && (form.toLowerCase() !== item.v2.toLowerCase() || /\b(have|has|had|is|are|was|were|been)\b/i.test(item.ex))) {
-            return { sentence: item.ex.replace(re, '___'), targetForm: 'V3', target: item.v3 };
+            realV3 = { sentence: item.ex.replace(re, '___'), targetForm: 'V3', target: item.v3, exRu: item.exRu };
+            break;
           }
         }
+
+        // Ищем реальное вхождение V2 в примере ex
+        let realV2 = null;
         for (const form of v2Forms) {
           const re = new RegExp(`\\b${escReg(form)}\\b`, 'i');
           if (re.test(item.ex)) {
-            return { sentence: item.ex.replace(re, '___'), targetForm: 'V2', target: item.v2 };
+            realV2 = { sentence: item.ex.replace(re, '___'), targetForm: 'V2', target: item.v2, exRu: item.exRu };
+            break;
           }
+        }
+
+        // Если в примере уже есть V3 — отдаём его
+        if (realV3) return realV3;
+
+        // Если есть только V2 — примерно в 50% случаев спрашиваем V3 через шаблонное предложение
+        if (realV2) {
+          if (Math.random() < 0.5) {
+            const templatesV3 = [
+              { s: 'I have already ___ it.', r: 'Я уже это сделал.' },
+              { s: 'She has just ___ it.', r: 'Она только что это сделала.' },
+              { s: 'Have you ever ___ that?', r: 'Ты когда-нибудь это делал?' },
+              { s: 'We have never ___ this before.', r: 'Мы никогда раньше этого не делали.' }
+            ];
+            const tpl = templatesV3[Math.floor(Math.random() * templatesV3.length)];
+            return { sentence: tpl.s, targetForm: 'V3', target: item.v3, exRu: `${tpl.r} — ${item.ru}` };
+          }
+          return realV2;
         }
         return null;
       }
       if (deck === 'phrasal') {
         const pRe = new RegExp(`\\b${escReg(item.particle)}\\b`, 'i');
         if (pRe.test(item.ex)) {
-          return { sentence: item.ex.replace(pRe, '___'), targetForm: 'particle', target: item.particle };
+          return { sentence: item.ex.replace(pRe, '___'), targetForm: 'particle', target: item.particle, exRu: item.exRu };
         }
       }
       return null;
@@ -2683,7 +2709,7 @@
         quizContextMode = ctxData;
         quizV1.className = 'font-sans text-[22px] leading-[1.3] font-bold tracking-tight text-forest break-words';
         quizV1.textContent = ctxData.sentence;
-        document.getElementById('quiz-ru').textContent = `${quizVerb.exRu} (${currentDeck === 'verbs' ? quizVerb.v1 : quizVerb.ru})`;
+        document.getElementById('quiz-ru').textContent = `${ctxData.exRu || quizVerb.exRu} (${currentDeck === 'verbs' ? quizVerb.v1 : quizVerb.ru})`;
         document.getElementById('quiz-label-v2').textContent = currentDeck === 'verbs' ? `Впиши форму ${ctxData.targetForm}` : 'Впиши предлог / частицу';
         v2Input.placeholder = currentDeck === 'verbs' ? ctxData.targetForm : 'Например: up, off, out of...';
         v3Wrap.classList.add('hidden');
