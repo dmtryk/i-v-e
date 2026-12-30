@@ -511,7 +511,7 @@
     }
     html.dark #screen-learn > button + button { border-top: 1px solid rgba(245, 242, 228, 0.20); }
     html.dark #screen-learn [id$="-bar"] { background-color: var(--bg-cream) !important; }
-    html.dark #screen-learn .overflow-hidden { background: rgba(245, 242, 228, 0.20) !important; }
+    /* Рабочая область колоды (Таблица / Угадай / Квиз / Спринт) */
     html.dark #screen-study, html.dark #screen-study > div:first-child, html.dark #screen-study nav,
     html.dark #view-table, html.dark #view-table > div:last-child, html.dark #search-panel,
     html.dark #screen-favorites, html.dark #screen-favorites > div, html.dark #screen-favorites nav {
@@ -567,27 +567,27 @@
     html.dark #quiz-context-toggle.is-active { background-color: var(--bg-cream) !important; color: var(--bg-charcoal) !important; }
     html.dark #quiz-hint-btn { border-color: var(--bg-cream) !important; color: var(--bg-cream) !important; }
     html.dark #screen-profile, html.dark #screen-profile > section, html.dark #screen-profile > button {
-      background-color: var(--bg-charcoal) !important;
-      color: var(--bg-cream) !important;
+    /* ===== СТОПКА КАРТОЧЕК В РАЗДЕЛЕ «УЧИТЬ» ===== */
+    #screen-learn {
+      position: relative;
+      padding-bottom: 120px;
     }
-    html.dark #screen-profile > section + section, html.dark #screen-profile > button { border-top: 1px solid rgba(245, 242, 228, 0.20); }
-    html.dark #screen-profile .w-16.h-16.rounded-full.bg-orange { background-color: var(--brand-lavender) !important; }
-    html.dark #profile-xp-bar { background-color: var(--bg-cream) !important; }
-    html.dark #screen-profile .h-2.rounded-\[10px\] { background: rgba(245, 242, 228, 0.20) !important; }
-    html.dark #achievements-btn, html.dark #fav-empty-state { color: var(--bg-cream) !important; }
-    html.dark #screen-profile > section:last-child h3 { color: var(--bg-cream) !important; }
-    html.dark .dm-overlay, html.dark .dm-done-screen, html.dark .dm-done-screen > div, html.dark .dm-done-screen > button, html.dark .sheet-card .card-face {
-      background-color: var(--bg-charcoal) !important;
-      color: var(--bg-cream) !important;
+    .learn-deck-card {
+      position: sticky;
+      top: calc(var(--i, 0) * 50px);
+      min-height: 450px;
+      z-index: calc(var(--i, 0) + 1);
+      transform-origin: center top;
+      will-change: transform;
+      overflow: hidden;
     }
-    html.dark .sheet-card .card-face { border: 1px solid rgba(245, 242, 228, 0.22); }
-    html.dark .dm-done-screen > div + div, html.dark .dm-done-screen > button { border-top: 1px solid rgba(245, 242, 228, 0.20); }
-    html.dark .sheet-card [style*="color:"], html.dark .dm-footer-nav { color: var(--bg-cream) !important; }
-    html.dark .sheet-card .dm-title-label { color: rgba(245, 242, 228, 0.20) !important; }
-    html.dark .sheet-card [style*="border:1px solid"] { border-color: var(--bg-cream) !important; }
-    html.dark .sheet-card svg path[fill]:not([fill="none"]):not([fill="#EB7432"]) { fill: var(--bg-cream) !important; }
-    html.dark .sheet-card svg path[stroke]:not([stroke="#EB7432"]) { stroke: var(--bg-cream) !important; }
-    html.dark .dm-track { background: rgba(245, 242, 228, 0.20) !important; }
+    .learn-deck-dim {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+    }
 
     /* ===== МНОГОСЛОЙНЫЙ ПРЕЛОАДЕР ===== */
     #preloader-layer {
@@ -697,12 +697,13 @@
 
     <!-- ===== ЭКРАН 2: УЧИТЬ ===== -->
     <main id="screen-learn" class="hidden flex-1 flex-col">
-      <button type="button" data-open-deck="phrasal" class="learn-deck-card flex-1 min-h-[228px] bg-cream text-forest px-5 pt-10 pb-5 flex flex-col justify-end text-left transition active:brightness-95">
-        <div>
+      <button type="button" data-open-deck="phrasal" style="--i:0" class="learn-deck-card w-full bg-cream text-forest px-5 pt-10 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
+        <span class="learn-deck-dim"></span>
+        <div class="relative z-10">
           <h2 class="font-display text-[32px] leading-[33.6px] font-medium">фразовые<br>глаголы</h2>
           <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">get on</p>
         </div>
-        <div class="mt-8">
+        <div class="relative z-10 mt-8">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-phrasal-count">0 / 110</span>
@@ -713,12 +714,13 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="verbs" class="learn-deck-card shrink-0 min-h-[228px] bg-lime text-forest px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
-        <div>
+      <button type="button" data-open-deck="verbs" style="--i:1" class="learn-deck-card w-full bg-lime text-forest px-5 pt-10 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
+        <span class="learn-deck-dim"></span>
+        <div class="relative z-10">
           <h2 class="font-display text-[32px] leading-[33.6px] font-medium">неправильные<br>глаголы</h2>
           <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">be - was/were - been</p>
         </div>
-        <div class="mt-8">
+        <div class="relative z-10 mt-8">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-verbs-count">0 / 100</span>
@@ -729,12 +731,13 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="idioms" class="learn-deck-card shrink-0 min-h-[228px] bg-forest text-lime px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-110">
-        <div>
+      <button type="button" data-open-deck="idioms" style="--i:2" class="learn-deck-card w-full bg-forest text-lime px-5 pt-10 pb-6 flex flex-col justify-between text-left transition active:brightness-110">
+        <span class="learn-deck-dim"></span>
+        <div class="relative z-10">
           <h2 class="font-display text-[32px] leading-[33.6px] font-medium">идиомы</h2>
           <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">ring a bell</p>
         </div>
-        <div class="mt-8">
+        <div class="relative z-10 mt-8">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-idioms-count">0 / 100</span>
@@ -745,12 +748,13 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="phrases" class="learn-deck-card shrink-0 min-h-[228px] bg-orchid text-cream px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
-        <div>
+      <button type="button" data-open-deck="phrases" style="--i:3" class="learn-deck-card w-full bg-orchid text-cream px-5 pt-10 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
+        <span class="learn-deck-dim"></span>
+        <div class="relative z-10">
           <h2 class="font-display text-[32px] leading-[33.6px] font-medium">ежедневные<br>фразы и связки</h2>
           <p class="text-[14px] leading-[18.9px] mt-3 opacity-80">get in touch</p>
         </div>
-        <div class="mt-8">
+        <div class="relative z-10 mt-8">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-phrases-count">0 / 100</span>
@@ -761,12 +765,13 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="spelling" class="learn-deck-card shrink-0 min-h-[228px] bg-lavender text-cream px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
-        <div>
+      <button type="button" data-open-deck="spelling" style="--i:4" class="learn-deck-card w-full bg-lavender text-cream px-5 pt-10 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
+        <span class="learn-deck-dim"></span>
+        <div class="relative z-10">
           <h2 class="font-display text-[32px] leading-[33.6px] font-medium">сломанный<br>спеллинг</h2>
           <p class="text-[14px] leading-[18.9px] mt-3 opacity-80">пишется одно, слышится другое</p>
         </div>
-        <div class="mt-8">
+        <div class="relative z-10 mt-8">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-spelling-count">0 / 100</span>
@@ -777,12 +782,13 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="formation" class="learn-deck-card shrink-0 min-h-[228px] bg-orange text-cream px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
-        <div>
+      <button type="button" data-open-deck="formation" style="--i:5" class="learn-deck-card w-full bg-orange text-cream px-5 pt-10 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
+        <span class="learn-deck-dim"></span>
+        <div class="relative z-10">
           <h2 class="font-display text-[32px] leading-[33.6px] font-medium">словообразование</h2>
           <p class="text-[14px] leading-[18.9px] mt-3 opacity-80">outrun, overdo</p>
         </div>
-        <div class="mt-8">
+        <div class="relative z-10 mt-8">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-formation-count">0 / 100</span>
@@ -3185,6 +3191,20 @@
           if (isMobileTg && tg.isVersionAtLeast?.('8.0') && tg.requestFullscreen) tg.requestFullscreen();
         } catch {}
       }
+      const updateLearnStack = () => {
+        if (currentScreen !== 'learn') return;
+        const cards = Array.from(document.querySelectorAll('#screen-learn .learn-deck-card'));
+        cards.forEach((card, i) => {
+          const next = cards[i + 1];
+          const dim = card.querySelector('.learn-deck-dim');
+          if (!next) { if (dim) dim.style.opacity = '0'; return; }
+          const r = card.getBoundingClientRect();
+          const nr = next.getBoundingClientRect();
+          const overlap = Math.max(0, Math.min(1, (r.bottom - nr.top) / Math.max(1, r.height)));
+          if (dim) dim.style.opacity = (overlap * 0.16).toFixed(3);
+        });
+      };
+      window.addEventListener('scroll', () => requestAnimationFrame(updateLearnStack), { passive: true });
       applyTheme(); bindEvents(); showScreen('home'); updateAllUI();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
