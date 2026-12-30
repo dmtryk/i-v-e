@@ -1,14 +1,12 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Тренажёр английского: Глаголы, Фразовые, Идиомы</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -31,7 +29,599 @@
       }
     };
   </script>
-  <style>
+  <style data-stitch-css-vh="e9c0f9dbd931dc20===
+    :root {
+      --bg-cream: #F5F2E4;
+      --bg-charcoal: #1D1D1D;
+      --brand-orange: #EB7432;
+      --brand-lavender: #A59FF9;
+      --brand-lime: #BAD27D;
+      --brand-forest: #124A1D;
+      --brand-orchid: #DBA5DF;
+      --tg-top-inset: 0px;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-cream);
+      color: var(--bg-charcoal);
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      overflow-x: clip;
+      overscroll-behavior: none;
+    }
+    button, [role=&#34;button&#34;] { -webkit-tap-highlight-color: transparent; }
+    .font-display { font-family: &#39;Playfair Display&#39;, Georgia, serif; text-transform: lowercase; }
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-cream);
+      position: relative;
+      overflow-x: clip;
+      overscroll-behavior: none;
+      padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    }
+    .app-shell.is-home-locked { height: auto; min-height: 100dvh; overflow-y: auto; }
+    body.is-home-locked { overflow-y: auto; }
+    .app-shell.is-study-locked { height: 100dvh; min-height: 100dvh; overflow: hidden; }
+    body.is-study-locked { overflow: hidden; }
+    body.keyboard-open .app-shell { padding-bottom: 0; }
+    body.keyboard-open .bottom-tab-bar { display: none; }
+    .safe-top { padding-top: max(18px, calc(env(safe-area-inset-top, 0px) + var(--tg-top-inset))) !important; }
+    .sheet-card {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      perspective: 1400px;
+      transform-origin: 50% 50%;
+      will-change: transform, opacity;
+      cursor: grab;
+    }
+    .sheet-card:active { cursor: grabbing; }
+    .sheet-card.is-active { z-index: 20; }
+    .sheet-card.is-next {
+      z-index: 10;
+      pointer-events: none;
+      transform-origin: 50% 50%;
+      transform: scale(0.84);
+    }
+    .sheet-card.animating { transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease; }
+    .sheet-card.is-next.animating { transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease; }
+    @keyframes dmSwipeHint {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      22% { transform: translate(-24px, 4px) rotate(-3deg); }
+      52% { transform: translate(24px, 4px) rotate(3deg); }
+      78% { transform: translate(-10px, 2px) rotate(-1.2deg); }
+    }
+    @keyframes dmFlyLeft {
+      0% { transform: translate(0px, 0px) rotate(0deg); }
+      100% { transform: translate(-195%, -48px) rotate(-32deg); }
+    }
+    @keyframes dmFlyRight {
+      0% { transform: translate(0px, 0px) rotate(0deg); }
+      100% { transform: translate(195%, -48px) rotate(32deg); }
+    }
+    .sheet-card.is-hinting { animation: dmSwipeHint 1.4s ease-in-out; }
+    .sheet-card.fly-left { animation: dmFlyLeft 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .sheet-card.fly-right { animation: dmFlyRight 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .card-flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.4s cubic-bezier(0.455, 0.030, 0.515, 0.955);
+    }
+    .card-flipper.is-flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(16px + env(safe-area-inset-top, 0px) + var(--tg-top-inset)) 24px calc(158px + env(safe-area-inset-bottom, 0px)) 24px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background-color: var(--card-bg, var(--brand-lime));
+      box-shadow: none;
+      transition: padding-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-face-front { transform: rotateY(0deg) translateZ(1px); -webkit-transform: rotateY(0deg) translateZ(1px); }
+    .card-face-back { transform: rotateY(180deg) translateZ(1px); -webkit-transform: rotateY(180deg) translateZ(1px); }
+    .sheet-card.is-active .card-face::before {
+      content: &#39;&#39;;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -320px;
+      bottom: -320px;
+      background: inherit;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .card-face.buttons-hidden { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+    .dm-card-center {
+      position: absolute;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+    .dm-card-center-front { top: calc(39.1% + var(--tg-top-inset) * 0.48); }
+    .dm-card-center-back { top: calc(35.5% + var(--tg-top-inset) * 0.48); }
+    .dm-translation-text { opacity: 0.76; }
+    html.dark .dm-translation-text { opacity: 0.65; }
+    .dm-flip-hint {
+      width: 246px;
+      max-width: 100%;
+      padding-top: 6px;
+      border-top: 1px solid currentColor;
+      font-size: 12.5px;
+      line-height: 1.25;
+      text-align: center;
+    }
+    @keyframes dmPulseHint {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+    .dm-pulse-hint { animation: dmPulseHint 2.1s ease-in-out infinite; }
+    .dm-onboarding-mode #dm-progress-bar,
+    .dm-onboarding-mode #dm-counter-text,
+    .dm-onboarding-mode .dm-track,
+    .dm-onboarding-mode #dm-bg-left,
+    .dm-onboarding-mode #dm-bg-right,
+    .dm-onboarding-mode #dm-flash-left,
+    .dm-onboarding-mode #dm-flash-right {
+      visibility: hidden;
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+    .swipe-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 16; transition: opacity 0.1s ease; }
+    .swipe-flash.left {
+      background:
+        radial-gradient(circle at 0% 50%, rgba(235, 116, 50, 0.78) 0%, rgba(235, 116, 50, 0.46) 44%, rgba(235, 116, 50, 0.08) 85%),
+        linear-gradient(90deg, rgba(235, 116, 50, 0.72) 0%, rgba(235, 116, 50, 0.38) 54%, rgba(235, 116, 50, 0.05) 100%);
+    }
+    .swipe-flash.right {
+      background:
+        radial-gradient(circle at 100% 50%, rgba(16, 185, 129, 0.78) 0%, rgba(16, 185, 129, 0.46) 44%, rgba(16, 185, 129, 0.08) 85%),
+        linear-gradient(270deg, rgba(16, 185, 129, 0.72) 0%, rgba(16, 185, 129, 0.38) 54%, rgba(16, 185, 129, 0.05) 100%);
+    }
+    .swipe-flash.burst { animation: swipeBurst 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes swipeBurst {
+      0% { opacity: 0.82; filter: brightness(1.12) saturate(1.1); }
+      45% { opacity: 0.7; filter: brightness(1.06) saturate(1.05); }
+      100% { opacity: 0; filter: brightness(1) saturate(1); }
+    }
+    .bg-swipe-word {
+      position: absolute;
+      top: calc(25% + 10px + var(--tg-top-inset) * 0.48);
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: &#39;Playfair Display&#39;, Georgia, serif;
+      font-size: 56px;
+      font-weight: 500;
+      letter-spacing: -1px;
+      line-height: 1;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 25;
+      transition: opacity 0.15s ease;
+    }
+    .dm-footer-nav {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+      z-index: 55;
+      padding: 0 20px 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease;
+    }
+    .dm-footer-nav.buttons-hidden { transform: translateY(104px); }
+    .dm-footer-nav.nav-dark { color: #124A1D; }
+    .dm-footer-nav.nav-dark .dm-track { background: rgba(29, 29, 29, 0.15); }
+    .dm-footer-nav.nav-light { color: #F5F2E4; }
+    .dm-footer-nav.nav-light .dm-track { background: rgba(245, 242, 228, 0.24); }
+    .dm-bottom-split {
+      height: calc(104px + env(safe-area-inset-bottom, 0px));
+      width: 100%;
+      display: flex;
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      z-index: 50;
+      transform: translateY(0);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    .dm-bottom-split.is-hidden { transform: translateY(100%); opacity: 0; pointer-events: none; }
+    .dm-split-btn {
+      border: none;
+      height: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 30px;
+      font-family: &#39;Playfair Display&#39;, Georgia, serif;
+      font-size: 24px;
+      line-height: 26.4px;
+      font-weight: 400;
+      color: var(--bg-cream);
+      cursor: pointer;
+      transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .dm-split-btn.dragging { transition: none; }
+    .dm-split-btn:active { filter: brightness(0.95); }
+    .dm-split-repeat { background: var(--brand-orange); width: 50%; }
+    .dm-split-remember { background: var(--brand-forest); width: 50%; }
+    .dm-done-screen {
+      position: fixed;
+      inset: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      min-height: 100dvh;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      background: var(--brand-lime);
+    }
+    .dm-done-screen.hidden { display: none; }
+    .dm-pressable { transition: transform 0.14s ease, opacity 0.14s ease; }
+    .dm-pressable:active { transform: scale(0.93); }
+    .dm-overlay {
+      position: fixed;
+      inset: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      z-index: 60;
+      background: var(--bg-cream);
+      overflow: hidden;
+    }
+    .dm-overlay.hidden { display: none; }
+    .dm-viewport { position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: none; }
+    .bottom-tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      height: calc(64px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: var(--bg-charcoal);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      z-index: 40;
+    }
+    .nav-btn { color: var(--brand-orchid); transition: color 0.18s ease, transform 0.12s ease; }
+    .nav-btn.active { color: var(--brand-orange); }
+    .nav-btn:active { transform: scale(0.92); }
+    .thin-arrow { display: inline-block; width: 28px; height: 1px; background: currentColor; position: relative; vertical-align: middle; }
+    .thin-arrow::after {
+      content: &#39;&#39;;
+      position: absolute;
+      right: 0;
+      top: -3.5px;
+      width: 8px;
+      height: 8px;
+      border-top: 1px solid currentColor;
+      border-right: 1px solid currentColor;
+      transform: rotate(45deg);
+    }
+    .blur-cell { filter: blur(6px); user-select: none; cursor: pointer; }
+    .blur-cell.revealed { filter: none; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake { animation: shake 0.32s ease; }
+
+    /* ===== БАННЕР АЧИВКИ СНИЗУ ПОВЕРХ МЕНЮ ===== */
+    #ach-banner-layer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      z-index: 80;
+      pointer-events: none;
+    }
+    .ach-banner {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      min-height: 84px;
+      background: #124A1D;
+      color: #FFFFFF;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: none;
+      pointer-events: auto;
+      touch-action: pan-y;
+      cursor: grab;
+      transform: translateY(105%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ach-banner.is-visible { transform: translateY(0); }
+    .ach-banner.is-dragging { transition: none; }
+    #profile-ach-row &gt; button {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      padding: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+    #profile-ach-row &gt; button .ach-tile-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #profile-ach-row &gt; button .ach-tile-inner svg {
+      width: 58%;
+      height: 58%;
+      display: block;
+    }
+    .row-expand-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-top 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .row-expand-wrap.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 10px;
+    }
+    .row-expand-inner { overflow: hidden; }
+    .ach-banner-icon {
+      width: 48px;
+      height: 48px;
+      background: transparent;
+      color: currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ach-banner-icon svg { width: 44px; height: 44px; display: block; }
+
+    /* ===== ШТОРКА НАСТРОЕК СВЕРХУ ===== */
+    #settings-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 74;
+      background: rgba(29, 29, 29, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    #settings-sheet-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #settings-sheet {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      z-index: 75;
+      background: #F5F2E4;
+      color: #124A1D;
+      transform: translateY(-105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      touch-action: pan-y;
+      overflow: hidden;
+    }
+    #settings-sheet.is-open {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    #settings-sheet.is-dragging { transition: none; }
+    html.dark #settings-sheet {
+      background: #1D1D1D;
+      color: #F5F2E4;
+      border-bottom: 1px solid rgba(245, 242, 228, 0.20);
+    }
+    html.dark #settings-sheet .settings-tg-row {
+      background: #1D1D1D !important;
+      color: #F5F2E4 !important;
+      border-top: 1px solid rgba(245, 242, 228, 0.20);
+      border-bottom: none;
+    }
+    html.dark #settings-sheet .settings-tiles-row {
+      background: #1D1D1D !important;
+      border-top: 1px solid rgba(245, 242, 228, 0.20);
+      border-bottom: 1px solid rgba(245, 242, 228, 0.20);
+    }
+    html.dark #settings-sheet .settings-tile-btn {
+      background: #1D1D1D !important;
+      color: #F5F2E4 !important;
+      border: 1px solid #F5F2E4 !important;
+    }
+    html.dark #settings-sheet .settings-tile-btn + .settings-tile-btn {
+      border-left: 1px solid #F5F2E4 !important;
+    }
+
+    /* ===== ТЁМНАЯ ТЕМА (html.dark) ===== */
+    html.dark,
+    html.dark body,
+    html.dark .app-shell {
+      background-color: var(--bg-charcoal);
+      color: var(--bg-cream);
+    }
+    html.dark .bottom-tab-bar {
+      background-color: var(--bg-charcoal);
+      border-top: 1px solid rgba(245, 242, 228, 0.20);
+    }
+    html.dark #screen-home &gt; section {
+      background-color: var(--bg-charcoal) !important;
+      color: var(--bg-cream) !important;
+    }
+    html.dark #screen-home &gt; section + section { border-top: 1px solid rgba(245, 242, 228, 0.20); }
+    html.dark #screen-home .rounded-full.bg-orange:not(#home-level-num) { background-color: var(--brand-lavender) !important; }
+    html.dark #home-xp-bar, html.dark #home-daily-bar { background-color: var(--bg-cream) !important; }
+    html.dark #screen-home .h-2.rounded-\[10px\] { background: rgba(245, 242, 228, 0.20) !important; }
+    html.dark #home-daily-mix-tile .relative &gt; div {
+      background-color: var(--bg-charcoal) !important;
+      border: 1px solid var(--bg-cream);
+      color: var(--bg-cream) !important;
+      box-shadow: none !important;
+    }
+    html.dark #screen-learn &gt; button {
+      background-color: var(--bg-charcoal) !important;
+      color: var(--bg-cream) !important;
+    }
+    html.dark #screen-learn &gt; button + button { border-top: 1px solid rgba(245, 242, 228, 0.20); }
+    html.dark #screen-learn [id$=&#34;-bar&#34;] { background-color: var(--bg-cream) !important; }
+    /* Рабочая область колоды (Таблица / Угадай / Квиз / Спринт) */
+    html.dark #screen-study, html.dark #screen-study &gt; div:first-child, html.dark #screen-study nav,
+    html.dark #view-table, html.dark #view-table &gt; div:last-child, html.dark #search-panel,
+    html.dark #screen-favorites, html.dark #screen-favorites &gt; div, html.dark #screen-favorites nav {
+      background-color: var(--bg-charcoal) !important;
+      color: var(--bg-cream) !important;
+    }
+    html.dark #screen-study h2, html.dark #screen-study #study-back-btn, html.dark #screen-study .tabular-nums,
+    html.dark #screen-favorites h2, html.dark #screen-favorites #fav-back-btn { color: var(--bg-cream) !important; }
+    html.dark #screen-study nav, html.dark #screen-favorites nav { border-color: rgba(245, 242, 228, 0.15) !important; }
+    html.dark .mode-tab:not(.bg-lavender):not(.bg-lime):not(.bg-orchid), html.dark .fav-tab:not(.bg-orchid) { color: rgba(245, 242, 228, 0.70) !important; }
+    html.dark .mode-tab.bg-lavender { color: var(--bg-cream) !important; }
+    html.dark #search-input {
+      background-color: rgba(245, 242, 228, 0.10) !important;
+      color: var(--bg-cream) !important;
+      border: 1px solid rgba(245, 242, 228, 0.20) !important;
+    }
+    html.dark #search-input::placeholder { color: rgba(245, 242, 228, 0.45) !important; }
+    html.dark #search-panel svg.text-forest { color: var(--bg-cream) !important; }
+    html.dark #fav-filter-pill { border: 1px solid rgba(245, 242, 228, 0.35); }
+    html.dark #fav-filter-pill:not(.bg-forest) { background-color: transparent !important; color: var(--bg-cream) !important; }
+    html.dark #fav-filter-pill.bg-forest { background-color: var(--bg-cream) !important; border-color: var(--bg-cream) !important; color: var(--brand-orange) !important; }
+    html.dark .pattern-btn, html.dark .hide-col-btn { border-color: var(--bg-cream) !important; color: var(--bg-cream) !important; }
+    html.dark .pattern-btn.bg-forest, html.dark .hide-col-btn.bg-forest { background-color: var(--bg-cream) !important; color: var(--bg-charcoal) !important; }
+    html.dark #mobile-cards-list, html.dark #fav-cards-list { border-color: rgba(245, 242, 228, 0.10) !important; }
+    html.dark #mobile-cards-list &gt; div, html.dark #fav-cards-list &gt; div {
+      background-color: var(--bg-charcoal) !important;
+      color: var(--bg-cream) !important;
+      border-color: rgba(245, 242, 228, 0.10) !important;
+    }
+    html.dark #mobile-cards-list .text-charcoal, html.dark #fav-cards-list .text-charcoal,
+    html.dark #mobile-cards-list .text-forest, html.dark #fav-cards-list .text-forest { color: var(--bg-cream) !important; }
+    html.dark #mobile-cards-list .text-forest\/60, html.dark #fav-cards-list .text-forest\/60,
+    html.dark #mobile-cards-list .text-forest\/80, html.dark #fav-cards-list .text-forest\/80,
+    html.dark #mobile-cards-list .text-forest\/55, html.dark #fav-cards-list .text-forest\/55,
+    html.dark #mobile-cards-list .text-charcoal\/50 { color: rgba(245, 242, 228, 0.60) !important; }
+    html.dark #mobile-cards-list .border-forest, html.dark #fav-cards-list .border-forest { border-color: var(--bg-cream) !important; }
+    html.dark #mobile-cards-list .mastered-check, html.dark #fav-cards-list .mastered-check {
+      background-color: rgba(245, 242, 228, 0.18) !important;
+      color: #1D1D1D !important;
+    }
+    html.dark .blur-cell { background-color: rgba(245, 242, 228, 0.15) !important; }
+    html.dark #quiz-card &gt; div:first-child, html.dark #quiz-form, html.dark #sprint-intro,
+    html.dark #sprint-game &gt; div:first-child, html.dark #sprint-game &gt; div:last-child, html.dark #sprint-result {
+      background-color: var(--bg-charcoal) !important;
+      color: var(--bg-cream) !important;
+      border-top: 1px solid rgba(245, 242, 228, 0.15);
+    }
+    html.dark #sprint-start-btn, html.dark #sprint-retry-btn { background-color: var(--bg-cream) !important; color: var(--bg-charcoal) !important; }
+    html.dark #quiz-v1, html.dark #quiz-ru, html.dark #quiz-level-badge, html.dark #quiz-streak-badge, html.dark #quiz-context-toggle {
+      color: var(--bg-cream) !important;
+      border-color: var(--bg-cream) !important;
+    }
+    html.dark #quiz-context-toggle.is-active { background-color: var(--bg-cream) !important; color: var(--bg-charcoal) !important; }
+    html.dark #quiz-hint-btn { border-color: var(--bg-cream) !important; color: var(--bg-cream) !important; }
+    html.dark #screen-profile, html.dark #screen-profile &gt; section, html.dark #screen-profile &gt; button {
+      background-color: var(--bg-charcoal) !important;
+      color: var(--bg-cream) !important;
+    }
+    html.dark #screen-profile &gt; section + section, html.dark #screen-profile &gt; button { border-top: 1px solid rgba(245, 242, 228, 0.20); }
+    html.dark #screen-profile .w-16.h-16.rounded-full.bg-orange { background-color: var(--brand-lavender) !important; }
+    html.dark #profile-xp-bar { background-color: var(--bg-cream) !important; }
+    html.dark #screen-profile .h-2.rounded-\[10px\] { background: rgba(245, 242, 228, 0.20) !important; }
+    html.dark #achievements-btn, html.dark #fav-empty-state { color: var(--bg-cream) !important; }
+    html.dark #screen-profile &gt; section:last-child h3 { color: var(--bg-cream) !important; }
+
+    /* ===== СТОПКА КАРТОЧЕК В РАЗДЕЛЕ «УЧИТЬ» ===== */
+    #screen-learn {
+      position: relative;
+      --deck-step: 64px;
+    }
+    .learn-deck-card {
+      position: sticky;
+      top: calc(var(--i, 0) * var(--deck-step));
+      min-height: 450px;
+      z-index: calc(var(--i, 0) + 1);
+      transform-origin: center top;
+      overflow: hidden;
+    }
+    .learn-deck-card--last {
+      min-height: calc(100dvh - 64px - env(safe-area-inset-bottom, 0px) - (5 * var(--deck-step)));
+    }
+    [data-sbs-title], [data-sbs-sub], [data-sbs-meta] {
+      will-change: transform, opacity;
+    }
+
+    /* ===== МНОГОСЛОЙНЫЙ ПРЕЛОАДЕР ===== */
+    #preloader-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 9900;
+      background: #F5F2E4;
+      overflow: hidden;
+      pointer-events: auto;
+    }
+    #preloader-layer.is-hidden { pointer-events: none; }
+    #preloader-layer.is-finishing { background: transparent !important; }
+    .preloader {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: translateY(0%);
+      will-change: transform;
+    }
+    .preloader1 { background-color: #F5F2E4; z-index: 6; }
+    .preloader2 { background-color: #124a1d; z-index: 5; }
+    .preloader3 { background-color: #bad27d; z-index: 4; }
+    .preloader4 { background-color: #eb7432; z-index: 3; }
+    .preloader5 { background-color: #dba5df; z-index: 2; }
+    .preloader6 { background-color: #a59ff9; z-index: 1; }
+    .preloader-base { background-color: #F5F2E4; z-index: 0; }
+  ">
     :root {
       --bg-cream: #F5F2E4;
       --bg-charcoal: #1D1D1D;
@@ -59,7 +649,7 @@
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      min-height: 100vh;
+      min-height: 884px;
       display: flex;
       flex-direction: column;
       background-color: var(--bg-cream);
@@ -68,9 +658,9 @@
       overscroll-behavior: none;
       padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
     }
-    .app-shell.is-home-locked { height: auto; min-height: 100dvh; overflow-y: auto; }
+    .app-shell.is-home-locked { height: auto; min-height: 884px; overflow-y: auto; }
     body.is-home-locked { overflow-y: auto; }
-    .app-shell.is-study-locked { height: 100dvh; min-height: 100dvh; overflow: hidden; }
+    .app-shell.is-study-locked { height: 884px; min-height: 884px; overflow: hidden; }
     body.is-study-locked { overflow: hidden; }
     body.keyboard-open .app-shell { padding-bottom: 0; }
     body.keyboard-open .bottom-tab-bar { display: none; }
@@ -279,7 +869,7 @@
       width: 100%;
       max-width: 480px;
       height: 100%;
-      min-height: 100dvh;
+      min-height: 884px;
       z-index: 60;
       display: flex;
       flex-direction: column;
@@ -294,7 +884,7 @@
       margin: 0 auto;
       width: 100%;
       max-width: 480px;
-      height: 100dvh;
+      height: 884px;
       z-index: 60;
       background: var(--bg-cream);
       overflow: hidden;
@@ -580,15 +1170,21 @@
     /* ===== СТОПКА КАРТОЧЕК В РАЗДЕЛЕ «УЧИТЬ» ===== */
     #screen-learn {
       position: relative;
-      padding-bottom: 120px;
+      --deck-step: 64px;
     }
     .learn-deck-card {
       position: sticky;
-      top: calc(var(--i, 0) * 50px);
+      top: calc(var(--i, 0) * var(--deck-step));
       min-height: 450px;
       z-index: calc(var(--i, 0) + 1);
       transform-origin: center top;
       overflow: hidden;
+    }
+    .learn-deck-card--last {
+      min-height: calc(884px - 64px - env(safe-area-inset-bottom, 0px) - (5 * var(--deck-step)));
+    }
+    [data-sbs-title], [data-sbs-sub], [data-sbs-meta] {
+      will-change: transform, opacity;
     }
 
     /* ===== МНОГОСЛОЙНЫЙ ПРЕЛОАДЕР ===== */
@@ -619,7 +1215,7 @@
     .preloader-base { background-color: #F5F2E4; z-index: 0; }
   </style>
 </head>
-<body class="bg-cream text-charcoal min-h-screen antialiased">
+<body class="bg-cream text-charcoal min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
   <div id="preloader-layer" aria-hidden="true">
     <div class="preloader preloader-base"></div>
     <div class="preloader preloader1"></div>
@@ -636,7 +1232,7 @@
       <section class="bg-lavender px-5 pb-6 pt-5 flex-1 min-h-fit flex flex-col justify-between text-cream safe-top">
         <div class="flex justify-end">
           <div class="text-[12px] font-bold text-cream inline-flex items-center gap-1">
-            <svg class="w-3.5 h-4 shrink-0" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.5 1.2c.6 3.7-.6 7.4-1.8 10.6 1.6-.6 2.9-2.2 3.6-4.1 3.7 3 6.7 6.8 6.7 11.1 0 5-4.5 8.7-10 8.7S2 23.8 2 18.8c0-5.4 3.9-9.1 7.6-12.5 1.8-1.7 3.1-3.3 3.9-5.1zm-1.5 14.3c-1.8 2.1-3.2 3.8-3.2 5.6 0 1.9 1.4 3.4 3.2 3.4s3.2-1.5 3.2-3.4c0-1.8-1.4-3.5-3.2-5.6z"/></svg>
+            <svg class="w-3.5 h-4 shrink-0" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.5 1.2c.6 3.7-.6 7.4-1.8 10.6 1.6-.6 2.9-2.2 3.6-4.1 3.7 3 6.7 6.8 6.7 11.1 0 5-4.5 8.7-10 8.7S2 23.8 2 18.8c0-5.4 3.9-9.1 7.6-12.5 1.8-1.7 3.1-3.3 3.9-5.1zm-1.5 14.3c-1.8 2.1-3.2 3.8-3.2 5.6 0 1.9 1.4 3.4 3.2 3.4s3.2-1.5 3.2-3.4c0-1.8-1.4-3.5-3.2-5.6z"></path></svg>
             <span id="home-streak-text">0 дн.</span>
           </div>
         </div>
@@ -699,13 +1295,13 @@
 
     <!-- ===== ЭКРАН 2: УЧИТЬ ===== -->
     <main id="screen-learn" class="hidden flex-1 flex-col">
-      <button type="button" data-open-deck="phrasal" style="--i:0" class="learn-deck-card w-full bg-cream text-forest px-5 pt-10 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
+      <button type="button" data-open-deck="phrasal" data-sbs-card style="--i:0" class="learn-deck-card w-full bg-cream text-forest px-5 pt-4 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
         <span class="learn-deck-dim"></span>
         <div class="relative z-10">
-          <h2 class="font-display text-[32px] leading-[33.6px] font-medium">фразовые<br>глаголы</h2>
-          <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">get on</p>
+          <h2 data-sbs-title class="font-display text-[24px] leading-[26px] font-normal">фразовые глаголы</h2>
+          <p data-sbs-sub class="text-[14px] leading-[18.9px] mt-2 opacity-70">get on</p>
         </div>
-        <div class="relative z-10 mt-8">
+        <div data-sbs-meta class="relative z-10 mt-8">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-phrasal-count">0 / 110</span>
@@ -716,13 +1312,13 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="verbs" style="--i:1" class="learn-deck-card w-full bg-lime text-forest px-5 pt-10 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
+      <button type="button" data-open-deck="verbs" data-sbs-card style="--i:1" class="learn-deck-card w-full bg-lime text-forest px-5 pt-4 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
         <span class="learn-deck-dim"></span>
         <div class="relative z-10">
-          <h2 class="font-display text-[32px] leading-[33.6px] font-medium">неправильные<br>глаголы</h2>
-          <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">be - was/were - been</p>
+          <h2 data-sbs-title class="font-display text-[24px] leading-[26px] font-normal">неправильные глаголы</h2>
+          <p data-sbs-sub class="text-[14px] leading-[18.9px] mt-2 opacity-70">be - was/were - been</p>
         </div>
-        <div class="relative z-10 mt-8">
+        <div data-sbs-meta class="relative z-10 mt-8">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-verbs-count">0 / 100</span>
@@ -733,13 +1329,13 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="idioms" style="--i:2" class="learn-deck-card w-full bg-forest text-lime px-5 pt-10 pb-6 flex flex-col justify-between text-left transition active:brightness-110">
+      <button type="button" data-open-deck="idioms" data-sbs-card style="--i:2" class="learn-deck-card w-full bg-forest text-lime px-5 pt-4 pb-6 flex flex-col justify-between text-left transition active:brightness-110">
         <span class="learn-deck-dim"></span>
         <div class="relative z-10">
-          <h2 class="font-display text-[32px] leading-[33.6px] font-medium">идиомы</h2>
-          <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">ring a bell</p>
+          <h2 data-sbs-title class="font-display text-[24px] leading-[26px] font-normal">идиомы</h2>
+          <p data-sbs-sub class="text-[14px] leading-[18.9px] mt-2 opacity-70">ring a bell</p>
         </div>
-        <div class="relative z-10 mt-8">
+        <div data-sbs-meta class="relative z-10 mt-8">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-idioms-count">0 / 100</span>
@@ -750,13 +1346,13 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="phrases" style="--i:3" class="learn-deck-card w-full bg-orchid text-cream px-5 pt-10 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
+      <button type="button" data-open-deck="phrases" data-sbs-card style="--i:3" class="learn-deck-card w-full bg-orchid text-cream px-5 pt-4 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
         <span class="learn-deck-dim"></span>
         <div class="relative z-10">
-          <h2 class="font-display text-[32px] leading-[33.6px] font-medium">ежедневные<br>фразы и связки</h2>
-          <p class="text-[14px] leading-[18.9px] mt-3 opacity-80">get in touch</p>
+          <h2 data-sbs-title class="font-display text-[24px] leading-[26px] font-normal">ежедневные фразы и связки</h2>
+          <p data-sbs-sub class="text-[14px] leading-[18.9px] mt-2 opacity-80">get in touch</p>
         </div>
-        <div class="relative z-10 mt-8">
+        <div data-sbs-meta class="relative z-10 mt-8">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-phrases-count">0 / 100</span>
@@ -767,13 +1363,13 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="spelling" style="--i:4" class="learn-deck-card w-full bg-lavender text-cream px-5 pt-10 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
+      <button type="button" data-open-deck="spelling" data-sbs-card style="--i:4" class="learn-deck-card w-full bg-lavender text-cream px-5 pt-4 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
         <span class="learn-deck-dim"></span>
         <div class="relative z-10">
-          <h2 class="font-display text-[32px] leading-[33.6px] font-medium">сломанный<br>спеллинг</h2>
-          <p class="text-[14px] leading-[18.9px] mt-3 opacity-80">пишется одно, слышится другое</p>
+          <h2 data-sbs-title class="font-display text-[24px] leading-[26px] font-normal">сломанный спеллинг</h2>
+          <p data-sbs-sub class="text-[14px] leading-[18.9px] mt-2 opacity-80">пишется одно, слышится другое</p>
         </div>
-        <div class="relative z-10 mt-8">
+        <div data-sbs-meta class="relative z-10 mt-8">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-spelling-count">0 / 100</span>
@@ -784,13 +1380,13 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="formation" style="--i:5" class="learn-deck-card w-full bg-orange text-cream px-5 pt-10 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
+      <button type="button" data-open-deck="formation" data-sbs-card style="--i:5" class="learn-deck-card learn-deck-card--last w-full bg-orange text-cream px-5 pt-4 pb-6 flex flex-col justify-between text-left transition active:brightness-95">
         <span class="learn-deck-dim"></span>
         <div class="relative z-10">
-          <h2 class="font-display text-[32px] leading-[33.6px] font-medium">словообразование</h2>
-          <p class="text-[14px] leading-[18.9px] mt-3 opacity-80">outrun, overdo</p>
+          <h2 data-sbs-title class="font-display text-[24px] leading-[26px] font-normal">словообразование</h2>
+          <p data-sbs-sub class="text-[14px] leading-[18.9px] mt-2 opacity-80">outrun, overdo</p>
         </div>
-        <div class="relative z-10 mt-8">
+        <div data-sbs-meta class="relative z-10 mt-8">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-formation-count">0 / 100</span>
@@ -804,7 +1400,7 @@
 
     <!-- ===== ЭКРАН 2.1: РАБОЧАЯ ОБЛАСТЬ КОЛОДЫ ===== -->
     <main id="screen-study" class="hidden flex-1 min-h-0 flex-col bg-cream">
-      <div class="bg-cream px-5 pb-4 safe-top shrink-0 cursor-pointer" onclick="if (!event.target.closest('button')) window.scrollTo({ top: 0, behavior: 'smooth' })">
+      <div class="bg-cream px-5 pb-4 safe-top shrink-0 cursor-pointer" onclick="if (!event.target.closest(&#39;button&#39;)) window.scrollTo({ top: 0, behavior: &#39;smooth&#39; })">
         <div class="flex items-center justify-between text-xs font-bold text-forest mb-3">
           <button id="study-back-btn" type="button" class="inline-flex items-center gap-1.5 hover:opacity-75 transition">
             <span>←</span> <span>назад</span>
@@ -830,11 +1426,11 @@
                   <circle cx="11" cy="11" r="7"></circle>
                   <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
                 </svg>
-                <input id="search-input" type="text" placeholder="Поиск по слову или переводу…" class="w-full h-[42px] pl-10 pr-4 rounded-[14px] text-[13px] bg-cream text-charcoal placeholder:text-forest/35 border-0 focus:outline-none focus:ring-1 focus:ring-forest/40" />
+                <input id="search-input" type="text" placeholder="Поиск по слову или переводу…" class="w-full h-[42px] pl-10 pr-4 rounded-[14px] text-[13px] bg-cream text-charcoal placeholder:text-forest/35 border-0 focus:outline-none focus:ring-1 focus:ring-forest/40">
               </div>
               <button id="fav-filter-pill" type="button" class="w-[42px] h-[42px] rounded-[14px] flex items-center justify-center shrink-0 transition bg-cream text-orchid" title="Только избранное" aria-label="Только избранное">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/>
+                  <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"></path>
                 </svg>
               </button>
             </div>
@@ -872,7 +1468,7 @@
               </div>
               <span id="quiz-stars" class="hidden">☆☆☆</span>
               <div id="quiz-streak-badge" class="h-6 px-3 rounded-[12px] border border-forest flex items-center gap-1 text-[10px] font-bold text-forest">
-                <svg class="w-2.5 h-3 shrink-0" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.5 1.2c.6 3.7-.6 7.4-1.8 10.6 1.6-.6 2.9-2.2 3.6-4.1 3.7 3 6.7 6.8 6.7 11.1 0 5-4.5 8.7-10 8.7S2 23.8 2 18.8c0-5.4 3.9-9.1 7.6-12.5 1.8-1.7 3.1-3.3 3.9-5.1zm-1.5 14.3c-1.8 2.1-3.2 3.8-3.2 5.6 0 1.9 1.4 3.4 3.2 3.4s3.2-1.5 3.2-3.4c0-1.8-1.4-3.5-3.2-5.6z"/></svg>
+                <svg class="w-2.5 h-3 shrink-0" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.5 1.2c.6 3.7-.6 7.4-1.8 10.6 1.6-.6 2.9-2.2 3.6-4.1 3.7 3 6.7 6.8 6.7 11.1 0 5-4.5 8.7-10 8.7S2 23.8 2 18.8c0-5.4 3.9-9.1 7.6-12.5 1.8-1.7 3.1-3.3 3.9-5.1zm-1.5 14.3c-1.8 2.1-3.2 3.8-3.2 5.6 0 1.9 1.4 3.4 3.2 3.4s3.2-1.5 3.2-3.4c0-1.8-1.4-3.5-3.2-5.6z"></path></svg>
                 <span>0 серия • x1</span>
               </div>
             </div>
@@ -883,9 +1479,9 @@
               </div>
               <button id="quiz-speak-btn" type="button" class="w-10 h-10 hover:opacity-75 transition flex items-center justify-center shrink-0" title="Озвучить">
                 <svg width="24" height="22" viewBox="0 0 24 22" fill="none" aria-hidden="true">
-                  <path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="#124A1D"/>
-                  <path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="#124A1D" stroke-width="2.2" stroke-linecap="round"/>
-                  <path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="#124A1D" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="#124A1D"></path>
+                  <path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="#124A1D" stroke-width="2.2" stroke-linecap="round"></path>
+                  <path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="#124A1D" stroke-width="2.2" stroke-linecap="round"></path>
                 </svg>
               </button>
             </div>
@@ -895,11 +1491,11 @@
             <div id="quiz-inputs-grid" class="grid grid-cols-1 gap-3">
               <div id="quiz-v2-wrap">
                 <label id="quiz-label-v2" for="quiz-input-v2" class="block text-[11px] font-bold text-lime mb-1.5">Yesterday I ...</label>
-                <input id="quiz-input-v2" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V2" class="w-full h-[52px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border border-lime focus:outline-none focus:border focus:border-lavender" />
+                <input id="quiz-input-v2" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V2" class="w-full h-[52px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border border-lime focus:outline-none focus:border focus:border-lavender">
               </div>
               <div id="quiz-v3-wrap">
                 <label id="quiz-label-v3" for="quiz-input-v3" class="block text-[11px] font-bold text-lime mb-1.5">I have already ...</label>
-                <input id="quiz-input-v3" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V3" class="w-full h-[52px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border border-lime focus:outline-none focus:border focus:border-lavender" />
+                <input id="quiz-input-v3" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="V3" class="w-full h-[52px] px-4 rounded-[14px] font-mono text-[18px] font-bold bg-cream text-charcoal placeholder:text-forest/35 placeholder:font-sans placeholder:font-normal placeholder:text-[15px] border border-lime focus:outline-none focus:border focus:border-lavender">
               </div>
             </div>
             <div id="quiz-choices-wrap" class="hidden grid grid-cols-1 gap-2.5"></div>
@@ -917,7 +1513,7 @@
         <div id="sprint-intro" class="flex-1 flex flex-col justify-between bg-orange text-cream px-5 py-10 text-center">
           <div class="my-auto space-y-4">
             <div class="flex justify-center">
-              <svg class="w-12 h-14 text-lime" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true"><path d="M15.8 1.4c.5-.6 1.5-.2 1.4.6L15.6 11h5.8c.9 0 1.4 1.1.8 1.8L9.6 26.6c-.6.6-1.6.2-1.5-.7L9.5 16H3.8c-.9 0-1.4-1.1-.8-1.8L15.8 1.4z"/></svg>
+              <svg class="w-12 h-14 text-lime" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true"><path d="M15.8 1.4c.5-.6 1.5-.2 1.4.6L15.6 11h5.8c.9 0 1.4 1.1.8 1.8L9.6 26.6c-.6.6-1.6.2-1.5-.7L9.5 16H3.8c-.9 0-1.4-1.1-.8-1.8L15.8 1.4z"></path></svg>
             </div>
             <h2 class="font-display text-4xl font-medium">спринт 60с</h2>
             <p class="text-sm text-cream/90 max-w-xs mx-auto">Усложнённый режим без подсказок паттерна и с правдоподобными ловушками. Ответь на максимум вопросов за минуту!</p>
@@ -966,7 +1562,7 @@
           <div class="relative" id="settings-menu-wrap">
             <button id="settings-toggle-btn" type="button" class="w-9 h-9 flex items-center justify-center text-cream hover:opacity-80 transition relative" title="Настройки и вход" aria-label="Настройки">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.5c1.15 0 2.02.98 2.95 1.48.94.5 2.21.45 2.98 1.22.77.77.72 2.04 1.22 2.98.5.93 1.48 1.8 1.48 2.95 0 1.15-.98 2.02-1.48 2.95-.5.94-.45 2.21-1.22 2.98-.77.77-2.04.72-2.98 1.22-.93.5-1.8 1.48-2.95 1.48-1.15 0-2.02-.98-2.95-1.48-.94-.5-2.21-.45-2.98-1.22-.77-.77-.72-2.04-1.22-2.98C4.35 12.15 3.37 11.28 3.37 10.13c0-1.15.98-2.02 1.48-2.95.5-.94.45-2.21 1.22-2.98.77-.77 2.04-.72 2.98-1.22C9.98 2.48 10.85 1.5 12 1.5zm0 5.4a3.23 3.23 0 1 0 0 6.46 3.23 3.23 0 0 0 0-6.46z"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.5c1.15 0 2.02.98 2.95 1.48.94.5 2.21.45 2.98 1.22.77.77.72 2.04 1.22 2.98.5.93 1.48 1.8 1.48 2.95 0 1.15-.98 2.02-1.48 2.95-.5.94-.45 2.21-1.22 2.98-.77.77-2.04.72-2.98 1.22-.93.5-1.8 1.48-2.95 1.48-1.15 0-2.02-.98-2.95-1.48-.94-.5-2.21-.45-2.98-1.22-.77-.77-.72-2.04-1.22-2.98C4.35 12.15 3.37 11.28 3.37 10.13c0-1.15.98-2.02 1.48-2.95.5-.94.45-2.21 1.22-2.98.77-.77 2.04-.72 2.98-1.22C9.98 2.48 10.85 1.5 12 1.5zm0 5.4a3.23 3.23 0 1 0 0 6.46 3.23 3.23 0 0 0 0-6.46z"></path>
               </svg>
             </button>
           </div>
@@ -1011,7 +1607,7 @@
         <div class="flex items-center gap-3 leading-none">
           <span class="font-display text-[32px] leading-none font-medium">избранное</span>
           <svg class="translate-y-[2px] shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/>
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"></path>
           </svg>
           <span id="profile-fav-count" class="hidden">0 слов</span>
         </div>
@@ -1031,7 +1627,7 @@
 
     <!-- ===== ЭКРАН 3.1: ИЗБРАННОЕ ===== -->
     <main id="screen-favorites" class="hidden flex-1 flex-col bg-cream">
-      <div class="bg-cream px-5 pb-4 safe-top cursor-pointer" onclick="if (!event.target.closest('button')) window.scrollTo({ top: 0, behavior: 'smooth' })">
+      <div class="bg-cream px-5 pb-4 safe-top cursor-pointer" onclick="if (!event.target.closest(&#39;button&#39;)) window.scrollTo({ top: 0, behavior: &#39;smooth&#39; })">
         <div class="flex items-center justify-between text-xs font-bold text-forest mb-3">
           <button id="fav-back-btn" type="button" class="inline-flex items-center gap-1.5 hover:opacity-75 transition">
             <span>←</span> <span>назад</span>
@@ -1059,20 +1655,20 @@
     <nav class="bottom-tab-bar" aria-label="Основная навигация">
       <button type="button" data-nav="home" class="nav-btn active h-full flex items-center justify-center" title="Главная">
         <svg class="tab-dot w-[26px] h-[26px]" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
-          <path d="M14 2C6.8 2 2 7.2 2 14.2V22.5C2 24.4 3.6 26 5.5 26H9.8V19.6C9.8 17.3 11.7 15.4 14 15.4C16.3 15.4 18.2 17.3 18.2 19.6V26H22.5C24.4 26 26 24.4 26 22.5V14.2C26 7.2 21.2 2 14 2Z"/>
+          <path d="M14 2C6.8 2 2 7.2 2 14.2V22.5C2 24.4 3.6 26 5.5 26H9.8V19.6C9.8 17.3 11.7 15.4 14 15.4C16.3 15.4 18.2 17.3 18.2 19.6V26H22.5C24.4 26 26 24.4 26 22.5V14.2C26 7.2 21.2 2 14 2Z"></path>
         </svg>
       </button>
       <button type="button" data-nav="learn" class="nav-btn h-full flex items-center justify-center" title="Учить">
         <svg class="tab-dot w-[26px] h-[26px]" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
-          <rect x="2" y="3" width="24" height="6" rx="3"/>
-          <rect x="2" y="11" width="24" height="6" rx="3"/>
-          <rect x="2" y="19" width="24" height="6" rx="3"/>
+          <rect x="2" y="3" width="24" height="6" rx="3"></rect>
+          <rect x="2" y="11" width="24" height="6" rx="3"></rect>
+          <rect x="2" y="19" width="24" height="6" rx="3"></rect>
         </svg>
       </button>
       <button type="button" data-nav="profile" class="nav-btn h-full flex items-center justify-center" title="Профиль">
         <svg class="tab-dot w-[26px] h-[26px]" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
-          <circle cx="14" cy="8.2" r="5.7"/>
-          <path d="M2.5 23.8C2.5 18.7 7.6 15.8 14 15.8C20.4 15.8 25.5 18.7 25.5 23.8C25.5 25.2 24.4 26 23 26H5C3.6 26 2.5 25.2 2.5 23.8Z"/>
+          <circle cx="14" cy="8.2" r="5.7"></circle>
+          <path d="M2.5 23.8C2.5 18.7 7.6 15.8 14 15.8C20.4 15.8 25.5 18.7 25.5 23.8C25.5 25.2 24.4 26 23 26H5C3.6 26 2.5 25.2 2.5 23.8Z"></path>
         </svg>
       </button>
     </nav>
@@ -1080,7 +1676,7 @@
 
   <!-- МОДАЛКИ -->
   <div id="achievements-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-cream text-charcoal border border-charcoal/10 rounded-3xl max-w-md w-full p-6 max-h-[85vh] overflow-y-auto shadow-2xl">
+    <div class="bg-cream text-charcoal border border-charcoal/10 rounded-3xl max-w-md w-full p-6 max-h-[751px] overflow-y-auto shadow-2xl" data-stitch-vh="max-h-[751px]===max-h-[85vh]">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-display text-2xl font-semibold text-forest">🏆 Достижения</h3>
         <button id="close-ach-btn" type="button" class="w-8 h-8 rounded-full bg-white border border-charcoal/10">✕</button>
@@ -1100,7 +1696,7 @@
         <button id="export-btn" type="button" class="w-full py-3 rounded-full font-bold text-sm bg-charcoal text-cream transition">Скачать резервную копию (.json)</button>
         <label class="w-full py-3 rounded-full font-bold text-sm bg-white border border-charcoal/15 text-center cursor-pointer transition">
           Загрузить из JSON
-          <input id="import-input" type="file" accept=".json" class="hidden" />
+          <input id="import-input" type="file" accept=".json" class="hidden">
         </label>
         <button id="reset-btn" type="button" class="w-full py-2.5 rounded-full font-semibold text-sm text-rose-600 hover:bg-rose-500/10 transition">Сбросить весь прогресс</button>
       </div>
@@ -1128,7 +1724,7 @@
     <div id="tg-login-wrap" class="settings-tg-row relative w-full h-[65px] px-5 bg-[#BAD17F] text-[#124A1D] flex items-center justify-between cursor-pointer transition active:brightness-95">
       <div class="flex items-center gap-3 pointer-events-none">
         <svg width="28" height="22" viewBox="0 0 33 25" fill="currentColor" aria-hidden="true">
-          <path d="M31.6 0.4L1.4 11.9c-1.1.4-1.1 1.9 0 2.3l7.3 2.3 2.8 8.3c.3.9 1.5 1.1 2.2.4l4.1-3.9 7.8 5.7c.9.6 2.1.2 2.4-.9L32.9 1.8c.2-1-.7-1.8-1.3-1.4zM12.2 18.8l-.8 4.4-1.8-5.7 15.2-10-12.6 11.3z"/>
+          <path d="M31.6 0.4L1.4 11.9c-1.1.4-1.1 1.9 0 2.3l7.3 2.3 2.8 8.3c.3.9 1.5 1.1 2.2.4l4.1-3.9 7.8 5.7c.9.6 2.1.2 2.4-.9L32.9 1.8c.2-1-.7-1.8-1.3-1.4zM12.2 18.8l-.8 4.4-1.8-5.7 15.2-10-12.6 11.3z"></path>
         </svg>
         <span id="tg-login-label" class="text-[15px] font-bold leading-[20.25px]">Войти через Telegram</span>
       </div>
@@ -1146,7 +1742,7 @@
       </button>
       <button id="data-btn" type="button" class="settings-tile-btn w-[56px] h-[56px] rounded-full bg-[#BAD27D] text-[#124A1D] flex items-center justify-center transition active:scale-95" aria-label="Резервная копия">
         <svg width="22" height="22" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
-          <path d="M8 2h26l12 12v28a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4zm6 0v14h18V2H14zm-2 26v14h24V28H12z"/>
+          <path d="M8 2h26l12 12v28a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4zm6 0v14h18V2H14zm-2 26v14h24V28H12z"></path>
         </svg>
       </button>
     </div>
@@ -1165,8 +1761,8 @@
     <div id="dm-footer-nav" class="dm-footer-nav nav-dark">
       <button id="dm-back-btn" type="button" class="dm-pressable flex items-center gap-1.5 text-[12px] leading-[15px] font-bold shrink-0">
         <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
-          <path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="1" y1="7" x2="17" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <line x1="1" y1="7" x2="17" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line>
         </svg>
         <span>назад</span>
       </button>
@@ -1185,8 +1781,8 @@
       <div class="relative flex-1 min-h-[380px] flex flex-col items-center justify-center px-6 text-center text-forest" style="padding-top: calc(max(18px, env(safe-area-inset-top, 0px)) + var(--tg-top-inset) + 48px);">
         <button id="dm-done-back-btn" type="button" class="dm-pressable absolute left-5 flex items-center gap-1.5 text-[12px] leading-[15px] font-bold opacity-80 hover:opacity-100" style="top: calc(max(18px, env(safe-area-inset-top, 0px)) + var(--tg-top-inset));">
           <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
-            <path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="1" y1="7" x2="17" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <line x1="1" y1="7" x2="17" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line>
           </svg>
           <span>назад</span>
         </button>
@@ -2517,6 +3113,7 @@
       document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === navTarget));
       window.scrollTo({ top: 0, behavior: 'instant' });
       updateHeaderUI();
+      if (screen === 'learn' && typeof refreshLearnSbs === 'function') requestAnimationFrame(refreshLearnSbs);
     }
 
     function openDeck(deck, mode = 'table') {
@@ -3184,6 +3781,85 @@
       document.getElementById('dm-retry-btn').addEventListener('click', () => { if (dmToRepeat.length > 0) openDailyMix(dmToRepeat); else closeDailyMix(); });
     }
 
+    let refreshLearnSbs = null;
+    function initLearnSbs() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cards = Array.from(document.querySelectorAll('#screen-learn [data-sbs-card]'));
+      if (!cards.length) return;
+
+      const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const range = (p, start, end) => clamp((p - start) / (end - start));
+
+      let baseTops = [];
+      let ticking = false;
+
+      function measure() {
+        const main = cards[0].parentElement;
+        let top = main ? main.offsetTop : 0;
+        baseTops = cards.map((card) => {
+          const current = top;
+          top += card.offsetHeight;
+          return current;
+        });
+      }
+
+      function update() {
+        ticking = false;
+        if (currentScreen !== 'learn') return;
+        const y = window.scrollY || 0;
+        const distance = 350;
+        const step = 64;
+
+        cards.forEach((card, i) => {
+          if (i === cards.length - 1) return;
+
+          const stickyTop = i * step;
+          const trigger = (baseTops[i] || 0) - stickyTop;
+          const p = clamp((y - trigger) / distance);
+
+          const title = card.querySelector('[data-sbs-title]');
+          const sub = card.querySelector('[data-sbs-sub]');
+          const meta = card.querySelector('[data-sbs-meta]');
+
+          const headShift = lerp(0, -6, range(p, 0.75, 1));
+          if (title) title.style.transform = `translate3d(0, ${headShift}px, 0)`;
+
+          const subP = range(p, 0, 0.57);
+          if (sub) {
+            sub.style.opacity = String(1 - subP);
+          }
+
+          const metaP = range(p, 0.35, 0.92);
+          if (meta) {
+            meta.style.opacity = String(1 - metaP);
+            meta.style.transform = `translate3d(0, ${lerp(0, -14, metaP)}px, 0)`;
+          }
+        });
+      }
+
+      function onScroll() {
+        if (currentScreen !== 'learn') return;
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }
+
+      refreshLearnSbs = () => {
+        measure();
+        update();
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', () => {
+        if (currentScreen === 'learn') {
+          measure();
+          update();
+        }
+      });
+    }
+
     function init() {
       const tg = window.Telegram?.WebApp;
       if (tg) {
@@ -3193,10 +3869,11 @@
           if (isMobileTg && tg.isVersionAtLeast?.('8.0') && tg.requestFullscreen) tg.requestFullscreen();
         } catch {}
       }
-      applyTheme(); bindEvents(); showScreen('home'); updateAllUI();
+      applyTheme(); bindEvents(); initLearnSbs(); showScreen('home'); updateAllUI();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
   </script>
-</body>
-</html>
+
+
+</body></html>
