@@ -68,7 +68,7 @@
     }
     .app-shell.is-home-locked { height: auto; min-height: 100dvh; overflow-y: auto; }
     body.is-home-locked { overflow-y: auto; }
-    .app-shell.is-study-locked { height: 884px; min-height: 884px; overflow: hidden; }
+    .app-shell.is-study-locked { height: 100dvh; min-height: 100dvh; overflow: hidden; }
     body.is-study-locked { overflow: hidden; }
     body.keyboard-open .app-shell { padding-bottom: 0; }
     body.keyboard-open .bottom-tab-bar { display: none; }
@@ -277,7 +277,7 @@
       width: 100%;
       max-width: 480px;
       height: 100%;
-      min-height: 884px;
+      min-height: 100dvh;
       z-index: 60;
       display: flex;
       flex-direction: column;
@@ -292,7 +292,7 @@
       margin: 0 auto;
       width: 100%;
       max-width: 480px;
-      height: 884px;
+      height: 100dvh;
       z-index: 60;
       background: var(--bg-cream);
       overflow: hidden;
@@ -2242,7 +2242,7 @@
       const sfxIcon = document.getElementById('sfx-icon');
       if (sfxIcon) {
         sfxIcon.innerHTML = state.settings.sfx
-          ? `<svg width="24" height="22" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/></svg>`
+          ? `<svg width="24" height="22" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/><path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`
           : `<svg width="24" height="22" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/><path d="M16.5 8l5 6M21.5 8l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
       }
     }
@@ -2442,7 +2442,7 @@
                 <div class="flex items-center gap-2 shrink-0">
                   <button type="button" onclick="window.toggleFavorite('${safeKey}')" class="w-8 h-8 rounded-full border border-forest bg-transparent flex items-center justify-center text-sm leading-none ${isFav ? 'text-orange' : 'text-orange/80'}">${isFav ? '★' : '☆'}</button>
                   <button type="button" onclick="${speakAction}" class="w-8 h-8 rounded-full border border-forest bg-transparent text-forest flex items-center justify-center leading-none" aria-label="Озвучить">
-                    <svg width="14" height="13" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/></svg>
+                    <svg width="14" height="13" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="currentColor"/><path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
                   </button>
                 </div>
               </div>
@@ -2930,7 +2930,7 @@
             <svg width="12" height="12" viewBox="0 0 24 24" fill="${isFav ? starColor : 'none'}" stroke="${starColor}" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>
           </button>
           <button type="button" data-action="audio" class="dm-pressable w-[28px] h-[28px] rounded-full flex items-center justify-center bg-transparent" style="border:1px solid ${card.ink};">
-            <svg width="14" height="13" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="${card.ink}"/></svg>
+            <svg width="14" height="13" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M2 7.5C2 6.4 2.9 5.5 4 5.5H6.5L11.2 1.8C12.2 1 13.7 1.7 13.7 3V19C13.7 20.3 12.2 21 11.2 20.2L6.5 16.5H4C2.9 16.5 2 15.6 2 14.5V7.5Z" fill="${card.ink}"/><path d="M16.8 7.6a4.8 4.8 0 0 1 0 6.8" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/><path d="M19.8 4.6a8.8 8.8 0 0 1 0 12.8" stroke="${card.ink}" stroke-width="2.2" stroke-linecap="round"/></svg>
           </button>
         </div>`;
       const actionsFront = `<div class="relative z-10 shrink-0 flex flex-col gap-7"><div class="dm-title-label text-center text-[12px] font-bold tracking-[0.12em] uppercase" style="color:${card.ink};">DAILY MIX</div><div class="flex items-center justify-end h-[28px]">${icons}</div></div>`;
