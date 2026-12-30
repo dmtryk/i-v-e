@@ -50,7 +50,7 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
-      overflow-x: hidden;
+      overflow-x: clip;
       overscroll-behavior: none;
     }
     button, [role="button"] { -webkit-tap-highlight-color: transparent; }
@@ -64,7 +64,7 @@
       flex-direction: column;
       background-color: var(--bg-cream);
       position: relative;
-      overflow-x: hidden;
+      overflow-x: clip;
       overscroll-behavior: none;
       padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
     }
@@ -567,6 +567,16 @@
     html.dark #quiz-context-toggle.is-active { background-color: var(--bg-cream) !important; color: var(--bg-charcoal) !important; }
     html.dark #quiz-hint-btn { border-color: var(--bg-cream) !important; color: var(--bg-cream) !important; }
     html.dark #screen-profile, html.dark #screen-profile > section, html.dark #screen-profile > button {
+      background-color: var(--bg-charcoal) !important;
+      color: var(--bg-cream) !important;
+    }
+    html.dark #screen-profile > section + section, html.dark #screen-profile > button { border-top: 1px solid rgba(245, 242, 228, 0.20); }
+    html.dark #screen-profile .w-16.h-16.rounded-full.bg-orange { background-color: var(--brand-lavender) !important; }
+    html.dark #profile-xp-bar { background-color: var(--bg-cream) !important; }
+    html.dark #screen-profile .h-2.rounded-\[10px\] { background: rgba(245, 242, 228, 0.20) !important; }
+    html.dark #achievements-btn, html.dark #fav-empty-state { color: var(--bg-cream) !important; }
+    html.dark #screen-profile > section:last-child h3 { color: var(--bg-cream) !important; }
+
     /* ===== СТОПКА КАРТОЧЕК В РАЗДЕЛЕ «УЧИТЬ» ===== */
     #screen-learn {
       position: relative;
@@ -578,15 +588,7 @@
       min-height: 450px;
       z-index: calc(var(--i, 0) + 1);
       transform-origin: center top;
-      will-change: transform;
       overflow: hidden;
-    }
-    .learn-deck-dim {
-      position: absolute;
-      inset: 0;
-      background: #000;
-      opacity: 0;
-      pointer-events: none;
     }
 
     /* ===== МНОГОСЛОЙНЫЙ ПРЕЛОАДЕР ===== */
@@ -3191,20 +3193,6 @@
           if (isMobileTg && tg.isVersionAtLeast?.('8.0') && tg.requestFullscreen) tg.requestFullscreen();
         } catch {}
       }
-      const updateLearnStack = () => {
-        if (currentScreen !== 'learn') return;
-        const cards = Array.from(document.querySelectorAll('#screen-learn .learn-deck-card'));
-        cards.forEach((card, i) => {
-          const next = cards[i + 1];
-          const dim = card.querySelector('.learn-deck-dim');
-          if (!next) { if (dim) dim.style.opacity = '0'; return; }
-          const r = card.getBoundingClientRect();
-          const nr = next.getBoundingClientRect();
-          const overlap = Math.max(0, Math.min(1, (r.bottom - nr.top) / Math.max(1, r.height)));
-          if (dim) dim.style.opacity = (overlap * 0.16).toFixed(3);
-        });
-      };
-      window.addEventListener('scroll', () => requestAnimationFrame(updateLearnStack), { passive: true });
       applyTheme(); bindEvents(); showScreen('home'); updateAllUI();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
