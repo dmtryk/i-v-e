@@ -2886,8 +2886,8 @@
         ...wrap(VERBS, 'verbs', () => 'V2 — V3?', i => `${i.v1} — ${i.v2} — ${i.v3}`, i => i.ru),
         ...wrap(PHRASAL_VERBS, 'phrasal', () => 'перевод и смысл?', i => i.ru, i => `${i.base} + ${i.particle}`),
         ...wrap(IDIOMS, 'idioms', () => 'что значит?', i => i.ru, i => i.literal),
-        ...wrap(PHRASES_US_CA, 'phrases', () => 'перевод фразы?', i => i.ru, () => 'US / CA'),
-        ...wrap(SPELLING_TRAPS, 'spelling', () => 'как читается?', i => i.pron, () => 'сломанный спеллинг'),
+        ...wrap(PHRASES_US_CA, 'phrases', () => 'перевод фразы?', i => i.ru, () => ''),
+        ...wrap(SPELLING_TRAPS, 'spelling', () => 'как произносится?', i => i.pron, () => 'звучит как'),
         ...wrap(WORD_FORMATION, 'formation', () => 'значение слова?', i => i.ru, () => 'словообразование')
       ];
       const pool = all.sort((a, b) => (b.priority - a.priority) || (Math.random() - 0.5)).slice(0, count).sort(() => Math.random() - 0.5);
@@ -2902,7 +2902,9 @@
       rep.classList.remove('dragging'); rem.classList.remove('dragging');
       rep.style.width = '50%'; rem.style.width = '50%'; rep.style.opacity = '1'; rem.style.opacity = '1';
       document.getElementById('dm-bg-left').style.opacity = '0'; document.getElementById('dm-bg-right').style.opacity = '0';
-      document.getElementById('dm-flash-left').style.opacity = '0'; document.getElementById('dm-flash-right').style.opacity = '0';
+      const fl = document.getElementById('dm-flash-left'), fr = document.getElementById('dm-flash-right');
+      fl.classList.remove('burst'); fr.classList.remove('burst');
+      fl.style.opacity = '0'; fr.style.opacity = '0';
     }
     function dmBuildCardHTML(card) {
       const cfg = getDeckConfig(card.deckType), isFav = !!cfg.favorites[card.key];
@@ -2926,6 +2928,9 @@
         </div>`;
       const actionsFront = `<div class="relative z-10 shrink-0 flex flex-col gap-7"><div class="dm-title-label text-center text-[12px] font-bold tracking-[0.12em] uppercase" style="color:${card.ink};">DAILY MIX</div><div class="flex items-center justify-end h-[28px]">${icons}</div></div>`;
       const actionsBack = `<div class="relative z-10 shrink-0 flex flex-col gap-7"><div class="dm-title-label text-center text-[12px] font-bold tracking-[0.12em] uppercase" style="color:${card.ink};">DAILY MIX</div><div class="flex items-center justify-between h-[28px]"><span class="px-5 h-[28px] rounded-full flex items-center text-[11.5px] font-bold" style="border:1px solid ${card.ink};color:${card.ink};">${fullBadge}</span>${icons}</div></div>`;
+      const translationHtml = card.translation
+        ? `<div class="dm-translation-text font-mono text-[18px] leading-[21.6px] font-bold" style="color:${card.ink};">${card.translation}</div>`
+        : '';
       return `
         <div class="card-flipper" data-role="flipper">
           <div class="card-face card-face-front ${hiddenClass}" style="background:${card.bg};">
@@ -2939,7 +2944,7 @@
           <div class="card-face card-face-back ${hiddenClass}" style="background:${card.bg};">
             ${actionsBack}
             <div class="dm-card-center dm-card-center-back">
-              <div class="dm-translation-text font-mono text-[18px] leading-[21.6px] font-bold" style="color:${card.ink};">${card.translation}</div>
+              ${translationHtml}
               <div class="font-display text-[32px] leading-[33.6px] font-medium mt-6" style="color:${card.ink};">${card.forms}</div>
               <div class="mt-8 text-[14px] leading-[18.9px] opacity-[0.76] max-w-[300px]" style="color:${card.ink};">«${card.example}»</div>
               <div class="mt-1.5 text-[11px] leading-[13.75px] opacity-[0.76] max-w-[300px]" style="color:${card.ink};">${card.exampleRu}</div>
@@ -2982,8 +2987,14 @@
       const fnav = document.getElementById('dm-footer-nav');
       fnav.classList.toggle('nav-light', !!activeCard.isDark);
       fnav.classList.toggle('nav-dark', !activeCard.isDark);
+      const revealColor = '#F5F2E4';
+      document.getElementById('dm-bg-left').style.color = revealColor;
+      document.getElementById('dm-bg-right').style.color = revealColor;
       if (nextCard) {
         const nextEl = document.createElement('div'); nextEl.className = 'sheet-card is-next'; nextEl.innerHTML = dmBuildCardHTML(nextCard); layer.appendChild(nextEl);
+      } else {
+        const endEl = document.createElement('div'); endEl.className = 'sheet-card is-next flex items-center justify-center'; endEl.style.background = '#BAD27D';
+        endEl.innerHTML = `<div class="font-display text-[56px] text-forest opacity-65">done!</div>`; layer.appendChild(endEl);
       }
       const activeEl = document.createElement('div'); activeEl.className = 'sheet-card is-active'; activeEl.innerHTML = dmBuildCardHTML(activeCard); layer.appendChild(activeEl);
       dmBindInteractions(activeEl, activeCard);
@@ -2991,6 +3002,10 @@
 
     function dmBindInteractions(activeEl, card) {
       const layer = document.getElementById('dm-cards-layer'), nextEl = layer.querySelector('.sheet-card.is-next');
+      const repBtn = document.getElementById('dm-repeat-btn'), remBtn = document.getElementById('dm-remember-btn');
+      const bgL = document.getElementById('dm-bg-left'), bgR = document.getElementById('dm-bg-right');
+      const flL = document.getElementById('dm-flash-left'), flR = document.getElementById('dm-flash-right');
+
       activeEl.querySelectorAll('[data-action]').forEach(btn => {
         btn.addEventListener('click', e => {
           e.stopPropagation();
@@ -3004,27 +3019,55 @@
           }
         });
       });
-      let startX = 0, dx = 0, dragging = false, moved = false;
+
+      let startX = 0, startY = 0, dx = 0, dragging = false, moved = false;
       activeEl.addEventListener('pointerdown', e => {
         if (dmAnimating || e.target.closest('[data-action]')) return;
-        dragging = true; moved = false; startX = e.clientX; dx = 0; activeEl.setPointerCapture(e.pointerId);
+        dragging = true; moved = false; startX = e.clientX; startY = e.clientY; dx = 0;
+        activeEl.classList.remove('animating', 'is-hinting', 'fly-left', 'fly-right');
+        if (nextEl) nextEl.classList.remove('animating');
+        repBtn.classList.add('dragging'); remBtn.classList.add('dragging');
+        activeEl.setPointerCapture(e.pointerId);
       });
       activeEl.addEventListener('pointermove', e => {
         if (!dragging) return;
-        dx = e.clientX - startX; if (Math.abs(dx) > 6) moved = true;
-        activeEl.style.transform = `translate(${dx}px, 0px) rotate(${dx * 0.06}deg)`;
-        if (nextEl) nextEl.style.transform = `scale(${0.84 + 0.16 * Math.min(1, Math.abs(dx) / 140)})`;
+        dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+        const progress = Math.min(1, Math.abs(dx) / 140);
+        const clampedDy = Math.min(0, dy) * 0.14;
+        activeEl.style.transform = `translate(${dx}px, ${clampedDy}px) rotate(${dx * 0.068}deg)`;
+        if (nextEl) nextEl.style.transform = `scale(${0.84 + 0.16 * progress * progress})`;
+        const shift = Math.min(34, Math.abs(dx) / 4.2), flashOp = Math.min(0.8, progress * 0.92).toFixed(3);
+        if (dx < 0) {
+          bgL.style.opacity = (progress * 0.34).toFixed(3); bgR.style.opacity = '0';
+          flL.style.opacity = flashOp; flR.style.opacity = '0';
+          repBtn.style.width = `${50 + shift}%`; remBtn.style.width = `${50 - shift}%`;
+          repBtn.style.opacity = '1'; remBtn.style.opacity = `${1 - progress * 0.5}`;
+        } else {
+          bgR.style.opacity = (progress * 0.34).toFixed(3); bgL.style.opacity = '0';
+          flR.style.opacity = flashOp; flL.style.opacity = '0';
+          remBtn.style.width = `${50 + shift}%`; repBtn.style.width = `${50 - shift}%`;
+          remBtn.style.opacity = '1'; repBtn.style.opacity = `${1 - progress * 0.5}`;
+        }
       });
-      const onEnd = () => {
+      const onEnd = e => {
         if (!dragging) return; dragging = false;
+        try { activeEl.releasePointerCapture(e.pointerId); } catch (_) {}
         if (!moved) {
+          dmResetSplit();
           dmShowingAnswer = !dmShowingAnswer;
           activeEl.querySelector('[data-role="flipper"]').classList.toggle('is-flipped', dmShowingAnswer);
+          haptic('light');
           return;
         }
         if (dx > 92) dmPeel('right');
         else if (dx < -92) dmPeel('left');
-        else { activeEl.style.transform = ''; if (nextEl) nextEl.style.transform = 'scale(0.84)'; }
+        else {
+          activeEl.classList.add('animating'); activeEl.style.transform = 'translate(0px,0px) rotate(0deg)';
+          if (nextEl) { nextEl.classList.add('animating'); nextEl.style.transform = 'scale(0.84)'; }
+          dmResetSplit();
+        }
       };
       activeEl.addEventListener('pointerup', onEnd);
       activeEl.addEventListener('pointercancel', onEnd);
@@ -3032,21 +3075,42 @@
 
     function dmPeel(direction) {
       if (dmAnimating || dmIndex >= dmDeck.length) return;
+      const layer = document.getElementById('dm-cards-layer');
+      const activeEl = layer.querySelector('.sheet-card.is-active');
+      const nextEl = layer.querySelector('.sheet-card.is-next');
+      if (!activeEl) return;
       dmAnimating = true;
       const card = dmDeck[dmIndex], cfg = getDeckConfig(card.deckType);
-      if (direction === 'left') { cfg.mistakes[card.key] = true; dmToRepeat.push(card); saveState(); }
-      else {
+      const repBtn = document.getElementById('dm-repeat-btn'), remBtn = document.getElementById('dm-remember-btn');
+      repBtn.classList.remove('dragging'); remBtn.classList.remove('dragging');
+      haptic(direction === 'right' ? 'medium' : 'warning');
+
+      if (direction === 'left') {
+        repBtn.style.width = '78%'; remBtn.style.width = '22%'; remBtn.style.opacity = '0.55';
+        document.getElementById('dm-bg-left').style.opacity = '0.26';
+        const fl = document.getElementById('dm-flash-left'); fl.classList.add('burst'); fl.style.opacity = '1';
+        cfg.mistakes[card.key] = true; dmToRepeat.push(card); saveState();
+      } else {
+        remBtn.style.width = '78%'; repBtn.style.width = '22%'; repBtn.style.opacity = '0.55';
+        document.getElementById('dm-bg-right').style.opacity = '0.26';
+        const fr = document.getElementById('dm-flash-right'); fr.classList.add('burst'); fr.style.opacity = '1';
         const prev = cfg.mastery[card.key] || 0; if (prev < 3) cfg.mastery[card.key] = prev + 1;
         delete cfg.mistakes[card.key];
         const xp = prev >= 3 ? 3 : 5; dmSessionXpEarned += xp; addXp(xp, '');
         recordDailyActivity(); recordCorrectAnswer(card.deckType); dmRemembered.push(card);
       }
-      const activeEl = document.querySelector('#dm-cards-layer .sheet-card.is-active');
-      if (activeEl) {
-        activeEl.classList.add('animating');
-        activeEl.style.transform = `translate(${direction === 'right' ? 780 : -780}px, -48px) rotate(${direction === 'right' ? 32 : -32}deg)`;
-      }
-      setTimeout(() => { dmIndex++; dmAnimating = false; dmRenderCards(); }, 350);
+
+      const xOut = direction === 'right' ? Math.max(window.innerWidth * 1.95, 780) : -Math.max(window.innerWidth * 1.95, 780);
+      const rotOut = direction === 'right' ? 32 : -32;
+      activeEl.classList.add('animating');
+      requestAnimationFrame(() => {
+        activeEl.style.transform = `translate(${xOut}px, -48px) rotate(${rotOut}deg)`;
+        if (nextEl) {
+          nextEl.classList.add('animating');
+          nextEl.style.transform = 'scale(1)';
+        }
+      });
+      setTimeout(() => { dmIndex++; dmAnimating = false; dmRenderCards(); }, 480);
     }
 
     function openDailyMix(customCards = null) {
