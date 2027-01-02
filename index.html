@@ -2274,7 +2274,7 @@
       { id: 'first_xp', icon: ACH_SHAPES[7], title: 'Британские учёные зафиксировали первый XP', desc: 'Заработай первый опыт' },
       { id: 'streak_6', icon: ACH_SHAPES[2], title: 'Сикс без севен', desc: '6 дней активности без перерыва' },
       { id: 'streak_21', icon: ACH_SHAPES[4], title: 'Стокгольмский синдром', desc: '21 день активности подряд' },
-      { id: 'universal_30', icon: ACH_SHAPES[0], title: 'Универсальный солдат', desc: '30 верных ответов в глаголах, фразовых и идиомах' },
+      { id: 'universal_30', icon: ACH_SHAPES[0], title: 'Универсальный солдат', desc: '30 верных ответов во всех 6 разделах' },
       { id: 'quiz_streak_12', icon: ACH_SHAPES[9], title: 'Академики в шоке', desc: 'серия из 12 верных ответов подряд в квизе' },
       { id: 'master_80', icon: ACH_SHAPES[5], title: '80 неправильных глаголов вышли на связь', desc: 'Освоить 80 неправильных глаголов' },
       { id: 'dm_150_day', icon: ACH_SHAPES[1], title: 'Очевидец сообщил о 150 карточках за сутки', desc: 'пройти 150 карточек Daily Mix за один день' },
@@ -2592,7 +2592,14 @@
       const vCount = Object.values(state.mastery || {}).filter(s => s >= 3).length;
       if (vCount >= 80) unlockAchievement('master_80');
       const cc = state.correctCounts || {};
-      if ((cc.verbs || 0) >= 30 && (cc.phrasal || 0) >= 30 && (cc.idioms || 0) >= 30) unlockAchievement('universal_30');
+      if (
+        (cc.verbs || 0) >= 30 &&
+        (cc.phrasal || 0) >= 30 &&
+        (cc.idioms || 0) >= 30 &&
+        (cc.phrases || 0) >= 30 &&
+        (cc.spelling || 0) >= 30 &&
+        (cc.wordform || 0) >= 30
+      ) unlockAchievement('universal_30');
     }
     function recordCorrectAnswer(deckType) {
       if (!state.correctCounts) state.correctCounts = { verbs: 0, phrasal: 0, idioms: 0, phrases: 0, spelling: 0, wordform: 0 };
@@ -3461,7 +3468,7 @@
       bindDailyMixEvents();
     }
 
-    // DAILY MIX (пока без 3 новых колод)
+    // DAILY MIX (все 6 разделов)
     let dmOpen = false, dmDeck = [], dmIndex = 0, dmHistory = [], dmRemembered = [], dmToRepeat = [];
     let dmAnimating = false, dmShowingAnswer = false, dmButtonsHidden = false, dmIdleTimer = null, dmHintTimer = null;
     let dmSwipeStreakWithoutButtons = 0, dmSessionBonusClaimed = false, dmSessionXpEarned = 0;
@@ -3509,7 +3516,35 @@
         isMastered: (state.idiomsMastery?.[i.id] || 0) >= 3,
         priority: (state.idiomsMistakes?.[i.id] ? 3 : 0) + (state.idiomsFavorites?.[i.id] ? 2 : 0) + ((state.idiomsMastery?.[i.id] || 0) < 3 ? 1 : 0)
       });
-      const all = [...VERBS.map(wrapVerb), ...PHRASAL_VERBS.map(wrapPhrasal), ...IDIOMS.map(wrapIdiom)];
+      const wrapPhrase = (p) => ({
+        uid: `phrases:${p.id}`, deckType: 'phrases', key: p.id, badge: 'разговорные фразы',
+        bg: '#F5F2E4', ink: '#124A1D', isDark: false, word: p.id, prompt: 'что это значит?',
+        forms: p.ru, translation: '', example: p.ex, exampleRu: p.exRu,
+        isMastered: (state.phrasesMastery?.[p.id] || 0) >= 3,
+        priority: (state.phrasesMistakes?.[p.id] ? 3 : 0) + (state.phrasesFavorites?.[p.id] ? 2 : 0) + ((state.phrasesMastery?.[p.id] || 0) < 3 ? 1 : 0)
+      });
+      const wrapSpelling = (s) => ({
+        uid: `spelling:${s.id}`, deckType: 'spelling', key: s.id, badge: 'как это произносится',
+        bg: '#EB7432', ink: '#F5F2E4', isDark: true, word: s.id, prompt: 'как это произносится?',
+        forms: s.pron, translation: 'звучит как', example: s.ex, exampleRu: s.exRu,
+        isMastered: (state.spellingMastery?.[s.id] || 0) >= 3,
+        priority: (state.spellingMistakes?.[s.id] ? 3 : 0) + (state.spellingFavorites?.[s.id] ? 2 : 0) + ((state.spellingMastery?.[s.id] || 0) < 3 ? 1 : 0)
+      });
+      const wrapWordform = (w) => ({
+        uid: `wordform:${w.id}`, deckType: 'wordform', key: w.id, badge: 'словообразования',
+        bg: '#124A1D', ink: '#BAD27D', isDark: true, word: w.id, prompt: 'что это значит?',
+        forms: w.ru, translation: '', example: w.ex, exampleRu: w.exRu,
+        isMastered: (state.wordformMastery?.[w.id] || 0) >= 3,
+        priority: (state.wordformMistakes?.[w.id] ? 3 : 0) + (state.wordformFavorites?.[w.id] ? 2 : 0) + ((state.wordformMastery?.[w.id] || 0) < 3 ? 1 : 0)
+      });
+      const all = [
+        ...VERBS.map(wrapVerb),
+        ...PHRASAL_VERBS.map(wrapPhrasal),
+        ...IDIOMS.map(wrapIdiom),
+        ...PHRASES_US_CA.map(wrapPhrase),
+        ...SPELLING_TRAPS.map(wrapSpelling),
+        ...WORD_FORMATION.map(wrapWordform)
+      ];
       const activePool = all.filter(c => !c.isMastered).sort((a, b) => (b.priority - a.priority) || (Math.random() - 0.5));
       const masteredPool = all.filter(c => c.isMastered).sort(() => Math.random() - 0.5);
       const masteredTarget = Math.min(masteredPool.length, Math.max(0, Math.round(count * 0.1)));
@@ -3709,8 +3744,8 @@
           <div class="card-face card-face-back ${hiddenClass}" style="background:${card.bg};">
             ${actions}
             <div class="dm-card-center dm-card-center-back">
-              <div class="dm-translation-text font-mono text-[18px] leading-[21.6px] font-bold" style="color:${card.ink};">${card.translation}</div>
-              <div class="font-display text-[32px] leading-[33.6px] font-medium mt-6" style="color:${card.ink};">${card.forms}</div>
+              ${card.translation ? `<div class="dm-translation-text font-mono text-[18px] leading-[21.6px] font-bold" style="color:${card.ink};">${card.translation}</div>` : ''}
+              <div class="font-display text-[32px] leading-[33.6px] font-medium ${card.translation ? 'mt-6' : ''}" style="color:${card.ink};">${card.forms}</div>
               <div class="mt-8 text-[14px] leading-[18.9px] opacity-[0.76] max-w-[300px]" style="color:${card.ink};">«${card.example}»</div>
               <div class="mt-1.5 text-[11px] leading-[13.75px] opacity-[0.76] max-w-[300px]" style="color:${card.ink};">${card.exampleRu}</div>
               <div class="dm-flip-hint mt-14" style="color:${hintColor};opacity:${hintOpacity};">нажми на карточку, чтобы перевернуть</div>
