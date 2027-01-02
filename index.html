@@ -345,6 +345,14 @@
       animation: screenFadeUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
+    .deck-expand-transition {
+      position: fixed;
+      z-index: 70;
+      pointer-events: none;
+      margin: 0 auto;
+      will-change: top, height, opacity;
+      transition: top 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       20%, 60% { transform: translateX(-6px); }
@@ -3464,7 +3472,46 @@
       const dmTile = document.getElementById('home-daily-mix-tile');
       dmTile.addEventListener('click', () => openDailyMix());
       dmTile.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDailyMix(); } });
-      document.querySelectorAll('.learn-deck-card').forEach(btn => btn.addEventListener('click', () => openDeck(btn.dataset.openDeck, 'table')));
+      let deckTransitionActive = false;
+      function openDeckWithReveal(btn, deck) {
+        if (deckTransitionActive) return;
+        deckTransitionActive = true;
+        const rect = btn.getBoundingClientRect();
+        const isDark = document.documentElement.classList.contains('dark');
+        const bg = isDark ? '#1D1D1D' : getComputedStyle(btn).backgroundColor;
+
+        const overlay = document.createElement('div');
+        overlay.className = 'deck-expand-transition';
+        overlay.style.backgroundColor = bg;
+        overlay.style.left = `${rect.left}px`;
+        overlay.style.width = `${rect.width}px`;
+        overlay.style.top = `${rect.top}px`;
+        overlay.style.height = `${rect.height}px`;
+        overlay.style.opacity = '1';
+        if (isDark) overlay.style.borderTop = '1px solid rgba(245, 242, 228, 0.20)';
+        document.body.appendChild(overlay);
+
+        // Раскрываем слой на всю высоту экрана
+        requestAnimationFrame(() => {
+          overlay.style.top = '0px';
+          overlay.style.height = '100dvh';
+        });
+
+        // Открываем колоду в момент, когда слой закрыл экран
+        setTimeout(() => {
+          openDeck(deck, 'table');
+          requestAnimationFrame(() => {
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+              overlay.remove();
+              deckTransitionActive = false;
+            }, 240);
+          });
+        }, 240);
+      }
+      document.querySelectorAll('.learn-deck-card').forEach(btn => {
+        btn.addEventListener('click', () => openDeckWithReveal(btn, btn.dataset.openDeck));
+      });
       document.getElementById('study-back-btn').addEventListener('click', () => showScreen('learn'));
       document.getElementById('profile-fav-btn').addEventListener('click', () => { favExpandedRows.clear(); renderFavoritesScreen(); showScreen('favorites'); });
       document.querySelectorAll('.mode-tab').forEach(btn => btn.addEventListener('click', () => { haptic('selection'); switchMode(btn.dataset.mode); }));
