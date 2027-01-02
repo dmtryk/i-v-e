@@ -993,7 +993,7 @@
           <div class="bg-lime text-forest px-5 pt-4 pb-5 flex flex-col justify-between min-h-[175px] shrink-0">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
-                <span id="quiz-level-badge" class="h-6 px-2.5 rounded-[12px] border border-forest flex items-center text-[10px] font-bold text-forest">A1</span>
+                <span id="quiz-level-badge" class="hidden h-6 px-2.5 rounded-[12px] border border-forest items-center text-[10px] font-bold text-forest"></span>
                 <button id="quiz-context-toggle" type="button" class="h-6 px-2.5 rounded-[12px] border border-forest flex items-center text-[10px] font-bold text-forest transition hover:opacity-80">контекст</button>
               </div>
               <span id="quiz-stars" class="hidden">☆☆☆</span>
@@ -2414,7 +2414,6 @@
           </div>
           <div class="flex items-center justify-between gap-2 mt-1">
             <div class="min-w-0">${subHtml}</div>
-            ${!isExpanded ? `<span class="w-[28px] h-[18px] rounded-[8px] border border-forest/25 text-[10px] font-bold text-forest/35 flex items-center justify-center shrink-0">${v.lvl}</span>` : ''}
           </div>
           <div class="row-expand-wrap ${isExpanded ? 'is-open' : ''}" onclick="event.stopPropagation()">
             <div class="row-expand-inner">
@@ -2481,7 +2480,6 @@
           </div>
           <div class="flex items-center justify-between gap-2 mt-1">
             <div class="min-w-0">${subHtml}</div>
-            ${!isExpanded ? `<span class="w-[28px] h-[18px] rounded-[8px] border border-forest/25 text-[10px] font-bold text-forest/35 flex items-center justify-center shrink-0">${v.lvl}</span>` : ''}
           </div>
           <div class="row-expand-wrap ${isExpanded ? 'is-open' : ''}" onclick="event.stopPropagation()">
             <div class="row-expand-inner">
@@ -3019,21 +3017,21 @@
 
     function buildDailyMixCards(count = DM_SESSION_SIZE) {
       const wrapVerb = (v) => ({
-        uid: `verbs:${v.v1}`, deckType: 'verbs', key: v.v1, badge: `глагол • ${v.lvl}`,
+        uid: `verbs:${v.v1}`, deckType: 'verbs', key: v.v1, badge: 'неправильные глаголы',
         bg: '#BAD27D', ink: '#124A1D', isDark: false, word: v.v1, prompt: 'V2 — V3?',
         forms: `${v.v1} — ${v.v2} — ${v.v3}`, translation: v.ru, example: v.ex, exampleRu: v.exRu,
         isMastered: (state.mastery?.[v.v1] || 0) >= 3,
         priority: (state.mistakes?.[v.v1] ? 3 : 0) + (state.favorites?.[v.v1] ? 2 : 0) + ((state.mastery?.[v.v1] || 0) < 3 ? 1 : 0)
       });
       const wrapPhrasal = (p) => ({
-        uid: `phrasal:${p.id}`, deckType: 'phrasal', key: p.id, badge: `фразовый • ${p.lvl}`,
+        uid: `phrasal:${p.id}`, deckType: 'phrasal', key: p.id, badge: 'фразовые глаголы',
         bg: '#A59FF9', ink: '#F5F2E4', isDark: true, word: p.id, prompt: 'перевод и смысл?',
         forms: p.ru, translation: `${p.base} + ${p.particle}`, example: p.ex, exampleRu: p.exRu,
         isMastered: (state.phrasalMastery?.[p.id] || 0) >= 3,
         priority: (state.phrasalMistakes?.[p.id] ? 3 : 0) + (state.phrasalFavorites?.[p.id] ? 2 : 0) + ((state.phrasalMastery?.[p.id] || 0) < 3 ? 1 : 0)
       });
       const wrapIdiom = (i) => ({
-        uid: `idioms:${i.id}`, deckType: 'idioms', key: i.id, badge: `идиома • ${i.lvl}`,
+        uid: `idioms:${i.id}`, deckType: 'idioms', key: i.id, badge: 'идиомы',
         bg: '#124A1D', ink: '#BAD27D', isDark: true, word: i.id, prompt: 'что значит?',
         forms: i.ru, translation: i.literal, example: i.ex, exampleRu: i.exRu,
         isMastered: (state.idiomsMastery?.[i.id] || 0) >= 3,
