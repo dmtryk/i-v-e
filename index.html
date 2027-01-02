@@ -3274,6 +3274,62 @@
       }
       return [correct, ...pool.sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
     }
+    // Генератор правдоподобных ловушек для произношения (SPELLING_TRAPS)
+    function generateSpellingDistractors(item) {
+      const correct = String(item.pron || '').trim();
+      const candidates = new Set();
+
+      // Типовые фонетические замены в кириллической транскрипции
+      const swaps = [
+        ['оу', 'о'], ['оу', 'ау'], ['ау', 'оу'], ['ау', 'о'],
+        ['эй', 'э'], ['эй', 'е'], ['ай', 'и'], ['ай', 'ей'],
+        ['ё', 'е'], ['ё', 'о'], ['э', 'е'], ['э', 'а'],
+        ['и', 'е'], ['у', 'ю'], ['ю', 'у'],
+        ['дз', 'з'], ['дж', 'д'], ['с', 'з'], ['т', 'д'],
+        ['ш', 'ч'], ['ч', 'ш'], ['ф', 'в'], ['п', 'б'],
+        ['к', 'г'], ['л', 'р'], ['р', 'л'],
+        ['а', 'о'], ['о', 'а'], ['и', 'ай'], ['е', 'эй'],
+        ['ый', 'и'], ['ий', 'и'], ['ри', 'рай'], ['ли', 'лай']
+      ];
+
+      for (const [from, to] of swaps) {
+        if (correct.includes(from)) {
+          const v = correct.replace(from, to);
+          if (v && v !== correct) candidates.add(v);
+        }
+      }
+
+      // Если после замен вариантов мало, пробуем более мягкую замену последней гласной или удвоения
+      const vowelCycle = { 'а': 'о', 'о': 'у', 'у': 'о', 'э': 'е', 'е': 'э', 'и': 'э', 'ю': 'у', 'ё': 'е' };
+      for (let i = correct.length - 1; i >= 0 && candidates.size < 6; i--) {
+        const ch = correct[i];
+        if (vowelCycle[ch]) {
+          const v = correct.slice(0, i) + vowelCycle[ch] + correct.slice(i + 1);
+          if (v !== correct) candidates.add(v);
+        }
+      }
+
+      candidates.delete(correct);
+      const pool = Array.from(candidates);
+
+      // Если всё же не хватает — добираем слова из SPELLING_TRAPS, близкие по длине и первой букве
+      if (pool.length < 3) {
+        const others = SPELLING_TRAPS
+          .filter(x => x.pron && x.pron !== correct && !pool.includes(x.pron))
+          .sort((a, b) => {
+            const sameFirstA = a.pron[0] === correct[0] ? 0 : 1;
+            const sameFirstB = b.pron[0] === correct[0] ? 0 : 1;
+            if (sameFirstA !== sameFirstB) return sameFirstA - sameFirstB;
+            return Math.abs(a.pron.length - correct.length) - Math.abs(b.pron.length - correct.length);
+          });
+        for (const o of others) {
+          if (pool.length >= 3) break;
+          pool.push(o.pron);
+        }
+      }
+
+      return [correct, ...pool.sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+    }
     function startSprint() {
       sprintScore = 0; sprintWrong = 0; sprintTimeLeft = 60; sprintLocked = false;
       haptic('medium');
@@ -3309,8 +3365,7 @@
         document.getElementById('sprint-ru').textContent = sprintCurrentVerb.ru;
       } else if (currentDeck === 'spelling') {
         correct = sprintCurrentVerb.pron;
-        const others = validItems.filter(x => deck.keyOf(x) !== deck.keyOf(sprintCurrentVerb)).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.pron);
-        options = [correct, ...others].sort(() => Math.random() - 0.5);
+        options = generateSpellingDistractors(sprintCurrentVerb);
         sprintV1.className = 'font-display text-[48px] leading-none font-normal';
         sprintV1.textContent = sprintCurrentVerb.id;
         document.getElementById('sprint-ru').textContent = 'Как это читается?';
