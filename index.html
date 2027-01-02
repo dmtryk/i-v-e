@@ -542,27 +542,6 @@
       background: rgba(245, 242, 228, 0.20) !important;
     }
 
-    /* Sticky-стек карточек в разделе «Учить» */
-    #screen-learn {
-      position: relative;
-      padding-bottom: 40vh;
-    }
-    #screen-learn .learn-deck-card {
-      position: sticky;
-      top: calc(env(safe-area-inset-top, 0px) + var(--tg-top-inset) + var(--stack-index, 0) * 58px);
-      z-index: calc(1 + var(--stack-index, 0));
-      will-change: transform;
-      overflow: hidden;
-    }
-    #screen-learn .learn-deck-card .learn-head {
-      transform-origin: left top;
-      will-change: transform;
-    }
-    #screen-learn .learn-deck-card .learn-sub,
-    #screen-learn .learn-deck-card .learn-progress {
-      will-change: opacity;
-    }
-
     /* Рабочая область колоды (Таблица / Угадай / Квиз / Спринт) */
     html.dark #screen-study,
     html.dark #screen-study > div:first-child,
@@ -890,12 +869,12 @@
 
     <!-- ===== ЭКРАН 2: УЧИТЬ (ВЫБОР КОЛОДЫ) ===== -->
     <main id="screen-learn" class="hidden flex-1 flex-col">
-      <button type="button" data-open-deck="phrasal" style="--stack-index: 0; padding-top: calc(80px + env(safe-area-inset-top, 0px) + var(--tg-top-inset));" class="learn-deck-card w-full shrink-0 bg-cream text-forest px-5 pb-10 flex flex-col justify-between gap-[200px] text-left transition active:brightness-95">
-        <div class="learn-head w-full max-w-[239px]">
+      <button type="button" data-open-deck="phrasal" class="learn-deck-card w-full shrink-0 bg-cream text-forest px-5 pb-10 flex flex-col justify-between gap-[200px] text-left transition active:brightness-95" style="padding-top: calc(80px + env(safe-area-inset-top, 0px) + var(--tg-top-inset));">
+        <div class="w-full max-w-[239px]">
           <h2 class="font-display text-[32px] leading-[33.6px] font-medium">фразовые<br>глаголы</h2>
-          <p class="learn-sub text-[14px] leading-[18.9px] mt-3 opacity-70">get on</p>
+          <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">get on</p>
         </div>
-        <div class="learn-progress w-full">
+        <div class="w-full">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-phrasal-count">0 / 110</span>
@@ -906,12 +885,12 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="verbs" style="--stack-index: 1;" class="learn-deck-card w-full shrink-0 bg-lime text-forest px-5 pt-20 pb-10 flex flex-col justify-between gap-[200px] text-left transition active:brightness-95">
-        <div class="learn-head w-full max-w-[239px]">
+      <button type="button" data-open-deck="verbs" class="learn-deck-card w-full shrink-0 bg-lime text-forest px-5 pt-20 pb-10 flex flex-col justify-between gap-[200px] text-left transition active:brightness-95">
+        <div class="w-full max-w-[239px]">
           <h2 class="font-display text-[32px] leading-[33.6px] font-medium">неправильные<br>глаголы</h2>
-          <p class="learn-sub text-[14px] leading-[18.9px] mt-3 opacity-70">be - was/were - been</p>
+          <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">be - was/were - been</p>
         </div>
-        <div class="learn-progress w-full">
+        <div class="w-full">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-verbs-count">0 / 100</span>
@@ -922,12 +901,12 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="idioms" style="--stack-index: 2;" class="learn-deck-card w-full shrink-0 bg-forest text-lime px-5 pt-20 pb-10 flex flex-col justify-between gap-[200px] text-left transition active:brightness-110">
-        <div class="learn-head w-full max-w-[239px]">
+      <button type="button" data-open-deck="idioms" class="learn-deck-card w-full shrink-0 bg-forest text-lime px-5 pt-20 pb-10 flex flex-col justify-between gap-[200px] text-left transition active:brightness-110">
+        <div class="w-full max-w-[239px]">
           <h2 class="font-display text-[32px] leading-[33.6px] font-medium">идиомы</h2>
-          <p class="learn-sub text-[14px] leading-[18.9px] mt-3 opacity-70">ring a bell</p>
+          <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">ring a bell</p>
         </div>
-        <div class="learn-progress w-full">
+        <div class="w-full">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-idioms-count">0 / 100</span>
@@ -938,12 +917,12 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="phrases" style="--stack-index: 3;" class="learn-deck-card w-full shrink-0 bg-lavender text-cream px-5 pt-20 pb-10 flex flex-col justify-between gap-[200px] text-left transition active:brightness-95">
-        <div class="learn-head w-full max-w-[239px]">
+      <button type="button" data-open-deck="phrases" class="learn-deck-card w-full shrink-0 bg-lavender text-cream px-5 pt-20 pb-10 flex flex-col justify-between gap-[200px] text-left transition active:brightness-95">
+        <div class="w-full max-w-[239px]">
           <h2 class="font-display text-[32px] leading-[33.6px] font-medium">разговорные<br>фразы</h2>
-          <p class="learn-sub text-[14px] leading-[18.9px] mt-3 opacity-70">get in touch</p>
+          <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">get in touch</p>
         </div>
-        <div class="learn-progress w-full">
+        <div class="w-full">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-phrases-count">0 / 97</span>
@@ -954,12 +933,12 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="spelling" style="--stack-index: 4;" class="learn-deck-card w-full shrink-0 bg-orchid text-forest px-5 pt-20 pb-10 flex flex-col justify-between gap-[200px] text-left transition active:brightness-95">
-        <div class="learn-head w-full max-w-[239px]">
+      <button type="button" data-open-deck="spelling" class="learn-deck-card w-full shrink-0 bg-orchid text-forest px-5 pt-20 pb-10 flex flex-col justify-between gap-[200px] text-left transition active:brightness-95">
+        <div class="w-full max-w-[239px]">
           <h2 class="font-display text-[32px] leading-[33.6px] font-medium">как это<br>произносится</h2>
-          <p class="learn-sub text-[14px] leading-[18.9px] mt-3 opacity-70">пишется одно, читается другое</p>
+          <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">пишется одно, читается другое</p>
         </div>
-        <div class="learn-progress w-full">
+        <div class="w-full">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-spelling-count">0 / 100</span>
@@ -970,12 +949,12 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="wordform" style="--stack-index: 5;" class="learn-deck-card w-full shrink-0 bg-orange text-cream px-5 pt-20 pb-10 flex flex-col justify-between gap-[200px] text-left transition active:brightness-95">
-        <div class="learn-head w-full max-w-[239px]">
+      <button type="button" data-open-deck="wordform" class="learn-deck-card w-full shrink-0 bg-orange text-cream px-5 pt-20 pb-10 flex flex-col justify-between gap-[200px] text-left transition active:brightness-95">
+        <div class="w-full max-w-[239px]">
           <h2 class="font-display text-[32px] leading-[33.6px] font-medium">словообразования</h2>
-          <p class="learn-sub text-[14px] leading-[18.9px] mt-3 opacity-70">overthink</p>
+          <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">overthink</p>
         </div>
-        <div class="learn-progress w-full">
+        <div class="w-full">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
             <span>изучено</span>
             <span id="learn-wordform-count">0 / 100</span>
@@ -2996,46 +2975,7 @@
       document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === navTarget));
       window.scrollTo({ top: 0, behavior: 'instant' });
       updateHeaderUI();
-      if (screen === 'learn') requestAnimationFrame(updateLearnStackAnimation);
     }
-
-    // Плавная анимация наезда карточек в разделе «Учить» (sticky-стек)
-    let learnScrollRaf = null;
-    function updateLearnStackAnimation() {
-      if (currentScreen !== 'learn') return;
-      const cards = Array.from(document.querySelectorAll('#screen-learn .learn-deck-card'));
-      if (!cards.length) return;
-      const tgInset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tg-top-inset')) || 0;
-      cards.forEach((card, i) => {
-        const next = cards[i + 1];
-        const head = card.querySelector('.learn-head');
-        const sub = card.querySelector('.learn-sub');
-        const prog = card.querySelector('.learn-progress');
-        let p = 0;
-        if (next) {
-          const cardTop = card.getBoundingClientRect().top;
-          const nextTop = next.getBoundingClientRect().top;
-          const cardH = Math.max(1, card.offsetHeight);
-          const overlap = Math.max(0, (cardTop + cardH) - nextTop);
-          const start = cardH * 0.22;
-          const end = cardH - (58 + tgInset * 0.0);
-          p = Math.min(1, Math.max(0, (overlap - start) / Math.max(1, end - start)));
-        }
-        const scale = 1 - p * 0.34;
-        const shiftY = -p * (i === 0 ? 48 : 58);
-        if (head) head.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-        const fade = Math.max(0, 1 - p * 1.65);
-        if (sub) sub.style.opacity = (0.7 * fade).toFixed(3);
-        if (prog) prog.style.opacity = fade.toFixed(3);
-      });
-    }
-    window.addEventListener('scroll', () => {
-      if (currentScreen !== 'learn' || learnScrollRaf) return;
-      learnScrollRaf = requestAnimationFrame(() => {
-        learnScrollRaf = null;
-        updateLearnStackAnimation();
-      });
-    }, { passive: true });
 
     function openDeck(deck, mode = 'table') {
       currentDeck = deck; currentMode = mode; currentPattern = 'all'; expandedRows.clear(); quizVerb = null; quizStreak = 0;
