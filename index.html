@@ -336,6 +336,15 @@
     }
     .blur-cell { filter: blur(6px); user-select: none; cursor: pointer; }
     .blur-cell.revealed { filter: none; }
+    @keyframes screenFadeUp {
+      0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    /* Без forwards: после завершения transform сбрасывается и не ломает position: sticky в #screen-learn */
+    .screen-enter {
+      animation: screenFadeUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       20%, 60% { transform: translateX(-6px); }
@@ -2991,12 +3000,21 @@
     }
 
     function showScreen(screen) {
+      const prevScreen = currentScreen;
       currentScreen = screen;
       ['home', 'learn', 'study', 'profile', 'favorites'].forEach(s => {
         const el = document.getElementById(`screen-${s}`);
         if (!el) return;
-        el.classList.toggle('hidden', s !== screen);
-        el.classList.toggle('flex', s === screen);
+        const isTarget = s === screen;
+        el.classList.toggle('hidden', !isTarget);
+        el.classList.toggle('flex', isTarget);
+        if (isTarget && prevScreen !== screen) {
+          el.classList.remove('screen-enter');
+          void el.offsetWidth;
+          el.classList.add('screen-enter');
+        } else if (!isTarget) {
+          el.classList.remove('screen-enter');
+        }
       });
       const isHome = screen === 'home';
       document.querySelector('.app-shell')?.classList.toggle('is-home-locked', isHome);
