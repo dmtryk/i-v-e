@@ -982,8 +982,8 @@
 
       <button type="button" data-open-deck="wordform" class="learn-deck-card w-full shrink-0 bg-orange text-cream px-5 pt-20 pb-10 flex flex-col justify-between gap-[200px] text-left transition active:brightness-95">
         <div class="learn-sbs-header w-full">
-          <h2 class="learn-sbs-title font-display text-[44px] leading-[41.8px] tracking-[-0.02em] font-medium">словообразования</h2>
-          <p class="learn-sbs-sub text-[14px] leading-[18.9px] mt-3 opacity-70">overthink</p>
+          <h2 class="learn-sbs-title font-display text-[44px] leading-[41.8px] tracking-[-0.02em] font-medium">составные<br>слова</h2>
+          <p class="learn-sbs-sub text-[14px] leading-[18.9px] mt-3 opacity-70">(over)think</p>
         </div>
         <div class="learn-sbs-progress w-full">
           <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
@@ -1246,7 +1246,7 @@
         <button data-fav-tab="idioms" type="button" class="fav-tab min-h-[50px] px-2 py-2 flex items-center justify-center text-center text-[12px] leading-[1.15] border-b border-forest/10 transition">идиомы</button>
         <button data-fav-tab="phrases" type="button" class="fav-tab min-h-[50px] px-2 py-2 flex items-center justify-center text-center text-[12px] leading-[1.15] border-r border-forest/10 transition">разговорные<br>фразы</button>
         <button data-fav-tab="spelling" type="button" class="fav-tab min-h-[50px] px-2 py-2 flex items-center justify-center text-center text-[12px] leading-[1.15] border-r border-forest/10 transition">как это<br>произносится</button>
-        <button data-fav-tab="wordform" type="button" class="fav-tab min-h-[50px] px-2 py-2 flex items-center justify-center text-center text-[12px] leading-[1.15] transition">слово-<br>образования</button>
+        <button data-fav-tab="wordform" type="button" class="fav-tab min-h-[50px] px-2 py-2 flex items-center justify-center text-center text-[12px] leading-[1.15] transition">составные<br>слова</button>
       </nav>
 
       <div class="bg-cream flex-1">
@@ -2759,7 +2759,7 @@
         idioms: 'идиомы',
         phrases: 'разговорные фразы',
         spelling: 'как это произносится',
-        wordform: 'словообразования'
+        wordform: 'составные слова'
       };
       document.getElementById('study-deck-title').textContent = deckTitles[currentDeck] || 'колода';
     }
@@ -3201,7 +3201,7 @@
       } else {
         quizV1.className = 'font-display text-[32px] leading-[33.6px] font-medium tracking-tight text-forest break-words';
         quizV1.textContent = quizVerb.ru;
-        document.getElementById('quiz-ru').textContent = currentDeck === 'phrases' ? 'Разговорная фраза' : 'Словообразование';
+        document.getElementById('quiz-ru').textContent = currentDeck === 'phrases' ? 'Разговорная фраза' : 'Составное слово';
         document.getElementById('quiz-label-v2').textContent = currentDeck === 'phrases' ? 'Фраза на английском' : 'Слово на английском';
         v2Input.placeholder = currentDeck === 'phrases' ? 'Введите фразу...' : 'Введите слово...'; v3Wrap.classList.add('hidden');
       }
@@ -3598,7 +3598,7 @@
         priority: (state.spellingMistakes?.[s.id] ? 3 : 0) + (state.spellingFavorites?.[s.id] ? 2 : 0) + ((state.spellingMastery?.[s.id] || 0) < 3 ? 1 : 0)
       });
       const wrapWordform = (w) => ({
-        uid: `wordform:${w.id}`, deckType: 'wordform', key: w.id, badge: 'словообразования',
+        uid: `wordform:${w.id}`, deckType: 'wordform', key: w.id, badge: 'составные слова',
         bg: '#124A1D', ink: '#BAD27D', isDark: true, word: w.id, prompt: 'что это значит?',
         forms: w.ru, translation: '', example: w.ex, exampleRu: w.exRu,
         isMastered: (state.wordformMastery?.[w.id] || 0) >= 3,
