@@ -532,7 +532,10 @@
     }
     html.dark #learn-phrasal-bar,
     html.dark #learn-verbs-bar,
-    html.dark #learn-idioms-bar {
+    html.dark #learn-idioms-bar,
+    html.dark #learn-phrases-bar,
+    html.dark #learn-spelling-bar,
+    html.dark #learn-wordform-bar {
       background-color: var(--bg-cream) !important;
     }
     html.dark #screen-learn .overflow-hidden {
@@ -560,7 +563,8 @@
       color: var(--bg-cream) !important;
     }
     html.dark #screen-study nav,
-    html.dark #screen-favorites nav {
+    html.dark #screen-favorites nav,
+    html.dark #screen-favorites nav button {
       border-color: rgba(245, 242, 228, 0.15) !important;
     }
     html.dark .mode-tab:not(.bg-lavender):not(.bg-lime):not(.bg-orchid),
@@ -828,7 +832,7 @@
         </div>
         <div class="flex items-center justify-between text-[11px] font-normal mt-2.5">
           <span id="home-xp-total">0 XP всего</span>
-          <span id="home-mastered-total">Освоено: 0 / 310</span>
+          <span id="home-mastered-total">Освоено: 0 / 607</span>
         </div>
       </section>
 
@@ -865,8 +869,8 @@
 
     <!-- ===== ЭКРАН 2: УЧИТЬ (ВЫБОР КОЛОДЫ) ===== -->
     <main id="screen-learn" class="hidden flex-1 flex-col">
-      <button type="button" data-open-deck="phrasal" class="learn-deck-card flex-1 min-h-[228px] bg-cream text-forest px-5 pt-10 pb-5 flex flex-col justify-end text-left transition active:brightness-95">
-        <div class="flex items-center justify-between gap-4">
+      <button type="button" data-open-deck="phrasal" class="learn-deck-card shrink-0 min-h-[214px] bg-cream text-forest px-5 pb-5 safe-top flex flex-col justify-between text-left transition active:brightness-95">
+        <div class="flex items-center justify-between gap-4 pt-4">
           <div>
             <h2 class="font-display text-[32px] leading-[33.6px] font-medium">фразовые<br>глаголы</h2>
             <p class="text-[14px] leading-[18.9px] mt-3 opacity-70">get on</p>
@@ -884,7 +888,7 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="verbs" class="learn-deck-card shrink-0 min-h-[228px] bg-lime text-forest px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
+      <button type="button" data-open-deck="verbs" class="learn-deck-card shrink-0 min-h-[214px] bg-lime text-forest px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
         <div class="flex items-center justify-between gap-4">
           <div>
             <h2 class="font-display text-[32px] leading-[33.6px] font-medium">неправильные<br>глаголы</h2>
@@ -903,7 +907,7 @@
         </div>
       </button>
 
-      <button type="button" data-open-deck="idioms" class="learn-deck-card shrink-0 min-h-[228px] bg-forest text-lime px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-110">
+      <button type="button" data-open-deck="idioms" class="learn-deck-card shrink-0 min-h-[214px] bg-forest text-lime px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-110">
         <div class="flex items-center justify-between gap-4">
           <div>
             <h2 class="font-display text-[32px] leading-[33.6px] font-medium">идиомы</h2>
@@ -918,6 +922,63 @@
           </div>
           <div class="w-full h-2 rounded-[10px] overflow-hidden" style="background: rgba(255, 255, 255, 0.25);">
             <div id="learn-idioms-bar" class="h-full bg-lime rounded-[10px] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" data-open-deck="phrases" class="learn-deck-card shrink-0 min-h-[214px] bg-lavender text-cream px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-[32px] leading-[33.6px] font-medium">разговорные<br>фразы</h2>
+            <p class="text-[14px] leading-[18.9px] mt-3 opacity-80">get in touch</p>
+          </div>
+          <span class="thin-arrow opacity-80 shrink-0"></span>
+        </div>
+        <div class="mt-8">
+          <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
+            <span>изучено</span>
+            <span id="learn-phrases-count">0 / 97</span>
+          </div>
+          <div class="w-full h-2 rounded-[10px] overflow-hidden" style="background: rgba(255, 255, 255, 0.25);">
+            <div id="learn-phrases-bar" class="h-full bg-cream rounded-[10px] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" data-open-deck="spelling" class="learn-deck-card shrink-0 min-h-[214px] bg-orchid text-forest px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-[32px] leading-[33.6px] font-medium">как это<br>произносится</h2>
+            <p class="text-[14px] leading-[18.9px] mt-3 opacity-75">пишется одно, читается другое</p>
+          </div>
+          <span class="thin-arrow opacity-80 shrink-0"></span>
+        </div>
+        <div class="mt-8">
+          <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
+            <span>изучено</span>
+            <span id="learn-spelling-count">0 / 100</span>
+          </div>
+          <div class="w-full h-2 rounded-[10px] overflow-hidden" style="background: rgba(29, 29, 29, 0.15);">
+            <div id="learn-spelling-bar" class="h-full bg-forest rounded-[10px] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" data-open-deck="wordform" class="learn-deck-card shrink-0 min-h-[214px] bg-orange text-cream px-5 pt-10 pb-5 flex flex-col justify-between text-left transition active:brightness-95">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-[32px] leading-[33.6px] font-medium">словообразования</h2>
+            <p class="text-[14px] leading-[18.9px] mt-3 opacity-80">overthink</p>
+          </div>
+          <span class="thin-arrow opacity-80 shrink-0"></span>
+        </div>
+        <div class="mt-8">
+          <div class="flex justify-between text-[12px] leading-[15px] font-bold mb-2">
+            <span>изучено</span>
+            <span id="learn-wordform-count">0 / 100</span>
+          </div>
+          <div class="w-full h-2 rounded-[10px] overflow-hidden" style="background: rgba(255, 255, 255, 0.25);">
+            <div id="learn-wordform-bar" class="h-full bg-cream rounded-[10px] transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
       </button>
@@ -1124,7 +1185,7 @@
         <div>
           <div id="profile-mastered-val" class="font-display text-[48px] leading-[45.12px] font-medium">0</div>
           <div class="text-[11px] font-bold mt-3">освоено слов</div>
-          <div class="text-[10px] opacity-80">из 310</div>
+          <div id="profile-mastered-sub" class="text-[10px] opacity-80">из 607</div>
         </div>
         <div>
           <div id="profile-sprint-val" class="font-display text-[48px] leading-[45.12px] font-medium">0</div>
@@ -1166,10 +1227,13 @@
         <h2 class="font-display text-[32px] leading-[33.6px] font-medium text-forest tracking-tight">избранное</h2>
       </div>
 
-      <nav class="grid grid-cols-3 h-[58px] bg-cream border-t border-b border-forest/10">
-        <button data-fav-tab="verbs" type="button" class="fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.15] transition">неправильные<br>глаголы</button>
-        <button data-fav-tab="phrasal" type="button" class="fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.15] transition">фразовые<br>глаголы</button>
-        <button data-fav-tab="idioms" type="button" class="fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.15] transition">идиомы</button>
+      <nav class="grid grid-cols-3 bg-cream border-t border-b border-forest/10">
+        <button data-fav-tab="verbs" type="button" class="fav-tab min-h-[50px] px-2 py-2 flex items-center justify-center text-center text-[12px] leading-[1.15] border-b border-r border-forest/10 transition">неправильные<br>глаголы</button>
+        <button data-fav-tab="phrasal" type="button" class="fav-tab min-h-[50px] px-2 py-2 flex items-center justify-center text-center text-[12px] leading-[1.15] border-b border-r border-forest/10 transition">фразовые<br>глаголы</button>
+        <button data-fav-tab="idioms" type="button" class="fav-tab min-h-[50px] px-2 py-2 flex items-center justify-center text-center text-[12px] leading-[1.15] border-b border-forest/10 transition">идиомы</button>
+        <button data-fav-tab="phrases" type="button" class="fav-tab min-h-[50px] px-2 py-2 flex items-center justify-center text-center text-[12px] leading-[1.15] border-r border-forest/10 transition">разговорные<br>фразы</button>
+        <button data-fav-tab="spelling" type="button" class="fav-tab min-h-[50px] px-2 py-2 flex items-center justify-center text-center text-[12px] leading-[1.15] border-r border-forest/10 transition">как это<br>произносится</button>
+        <button data-fav-tab="wordform" type="button" class="fav-tab min-h-[50px] px-2 py-2 flex items-center justify-center text-center text-[12px] leading-[1.15] transition">слово-<br>образования</button>
       </nav>
 
       <div class="bg-cream flex-1">
@@ -1862,6 +1926,312 @@
       { id: 'see eye to eye', literal: 'видеть глаз к глазу', ru: 'быть полностью согласным', lvl: 'B2', ex: 'We do not always see eye to eye.', exRu: 'Мы не всегда сходимся во взглядах.' }
     ];
 
+    const PHRASES_US_CA = [
+      { id: "get in touch", ru: "связаться, списаться", lvl: "B1", ex: "Shoot me a text later so we can get in touch.", exRu: "Напиши мне позже, чтобы мы могли связаться." },
+      { id: "take a break", ru: "сделать перерыв", lvl: "A1", ex: "Let's take a break and grab some coffee.", exRu: "Давай сделаем перерыв и возьмём кофе." },
+      { id: "take notes", ru: "делать заметки", lvl: "A2", ex: "I always take notes during standups.", exRu: "Я всегда делаю заметки во время стендапов." },
+      { id: "take a risk", ru: "рискнуть", lvl: "B1", ex: "Sometimes you have to take a risk.", exRu: "Иногда приходится рискнуть." },
+      { id: "take responsibility", ru: "взять ответственность", lvl: "B2", ex: "She took responsibility for the delay.", exRu: "Она взяла на себя ответственность за задержку." },
+      { id: "take your time", ru: "не торопиться", lvl: "A2", ex: "Take your time, we're not in a rush.", exRu: "Не торопись, мы никуда не спешим." },
+      { id: "get used to", ru: "привыкнуть к", lvl: "B1", ex: "You'll get used to the cold winters here.", exRu: "Ты привыкнешь к местным холодным зимам." },
+      { id: "get better", ru: "улучшаться, поправляться", lvl: "A2", ex: "My Spanish is finally getting better.", exRu: "Мой испанский наконец-то становится лучше." },
+      { id: "get lost", ru: "заблудиться / отвали", lvl: "A2", ex: "We got lost near downtown Toronto.", exRu: "Мы заблудились в центре Торонто." },
+      { id: "count me in", ru: "я в деле, я с вами", lvl: "B1", ex: "Pizza on Friday? Count me in.", exRu: "Пицца в пятницу? Я с вами." },
+      { id: "can we take a rain check?", ru: "давай в другой раз?", lvl: "B2", ex: "Can I take a rain check on dinner tonight?", exRu: "Можно перенесём ужин на другой раз?" },
+      { id: "I'm down", ru: "я за, согласен", lvl: "B1", ex: "If you want to hit the gym, I'm down.", exRu: "Если хочешь в зал — я за." },
+      { id: "no worries", ru: "без проблем, не парься", lvl: "A1", ex: "No worries, it happens all the time.", exRu: "Не парься, такое бывает." },
+      { id: "sounds good", ru: "звучит отлично, договорились", lvl: "A1", ex: "6 p.m. at the cafe? Sounds good.", exRu: "В 6 вечера в кафе? Договорились." },
+      { id: "my bad", ru: "мой косяк", lvl: "A2", ex: "My bad, I sent the wrong link.", exRu: "Мой косяк, я скинул не ту ссылку." },
+      { id: "I'll keep you posted", ru: "буду держать в курсе", lvl: "B1", ex: "I'll keep you posted once I hear back.", exRu: "Буду держать в курсе, как получу ответ." },
+      { id: "catch you later", ru: "увидимся, спишемся", lvl: "A2", ex: "Gotta run — catch you later!", exRu: "Мне пора — спишемся!" },
+      { id: "what are you up to?", ru: "чем занимаешься?", lvl: "A2", ex: "Hey, what are you up to this weekend?", exRu: "Привет, чем занимаешься на выходных?" },
+      { id: "are you free tonight?", ru: "ты свободен сегодня вечером?", lvl: "A1", ex: "Are you free tonight for a quick drink?", exRu: "Ты свободен сегодня вечером перехватить по стаканчику?" },
+      { id: "let's catch up", ru: "давай поболтаем, увидимся", lvl: "B1", ex: "It's been ages, let's catch up soon.", exRu: "Сто лет не виделись, давай скоро поболтаем." },
+      { id: "I can't make it", ru: "не смогу прийти", lvl: "A2", ex: "Sorry, I can't make it to the meeting.", exRu: "Извини, не смогу прийти на встречу." },
+      { id: "does that work for you?", ru: "тебе это подходит?", lvl: "A2", ex: "Does Tuesday at 3 work for you?", exRu: "Вторник в 3 тебе подходит?" },
+      { id: "I'll let you know", ru: "я дам знать", lvl: "A2", ex: "I'll check my schedule and let you know.", exRu: "Проверю расписание и дам знать." },
+      { id: "drop me a line", ru: "напиши мне, черкани", lvl: "B1", ex: "Drop me a line when you land in Chicago.", exRu: "Черкни, когда приземлишься в Чикаго." },
+      { id: "see you around", ru: "ещё увидимся", lvl: "A2", ex: "Take care, see you around!", exRu: "Береги себя, ещё увидимся!" },
+      { id: "make a decision", ru: "принять решение", lvl: "A2", ex: "We need to make a decision by noon.", exRu: "Нам нужно принять решение к полудню." },
+      { id: "make progress", ru: "делать успехи", lvl: "B1", ex: "You're making real progress with speaking.", exRu: "У тебя реальный прогресс в разговорном." },
+      { id: "make an effort", ru: "приложить усилия", lvl: "B1", ex: "At least make an effort to show up on time.", exRu: "Хотя бы постарайся прийти вовремя." },
+      { id: "make sense", ru: "иметь смысл, быть логичным", lvl: "A2", ex: "That explanation makes total sense.", exRu: "Это объяснение вполне логично." },
+      { id: "make a mistake", ru: "допустить ошибку", lvl: "A1", ex: "Everyone makes mistakes at first.", exRu: "Поначалу все ошибаются." },
+      { id: "make a living", ru: "зарабатывать на жизнь", lvl: "B1", ex: "He makes a living as a freelance designer.", exRu: "Он зарабатывает на жизнь фрилансом." },
+      { id: "make room", ru: "освободить место", lvl: "A2", ex: "Can you make room for one more chair?", exRu: "Можешь освободить место ещё для одного стула?" },
+      { id: "make a fuss", ru: "поднимать шум, возмущаться", lvl: "B2", ex: "Don't make a fuss over a small typo.", exRu: "Не раздувай драму из-за опечатки." },
+      { id: "do a favor", ru: "оказать услугу", lvl: "A2", ex: "Could you do me a favor and hold this?", exRu: "Не окажешь услугу — подержишь это?" },
+      { id: "do research", ru: "проводить исследование", lvl: "B1", ex: "I did some research before buying the bike.", exRu: "Я погуглил перед покупкой велика." },
+      { id: "do the dishes", ru: "помыть посуду", lvl: "A1", ex: "I'll cook if you do the dishes.", exRu: "Я приготовлю, если ты помоешь посуду." },
+      { id: "do laundry", ru: "постирать", lvl: "A1", ex: "I need to do laundry on Sunday.", exRu: "Мне нужно постирать в воскресенье." },
+      { id: "do business", ru: "вести дела", lvl: "B1", ex: "We've done business with them for years.", exRu: "Мы работаем с ними уже много лет." },
+      { id: "have a blast", ru: "круто провести время", lvl: "B1", ex: "We had a blast at the lake last weekend.", exRu: "Мы круто провели время на озере в прошлые выходные." },
+      { id: "have a say", ru: "иметь право голоса", lvl: "B2", ex: "Everyone on the team has a say.", exRu: "У каждого в команде есть право голоса." },
+      { id: "have a hunch", ru: "иметь предчувствие", lvl: "B2", ex: "I have a hunch the train's delayed.", exRu: "Есть чуйка, что поезд задержат." },
+      { id: "have second thoughts", ru: "сомневаться, передумать", lvl: "B2", ex: "Are you having second thoughts about moving?", exRu: "Засомневался насчёт переезда?" },
+      { id: "have a seat", ru: "присаживайся", lvl: "A1", ex: "Have a seat, I'll be right with you.", exRu: "Присаживайся, я сейчас подойду." },
+      { id: "give it a shot", ru: "попробовать, дать шанс", lvl: "B1", ex: "I've never tried surfing, but I'll give it a shot.", exRu: "Никогда не сёрфил, но попробую." },
+      { id: "give someone a heads-up", ru: "предупредить заранее", lvl: "B2", ex: "Just giving you a heads-up that traffic's bad.", exRu: "Просто предупреждаю, что на дорогах пробки." },
+      { id: "give credit where it's due", ru: "отдать должное", lvl: "B2", ex: "Give credit where it's due — she nailed it.", exRu: "Надо отдать должное — она справилась на ура." },
+      { id: "pay attention", ru: "обращать внимание", lvl: "A1", ex: "Pay attention to the speed limits here.", exRu: "Следи за ограничениями скорости здесь." },
+      { id: "pay a visit", ru: "зайти в гости", lvl: "A2", ex: "We paid my parents a visit on Sunday.", exRu: "В воскресенье заезжали к родителям." },
+      { id: "keep in mind", ru: "иметь в виду", lvl: "B1", ex: "Keep in mind that shops close early here.", exRu: "Имей в виду, что магазины здесь рано закрываются." },
+      { id: "keep track of", ru: "следить за, вести учёт", lvl: "B1", ex: "It's hard to keep track of all the tabs.", exRu: "Сложно следить за всеми вкладками." },
+      { id: "keep it down", ru: "потише", lvl: "A2", ex: "Hey, can you guys keep it down a bit?", exRu: "Эй, можете сделать чуток потише?" },
+      { id: "keep your cool", ru: "сохранять спокойствие", lvl: "B2", ex: "Keep your cool during the interview.", exRu: "Сохраняй спокойствие на собеседовании." },
+      { id: "hold on", ru: "подожди, не вешай трубку", lvl: "A1", ex: "Hold on, let me grab my headphones.", exRu: "Подожди, я возьму наушники." },
+      { id: "hold a meeting", ru: "провести встречу", lvl: "B1", ex: "We're holding a quick sync at four.", exRu: "В четыре у нас короткий созвон." },
+      { id: "lose touch", ru: "потерять связь", lvl: "B1", ex: "We lost touch after college.", exRu: "Мы потеряли связь после колледжа." },
+      { id: "lose your mind", ru: "сойти с ума", lvl: "B1", ex: "I'm losing my mind looking for my keys.", exRu: "Я с ума схожу, ища ключи." },
+      { id: "run errands", ru: "делать мелкие дела по городу", lvl: "B1", ex: "I'm running errands all morning.", exRu: "Всё утро мотаюсь по делам." },
+      { id: "run late", ru: "опаздывать", lvl: "A2", ex: "Sorry, I'm running about ten minutes late.", exRu: "Извини, опаздываю минут на десять." },
+      { id: "run a business", ru: "управлять бизнесом", lvl: "B1", ex: "She runs a small bakery in Seattle.", exRu: "Она держит небольшую пекарню в Сиэтле." },
+      { id: "set a goal", ru: "поставить цель", lvl: "A2", ex: "Set a realistic goal for this month.", exRu: "Поставь реалистичную цель на этот месяц." },
+      { id: "set an alarm", ru: "поставить будильник", lvl: "A1", ex: "Don't forget to set an alarm for 6:30.", exRu: "Не забудь поставить будильник на 6:30." },
+      { id: "set the record straight", ru: "расставить точки над i", lvl: "B2", ex: "Let me set the record straight on that.", exRu: "Давай проясним этот момент." },
+      { id: "cut someone some slack", ru: "сделать скидку, не жестить", lvl: "B2", ex: "Cut him some slack — it's his first week.", exRu: "Не жести с ним — это его первая неделя." },
+      { id: "cut it out", ru: "хватит, прекрати", lvl: "A2", ex: "Cut it out, you're distracting me.", exRu: "Хватит, ты меня отвлекаешь." },
+      { id: "cut back on", ru: "сократить (расходы, сахар)", lvl: "B1", ex: "I'm cutting back on caffeine this month.", exRu: "В этом месяце я урезаю кофеин." },
+      { id: "break a habit", ru: "сломать привычку", lvl: "B1", ex: "It's tough to break a bad habit.", exRu: "Сложно избавиться от плохой привычки." },
+      { id: "break the news", ru: "сообщить новость", lvl: "B2", ex: "How do I break the news to him?", exRu: "Как мне сказать ему эту новость?" },
+      { id: "hit the gym", ru: "сходить в зал", lvl: "A2", ex: "I usually hit the gym before work.", exRu: "Обычно я хожу в зал до работы." },
+      { id: "grab a bite", ru: "перекусить", lvl: "A2", ex: "Want to grab a bite after the movie?", exRu: "Хочешь перекусить после кино?" },
+      { id: "pull strings", ru: "использовать связи", lvl: "B2", ex: "He pulled some strings to get tickets.", exRu: "Он подключил связи, чтобы достать билеты." },
+      { id: "miss the point", ru: "не уловить суть", lvl: "B1", ex: "You're missing the point of the story.", exRu: "Ты упускаешь суть истории." },
+      { id: "bring up a point", ru: "поднять вопрос", lvl: "B1", ex: "That's a fair point to bring up.", exRu: "Справедливый вопрос, стоит поднять." },
+      { id: "face the music", ru: "принять последствия", lvl: "B2", ex: "Time to face the music and fix the bug.", exRu: "Пора ответить за косяк и починить баг." },
+      { id: "stay tuned", ru: "оставайтесь на связи, ждите новостей", lvl: "B1", ex: "Stay tuned for the full release next week.", exRu: "Ждите полный релиз на следующей неделе." },
+      { id: "wrap up", ru: "закругляться, завершать", lvl: "B1", ex: "Let's wrap up this call in two minutes.", exRu: "Давайте закругляться через пару минут." },
+      { id: "heads up", ru: "предупреждение, наводка", lvl: "B1", ex: "Heads up: the parking lot is closed.", exRu: "К сведению: парковка закрыта." },
+      { id: "bottom line", ru: "суть, итог", lvl: "B2", ex: "Bottom line, we need more users.", exRu: "Короче говоря, нам нужно больше пользователей." },
+      { id: "for the record", ru: "к слову, для протокола", lvl: "B2", ex: "For the record, I liked the first draft.", exRu: "К слову, мне понравился первый черновик." },
+      { id: "by the way", ru: "кстати", lvl: "A1", ex: "By the way, did you lock the door?", exRu: "Кстати, ты закрыл дверь?" },
+      { id: "as a matter of fact", ru: "вообще-то, на самом деле", lvl: "B1", ex: "As a matter of fact, I've been there.", exRu: "Вообще-то я там бывал." },
+      { id: "at least", ru: "по крайней мере", lvl: "A1", ex: "Stay for at least twenty minutes.", exRu: "Побудь хотя бы минут двадцать." },
+      { id: "in a way", ru: "в некотором смысле", lvl: "B1", ex: "In a way, you're both right.", exRu: "В каком-то смысле вы оба правы." },
+      { id: "on purpose", ru: "нарочно, специально", lvl: "A2", ex: "I didn't delete that file on purpose.", exRu: "Я не удалил этот файл специально." },
+      { id: "by accident", ru: "случайно", lvl: "A2", ex: "I bumped into her at the grocery store by accident.", exRu: "Я случайно столкнулся с ней в продуктовом." },
+      { id: "right away", ru: "сразу же", lvl: "A1", ex: "I'll send the invoice right away.", exRu: "Я сразу же отправлю счёт." },
+      { id: "sooner or later", ru: "рано или поздно", lvl: "A2", ex: "Sooner or later we'll have to upgrade.", exRu: "Рано или поздно придётся обновиться." },
+      { id: "more or less", ru: "более-менее", lvl: "B1", ex: "The setup is more or less done.", exRu: "Настройка более-менее готова." },
+      { id: "kind of", ru: "типа, вроде как", lvl: "A2", ex: "I'm kind of tired today.", exRu: "Я сегодня типа уставший." },
+      { id: "sort of", ru: "вроде, отчасти", lvl: "B1", ex: "It sort of works, just a bit slow.", exRu: "Оно вроде работает, просто медленновато." },
+      { id: "pretty much", ru: "почти, по сути", lvl: "B1", ex: "We're pretty much ready to launch.", exRu: "Мы по сути готовы к запуску." },
+      { id: "no big deal", ru: "ерунда, пустяки", lvl: "A2", ex: "Don't apologize, it's no big deal.", exRu: "Не извиняйся, пустяки." },
+      { id: "my pleasure", ru: "не за что, пожалуйста", lvl: "A1", ex: "Thanks for the ride. — My pleasure!", exRu: "Спасибо, что подвёз. — Не за что!" },
+      { id: "you bet", ru: "ещё бы, конечно", lvl: "A2", ex: "Can you help me move this? — You bet.", exRu: "Поможешь подвинуть это? — Конечно." },
+      { id: "same here", ru: "взаимно, у меня так же", lvl: "A1", ex: "I need more coffee. — Same here.", exRu: "Мне нужно ещё кофе. — И мне." },
+      { id: "beats me", ru: "без понятия, не знаю", lvl: "B1", ex: "Why is the Wi-Fi down? — Beats me.", exRu: "Почему упал Wi-Fi? — Без понятия." },
+      { id: "good to go", ru: "всё готово, погнали", lvl: "A2", ex: "Bags are packed — we're good to go.", exRu: "Сумки собраны — можно ехать." },
+      { id: "hang tight", ru: "держись, подожди немного", lvl: "B1", ex: "Hang tight, the page is still loading.", exRu: "Подожди секунду, страница ещё грузится." }
+    ];
+
+    const SPELLING_TRAPS = [
+      { id: "tough", pron: "таф", ru: "трудный, суровый", lvl: "B1", ex: "It was a tough winter in Montreal.", exRu: "В Монреале была суровая зима." },
+      { id: "though", pron: "доу", ru: "хотя, однако", lvl: "A2", ex: "It's pricey, though the quality is great.", exRu: "Дороговато, хотя качество отличное." },
+      { id: "through", pron: "сру", ru: "через, сквозь", lvl: "A2", ex: "We drove straight through the night.", exRu: "Мы ехали напролом всю ночь." },
+      { id: "thought", pron: "сот", ru: "мысль; думал", lvl: "A2", ex: "I thought the meeting was at noon.", exRu: "Я думал, встреча в полдень." },
+      { id: "thorough", pron: "сёро", ru: "тщательный, доскональный", lvl: "B2", ex: "Do a thorough check before shipping.", exRu: "Сделай тщательную проверку перед отправкой." },
+      { id: "throughout", pron: "сру-аут", ru: "на протяжении всего, повсюду", lvl: "B2", ex: "It rained throughout the entire trip.", exRu: "Дождь шёл на протяжении всей поездки." },
+      { id: "cough", pron: "коф", ru: "кашель, кашлять", lvl: "A2", ex: "That dry cough won't go away.", exRu: "Этот сухой кашель никак не пройдёт." },
+      { id: "queue", pron: "кью", ru: "очередь", lvl: "B1", ex: "There's a long queue for brunch.", exRu: "На бранч длинная очередь." },
+      { id: "colonel", pron: "кёрнел", ru: "полковник", lvl: "B2", ex: "Colonel Sanders is a classic reference.", exRu: "Полковник Сандерс — классическая отсылка." },
+      { id: "choir", pron: "квайр", ru: "хор", lvl: "B2", ex: "She sings in the local choir.", exRu: "Она поёт в местном хоре." },
+      { id: "yacht", pron: "йот", ru: "яхта", lvl: "B2", ex: "They anchored the yacht near the bay.", exRu: "Они бросили якорь у бухты." },
+      { id: "aisle", pron: "айл", ru: "проход (между рядами)", lvl: "B1", ex: "Grab the oats from aisle four.", exRu: "Возьми овсянку с четвёртого прохода." },
+      { id: "island", pron: "айлэнд", ru: "остров", lvl: "A1", ex: "We took the ferry to the island.", exRu: "Мы поплыли на пароме на остров." },
+      { id: "debris", pron: "дэбри", ru: "обломки, мусор", lvl: "B2", ex: "Crews cleared debris off the highway.", exRu: "Бригады убрали обломки с трассы." },
+      { id: "genre", pron: "жонра", ru: "жанр", lvl: "B2", ex: "Sci-fi isn't my usual genre.", exRu: "Фантастика — не мой обычный жанр." },
+      { id: "recipe", pron: "рэсипи", ru: "рецепт", lvl: "A2", ex: "Can you share that chili recipe?", exRu: "Можешь скинуть рецепт чили?" },
+      { id: "subtle", pron: "сатл", ru: "тонкий, едва заметный", lvl: "B2", ex: "There's a subtle difference in tone.", exRu: "В тоне есть тонкое отличие." },
+      { id: "debt", pron: "дэт", ru: "долг", lvl: "B1", ex: "He paid off his student debt.", exRu: "Он закрыл студенческий долг." },
+      { id: "doubt", pron: "даут", ru: "сомнение, сомневаться", lvl: "B1", ex: "I doubt it'll snow in April.", exRu: "Сомневаюсь, что в апреле пойдёт снег." },
+      { id: "plumber", pron: "пламер", ru: "сантехник", lvl: "B1", ex: "We called a plumber for the sink.", exRu: "Мы вызвали сантехника из-за раковины." },
+      { id: "thumb", pron: "сам", ru: "большой палец руки", lvl: "A1", ex: "He hit his thumb with a hammer.", exRu: "Он попал молотком по большому пальцу." },
+      { id: "climb", pron: "клайм", ru: "взбираться, лезть", lvl: "A2", ex: "We climbed up to the viewpoint.", exRu: "Мы забрались на смотровую площадку." },
+      { id: "comb", pron: "коум", ru: "расчёска, расчёсывать", lvl: "A2", ex: "Where did you put my comb?", exRu: "Куда ты положил расчёску?" },
+      { id: "lamb", pron: "лэм", ru: "ягнёнок, баранина", lvl: "A2", ex: "They ordered roasted lamb chops.", exRu: "Они заказали жареные рёбрышки ягнёнка." },
+      { id: "limb", pron: "лим", ru: "конечность, крупная ветка", lvl: "B2", ex: "A heavy limb fell on the fence.", exRu: "Толстая ветка упала на забор." },
+      { id: "sword", pron: "сорд", ru: "меч", lvl: "B1", ex: "The prop sword looked real.", exRu: "Бутафорский меч выглядел как настоящий." },
+      { id: "answer", pron: "энсер", ru: "ответ, отвечать", lvl: "A1", ex: "Nobody knew the answer to that.", exRu: "Никто не знал ответа на это." },
+      { id: "salmon", pron: "сэмэн", ru: "лосось", lvl: "A2", ex: "Grilled salmon is on special tonight.", exRu: "Сегодня в спецменю лосось на гриле." },
+      { id: "almond", pron: "аманд", ru: "миндаль", lvl: "A2", ex: "I switched to unsweetened almond milk.", exRu: "Я перешёл на несладкое миндальное молоко." },
+      { id: "receipt", pron: "рисит", ru: "чек, квитанция", lvl: "A2", ex: "Keep the receipt in case of returns.", exRu: "Сохрани чек на случай возврата." },
+      { id: "coupon", pron: "кьюпон", ru: "купон", lvl: "A2", ex: "Do you have a digital coupon?", exRu: "У тебя есть цифровой купон?" },
+      { id: "schedule", pron: "скеджул", ru: "расписание, график", lvl: "A2", ex: "My schedule is packed this week.", exRu: "На этой неделе у меня забитое расписание." },
+      { id: "ache", pron: "эйк", ru: "боль, болеть, ныть", lvl: "A2", ex: "My legs ache after the trail run.", exRu: "Ноги ноют после трейла." },
+      { id: "echo", pron: "экоу", ru: "эхо", lvl: "B1", ex: "You could hear an echo in the hall.", exRu: "В зале было слышно эхо." },
+      { id: "chaos", pron: "кей-ос", ru: "хаос", lvl: "B1", ex: "Morning rush hour is pure chaos.", exRu: "Утренний час пик — полный хаос." },
+      { id: "ache-free", pron: "эйк-фри", ru: "без боли", lvl: "B2", ex: "Good shoes keep your feet ache-free.", exRu: "Хорошая обувь спасает ноги от боли." },
+      { id: "gnome", pron: "ноум", ru: "гном", lvl: "B2", ex: "There's a ceramic gnome by the porch.", exRu: "У крыльца стоит керамический гном." },
+      { id: "knight", pron: "найт", ru: "рыцарь", lvl: "A2", ex: "He dressed up as a knight.", exRu: "Он нарядился рыцарем." },
+      { id: "knife", pron: "найф", ru: "нож", lvl: "A1", ex: "Pass me the butter knife, please.", exRu: "Передай, пожалуйста, нож для масла." },
+      { id: "knock", pron: "нок", ru: "стук, стучать", lvl: "A1", ex: "Someone gave a quick knock.", exRu: "Кто-то коротко постучал." },
+      { id: "know", pron: "ноу", ru: "знать", lvl: "A1", ex: "I don't know where they parked.", exRu: "Не знаю, где они припарковались." },
+      { id: "wrist", pron: "рист", ru: "запястье", lvl: "A2", ex: "She sprained her wrist snowboarding.", exRu: "Она растянула запястье на сноуборде." },
+      { id: "wrinkle", pron: "ринкл", ru: "морщина, складка", lvl: "B1", ex: "Steam gets the wrinkles right out.", exRu: "Отпариватель мигом убирает складки." },
+      { id: "write", pron: "райт", ru: "писать", lvl: "A1", ex: "Write down the gate code.", exRu: "Запиши код от ворот." },
+      { id: "wrong", pron: "ронг", ru: "неправильный, не тот", lvl: "A1", ex: "Wrong exit — take the next one.", exRu: "Не тот съезд — бери следующий." },
+      { id: "wrestle", pron: "рэсл", ru: "бороться", lvl: "B2", ex: "Kids love to wrestle on the rug.", exRu: "Дети обожают бороться на ковре." },
+      { id: "heir", pron: "эр", ru: "наследник", lvl: "B2", ex: "He's the sole heir to the estate.", exRu: "Он единственный наследник поместья." },
+      { id: "honest", pron: "онист", ru: "честный", lvl: "A1", ex: "To be honest, I wasn't thrilled.", exRu: "Если честно, я не был в восторге." },
+      { id: "hour", pron: "ауэр", ru: "час", lvl: "A1", ex: "It takes about an hour to get there.", exRu: "Дорога занимает около часа." },
+      { id: "herb", pron: "ёрб", ru: "трава, зелень", lvl: "B1", ex: "Fresh herbs make the sauce pop.", exRu: "Свежая зелень оживляет соус." },
+      { id: "vehicle", pron: "виикл", ru: "транспортное средство", lvl: "B1", ex: "No vehicles allowed on the trail.", exRu: "На тропу нельзя на транспорте." },
+      { id: "veil", pron: "вейл", ru: "вуаль, завеса", lvl: "B2", ex: "Fog hung like a veil over the lake.", exRu: "Туман висел над озером как вуаль." },
+      { id: "gauge", pron: "гейдж", ru: "датчик, манометр", lvl: "B2", ex: "Check the tire pressure gauge.", exRu: "Проверь манометр в шинах." },
+      { id: "guilt", pron: "гилт", ru: "вина, чувство вины", lvl: "B1", ex: "There's zero guilt in taking a nap.", exRu: "В дневном сне нет никакого чувства вины." },
+      { id: "guitar", pron: "гитар", ru: "гитара", lvl: "A1", ex: "He plays rhythm guitar in a band.", exRu: "Он играет на ритм-гитаре в группе." },
+      { id: "biscuit", pron: "бискит", ru: "печенье, булочка", lvl: "A2", ex: "Warm biscuits with honey are elite.", exRu: "Тёплые булочки с мёдом — топ." },
+      { id: "circuit", pron: "сёркит", ru: "круг, маршрут, цепь", lvl: "B2", ex: "We ran the park circuit twice.", exRu: "Мы пробежали круг по парку дважды." },
+      { id: "build", pron: "билд", ru: "строить", lvl: "A1", ex: "They're building a new transit line.", exRu: "Там строят новую ветку транспорта." },
+      { id: "chores", pron: "чорз", ru: "домашние дела", lvl: "A2", ex: "Let's knock out our chores early.", exRu: "Давай закроем бытовые дела пораньше." },
+      { id: "pharaoh", pron: "фэроу", ru: "фараон", lvl: "B2", ex: "The exhibit had a pharaoh's mask.", exRu: "На выставке была маска фараона." },
+      { id: "phlegm", pron: "флем", ru: "мокрота", lvl: "B2", ex: "Drink warm tea to clear phlegm.", exRu: "Попей тёплого чая, чтобы прочистить горло." },
+      { id: "mnemonic", pron: "нимоник", ru: "мнемоника", lvl: "B2", ex: "Use a mnemonic to remember the rule.", exRu: "Используй мнемонику, чтобы запомнить правило." },
+      { id: "pneumonia", pron: "нюмоуния", ru: "пневмония", lvl: "B2", ex: "He stayed home recovering from pneumonia.", exRu: "Он остался дома восстанавливаться после пневмонии." },
+      { id: "psalm", pron: "сам", ru: "псалом", lvl: "B2", ex: "The choir opened with a psalm.", exRu: "Хор начал с псалма." },
+      { id: "psychic", pron: "сайкик", ru: "экстрасенс, ясновидящий", lvl: "B2", ex: "You don't need to be psychic to see that.", exRu: "Не нужно быть экстрасенсом, чтобы это понять." },
+      { id: "subtlety", pron: "сатлти", ru: "тонкость, нюанс", lvl: "B2", ex: "The joke loses its subtlety translated.", exRu: "В переводе шутка теряет тонкость." },
+      { id: "indict", pron: "индайт", ru: "предъявить обвинение", lvl: "C1", ex: "The grand jury voted to indict.", exRu: "Большое жюри проголосовало за обвинение." },
+      { id: "victual", pron: "витл", ru: "припасы, провизия", lvl: "C1", ex: "Old menus listed victuals and ale.", exRu: "В старых меню значились припасы и эль." },
+      { id: "cauliflower", pron: "колифлауэр", ru: "цветная капуста", lvl: "B1", ex: "Roasted cauliflower tastes way better.", exRu: "Запечённая цветная капуста намного вкуснее." },
+      { id: "brooch", pron: "броуч", ru: "брошь", lvl: "B2", ex: "She pinned a vintage brooch on her coat.", exRu: "Она заколола пальто винтажной брошью." },
+      { id: "bourgeois", pron: "буржуа", ru: "буржуазный", lvl: "C1", ex: "That cafe has a cozy bourgeois vibe.", exRu: "У этого кафе уютный буржуазный вайб." },
+      { id: "silhouette", pron: "силуэт", ru: "силуэт", lvl: "B2", ex: "Their silhouettes stood out at sunset.", exRu: "На закате чётко выделялись силуэты." },
+      { id: "bouquet", pron: "букей", ru: "букет", lvl: "B1", ex: "He picked up a bouquet on the way.", exRu: "По дороге он взял букет." },
+      { id: "chauffeur", pron: "шоуфёр", ru: "шофёр, личный водитель", lvl: "B2", ex: "It felt like having a personal chauffeur.", exRu: "Ощущение было как от личного водителя." },
+      { id: "rendezvous", pron: "рондеву", ru: "встреча, рандеву", lvl: "B2", ex: "Let's set our rendezvous by the clock.", exRu: "Назначим встречу у часов." },
+      { id: "hors d'oeuvre", pron: "ор дёвр", ru: "закуска", lvl: "B2", ex: "Pass the hors d'oeuvres around.", exRu: "Передай закуски по кругу." },
+      { id: "fiance", pron: "фиансей", ru: "жених", lvl: "B1", ex: "Her fiance just moved to Vancouver.", exRu: "Её жених только что переехал в Ванкувер." },
+      { id: "depot", pron: "дипоу", ru: "депо, станция", lvl: "B2", ex: "The bus heads back to the depot.", exRu: "Автобус возвращается в депо." },
+      { id: "ballet", pron: "бэлей", ru: "балет", lvl: "A2", ex: "We got tickets for the winter ballet.", exRu: "Мы взяли билеты на зимний балет." },
+      { id: "cache", pron: "кэш", ru: "кэш, тайник", lvl: "B1", ex: "Clear the browser cache and reload.", exRu: "Очисти кэш браузера и перезагрузи." },
+      { id: "facade", pron: "фасад", ru: "фасад", lvl: "B2", ex: "The brick facade looks freshly restored.", exRu: "Кирпичный фасад выглядит как после реставрации." },
+      { id: "epitome", pron: "эпитоми", ru: "воплощение, квинтэссенция", lvl: "B2", ex: "That clip is the epitome of cringe.", exRu: "Этот ролик — квинтэссенция кринжа." },
+      { id: "hyperbole", pron: "хайпёрболи", ru: "гипербола, преувеличение", lvl: "B2", ex: "Saying 'literally starving' is hyperbole.", exRu: "Сказать «умираю с голоду» — гипербола." },
+      { id: "paradigm", pron: "пэрадайм", ru: "парадигма", lvl: "B2", ex: "Remote work shifted the paradigm.", exRu: "Удалёнка сдвинула парадигму." },
+      { id: "queueing", pron: "кьюинг", ru: "ожидание в очереди", lvl: "B2", ex: "Nobody likes queueing in the rain.", exRu: "Никто не любит стоять в очереди под дождём." },
+      { id: "liaison", pron: "лиэйзон", ru: "связной, контактное лицо", lvl: "B2", ex: "She acts as liaison with the vendor.", exRu: "Она работает связным с подрядчиком." },
+      { id: "camaraderie", pron: "камарадери", ru: "товарищество, чувство локтя", lvl: "C1", ex: "The team has great camaraderie.", exRu: "В команде отличное чувство локтя." },
+      { id: "conscience", pron: "коншэнс", ru: "совесть", lvl: "B2", ex: "My conscience wouldn't let me skip it.", exRu: "Совесть не позволила мне забить." },
+      { id: "conscious", pron: "коншэс", ru: "осознанный, в сознании", lvl: "B1", ex: "Be conscious of your posture at the desk.", exRu: "Следи за осанкой за столом." },
+      { id: "Wednesday", pron: "уэнздей", ru: "среда", lvl: "A1", ex: "See you next Wednesday at lunch.", exRu: "Увидимся в следующую среду за обедом." },
+      { id: "February", pron: "фэбруэри", ru: "февраль", lvl: "A1", ex: "February is short but freezing.", exRu: "Февраль короткий, но дубак страшный." },
+      { id: "comfortable", pron: "камфтербл", ru: "удобный, комфортный", lvl: "A2", ex: "Wear comfortable sneakers for walking.", exRu: "Надень удобные кроссовки для прогулки." },
+      { id: "vegetable", pron: "вэджтэбл", ru: "овощ", lvl: "A1", ex: "Add more vegetables to the stir-fry.", exRu: "Добавь больше овощей в стир-фрай." },
+      { id: "temperature", pron: "тэмпричер", ru: "температура", lvl: "A2", ex: "The temperature dropped ten degrees.", exRu: "Температура упала на десять градусов." },
+      { id: "chocolate", pron: "чоклит", ru: "шоколад", lvl: "A1", ex: "Dark chocolate goes great with espresso.", exRu: "Тёмный шоколад отлично идёт с эспрессо." },
+      { id: "interesting", pron: "интристинг", ru: "интересный", lvl: "A1", ex: "That's an interesting workaround.", exRu: "Любопытный обходной путь." },
+      { id: "camera", pron: "кэмра", ru: "камера", lvl: "A1", ex: "Check the camera angle before recording.", exRu: "Проверь ракурс камеры перед записью." },
+      { id: "restaurant", pron: "рэстрант", ru: "ресторан", lvl: "A1", ex: "Let's book a table at that restaurant.", exRu: "Давай забронируем столик в том ресторане." },
+      { id: "jewelry", pron: "джуэлри", ru: "украшения, ювелирка", lvl: "A2", ex: "She keeps her jewelry in a travel case.", exRu: "Она хранит украшения в дорожном кейсе." },
+      { id: "library", pron: "лайбрери", ru: "библиотека", lvl: "A1", ex: "I'm working from the downtown library.", exRu: "Я работаю из центральной библиотеки." }
+    ];
+
+    const WORD_FORMATION = [
+      { id: "outrun", ru: "обогнать (в беге)", lvl: "B2", ex: "She outran everyone in the final lap.", exRu: "Она обогнала всех на последнем круге." },
+      { id: "outdo", ru: "перещеголять, превзойти", lvl: "B2", ex: "He always tries to outdo his brother.", exRu: "Он всегда пытается перещеголять брата." },
+      { id: "outnumber", ru: "превосходить числом", lvl: "B2", ex: "Tourists outnumber locals in July.", exRu: "В июле туристов больше, чем местных." },
+      { id: "outsmart", ru: "перехитрить", lvl: "B2", ex: "The fox outsmarted the hounds.", exRu: "Лиса перехитрила гончих." },
+      { id: "outgrow", ru: "перерасти", lvl: "B1", ex: "Kids outgrow sneakers every few months.", exRu: "Дети вырастают из кроссовок каждые пару месяцев." },
+      { id: "outweigh", ru: "перевешивать", lvl: "B2", ex: "The pros clearly outweigh the cons.", exRu: "Плюсы явно перевешивают минусы." },
+      { id: "outperform", ru: "показать результат лучше", lvl: "B2", ex: "Our index fund outperformed last year.", exRu: "Наш индексный фонд обогнал рынок в прошлом году." },
+      { id: "outlast", ru: "продержаться дольше", lvl: "B2", ex: "This battery easily outlasts the old one.", exRu: "Эта батарея легко живёт дольше старой." },
+      { id: "outsource", ru: "отдать на аутсорс", lvl: "B2", ex: "We outsourced payroll to save time.", exRu: "Мы отдали расчёт зарплат на аутсорс." },
+      { id: "outage", ru: "отключение, сбой", lvl: "B1", ex: "There was a brief power outage downtown.", exRu: "В центре было короткое отключение света." },
+      { id: "overdo", ru: "переборщить", lvl: "B1", ex: "Don't overdo it on your first workout.", exRu: "Не переборщи на первой тренировке." },
+      { id: "overthink", ru: "загоняться, передумывать", lvl: "B1", ex: "Stop overthinking the text message.", exRu: "Хватит загоняться из-за сообщения." },
+      { id: "overhear", ru: "случайно услышать", lvl: "B2", ex: "I overheard them talking about the launch.", exRu: "Я случайно услышал их разговор о запуске." },
+      { id: "oversleep", ru: "проспать", lvl: "A2", ex: "I overslept and missed the 8 a.m. train.", exRu: "Я проспал и не успел на поезд в 8 утра." },
+      { id: "overcharge", ru: "заломить цену, списать лишнее", lvl: "B2", ex: "The cab driver overcharged us.", exRu: "Таксист содрал с нас лишнего." },
+      { id: "overwhelm", ru: "перегрузить, захлестнуть", lvl: "B2", ex: "Don't let the inbox overwhelm you.", exRu: "Не дай входящим тебя задавить." },
+      { id: "overrate", ru: "переоценивать", lvl: "B2", ex: "That brunch spot is super overrated.", exRu: "То место для бранча люто переоценено." },
+      { id: "overreact", ru: "слишком остро реагировать", lvl: "B1", ex: "Try not to overreact to one bad review.", exRu: "Постарайся не реагировать слишком остро на один отзыв." },
+      { id: "overcast", ru: "пасмурный", lvl: "B1", ex: "It's overcast today, good for running.", exRu: "Сегодня пасмурно — отлично для бега." },
+      { id: "overtime", ru: "сверхурочные, овертайм", lvl: "A2", ex: "We had to pull overtime before release.", exRu: "Перед релизом пришлось поработать сверхурочно." },
+      { id: "underestimate", ru: "недооценивать", lvl: "B1", ex: "Never underestimate commute traffic.", exRu: "Никогда не недооценивай пробки." },
+      { id: "undercover", ru: "под прикрытием", lvl: "B2", ex: "An undercover cop was in the crowd.", exRu: "В толпе был коп под прикрытием." },
+      { id: "undermine", ru: "подрывать", lvl: "B2", ex: "Typos can undermine trust in a product.", exRu: "Опечатки могут подорвать доверие к продукту." },
+      { id: "underpay", ru: "недоплачивать", lvl: "B2", ex: "Junior devs are often underpaid early on.", exRu: "Джунам часто недоплачивают на старте." },
+      { id: "undertake", ru: "взяться за, предпринять", lvl: "B2", ex: "They undertook a full kitchen remodel.", exRu: "Они взялись за полный ремонт кухни." },
+      { id: "underdog", ru: "аутсайдер", lvl: "B2", ex: "Everyone rooted for the underdog.", exRu: "Все болели за аутсайдера." },
+      { id: "upgrade", ru: "обновить, повысить класс", lvl: "A2", ex: "They upgraded us to a corner room.", exRu: "Нам повысили номер до углового." },
+      { id: "downgrade", ru: "понизить (версию, тариф)", lvl: "B1", ex: "We downgraded our cloud plan.", exRu: "Мы понизили облачный тариф." },
+      { id: "update", ru: "обновить, актуализировать", lvl: "A1", ex: "Update the app before opening it.", exRu: "Обнови приложение перед запуском." },
+      { id: "upload", ru: "загрузить (в сеть)", lvl: "A1", ex: "Upload the receipts to the shared folder.", exRu: "Загрузи чеки в общую папку." },
+      { id: "download", ru: "скачать", lvl: "A1", ex: "Download the offline map first.", exRu: "Сначала скачай офлайн-карту." },
+      { id: "misread", ru: "неправильно понять, прочесть", lvl: "B1", ex: "I misread the calendar invite.", exRu: "Я неправильно прочитал приглашение в календаре." },
+      { id: "misplace", ru: "задевать куда-то, потерять", lvl: "B1", ex: "I misplaced my transit card again.", exRu: "Я снова куда-то задевал проездной." },
+      { id: "mislead", ru: "вводить в заблуждение", lvl: "B2", ex: "The headline was a bit misleading.", exRu: "Заголовок был немного вводящим в заблуждение." },
+      { id: "mismatch", ru: "несовпадение", lvl: "B2", ex: "There's a mismatch in the totals.", exRu: "В итогах есть расхождение." },
+      { id: "misjudge", ru: "неверно оценить", lvl: "B2", ex: "We misjudged how long the hike would take.", exRu: "Мы неверно оценили время на поход." },
+      { id: "redo", ru: "переделать", lvl: "A2", ex: "We had to redo the landing layout.", exRu: "Нам пришлось переделать макет лендинга." },
+      { id: "rebuild", ru: "перестроить, собрать заново", lvl: "B1", ex: "They rebuilt the bridge in six months.", exRu: "Мост отстроили заново за полгода." },
+      { id: "reusable", ru: "многоразовый", lvl: "A2", ex: "Bring a reusable water bottle.", exRu: "Бери многоразовую бутылку для воды." },
+      { id: "rewind", ru: "перемотать назад", lvl: "B1", ex: "Rewind that last part, I missed it.", exRu: "Отмотай назад, я пропустил." },
+      { id: "rebrand", ru: "сделать ребрендинг", lvl: "B2", ex: "The coffee chain rebranded last fall.", exRu: "Сеть кофеен сделала ребрендинг прошлой осенью." },
+      { id: "rethink", ru: "переосмыслить", lvl: "B1", ex: "Let's rethink the onboarding flow.", exRu: "Давай переосмыслим онбординг." },
+      { id: "disagree", ru: "не соглашаться", lvl: "A2", ex: "I respectfully disagree with that take.", exRu: "Пожалуй, не соглашусь с этим мнением." },
+      { id: "disconnect", ru: "отключить, разъединить", lvl: "A2", ex: "Disconnect the charger before cleaning.", exRu: "Отключи зарядку перед чисткой." },
+      { id: "disappear", ru: "исчезать", lvl: "A2", ex: "The fog disappeared by noon.", exRu: "Туман рассеялся к полудню." },
+      { id: "disallow", ru: "запрещать, не допускать", lvl: "B2", ex: "The rule disallows late submissions.", exRu: "Правило запрещает позднюю сдачу." },
+      { id: "disapprove", ru: "не одобрять", lvl: "B2", ex: "The board disapproved the budget.", exRu: "Совет не одобрил бюджет." },
+      { id: "unclear", ru: "неясный", lvl: "A2", ex: "The instructions were a bit unclear.", exRu: "Инструкции были немного неясными." },
+      { id: "unlock", ru: "разблокировать, открыть", lvl: "A1", ex: "Swipe up to unlock the screen.", exRu: "Свайпни вверх, чтобы разблокировать экран." },
+      { id: "unplug", ru: "вынуть из розетки", lvl: "A2", ex: "Unplug the toaster when you're done.", exRu: "Вынь тостер из розетки, когда закончишь." },
+      { id: "unpack", ru: "распаковать", lvl: "A1", ex: "We still need to unpack the boxes.", exRu: "Нам ещё нужно разобрать коробки." },
+      { id: "unseen", ru: "невиданный, скрытый", lvl: "B2", ex: "Most of the work happens unseen.", exRu: "Большая часть работы остаётся за кадром." },
+      { id: "untimely", ru: "несвоевременный", lvl: "B2", ex: "An untimely bug delayed the launch.", exRu: "Несвоевременный баг задержал релиз." },
+      { id: "preview", ru: "предпросмотр", lvl: "A2", ex: "Check the preview before publishing.", exRu: "Проверь предпросмотр перед публикацией." },
+      { id: "preheat", ru: "разогреть заранее", lvl: "A2", ex: "Preheat the oven to 400 degrees.", exRu: "Разогрей духовку до 400 градусов." },
+      { id: "prepay", ru: "оплатить заранее", lvl: "B1", ex: "You can prepay for parking in the app.", exRu: "Парковку можно оплатить заранее в приложении." },
+      { id: "pre-owned", ru: "б/у, с пробегом", lvl: "B2", ex: "They sell certified pre-owned cars.", exRu: "Они продают сертифицированные авто с пробегом." },
+      { id: "postpone", ru: "отложить, перенести", lvl: "B1", ex: "We postponed the trip until May.", exRu: "Мы отложили поездку до мая." },
+      { id: "post-mortem", ru: "разбор полётов", lvl: "B2", ex: "Let's do a quick post-mortem on Friday.", exRu: "Давай проведём быстрый разбор полётов в пятницу." },
+      { id: "co-founder", ru: "сооснователь", lvl: "B1", ex: "She's a co-founder of the studio.", exRu: "Она соосновательница студии." },
+      { id: "co-op", ru: "кооператив / стажировка", lvl: "B1", ex: "Canadian colleges have great co-op programs.", exRu: "В канадских колледжах сильные co-op стажировки." },
+      { id: "coexist", ru: "сосуществовать", lvl: "B2", ex: "Bikes and cars coexist on this lane.", exRu: "На этой полосе мирно уживаются велики и машины." },
+      { id: "subtext", ru: "подтекст", lvl: "B2", ex: "There's a clear subtext in his reply.", exRu: "В его ответе есть явный подтекст." },
+      { id: "subway", ru: "метро", lvl: "A1", ex: "Take the subway two stops north.", exRu: "Поезжай на метро две остановки на север." },
+      { id: "subzero", ru: "ниже нуля", lvl: "B2", ex: "Subzero mornings hit hard in January.", exRu: "В январе по утрам бывает жёсткий минус." },
+      { id: "supercharge", ru: "сильно ускорить, прокачать", lvl: "B2", ex: "Shortcuts can supercharge your workflow.", exRu: "Хоткеи могут сильно ускорить работу." },
+      { id: "supermarket", ru: "супермаркет", lvl: "A1", ex: "I'm stopping by the supermarket.", exRu: "Я заскочу в супермаркет." },
+      { id: "superpower", ru: "суперсила", lvl: "B1", ex: "Clear writing is a real superpower.", exRu: "Ясное письмо — настоящая суперсила." },
+      { id: "intermission", ru: "антракт, перерыв", lvl: "B2", ex: "We grabbed espresso at intermission.", exRu: "В антракте мы взяли по эспрессо." },
+      { id: "interact", ru: "взаимодействовать", lvl: "B1", ex: "Users interact with the deck via swipes.", exRu: "Пользователи листают колоду свайпами." },
+      { id: "foresee", ru: "предвидеть", lvl: "B2", ex: "Nobody foresaw that supply crunch.", exRu: "Никто не предвидел этот дефицит." },
+      { id: "forecast", ru: "прогноз", lvl: "A2", ex: "The weather forecast says snow.", exRu: "По прогнозу ожидается снег." },
+      { id: "foreground", ru: "передний план", lvl: "B1", ex: "Keep the main CTA in the foreground.", exRu: "Держи главную кнопку на переднем плане." },
+      { id: "lifelike", ru: "реалистичный, как живой", lvl: "B2", ex: "The lighting feels surprisingly lifelike.", exRu: "Свет ощущается удивительно реалистично." },
+      { id: "user-friendly", ru: "удобный для пользователя", lvl: "B1", ex: "Make the settings screen user-friendly.", exRu: "Сделай экран настроек понятным и удобным." },
+      { id: "time-saving", ru: "экономящий время", lvl: "B1", ex: "Batching errands is a real time-saving trick.", exRu: "Объединять дела — отличный способ сэкономить время." },
+      { id: "headache", ru: "головная боль", lvl: "A1", ex: "Debugging CSS gives me a headache.", exRu: "Отладка CSS вызывает головную боль." },
+      { id: "backbone", ru: "основа, стержень", lvl: "B2", ex: "Good tests are the backbone of any app.", exRu: "Хорошие тесты — основа любого приложения." },
+      { id: "breakdown", ru: "поломка, сбой, разбор", lvl: "B1", ex: "Let's do a quick breakdown of costs.", exRu: "Давай сделаем быструю разбивку расходов." },
+      { id: "workaround", ru: "костыль, обходное решение", lvl: "B2", ex: "We shipped a temporary workaround.", exRu: "Мы выкатили временный обходной вариант." },
+      { id: "takeoff", ru: "взлёт", lvl: "A2", ex: "Put your phone on airplane mode before takeoff.", exRu: "Включи авиарежим перед взлётом." },
+      { id: "feedback", ru: "обратная связь", lvl: "A2", ex: "Thanks for the honest feedback.", exRu: "Спасибо за честный фидбэк." },
+      { id: "backup", ru: "резервная копия", lvl: "A2", ex: "Export a JSON backup before updating.", exRu: "Сделай JSON-бэкап перед обновлением." },
+      { id: "input", ru: "ввод, данные", lvl: "A2", ex: "We need more user input on the UI.", exRu: "Нам нужно больше фидбэка по интерфейсу." },
+      { id: "output", ru: "выход, результат", lvl: "B1", ex: "Focus on output, not hours logged.", exRu: "Фокусируйся на результате, а не на часах." },
+      { id: "mindset", ru: "мышление, настрой", lvl: "B1", ex: "A growth mindset helps with plateaus.", exRu: "Гибкое мышление помогает пройти плато." },
+      { id: "upside", ru: "плюс, выгода", lvl: "B1", ex: "The upside is zero commuting.", exRu: "Плюс в том, что не нужно ездить в офис." },
+      { id: "downside", ru: "минус, обратная сторона", lvl: "B1", ex: "The only downside is the price.", exRu: "Единственный минус — цена." },
+      { id: "freelancer", ru: "фрилансер", lvl: "A2", ex: "She's a full-time freelancer now.", exRu: "Теперь она фрилансер на полную ставку." },
+      { id: "minimalist", ru: "минималистичный", lvl: "A2", ex: "I prefer a minimalist layout.", exRu: "Мне ближе минималистичный макет." },
+      { id: "happiness", ru: "счастье", lvl: "A1", ex: "Small routines bring real happiness.", exRu: "Мелкие ритуалы приносят настоящее счастье." },
+      { id: "readiness", ru: "готовность", lvl: "B2", ex: "Check your readiness before the demo.", exRu: "Проверь готовность перед демо." },
+      { id: "clarity", ru: "ясность, чёткость", lvl: "B1", ex: "Clarity beats cleverness in UI copy.", exRu: "В текстах интерфейса ясность важнее остроумия." },
+      { id: "reliable", ru: "надёжный", lvl: "A2", ex: "We need a reliable sync script.", exRu: "Нам нужен надёжный скрипт синхронизации." },
+      { id: "affordable", ru: "доступный по цене", lvl: "B1", ex: "That's an affordable spot for lunch.", exRu: "Недорогое местечко для обеда." },
+      { id: "clickable", ru: "кликабельный", lvl: "B1", ex: "Make sure every tile is clickable.", exRu: "Убедись, что каждая плитка кликабельна." },
+      { id: "normalize", ru: "нормализовать", lvl: "B2", ex: "Let's normalize the spacing tokens.", exRu: "Давай приведём отступы к единому виду." },
+      { id: "simplify", ru: "упрощать", lvl: "B1", ex: "Simplify the filter bar on mobile.", exRu: "Упрости панель фильтров на мобилке." },
+      { id: "activate", ru: "активировать", lvl: "A2", ex: "Activate haptics in the settings.", exRu: "Включи виброотклик в настройках." },
+      { id: "shortlist", ru: "шорт-лист", lvl: "B2", ex: "We made a shortlist of three options.", exRu: "Мы составили шорт-лист из трёх вариантов." }
+    ];
+
     const LEVELS = (() => {
       const tiers = [
         { minLvl: 1, name: 'Starter' },
@@ -1923,9 +2293,15 @@
         dmCompletedDate: getTodayStr(), dmCompletedCount: 0,
         dmCardsDate: getTodayStr(), dmCardsToday: 0,
         dmOnboardingDone: false,
-        correctCounts: { verbs: 0, phrasal: 0, idioms: 0 },
-        bestSprint: 0, mastery: {}, mistakes: {}, favorites: {}, phrasalMastery: {}, phrasalMistakes: {}, phrasalFavorites: {},
-        idiomsMastery: {}, idiomsMistakes: {}, idiomsFavorites: {}, achievements: {},
+        correctCounts: { verbs: 0, phrasal: 0, idioms: 0, phrases: 0, spelling: 0, wordform: 0 },
+        bestSprint: 0,
+        mastery: {}, mistakes: {}, favorites: {},
+        phrasalMastery: {}, phrasalMistakes: {}, phrasalFavorites: {},
+        idiomsMastery: {}, idiomsMistakes: {}, idiomsFavorites: {},
+        phrasesMastery: {}, phrasesMistakes: {}, phrasesFavorites: {},
+        spellingMastery: {}, spellingMistakes: {}, spellingFavorites: {},
+        wordformMastery: {}, wordformMistakes: {}, wordformFavorites: {},
+        achievements: {},
         settings: { theme: 'light', accent: 'en-US', sfx: true, quizContext: false }, updatedAt: 0
       };
     }
@@ -1934,7 +2310,12 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return getDefaultState();
         const parsed = JSON.parse(raw);
-        return { ...getDefaultState(), ...parsed, settings: { ...getDefaultState().settings, ...(parsed.settings || {}) } };
+        return {
+          ...getDefaultState(),
+          ...parsed,
+          correctCounts: { ...getDefaultState().correctCounts, ...(parsed.correctCounts || {}) },
+          settings: { ...getDefaultState().settings, ...(parsed.settings || {}) }
+        };
       } catch { return getDefaultState(); }
     }
 
@@ -1949,6 +2330,9 @@
     function getDeckConfig(deck = currentDeck) {
       if (deck === 'phrasal') return { items: PHRASAL_VERBS, keyOf: (x) => x.id, mastery: state.phrasalMastery || (state.phrasalMastery = {}), mistakes: state.phrasalMistakes || (state.phrasalMistakes = {}), favorites: state.phrasalFavorites || (state.phrasalFavorites = {}) };
       if (deck === 'idioms') return { items: IDIOMS, keyOf: (x) => x.id, mastery: state.idiomsMastery || (state.idiomsMastery = {}), mistakes: state.idiomsMistakes || (state.idiomsMistakes = {}), favorites: state.idiomsFavorites || (state.idiomsFavorites = {}) };
+      if (deck === 'phrases') return { items: PHRASES_US_CA, keyOf: (x) => x.id, mastery: state.phrasesMastery || (state.phrasesMastery = {}), mistakes: state.phrasesMistakes || (state.phrasesMistakes = {}), favorites: state.phrasesFavorites || (state.phrasesFavorites = {}) };
+      if (deck === 'spelling') return { items: SPELLING_TRAPS, keyOf: (x) => x.id, mastery: state.spellingMastery || (state.spellingMastery = {}), mistakes: state.spellingMistakes || (state.spellingMistakes = {}), favorites: state.spellingFavorites || (state.spellingFavorites = {}) };
+      if (deck === 'wordform') return { items: WORD_FORMATION, keyOf: (x) => x.id, mastery: state.wordformMastery || (state.wordformMastery = {}), mistakes: state.wordformMistakes || (state.wordformMistakes = {}), favorites: state.wordformFavorites || (state.wordformFavorites = {}) };
       return { items: VERBS, keyOf: (x) => x.v1, mastery: state.mastery || (state.mastery = {}), mistakes: state.mistakes || (state.mistakes = {}), favorites: state.favorites || (state.favorites = {}) };
     }
 
@@ -1977,11 +2361,14 @@
       merged.correctCounts = {
         verbs: Math.max(local.correctCounts?.verbs || 0, remote.correctCounts?.verbs || 0),
         phrasal: Math.max(local.correctCounts?.phrasal || 0, remote.correctCounts?.phrasal || 0),
-        idioms: Math.max(local.correctCounts?.idioms || 0, remote.correctCounts?.idioms || 0)
+        idioms: Math.max(local.correctCounts?.idioms || 0, remote.correctCounts?.idioms || 0),
+        phrases: Math.max(local.correctCounts?.phrases || 0, remote.correctCounts?.phrases || 0),
+        spelling: Math.max(local.correctCounts?.spelling || 0, remote.correctCounts?.spelling || 0),
+        wordform: Math.max(local.correctCounts?.wordform || 0, remote.correctCounts?.wordform || 0)
       };
       const newest = (remote.updatedAt || 0) >= (local.updatedAt || 0) ? remote : local;
       merged.dailyGoal = newest.dailyGoal || 50;
-      ['', 'phrasal', 'idioms'].forEach(prefix => {
+      ['', 'phrasal', 'idioms', 'phrases', 'spelling', 'wordform'].forEach(prefix => {
         const mKey = prefix ? `${prefix}Mastery` : 'mastery';
         const eKey = prefix ? `${prefix}Mistakes` : 'mistakes';
         const fKey = prefix ? `${prefix}Favorites` : 'favorites';
@@ -2208,16 +2595,20 @@
       if ((cc.verbs || 0) >= 30 && (cc.phrasal || 0) >= 30 && (cc.idioms || 0) >= 30) unlockAchievement('universal_30');
     }
     function recordCorrectAnswer(deckType) {
-      if (!state.correctCounts) state.correctCounts = { verbs: 0, phrasal: 0, idioms: 0 };
-      if (deckType === 'verbs' || deckType === 'phrasal' || deckType === 'idioms') {
+      if (!state.correctCounts) state.correctCounts = { verbs: 0, phrasal: 0, idioms: 0, phrases: 0, spelling: 0, wordform: 0 };
+      if (deckType in state.correctCounts) {
         state.correctCounts[deckType] = (state.correctCounts[deckType] || 0) + 1;
       }
       checkMasteryAchievements();
     }
     function checkFavoritesAchievement() {
-      const total = Object.keys(state.favorites || {}).length +
-                    Object.keys(state.phrasalFavorites || {}).length +
-                    Object.keys(state.idiomsFavorites || {}).length;
+      const total =
+        Object.keys(state.favorites || {}).length +
+        Object.keys(state.phrasalFavorites || {}).length +
+        Object.keys(state.idiomsFavorites || {}).length +
+        Object.keys(state.phrasesFavorites || {}).length +
+        Object.keys(state.spellingFavorites || {}).length +
+        Object.keys(state.wordformFavorites || {}).length;
       if (total >= 50) unlockAchievement('fav_50');
     }
 
@@ -2252,12 +2643,21 @@
 
     function updateHeaderUI() {
       const { current, next } = getCurrentLevelInfo();
-      const totalItems = VERBS.length + PHRASAL_VERBS.length + IDIOMS.length;
+      const totalItems = VERBS.length + PHRASAL_VERBS.length + IDIOMS.length + PHRASES_US_CA.length + SPELLING_TRAPS.length + WORD_FORMATION.length;
       const vMastered = Object.values(state.mastery || {}).filter(s => s >= 3).length;
       const pMastered = Object.values(state.phrasalMastery || {}).filter(s => s >= 3).length;
       const iMastered = Object.values(state.idiomsMastery || {}).filter(s => s >= 3).length;
-      const allMastered = vMastered + pMastered + iMastered;
-      const allFavs = Object.keys(state.favorites || {}).length + Object.keys(state.phrasalFavorites || {}).length + Object.keys(state.idiomsFavorites || {}).length;
+      const phMastered = Object.values(state.phrasesMastery || {}).filter(s => s >= 3).length;
+      const spMastered = Object.values(state.spellingMastery || {}).filter(s => s >= 3).length;
+      const wfMastered = Object.values(state.wordformMastery || {}).filter(s => s >= 3).length;
+      const allMastered = vMastered + pMastered + iMastered + phMastered + spMastered + wfMastered;
+      const allFavs =
+        Object.keys(state.favorites || {}).length +
+        Object.keys(state.phrasalFavorites || {}).length +
+        Object.keys(state.idiomsFavorites || {}).length +
+        Object.keys(state.phrasesFavorites || {}).length +
+        Object.keys(state.spellingFavorites || {}).length +
+        Object.keys(state.wordformFavorites || {}).length;
       const xpPct = next ? Math.min(100, Math.max(0, ((state.xp - current.minXp) / (next.minXp - current.minXp)) * 100)) : 100;
       const nextText = next ? `до ${next.lvl} ур.: ${next.minXp - state.xp} XP` : 'Максимум!';
       const uname = getUserDisplayName();
@@ -2293,6 +2693,21 @@
       document.getElementById('learn-verbs-bar').style.width = `${Math.min(100, (vMastered / VERBS.length) * 100)}%`;
       document.getElementById('learn-idioms-count').textContent = `${iMastered} / ${IDIOMS.length}`;
       document.getElementById('learn-idioms-bar').style.width = `${Math.min(100, (iMastered / IDIOMS.length) * 100)}%`;
+      const phCountEl = document.getElementById('learn-phrases-count');
+      if (phCountEl) {
+        phCountEl.textContent = `${phMastered} / ${PHRASES_US_CA.length}`;
+        document.getElementById('learn-phrases-bar').style.width = `${Math.min(100, (phMastered / PHRASES_US_CA.length) * 100)}%`;
+      }
+      const spCountEl = document.getElementById('learn-spelling-count');
+      if (spCountEl) {
+        spCountEl.textContent = `${spMastered} / ${SPELLING_TRAPS.length}`;
+        document.getElementById('learn-spelling-bar').style.width = `${Math.min(100, (spMastered / SPELLING_TRAPS.length) * 100)}%`;
+      }
+      const wfCountEl = document.getElementById('learn-wordform-count');
+      if (wfCountEl) {
+        wfCountEl.textContent = `${wfMastered} / ${WORD_FORMATION.length}`;
+        document.getElementById('learn-wordform-bar').style.width = `${Math.min(100, (wfMastered / WORD_FORMATION.length) * 100)}%`;
+      }
 
       document.getElementById('profile-username').textContent = uname;
       document.getElementById('profile-level-label').textContent = `${current.lvl} ур. • ${current.name}`;
@@ -2301,6 +2716,8 @@
       document.getElementById('profile-xp-next').textContent = nextText;
       document.getElementById('profile-streak-val').textContent = state.streak || 0;
       document.getElementById('profile-mastered-val').textContent = allMastered;
+      const profSub = document.getElementById('profile-mastered-sub');
+      if (profSub) profSub.textContent = `из ${totalItems}`;
       document.getElementById('profile-sprint-val').textContent = state.bestSprint || 0;
       document.getElementById('profile-fav-count').textContent = `${allFavs} слов`;
       const unlockedAchCount = ACHIEVEMENTS.filter(a => !!(state.achievements && state.achievements[a.id])).length;
@@ -2316,7 +2733,14 @@
       document.getElementById('mastered-count').textContent = Object.values(deck.mastery).filter(s => s >= 3).length;
       document.getElementById('mastered-total').textContent = deck.items.length;
       document.getElementById('sprint-best-score').textContent = state.bestSprint || 0;
-      const deckTitles = { verbs: 'неправильные глаголы', phrasal: 'фразовые глаголы', idioms: 'идиомы' };
+      const deckTitles = {
+        verbs: 'неправильные глаголы',
+        phrasal: 'фразовые глаголы',
+        idioms: 'идиомы',
+        phrases: 'разговорные фразы',
+        spelling: 'как это произносится',
+        wordform: 'словообразования'
+      };
       document.getElementById('study-deck-title').textContent = deckTitles[currentDeck] || 'колода';
     }
 
@@ -2343,7 +2767,13 @@
       });
       const favPill = document.getElementById('fav-filter-pill');
       if (favPill) favPill.className = `w-[42px] h-[42px] rounded-[14px] flex items-center justify-center shrink-0 transition ${currentStatus === 'fav' ? 'bg-forest text-orange' : 'bg-cream text-orchid'}`;
-      const hideLabels = currentDeck === 'phrasal' ? { v1: null, base: 'Основа', v2: 'Предлог', v3: null, ru: 'Перевод' } : currentDeck === 'idioms' ? { v1: 'Идиома', base: null, v2: 'Буквально', v3: null, ru: 'Смысл' } : { v1: 'V1', base: null, v2: 'V2', v3: 'V3', ru: 'Перевод' };
+      const hideLabels =
+        currentDeck === 'phrasal' ? { v1: null, base: 'Основа', v2: 'Предлог', v3: null, ru: 'Перевод' } :
+        currentDeck === 'idioms' ? { v1: 'Идиома', base: null, v2: 'Буквально', v3: null, ru: 'Смысл' } :
+        currentDeck === 'phrases' ? { v1: 'Фраза', base: null, v2: null, v3: null, ru: 'Перевод' } :
+        currentDeck === 'spelling' ? { v1: 'Слово', base: null, v2: 'Чтение', v3: null, ru: 'Перевод' } :
+        currentDeck === 'wordform' ? { v1: 'Слово', base: null, v2: null, v3: null, ru: 'Перевод' } :
+        { v1: 'V1', base: null, v2: 'V2', v3: 'V3', ru: 'Перевод' };
       document.querySelectorAll('.hide-col-btn').forEach(btn => {
         const key = btn.dataset.hide, label = hideLabels[key];
         if (!label) { btn.classList.add('hidden'); return; }
@@ -2365,7 +2795,9 @@
         if (q) {
           if (currentDeck === 'verbs') return v.v1.includes(q) || v.v2.includes(q) || v.v3.includes(q) || v.ru.toLowerCase().includes(q);
           if (currentDeck === 'phrasal') return v.id.toLowerCase().includes(q) || v.ru.toLowerCase().includes(q);
-          return v.id.toLowerCase().includes(q) || v.literal.toLowerCase().includes(q) || v.ru.toLowerCase().includes(q);
+          if (currentDeck === 'idioms') return v.id.toLowerCase().includes(q) || v.literal.toLowerCase().includes(q) || v.ru.toLowerCase().includes(q);
+          if (currentDeck === 'spelling') return v.id.toLowerCase().includes(q) || v.pron.toLowerCase().includes(q) || (v.ru || '').toLowerCase().includes(q);
+          return v.id.toLowerCase().includes(q) || (v.ru || '').toLowerCase().includes(q);
         }
         return true;
       });
@@ -2394,9 +2826,15 @@
         } else if (currentDeck === 'phrasal') {
           titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideBase)}"${blurEvt(hideBase)}>${v.base}</span> <span class="font-mono font-bold text-[15px] text-forest ${blurCls(hideV2)}"${blurEvt(hideV2)}>${v.particle}</span>`;
           subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
-        } else {
+        } else if (currentDeck === 'idioms') {
           titleHtml = `<span class="font-bold text-[15px] text-charcoal ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.id}</span>`;
           subHtml = `<div class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/80'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</div><div class="text-[11px] italic text-forest/60 ${blurCls(hideV2)}"${blurEvt(hideV2)}>буквально: ${v.literal}</div>`;
+        } else if (currentDeck === 'spelling') {
+          titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.id}</span> <span class="text-charcoal/50">—</span> <span class="font-mono font-bold text-[15px] text-forest ${blurCls(hideV2)}"${blurEvt(hideV2)}>[${v.pron}]</span>`;
+          subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru || ''}</span>`;
+        } else {
+          titleHtml = `<span class="font-bold text-[15px] text-charcoal ${blurCls(hideV1)}"${blurEvt(hideV1)}>${v.id}</span>`;
+          subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'} ${blurCls(hideRu)}"${blurEvt(hideRu)}>${v.ru}</span>`;
         }
 
         const checkHtml = isMastered
@@ -2444,7 +2882,7 @@
       const list = cfg.items.filter(v => !!cfg.favorites[cfg.keyOf(v)]);
       document.querySelectorAll('.fav-tab').forEach(btn => {
         const active = btn.dataset.favTab === favDeck;
-        btn.className = `fav-tab h-full px-2 flex items-center justify-center text-center text-[13px] leading-[1.15] transition ${active ? 'bg-orchid text-charcoal font-bold' : 'text-forest/70 font-normal hover:text-forest'}`;
+        btn.className = `fav-tab min-h-[50px] px-2 py-2 flex items-center justify-center text-center text-[12px] leading-[1.15] border-forest/10 transition ${btn.dataset.favTab === 'verbs' || btn.dataset.favTab === 'phrasal' || btn.dataset.favTab === 'idioms' ? 'border-b ' : ''}${btn.dataset.favTab === 'idioms' || btn.dataset.favTab === 'wordform' ? '' : 'border-r '}${active ? 'bg-orchid text-charcoal font-bold' : 'text-forest/70 font-normal hover:text-forest'}`;
       });
       const box = document.getElementById('fav-cards-list');
       const empty = document.getElementById('fav-empty-state');
@@ -2462,9 +2900,15 @@
         } else if (favDeck === 'phrasal') {
           titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal">${v.base} <span class="text-forest">${v.particle}</span></span>`;
           subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'}">${v.ru}</span>`;
-        } else {
+        } else if (favDeck === 'idioms') {
           titleHtml = `<span class="font-bold text-[15px] text-charcoal">${v.id}</span>`;
           subHtml = `<div class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/80'}">${v.ru}</div><div class="text-[11px] italic text-forest/60">буквально: ${v.literal}</div>`;
+        } else if (favDeck === 'spelling') {
+          titleHtml = `<span class="font-mono font-bold text-[15px] text-charcoal">${v.id} <span class="text-charcoal/50">—</span> <span class="text-forest">[${v.pron}]</span></span>`;
+          subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'}">${v.ru || ''}</span>`;
+        } else {
+          titleHtml = `<span class="font-bold text-[15px] text-charcoal">${v.id}</span>`;
+          subHtml = `<span class="text-[13px] ${isExpanded ? 'font-bold text-forest' : 'text-forest/60'}">${v.ru}</span>`;
         }
         const checkHtml = isMastered
           ? `<span class="mastered-check w-3.5 h-3.5 rounded-full bg-forest/30 text-cream text-[9px] font-bold flex items-center justify-center shrink-0">✓</span>`
@@ -2719,12 +3163,24 @@
         document.getElementById('quiz-ru').textContent = quizVerb.ru;
         document.getElementById('quiz-label-v2').textContent = 'Предлог / частица';
         v2Input.placeholder = 'Например: up, off, out of...'; v3Wrap.classList.add('hidden');
-      } else {
+      } else if (currentDeck === 'idioms') {
         quizV1.className = 'font-display text-[32px] leading-[33.6px] font-medium tracking-tight text-forest break-words';
         quizV1.textContent = quizVerb.ru;
         document.getElementById('quiz-ru').textContent = `Буквально: «${quizVerb.literal}»`;
         document.getElementById('quiz-label-v2').textContent = 'Идиома на английском';
         v2Input.placeholder = 'Введите фразу целиком...'; v3Wrap.classList.add('hidden');
+      } else if (currentDeck === 'spelling') {
+        quizV1.className = 'font-display text-[48px] leading-none font-normal tracking-tight text-forest break-words';
+        quizV1.textContent = `[${quizVerb.pron}]`;
+        document.getElementById('quiz-ru').textContent = quizVerb.ru || 'Напиши слово по-английски';
+        document.getElementById('quiz-label-v2').textContent = 'Как это пишется?';
+        v2Input.placeholder = 'Введите слово...'; v3Wrap.classList.add('hidden');
+      } else {
+        quizV1.className = 'font-display text-[32px] leading-[33.6px] font-medium tracking-tight text-forest break-words';
+        quizV1.textContent = quizVerb.ru;
+        document.getElementById('quiz-ru').textContent = currentDeck === 'phrases' ? 'Разговорная фраза' : 'Словообразование';
+        document.getElementById('quiz-label-v2').textContent = currentDeck === 'phrases' ? 'Фраза на английском' : 'Слово на английском';
+        v2Input.placeholder = currentDeck === 'phrases' ? 'Введите фразу...' : 'Введите слово...'; v3Wrap.classList.add('hidden');
       }
       if (window.matchMedia('(pointer: fine)').matches) v2Input.focus();
       updateQuizStatusUI();
@@ -2736,7 +3192,9 @@
       const v2Input = document.getElementById('quiz-input-v2'), v3Input = document.getElementById('quiz-input-v3');
       const okV2 = quizContextMode
         ? isFormMatch(v2Input.value, quizContextMode.target)
-        : (currentDeck === 'phrasal' ? isFormMatch(v2Input.value, quizVerb.particle) : currentDeck === 'idioms' ? isPhraseMatch(v2Input.value, quizVerb.id) : isFormMatch(v2Input.value, quizVerb.v2));
+        : (currentDeck === 'phrasal' ? isFormMatch(v2Input.value, quizVerb.particle)
+          : currentDeck === 'verbs' ? isFormMatch(v2Input.value, quizVerb.v2)
+          : isPhraseMatch(v2Input.value, quizVerb.id));
       const okV3 = (!quizContextMode && currentDeck === 'verbs') ? isFormMatch(v3Input.value, quizVerb.v3) : true;
       const fb = document.getElementById('quiz-feedback'), card = document.getElementById('quiz-card');
       quizAnswered = true; v2Input.disabled = true; v3Input.disabled = true;
@@ -2751,7 +3209,11 @@
         const baseXp = prev >= 3 ? 4 : 10;
         const gained = Math.round(baseXp * ((quizHintUsed || prev >= 3) ? 1 : getQuizMultiplier(quizStreak)));
         fb.className = 'rounded-[14px] p-3 text-sm font-medium bg-lime text-forest border border-forest/15';
-        fb.innerHTML = currentDeck === 'verbs' ? `✓ Верно! <strong>${quizVerb.v1} — ${quizVerb.v2} — ${quizVerb.v3}</strong> (+${gained} XP)` : `✓ Верно! <strong>${quizVerb.id}</strong> (+${gained} XP)`;
+        fb.innerHTML = currentDeck === 'verbs'
+          ? `✓ Верно! <strong>${quizVerb.v1} — ${quizVerb.v2} — ${quizVerb.v3}</strong> (+${gained} XP)`
+          : currentDeck === 'spelling'
+            ? `✓ Верно! <strong>${quizVerb.id}</strong> [${quizVerb.pron}] (+${gained} XP)`
+            : `✓ Верно! <strong>${quizVerb.id}</strong> (+${gained} XP)`;
         v2Input.classList.add('!border-lime', '!bg-lime/20', '!text-cream');
         v3Input.classList.add('!border-lime', '!bg-lime/20', '!text-cream');
         haptic('success');
@@ -2764,7 +3226,9 @@
         const prev = deck.mastery[key] || 0; if (prev > 0) deck.mastery[key] = prev - 1;
         deck.mistakes[key] = true;
         fb.className = 'rounded-[14px] p-3 text-sm font-medium bg-orange text-cream border border-cream/20';
-        fb.innerHTML = currentDeck === 'verbs' ? `✕ Правильный ответ: <strong class="font-mono">${quizVerb.v2} — ${quizVerb.v3}</strong>` : `✕ Правильный ответ: <strong class="font-mono">${quizVerb.id}</strong>`;
+        fb.innerHTML = currentDeck === 'verbs'
+          ? `✕ Правильный ответ: <strong class="font-mono">${quizVerb.v2} — ${quizVerb.v3}</strong>`
+          : `✕ Правильный ответ: <strong class="font-mono">${quizVerb.id}</strong>`;
         if (!okV2) v2Input.classList.add('!border-orange', '!bg-orange/20', '!text-cream');
         if (!okV3) v3Input.classList.add('!border-orange', '!bg-orange/20', '!text-cream');
         card.classList.remove('animate-shake'); void card.offsetWidth; card.classList.add('animate-shake');
@@ -2780,7 +3244,8 @@
       const v2Input = document.getElementById('quiz-input-v2'), v3Input = document.getElementById('quiz-input-v3');
       if (quizContextMode) { if (!v2Input.value) v2Input.value = quizContextMode.target.slice(0, 1); }
       else if (currentDeck === 'phrasal') { if (!v2Input.value) v2Input.value = quizVerb.particle.slice(0, 1); }
-      else if (currentDeck === 'idioms') { if (!v2Input.value) v2Input.value = quizVerb.id.split(' ')[0] + ' '; }
+      else if (currentDeck === 'idioms' || currentDeck === 'phrases') { if (!v2Input.value) v2Input.value = quizVerb.id.split(' ')[0] + ' '; }
+      else if (currentDeck === 'spelling' || currentDeck === 'wordform') { if (!v2Input.value) v2Input.value = quizVerb.id.slice(0, 2); }
       else { if (!v2Input.value) v2Input.value = quizVerb.v2.slice(0, 1); if (!v3Input.value) v3Input.value = quizVerb.v3.slice(0, 1); }
       showToast('Подсказка открыта (без бонуса комбо)', '💡', 'info'); v2Input.focus();
     }
@@ -2835,16 +3300,23 @@
         sprintV1.className = 'font-display text-[56px] leading-none font-normal';
         sprintV1.textContent = sprintCurrentVerb.v1;
         document.getElementById('sprint-ru').textContent = sprintCurrentVerb.ru;
+      } else if (currentDeck === 'spelling') {
+        correct = sprintCurrentVerb.pron;
+        const others = validItems.filter(x => deck.keyOf(x) !== deck.keyOf(sprintCurrentVerb)).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.pron);
+        options = [correct, ...others].sort(() => Math.random() - 0.5);
+        sprintV1.className = 'font-display text-[48px] leading-none font-normal';
+        sprintV1.textContent = sprintCurrentVerb.id;
+        document.getElementById('sprint-ru').textContent = 'Как это читается?';
       } else {
         correct = sprintCurrentVerb.ru;
         const others = validItems.filter(x => deck.keyOf(x) !== deck.keyOf(sprintCurrentVerb)).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.ru);
         options = [correct, ...others].sort(() => Math.random() - 0.5);
-        sprintV1.className = currentDeck === 'idioms' ? 'font-display text-[32px] leading-[1.08] font-normal' : 'font-display text-[44px] leading-none font-normal';
+        sprintV1.className = (currentDeck === 'idioms' || currentDeck === 'phrases') ? 'font-display text-[32px] leading-[1.08] font-normal' : 'font-display text-[44px] leading-none font-normal';
         sprintV1.textContent = sprintCurrentVerb.id;
         document.getElementById('sprint-ru').textContent = currentDeck === 'idioms' ? `Буквально: «${sprintCurrentVerb.literal}»` : 'Выбери перевод';
       }
       const box = document.getElementById('sprint-options');
-      box.innerHTML = options.map(opt => `<button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" class="sprint-opt-btn h-[54px] px-5 rounded-[14px] bg-cream text-charcoal border border-forest/15 ${currentDeck === 'verbs' ? 'font-mono' : ''} text-[15px] font-bold hover:brightness-95 transition">${opt}</button>`).join('');
+      box.innerHTML = options.map(opt => `<button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" class="sprint-opt-btn h-[54px] px-5 rounded-[14px] bg-cream text-charcoal border border-forest/15 ${currentDeck === 'verbs' || currentDeck === 'spelling' ? 'font-mono' : ''} text-[15px] font-bold hover:brightness-95 transition">${opt}</button>`).join('');
       box.querySelectorAll('.sprint-opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           if (sprintLocked) return; sprintLocked = true;
@@ -2989,7 +3461,7 @@
       bindDailyMixEvents();
     }
 
-    // DAILY MIX
+    // DAILY MIX (пока без 3 новых колод)
     let dmOpen = false, dmDeck = [], dmIndex = 0, dmHistory = [], dmRemembered = [], dmToRepeat = [];
     let dmAnimating = false, dmShowingAnswer = false, dmButtonsHidden = false, dmIdleTimer = null, dmHintTimer = null;
     let dmSwipeStreakWithoutButtons = 0, dmSessionBonusClaimed = false, dmSessionXpEarned = 0;
@@ -3171,7 +3643,6 @@
             </div>`;
         }
 
-        // onbStep === 3 (без оборота)
         return `
           <div class="card-flipper" data-role="flipper">
             <div class="card-face card-face-front ${hiddenClass}" style="background:${card.bg};">
