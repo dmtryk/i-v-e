@@ -350,8 +350,18 @@
       z-index: 70;
       pointer-events: none;
       margin: 0 auto;
+      overflow: hidden;
       will-change: top, height, transform;
       transition: top 0.4s cubic-bezier(0.22, 1, 0.36, 1), height 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .deck-expand-inner {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      will-change: transform;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -3479,25 +3489,61 @@
         const rect = btn.getBoundingClientRect();
         const isDark = document.documentElement.classList.contains('dark');
         const bg = isDark ? '#1D1D1D' : getComputedStyle(btn).backgroundColor;
+        const color = getComputedStyle(btn).color;
 
         const overlay = document.createElement('div');
         overlay.className = 'deck-expand-transition';
         overlay.style.backgroundColor = bg;
+        overlay.style.color = color;
         overlay.style.left = `${rect.left}px`;
         overlay.style.width = `${rect.width}px`;
         overlay.style.top = `${rect.top}px`;
         overlay.style.height = `${rect.height}px`;
         overlay.style.transform = 'translateY(0%)';
         if (isDark) overlay.style.borderTop = '1px solid rgba(245, 242, 228, 0.20)';
+
+        // Внутренний слой компенсирует подъём top от rect.top до 0px, чтобы текст стоял на месте
+        const inner = document.createElement('div');
+        inner.className = 'deck-expand-inner';
+        inner.style.transform = 'translateY(0px)';
+
+        const headerEl = btn.querySelector('.learn-sbs-header');
+        const progressEl = btn.querySelector('.learn-sbs-progress');
+
+        if (headerEl) {
+          const hRect = headerEl.getBoundingClientRect();
+          const hClone = headerEl.cloneNode(true);
+          hClone.style.position = 'absolute';
+          hClone.style.left = `${hRect.left - rect.left}px`;
+          hClone.style.top = `${hRect.top - rect.top}px`;
+          hClone.style.width = `${hRect.width}px`;
+          hClone.style.margin = '0';
+          hClone.style.transform = 'none';
+          inner.appendChild(hClone);
+        }
+
+        if (progressEl) {
+          const pRect = progressEl.getBoundingClientRect();
+          const pClone = progressEl.cloneNode(true);
+          pClone.style.position = 'absolute';
+          pClone.style.left = `${pRect.left - rect.left}px`;
+          pClone.style.top = `${pRect.top - rect.top}px`;
+          pClone.style.width = `${pRect.width}px`;
+          pClone.style.margin = '0';
+          inner.appendChild(pClone);
+        }
+
+        overlay.appendChild(inner);
         document.body.appendChild(overlay);
 
-        // Раскрываем слой на всю высоту экрана
+        // Раскрываем слой на всю высоту экрана, одновременно удерживая текст на исходной позиции
         requestAnimationFrame(() => {
           overlay.style.top = '0px';
           overlay.style.height = '100dvh';
+          inner.style.transform = `translateY(${rect.top}px)`;
         });
 
-        // Открываем колоду в момент, когда слой закрыл экран, и уводим его вверх
+        // Открываем колоду в момент, когда слой закрыл экран, и уводим весь слой с текстом вверх
         setTimeout(() => {
           openDeck(deck, 'table');
           requestAnimationFrame(() => {
