@@ -50,7 +50,7 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
-      overflow-x: hidden;
+      overflow-x: clip;
       overscroll-behavior: none;
     }
     button, [role="button"] { -webkit-tap-highlight-color: transparent; }
@@ -64,7 +64,7 @@
       flex-direction: column;
       background-color: var(--bg-cream);
       position: relative;
-      overflow-x: hidden;
+      overflow-x: clip;
       overscroll-behavior: none;
       padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
     }
@@ -547,11 +547,11 @@
       top: calc(env(safe-area-inset-top, 0px) + var(--tg-top-inset));
       will-change: transform;
       transform-origin: center top;
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.08);
+      box-shadow: none;
     }
     html.dark #screen-learn .learn-deck-card {
       background-color: #1D1D1D !important;
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: none;
     }
     #screen-learn .learn-deck-card:nth-child(1) { z-index: 1; }
     #screen-learn .learn-deck-card:nth-child(2) { z-index: 2; }
