@@ -563,6 +563,8 @@
     #screen-learn .learn-sbs-header {
       position: relative;
       z-index: 2;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
     #screen-learn .learn-sbs-title,
     #screen-learn .learn-sbs-sub,
@@ -4106,7 +4108,9 @@
       const screenLearn = document.getElementById('screen-learn');
       if (!screenLearn) return;
       const cards = Array.from(screenLearn.querySelectorAll('.learn-deck-card'));
-      const GAP_PX = 40;
+      const headers = cards.map(c => c.querySelector('.learn-sbs-header'));
+      const lastOffsets = new Float32Array(cards.length);
+      const GAP_PX = 48;
       let rafId = null;
 
       function updateLearnSBS() {
@@ -4114,22 +4118,19 @@
         if (screenLearn.classList.contains('hidden')) return;
 
         for (let i = 0; i < cards.length; i++) {
-          const card = cards[i];
-          const header = card.querySelector('.learn-sbs-header');
-          if (!header) continue;
-
-          // Сбрасываем transform, чтобы замерить реальную позицию без учёта прошлого сдвига
-          header.style.transform = '';
-
+          const header = headers[i];
           const nextCard = cards[i + 1];
-          if (!nextCard) continue;
+          if (!header || !nextCard) continue;
 
-          const headerRect = header.getBoundingClientRect();
-          const nextRect = nextCard.getBoundingClientRect();
-          const distance = nextRect.top - headerRect.bottom;
+          // Считаем реальную позицию низа заголовка без сброса transform (убирает рывки/reflow)
+          const cardTop = cards[i].getBoundingClientRect().top;
+          const headerBottomUnshifted = cardTop + header.offsetTop + header.offsetHeight;
+          const nextTop = nextCard.getBoundingClientRect().top;
+          const distance = nextTop - headerBottomUnshifted;
 
-          if (distance < GAP_PX) {
-            const pushUp = distance - GAP_PX; // отрицательное значение: сдвигаем вверх
+          const pushUp = distance < GAP_PX ? Math.round((distance - GAP_PX) * 2) / 2 : 0;
+          if (lastOffsets[i] !== pushUp) {
+            lastOffsets[i] = pushUp;
             header.style.transform = `translate3d(0, ${pushUp}px, 0)`;
           }
         }
