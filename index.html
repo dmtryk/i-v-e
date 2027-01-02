@@ -4106,24 +4106,44 @@
       const screenLearn = document.getElementById('screen-learn');
       if (!screenLearn) return;
       const cards = Array.from(screenLearn.querySelectorAll('.learn-deck-card'));
+      const GAP_PX = 40;
+      let rafId = null;
 
       function updateLearnSBS() {
-        cards.forEach((card) => {
-          const title = card.querySelector('.learn-sbs-title');
-          const sub = card.querySelector('.learn-sbs-sub');
-          const progress = card.querySelector('.learn-sbs-progress');
+        rafId = null;
+        if (screenLearn.classList.contains('hidden')) return;
 
-          if (title) title.style.transform = '';
-          if (sub) {
-            sub.style.transform = '';
-            sub.style.opacity = '';
+        for (let i = 0; i < cards.length; i++) {
+          const card = cards[i];
+          const header = card.querySelector('.learn-sbs-header');
+          if (!header) continue;
+
+          // Сбрасываем transform, чтобы замерить реальную позицию без учёта прошлого сдвига
+          header.style.transform = '';
+
+          const nextCard = cards[i + 1];
+          if (!nextCard) continue;
+
+          const headerRect = header.getBoundingClientRect();
+          const nextRect = nextCard.getBoundingClientRect();
+          const distance = nextRect.top - headerRect.bottom;
+
+          if (distance < GAP_PX) {
+            const pushUp = distance - GAP_PX; // отрицательное значение: сдвигаем вверх
+            header.style.transform = `translate3d(0, ${pushUp}px, 0)`;
           }
-          if (progress) progress.style.opacity = '';
-        });
+        }
       }
 
+      function scheduleUpdate() {
+        if (rafId !== null) return;
+        rafId = requestAnimationFrame(updateLearnSBS);
+      }
+
+      window.addEventListener('scroll', scheduleUpdate, { passive: true, capture: true });
+      window.addEventListener('resize', scheduleUpdate, { passive: true });
       updateLearnSBS();
-      window.__updateLearnSBS = updateLearnSBS;
+      window.__updateLearnSBS = scheduleUpdate;
     })();
 
     function init() {
