@@ -4106,49 +4106,23 @@
       const screenLearn = document.getElementById('screen-learn');
       if (!screenLearn) return;
       const cards = Array.from(screenLearn.querySelectorAll('.learn-deck-card'));
-      let rafId = null;
-
-      function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
 
       function updateLearnSBS() {
-        rafId = null;
-        if (screenLearn.classList.contains('hidden')) return;
-        const vh = window.innerHeight || document.documentElement.clientHeight || 700;
-
         cards.forEach((card) => {
-          const rect = card.getBoundingClientRect();
-          // Прогресс выхода карточки вверх (0 -> карточка внизу/центре, 1 -> уходит за верхний край)
-          const p = clamp01((vh * 0.18 - rect.top) / Math.max(120, rect.height * 0.65));
-
           const title = card.querySelector('.learn-sbs-title');
           const sub = card.querySelector('.learn-sbs-sub');
           const progress = card.querySelector('.learn-sbs-progress');
 
-          if (title) {
-            const ty = -18 * p;
-            const sc = 1 - 0.08 * p;
-            title.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
-          }
+          if (title) title.style.transform = '';
           if (sub) {
-            const sy = -12 * p;
-            const op = 0.7 * (1 - clamp01(p * 1.6));
-            sub.style.transform = `translate3d(0, ${sy.toFixed(1)}px, 0)`;
-            sub.style.opacity = op.toFixed(3);
+            sub.style.transform = '';
+            sub.style.opacity = '';
           }
-          if (progress) {
-            const op = 1 - clamp01((p - 0.6) * 2.5);
-            progress.style.opacity = op.toFixed(3);
-          }
+          if (progress) progress.style.opacity = '';
         });
       }
 
-      function onScroll() {
-        if (screenLearn.classList.contains('hidden')) return;
-        if (!rafId) rafId = requestAnimationFrame(updateLearnSBS);
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true, capture: true });
-      window.addEventListener('resize', onScroll, { passive: true });
+      updateLearnSBS();
       window.__updateLearnSBS = updateLearnSBS;
     })();
 
